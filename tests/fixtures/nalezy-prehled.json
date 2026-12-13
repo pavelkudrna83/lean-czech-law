@@ -1,0 +1,854 @@
+{
+  "TESTOVACI_FIXTURA": "Smyšlená data pro test generátoru přehledu. Nejde o skutečné předpisy.",
+  "vygenerovano": "2026-12-11T08:00:00",
+  "datum_stavu": "2026-12-11",
+  "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
+  "pokryti": {
+    "predpisu_v_ucinnosti": 1200,
+    "zkontrolovano_predpisu": 1180,
+    "zkontrolovano_odkazu": 45210,
+    "vynechano_novel": 37,
+    "statickych_odkazu_vynechano": 812
+  },
+  "vylouceno": {
+    "odkaz_v_prechodnem_ustanoveni": 14,
+    "cil_zrusen_novelou_ve_stejnem_dni": 9,
+    "nejednoznacny_odkaz": 21
+  },
+  "presnost": {
+    "odkaz_na_zruseny_predpis": {
+      "zkontrolovano": 10,
+      "spravne": 9
+    },
+    "nemozne_datum": {
+      "zkontrolovano": 5,
+      "spravne": 5
+    }
+  },
+  "vzorek": "Testovací fixtura, 30 smyšlených nálezů.",
+  "souhrn": {
+    "nemozne_datum": 5,
+    "odkaz_na_neexistujici_ustanoveni": 5,
+    "odkaz_na_zruseny_paragraf": 5,
+    "odkaz_na_zruseny_predpis": 5,
+    "rozbije_se_brzy": 5,
+    "zdvojene_slovo": 5
+  },
+  "nalezy": [
+    {
+      "id": "N0001",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "101/2001 Sb.",
+        "nazev": "Zákon o fiktivních poplatcích",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/1",
+        "kotva": "par_1",
+        "ustanoveni": "§ 1 odst. 2",
+        "text": "Pokud se postupuje podle § 4 zákona č. 51/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/1"
+      },
+      "cil": {
+        "citace": "51/2003 Sb.",
+        "nazev": "Zrušený zákon 1",
+        "eli": "/eli/cz/sb/2003/1",
+        "kotva": null,
+        "ustanoveni": "§ 4",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/1"
+      },
+      "zruseno": {
+        "kdy": "2011-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 0.37,
+      "popis": "Smyšlený popis nálezu 1.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 4"
+    },
+    {
+      "id": "N0002",
+      "kategorie": "odkaz_na_zruseny_paragraf",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "102/2002 Sb.",
+        "nazev": "Vyhláška o vymyšlených lhůtách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/2",
+        "kotva": "par_2",
+        "ustanoveni": "§ 2 odst. 2",
+        "text": "Pokud se postupuje podle § 5 zákona č. 52/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/2"
+      },
+      "cil": {
+        "citace": "52/2003 Sb.",
+        "nazev": "Zrušený zákon 2",
+        "eli": "/eli/cz/sb/2003/2",
+        "kotva": null,
+        "ustanoveni": "§ 5",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/2"
+      },
+      "zruseno": {
+        "kdy": "2012-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 0.74,
+      "popis": "Smyšlený popis nálezu 2.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 5"
+    },
+    {
+      "id": "N0003",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "103/2003 Sb.",
+        "nazev": "Zákon o smyšleném rejstříku",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/3",
+        "kotva": "par_3",
+        "ustanoveni": "§ 3 odst. 2",
+        "text": "Pokud se postupuje podle § 6 zákona č. 53/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/3"
+      },
+      "cil": {
+        "citace": "53/2003 Sb.",
+        "nazev": "Zrušený zákon 3",
+        "eli": "/eli/cz/sb/2003/3",
+        "kotva": null,
+        "ustanoveni": "§ 6",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/3"
+      },
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 3.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 6"
+    },
+    {
+      "id": "N0004",
+      "kategorie": "nemozne_datum",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "104/2004 Sb.",
+        "nazev": "Zákon o zkušebních psech",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/4",
+        "kotva": "par_4",
+        "ustanoveni": "§ 4 odst. 2",
+        "text": "Pokud se postupuje podle § 7 zákona č. 54/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/4"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 4.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 7"
+    },
+    {
+      "id": "N0005",
+      "kategorie": "zdvojene_slovo",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "105/2005 Sb.",
+        "nazev": "Nařízení vlády o ukázkách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/5",
+        "kotva": "par_5",
+        "ustanoveni": "§ 5 odst. 2",
+        "text": "Podle <b>§ 12 & 13</b> \"zákona\" se postupuje podle § 39 zákona č. 196/2003 Sb.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/5"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 5.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 12 & 13"
+    },
+    {
+      "id": "N0006",
+      "kategorie": "rozbije_se_brzy",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "106/2006 Sb.",
+        "nazev": "Zákon, kterým se mění některé zákony v souvislosti s přijetím zákona o dlouhém a nesrozumitelném názvu",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/6",
+        "kotva": "par_6",
+        "ustanoveni": "§ 6 odst. 2",
+        "text": "Pokud se postupuje podle § 9 zákona č. 56/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/6"
+      },
+      "cil": {
+        "citace": "56/2003 Sb.",
+        "nazev": "Zrušený zákon 6",
+        "eli": "/eli/cz/sb/2003/6",
+        "kotva": null,
+        "ustanoveni": "§ 9",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/6"
+      },
+      "zruseno": {
+        "kdy": "2027-01-01",
+        "cim": "1/2026 Sb."
+      },
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 6.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 9"
+    },
+    {
+      "id": "N0007",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "107/2007 Sb.",
+        "nazev": "Zákon o testování",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/7",
+        "kotva": "par_7",
+        "ustanoveni": "§ 7 odst. 2",
+        "text": "Pokud se postupuje podle § 10 zákona č. 57/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/7"
+      },
+      "cil": {
+        "citace": "57/2003 Sb.",
+        "nazev": "Zrušený zákon 7",
+        "eli": "/eli/cz/sb/2003/7",
+        "kotva": null,
+        "ustanoveni": "§ 10",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/7"
+      },
+      "zruseno": {
+        "kdy": "2017-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 2.59,
+      "popis": "Smyšlený popis nálezu 7.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": null
+    },
+    {
+      "id": "N0008",
+      "kategorie": "odkaz_na_zruseny_paragraf",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "108/2008 Sb.",
+        "nazev": "Zákon o fiktivních poplatcích",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/8",
+        "kotva": "par_8",
+        "ustanoveni": "§ 8 odst. 2",
+        "text": "Pokud se postupuje podle § 11 zákona č. 58/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/8"
+      },
+      "cil": {
+        "citace": "58/2003 Sb.",
+        "nazev": "Zrušený zákon 8",
+        "eli": "/eli/cz/sb/2003/8",
+        "kotva": null,
+        "ustanoveni": null,
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/8"
+      },
+      "zruseno": {
+        "kdy": "2018-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 2.96,
+      "popis": "Smyšlený popis nálezu 8.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 11"
+    },
+    {
+      "id": "N0009",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "109/2009 Sb.",
+        "nazev": "Vyhláška o vymyšlených lhůtách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/9",
+        "kotva": "par_9",
+        "ustanoveni": null,
+        "text": "Pokud se postupuje podle § 12 zákona č. 59/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/9"
+      },
+      "cil": {
+        "citace": "59/2003 Sb.",
+        "nazev": "Zrušený zákon 9",
+        "eli": "/eli/cz/sb/2003/9",
+        "kotva": null,
+        "ustanoveni": "§ 12",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/9"
+      },
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 9.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 12"
+    },
+    {
+      "id": "N0010",
+      "kategorie": "nemozne_datum",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "110/2010 Sb.",
+        "nazev": "Zákon o smyšleném rejstříku",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/10",
+        "kotva": "par_10",
+        "ustanoveni": "§ 10 odst. 2",
+        "text": "Pokud se postupuje podle § 13 zákona č. 60/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/10"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 10.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 13"
+    },
+    {
+      "id": "N0011",
+      "kategorie": "zdvojene_slovo",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "111/2011 Sb.",
+        "nazev": "Zákon o zkušebních psech",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/11",
+        "kotva": "par_11",
+        "ustanoveni": "§ 11 odst. 2",
+        "text": "Pokud se postupuje podle § 14 zákona č. 61/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/11"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 11.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 14"
+    },
+    {
+      "id": "N0012",
+      "kategorie": "rozbije_se_brzy",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "112/2012 Sb.",
+        "nazev": "Nařízení vlády o ukázkách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/12",
+        "kotva": "par_12",
+        "ustanoveni": "§ 12 odst. 2",
+        "text": "Pokud se postupuje podle § 15 zákona č. 62/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/12"
+      },
+      "cil": {
+        "citace": "62/2003 Sb.",
+        "nazev": "Zrušený zákon 12",
+        "eli": "/eli/cz/sb/2003/12",
+        "kotva": null,
+        "ustanoveni": null,
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/12"
+      },
+      "zruseno": {
+        "kdy": "2027-01-01",
+        "cim": "1/2026 Sb."
+      },
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 12.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 15"
+    },
+    {
+      "id": "N0013",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "113/2013 Sb.",
+        "nazev": "Zákon, kterým se mění některé zákony v souvislosti s přijetím zákona o dlouhém a nesrozumitelném názvu",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/13",
+        "kotva": "par_13",
+        "ustanoveni": "§ 13 odst. 2",
+        "text": "Pokud se postupuje podle § 16 zákona č. 63/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/13"
+      },
+      "cil": {
+        "citace": "63/2003 Sb.",
+        "nazev": "Zrušený zákon 13",
+        "eli": "/eli/cz/sb/2003/13",
+        "kotva": null,
+        "ustanoveni": "§ 16",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/13"
+      },
+      "zruseno": {
+        "kdy": "2013-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 4.81,
+      "popis": "Smyšlený popis nálezu 13.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 16"
+    },
+    {
+      "id": "N0014",
+      "kategorie": "odkaz_na_zruseny_paragraf",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "114/2014 Sb.",
+        "nazev": "Zákon o testování",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/14",
+        "kotva": "par_14",
+        "ustanoveni": "§ 14 odst. 2",
+        "text": "Pokud se postupuje podle § 17 zákona č. 64/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/14"
+      },
+      "cil": {
+        "citace": "64/2003 Sb.",
+        "nazev": "Zrušený zákon 14",
+        "eli": "/eli/cz/sb/2003/14",
+        "kotva": null,
+        "ustanoveni": "§ 17",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/14"
+      },
+      "zruseno": {
+        "kdy": "2014-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 5.18,
+      "popis": "Smyšlený popis nálezu 14.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": null
+    },
+    {
+      "id": "N0015",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "115/2015 Sb.",
+        "nazev": "Zákon o fiktivních poplatcích",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/15",
+        "kotva": "par_15",
+        "ustanoveni": "§ 15 odst. 2",
+        "text": "Pokud se postupuje podle § 18 zákona č. 65/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/15"
+      },
+      "cil": {
+        "citace": "65/2003 Sb.",
+        "nazev": "Zrušený zákon 15",
+        "eli": "/eli/cz/sb/2003/15",
+        "kotva": null,
+        "ustanoveni": "§ 18",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/15"
+      },
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 15.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 18"
+    },
+    {
+      "id": "N0016",
+      "kategorie": "nemozne_datum",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "116/2016 Sb.",
+        "nazev": "Vyhláška o vymyšlených lhůtách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/16",
+        "kotva": "par_16",
+        "ustanoveni": "§ 16 odst. 2",
+        "text": "Pokud se postupuje podle § 19 zákona č. 66/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/16"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 16.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 19"
+    },
+    {
+      "id": "N0017",
+      "kategorie": "zdvojene_slovo",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "117/2017 Sb.",
+        "nazev": "Zákon o smyšleném rejstříku",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/17",
+        "kotva": "par_17",
+        "ustanoveni": "§ 17 odst. 2",
+        "text": "Pokud se postupuje podle § 20 zákona č. 67/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/17"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 17.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 20"
+    },
+    {
+      "id": "N0018",
+      "kategorie": "rozbije_se_brzy",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "118/2018 Sb.",
+        "nazev": "Zákon o zkušebních psech",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/18",
+        "kotva": "par_18",
+        "ustanoveni": null,
+        "text": "Pokud se postupuje podle § 21 zákona č. 68/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/18"
+      },
+      "cil": {
+        "citace": "68/2003 Sb.",
+        "nazev": "Zrušený zákon 18",
+        "eli": "/eli/cz/sb/2003/18",
+        "kotva": null,
+        "ustanoveni": "§ 21",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/18"
+      },
+      "zruseno": {
+        "kdy": "2027-01-01",
+        "cim": "1/2026 Sb."
+      },
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 18.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 21"
+    },
+    {
+      "id": "N0019",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "119/2019 Sb.",
+        "nazev": "Nařízení vlády o ukázkách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/19",
+        "kotva": "par_19",
+        "ustanoveni": "§ 19 odst. 2",
+        "text": "Pokud se postupuje podle § 22 zákona č. 69/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/19"
+      },
+      "cil": {
+        "citace": "69/2003 Sb.",
+        "nazev": "Zrušený zákon 19",
+        "eli": "/eli/cz/sb/2003/19",
+        "kotva": null,
+        "ustanoveni": "§ 22",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/19"
+      },
+      "zruseno": {
+        "kdy": "2019-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 7.03,
+      "popis": "Smyšlený popis nálezu 19.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 22"
+    },
+    {
+      "id": "N0020",
+      "kategorie": "odkaz_na_zruseny_paragraf",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "120/2020 Sb.",
+        "nazev": "Zákon, kterým se mění některé zákony v souvislosti s přijetím zákona o dlouhém a nesrozumitelném názvu",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/20",
+        "kotva": "par_20",
+        "ustanoveni": "§ 20 odst. 2",
+        "text": "Pokud se postupuje podle § 23 zákona č. 70/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/20"
+      },
+      "cil": {
+        "citace": "70/2003 Sb.",
+        "nazev": "Zrušený zákon 20",
+        "eli": "/eli/cz/sb/2003/20",
+        "kotva": null,
+        "ustanoveni": null,
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/20"
+      },
+      "zruseno": {
+        "kdy": "2010-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 7.4,
+      "popis": "Smyšlený popis nálezu 20.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 23"
+    },
+    {
+      "id": "N0021",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "121/2021 Sb.",
+        "nazev": "Zákon o testování",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/21",
+        "kotva": "par_21",
+        "ustanoveni": "§ 21 odst. 2",
+        "text": "Pokud se postupuje podle § 24 zákona č. 71/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/21"
+      },
+      "cil": {
+        "citace": "71/2003 Sb.",
+        "nazev": "Zrušený zákon 21",
+        "eli": "/eli/cz/sb/2003/21",
+        "kotva": null,
+        "ustanoveni": "§ 24",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/21"
+      },
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 21.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": null
+    },
+    {
+      "id": "N0022",
+      "kategorie": "nemozne_datum",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "122/2022 Sb.",
+        "nazev": "Zákon o fiktivních poplatcích",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/22",
+        "kotva": "par_22",
+        "ustanoveni": "§ 22 odst. 2",
+        "text": "Pokud se postupuje podle § 25 zákona č. 72/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/22"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 22.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 25"
+    },
+    {
+      "id": "N0023",
+      "kategorie": "zdvojene_slovo",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "123/2023 Sb.",
+        "nazev": "Vyhláška o vymyšlených lhůtách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/23",
+        "kotva": "par_23",
+        "ustanoveni": "§ 23 odst. 2",
+        "text": "Pokud se postupuje podle § 26 zákona č. 73/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/23"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 23.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 26"
+    },
+    {
+      "id": "N0024",
+      "kategorie": "rozbije_se_brzy",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "124/2024 Sb.",
+        "nazev": "Zákon o smyšleném rejstříku",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/24",
+        "kotva": "par_24",
+        "ustanoveni": "§ 24 odst. 2",
+        "text": "Pokud se postupuje podle § 27 zákona č. 74/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/24"
+      },
+      "cil": {
+        "citace": "74/2003 Sb.",
+        "nazev": "Zrušený zákon 24",
+        "eli": "/eli/cz/sb/2003/24",
+        "kotva": null,
+        "ustanoveni": null,
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/24"
+      },
+      "zruseno": {
+        "kdy": "2027-01-01",
+        "cim": "1/2026 Sb."
+      },
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 24.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 27"
+    },
+    {
+      "id": "N0025",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "125/2025 Sb.",
+        "nazev": "Zákon o zkušebních psech",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/25",
+        "kotva": "par_25",
+        "ustanoveni": "§ 25 odst. 2",
+        "text": "Pokud se postupuje podle § 28 zákona č. 75/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/25"
+      },
+      "cil": {
+        "citace": "75/2003 Sb.",
+        "nazev": "Zrušený zákon 25",
+        "eli": "/eli/cz/sb/2003/25",
+        "kotva": null,
+        "ustanoveni": "§ 28",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/25"
+      },
+      "zruseno": {
+        "kdy": "2015-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 9.25,
+      "popis": "Smyšlený popis nálezu 25.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 28"
+    },
+    {
+      "id": "N0026",
+      "kategorie": "odkaz_na_zruseny_paragraf",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "126/2026 Sb.",
+        "nazev": "Nařízení vlády o ukázkách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/26",
+        "kotva": "par_26",
+        "ustanoveni": "§ 26 odst. 2",
+        "text": "Pokud se postupuje podle § 29 zákona č. 76/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/26"
+      },
+      "cil": {
+        "citace": "76/2003 Sb.",
+        "nazev": "Zrušený zákon 26",
+        "eli": "/eli/cz/sb/2003/26",
+        "kotva": null,
+        "ustanoveni": "§ 29",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/26"
+      },
+      "zruseno": {
+        "kdy": "2016-04-24",
+        "cim": null
+      },
+      "roky_rozbito": 9.62,
+      "popis": "Smyšlený popis nálezu 26.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 29"
+    },
+    {
+      "id": "N0027",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "127/2027 Sb.",
+        "nazev": "Zákon, kterým se mění některé zákony v souvislosti s přijetím zákona o dlouhém a nesrozumitelném názvu",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/27",
+        "kotva": "par_27",
+        "ustanoveni": null,
+        "text": "Pokud se postupuje podle § 30 zákona č. 77/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/27"
+      },
+      "cil": {
+        "citace": "77/2003 Sb.",
+        "nazev": "Zrušený zákon 27",
+        "eli": "/eli/cz/sb/2003/27",
+        "kotva": null,
+        "ustanoveni": "§ 30",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/27"
+      },
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 27.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 30"
+    },
+    {
+      "id": "N0028",
+      "kategorie": "nemozne_datum",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "128/2028 Sb.",
+        "nazev": "Zákon o testování",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/28",
+        "kotva": "par_28",
+        "ustanoveni": "§ 28 odst. 2",
+        "text": "Pokud se postupuje podle § 31 zákona č. 78/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/28"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 28.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": null
+    },
+    {
+      "id": "N0029",
+      "kategorie": "zdvojene_slovo",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "129/2029 Sb.",
+        "nazev": "Zákon o fiktivních poplatcích",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/29",
+        "kotva": "par_29",
+        "ustanoveni": "§ 29 odst. 2",
+        "text": "Pokud se postupuje podle § 32 zákona č. 79/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/29"
+      },
+      "cil": null,
+      "zruseno": null,
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 29.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 32"
+    },
+    {
+      "id": "N0030",
+      "kategorie": "rozbije_se_brzy",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "130/2030 Sb.",
+        "nazev": "Vyhláška o vymyšlených lhůtách",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2015/30",
+        "kotva": "par_30",
+        "ustanoveni": "§ 30 odst. 2",
+        "text": "Pokud se postupuje podle § 33 zákona č. 80/2003 Sb., platí totéž.",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2015/30"
+      },
+      "cil": {
+        "citace": "80/2003 Sb.",
+        "nazev": "Zrušený zákon 30",
+        "eli": "/eli/cz/sb/2003/30",
+        "kotva": null,
+        "ustanoveni": "§ 33",
+        "url": "https://www.e-sbirka.cz/eli/cz/sb/2003/30"
+      },
+      "zruseno": {
+        "kdy": "2027-01-01",
+        "cim": "1/2026 Sb."
+      },
+      "roky_rozbito": null,
+      "popis": "Smyšlený popis nálezu 30.",
+      "typ_odkazu": "paragraf",
+      "citace_v_textu": "§ 33"
+    }
+  ]
+}

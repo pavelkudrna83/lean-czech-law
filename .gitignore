@@ -1,0 +1,6 @@
+data/
+vystup/
+.lake/
+bin/
+obj/
+vystup-*/
