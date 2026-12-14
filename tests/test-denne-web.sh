@@ -38,4 +38,7 @@ grep -q 'souhrn.cs -- "$3/nalezy.json" "$3/souhrn.html" "$3/pravo-souhrn.json"' 
 grep -q '^krok web publikuj_web "$PRACE/vystup-vse/pravo-souhrn.json"' "$REPO/server/denne.sh" \
     && ok "denní běh předává webu souhrn všech předpisů" || chyba "denní běh nevolá publikuj_web se souhrnem všech předpisů"
 
+grep -q "PRAVO_WEB_DATA:-/Users/server/stage/personix-web-publish/App_Data:/Users/server/shared/personix-web/App_Data}" "$REPO/server/denne.sh" \
+    && ok "výchozí cíle jsou staging i produkce" || chyba "výchozí cíle nezahrnují produkční App_Data"
+
 [ "$chyb" -eq 0 ] && echo "Vše OK" || { echo "Chyb: $chyb"; exit 1; }

@@ -20,7 +20,7 @@
 #   udalosti.jsonl      jeden řádek za každý běh
 # Log: $LOG (výchozí ~/Library/Logs/pravo-lean.log), ořezává se na posledních 20 000 řádků.
 #
-# Proměnné pro zkoušku jinde: ULOHA, DOTNET, LOG, PRAVO_WEB_DATA (adresáře dat webu, výchozí staging), BEZ_STAHOVANI=1 (použije data, která už leží v data/).
+# Proměnné pro zkoušku jinde: ULOHA, DOTNET, LOG, PRAVO_WEB_DATA (adresáře dat webu, výchozí staging i produkce), BEZ_STAHOVANI=1 (použije data, která už leží v data/).
 
 set -uo pipefail
 
@@ -137,7 +137,7 @@ publikuj_web() {
     local souhrn="$1" cil
     jq -e . "$souhrn" > /dev/null || { log "souhrn pro web není platný JSON: $souhrn"; return 1; }
     local IFS=:
-    for cil in ${PRAVO_WEB_DATA:-/Users/server/stage/personix-web-publish/App_Data}; do
+    for cil in ${PRAVO_WEB_DATA:-/Users/server/stage/personix-web-publish/App_Data:/Users/server/shared/personix-web/App_Data}; do
         if [ ! -d "$cil" ]; then log "adresář dat webu chybí, přeskakuji: $cil"; continue; fi
         cp "$souhrn" "$cil/.pravo-souhrn.json.tmp-$$" && mv "$cil/.pravo-souhrn.json.tmp-$$" "$cil/pravo-souhrn.json" \
             || { rm -f "$cil/.pravo-souhrn.json.tmp-$$"; log "zápis souhrnu do $cil selhal"; return 1; }
