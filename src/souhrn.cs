@@ -3,8 +3,12 @@
 #:property Nullable=enable
 #:property ImplicitUsings=enable
 #:property PublishAot=false
-// Manažerský souhrn kontroly na jednu obrazovku: čísla, trychtýř, spolehlivost kategorií, tři ukázky, další kroky.
+#:property RollForward=Major
+// Manažerský souhrn kontroly: čísla, statistiky a nálezy rozdělené podle stavu řešení.
+// Každý nález je rozbalovací karta s popisem problému, dopadem, návrhem řešení a stavem v legislativním procesu.
 //   dotnet run src/souhrn.cs -- vystup/nalezy.json vystup/souhrn.html
+// Volitelný třetí argument je cesta k JSON se stejným obsahem pro web (stránka /failing-state/law):
+//   dotnet run src/souhrn.cs -- vystup/nalezy.json vystup/souhrn.html vystup/pravo-souhrn.json
 using System.Globalization;
 using System.Net;
 using System.Text;
@@ -12,182 +16,523 @@ using System.Text.Json.Nodes;
 
 var vstup = args.Length > 0 ? args[0] : "vystup/nalezy.json";
 var vystup = args.Length > 1 ? args[1] : "vystup/souhrn.html";
+var vystupJson = args.Length > 2 ? args[2] : null;
 var d = JsonNode.Parse(File.ReadAllText(vstup))!;
 var cz = CultureInfo.GetCultureInfo("cs-CZ");
 string N(long x) => x.ToString("N0", cz);
-string H(string? s) => WebUtility.HtmlEncode(s ?? "");
+// Kóduje jen znaky, které mají v HTML význam (< > & " '), české znaky zůstanou čitelné.
+var htmlKoder = System.Text.Encodings.Web.HtmlEncoder.Create(System.Text.Unicode.UnicodeRanges.All);
+string H(string? s) => htmlKoder.Encode(s ?? "");
 long L(JsonNode? n) => n is null ? 0 : n.GetValue<long>();
+string S(JsonNode? n) => n?.GetValue<string>() ?? "";
+string Dt(string? iso) => DateOnly.TryParse(iso, out var x) ? x.ToString("d. M. yyyy", cz) : "";
+string Proc(long a, long z) => z == 0 ? "–" : (100.0 * a / z).ToString("0", cz) + " %";
 
-var nalezy = d["nalezy"]!.AsArray().Select(n => n!).ToList();
+var vsechny = d["nalezy"]!.AsArray().Select(n => n!).ToList();
+string Kat(JsonNode n) => S(n["kategorie"]);
+string Verdikt(JsonNode n) => S(n["overeni"]?["verdikt"]);
+// Nálezy, které ruční ověření označilo za záměrný odkaz, nejsou problém a do seznamů nepatří.
+// Mimo seznamy zůstávají i nálezy, které doklady nebo rozbor jazykového modelu označily za záměrný odkaz nebo přechodný stav.
+bool NeniProblem(JsonNode n) => Verdikt(n) == "zamerne" || n["dopad"]?["prechodny_stav"]?.GetValue<bool>() == true
+    || S(n["rozbor"]?["verdikt"]) is "zamerny_odkaz" or "prechodny_stav";
+var zamerne = vsechny.Where(NeniProblem).ToList();
+var nalezy = vsechny.Where(n => !NeniProblem(n)).ToList();
 var pok = d["pokryti"]!;
 var vyl = d["vylouceno"]!.AsObject().Select(kv => (kv.Key, L(kv.Value))).ToList();
-long Pocet(string k) => nalezy.Count(n => n["kategorie"]!.GetValue<string>() == k);
 var pres = d["presnost"]?.AsObject();
 (long ok, long z) Pr(string k) => pres?[k] is { } p ? (L(p["spravne"]), L(p["zkontrolovano"])) : (0, 0);
-
-var spolehlive = Pocet("rozbije_se_brzy") + Pocet("zdvojene_slovo");
-var kProvereni = Pocet("odkaz_na_zruseny_predpis");
 var odkazu = L(pok["zkontrolovano_odkazu"]);
-var datum = DateOnly.Parse(d["datum_stavu"]!.GetValue<string>());
-var datumText = datum.ToString("d. M. yyyy", cz);
-var predpisu = N(L(pok["zkontrolovano_predpisu"]));
-var druhyNazvy = new Dictionary<string, (string jeden, string mnoho)> { ["ZAKON"] = ("zákon", "zákonů"), ["ZAKONUST"] = ("ústavní zákon", "ústavních zákonů"), ["VYHLASKA"] = ("vyhláška", "vyhlášek"), ["NARIZVLA"] = ("nařízení vlády", "nařízení vlády") };
-var podleDruhu = pok["podle_druhu"]?.AsObject().Select(kv => (kv.Key, L(kv.Value))).Where(x => druhyNazvy.ContainsKey(x.Key)).ToList() ?? [];
-var slozeni = podleDruhu.Count > 0 ? string.Join(", ", podleDruhu.Select(x => $"{N(x.Item2)} {druhyNazvy[x.Key].mnoho}")) : "zákony a ústavní zákony";
+var predpisu = L(pok["zkontrolovano_predpisu"]);
+var datumText = Dt(S(d["datum_stavu"]));
 
-// Trychtýř: od všech odkazů k nálezům, po skupinách důvodů vyřazení.
-long Sum(params string[] cast) => vyl.Where(v => cast.Any(c => v.Key.Contains(c))).Sum(v => v.Item2);
-var tr = new List<(string, long, string)>
+string Reseni(JsonNode n)
 {
-    ("Odkazy mezi předpisy ve vzorku", odkazu, "vse"),
-    ("Odkazy na platné předpisy, v pořádku", 0, "pryc"),
-    ("Záměrné odkazy na dřívější právo (přechodná, zrušovací a novelizační místa)", Sum("záměrný", "novelizační", "plánované zrušení", "ve znění", "novela"), "pryc"),
-    ("Odkazy na ustanovení, která v datech chybí (chyby převodu do e-Sbírky)", Sum("v datech chybí"), "pryc"),
-    ("Odkazy jen názvem a předpisy před rokem 1990", Sum("jen názvem", "před rokem 1990"), "pryc"),
-    ("Zbylo jako nález", nalezy.Count, "zbylo"),
+    var r = n["reseni"]?.GetValue<string>();
+    if (r is not null) return r;
+    var o = S(n["oprava_ve_sbirce"]?["stav"]);
+    if (o is "opraveno" or "zrusi_se") return "opraveno";
+    if (n["snemovna"] is JsonArray a && a.Count > 0) return "tisk";
+    return o == "trva" ? "trva" : "nikdo";
+}
+
+var kategorie = new List<(string Klic, string Nazev, string Vysvetleni)>
+{
+    ("rozbije_se_brzy", "Odkaz se brzy rozbije", "Předpis odkazuje na předpis, jehož zrušení je už schválené."),
+    ("zmocneni_ze_zruseneho_predpisu", "Prováděcí předpis bez zákona", "Vyhláška nebo nařízení provádí zákon, který už neplatí, a samo zrušené není."),
+    ("odkaz_na_zruseny_predpis", "Odkaz na zrušený předpis", "Předpis odkazuje na předpis, který už neplatí."),
+    ("odkaz_na_zruseny_paragraf", "Odkaz na zrušený paragraf", "Předpis odkazuje na paragraf, který už neplatí."),
+    ("odkaz_na_neexistujici_ustanoveni", "Odkaz na neexistující ustanovení", "Předpis odkazuje na ustanovení, které v odkazovaném předpisu není."),
+    ("zdvojene_slovo", "Překlep v účinném předpisu", "Zdvojené slovo jako „podle podle“."),
+    ("nemozne_datum", "Nemožné datum", "Datum, které v kalendáři neexistuje."),
 };
-tr[1] = (tr[1].Item1, odkazu - tr.Skip(2).Where(t => t.Item3 == "pryc").Sum(t => t.Item2) - nalezy.Count, "pryc");
-var max = (double)tr.Max(t => t.Item2);
+// Typ nálezu, který generátor zatím nezná, se ukáže pod svým klíčem. Nález tak nezmizí z některých částí a počty sedí všude.
+foreach (var neznamy in nalezy.Select(Kat).Distinct().Where(k => kategorie.All(x => x.Klic != k)).OrderBy(k => k, StringComparer.Ordinal))
+    kategorie.Add((neznamy, neznamy, ""));
+string NazevKat(string k) => kategorie.FirstOrDefault(x => x.Klic == k).Nazev ?? k;
+
+var druhy = new Dictionary<string, (string Mnoho, string Kdo)>
+{
+    ["ZAKON"] = ("zákony", "Parlament, návrh podává vláda nebo poslanci"),
+    ["ZAKONUST"] = ("ústavní zákony", "Parlament, třípětinovou většinou"),
+    ["NARIZVLA"] = ("nařízení vlády", "vláda, návrh připraví příslušné ministerstvo"),
+    ["VYHLASKA"] = ("vyhlášky ministerstev a úřadů", "ministerstvo nebo úřad, který vyhlášku vydal"),
+    ["VYHLASVL"] = ("vyhlášky vlády", "vláda"),
+    ["SDELENI"] = ("sdělení", "úřad, který sdělení vydal (oprava sdělením o opravě chyby)"),
+    ["OZNAMENI"] = ("oznámení", "úřad, který oznámení vydal"),
+};
+string DruhMnoho(string k) => druhy.TryGetValue(k, out var x) ? x.Mnoho : k.ToLowerInvariant();
+string Kdo(string k) => druhy.TryGetValue(k, out var x) ? x.Kdo : "orgán, který předpis vydal";
+
+var oddily = new (string Klic, string Nazev, string Popis, string Trida)[]
+{
+    ("nikdo", "Bez řešení", "Ve Sbírce nevyšla žádná oprava a Sněmovna neprojednává nic, co by předpis měnilo. Chyba zůstane, dokud se jí někdo neujme.", "o-cervena"),
+    ("trva", "Novela vyšla, ale chybu nechala", "Předpis už má ve Sbírce vyhlášenou novelu, která teprve nabude účinnosti. Chybu ale ponechává, takže ji autoři novely přehlédli.", "o-oranzova"),
+    ("tisk", "Na cestě ve Sněmovně", "Sněmovna projednává návrh, který předpis mění. U každého nálezu je z textu návrhu uvedeno, jestli sahá na vadné místo. Samotná změna předpisu chybu neopravuje.", "o-modra"),
+    ("opraveno", "Už opraveno ve Sbírce", "Oprava nebo zrušení předpisu už vyšly ve Sbírce a čekají na účinnost.", "o-zelena"),
+};
+// Popisky dlaždic s počty. Jsou to samostatné texty, protože vlastní jména (Sněmovna, Sbírka) mají velké písmeno.
+string KpiPopisek(string klic) => klic switch
+{
+    "nikdo" => "bez řešení",
+    "trva" => "novela vyšla, ale chybu nechala",
+    "tisk" => "na cestě ve Sněmovně",
+    "opraveno" => "už opraveno ve Sbírce",
+    _ => klic,
+};
+// "v 1 předpisu", ale "v 2 předpisech", "v 5 předpisech", "v 0 předpisech".
+string VPredpisech(long n) => n == 1 ? "v 1 předpisu" : $"v {N(n)} předpisech";
+// Shoda s číslovkou: 1 nález, 2 až 4 nálezy, 5 a více nálezů.
+string Cislovka(long n, string jeden, string dva, string pet) => n == 1 ? jeden : n is >= 2 and <= 4 ? dva : pet;
+int Pocet(string r) => nalezy.Count(n => Reseni(n) == r);
+var predpisuSNalezem = nalezy.Select(n => S(n["zdroj"]?["citace"])).Distinct().Count();
 
 var sb = new StringBuilder();
 sb.Append($$$"""
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kontrola českého práva – souhrn</title>
 <style>
-:root{--bg:#f6f5f1;--karta:#fff;--text:#1d1d1b;--tlumene:#6b6a65;--linka:#e3e1da;--a:#2f5d8a;--ok:#2e7d4f;--pozor:#b26b00;--sede:#c9c6bd}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--karta:#21211f;--text:#ecebe6;--tlumene:#a3a19a;--linka:#34332f;--a:#7fb0e0;--ok:#6cc391;--pozor:#e0a54a;--sede:#4a4943}}
+:root{--bg:#f6f5f1;--karta:#fff;--text:#1d1d1b;--tlumene:#6b6a65;--linka:#e3e1da;--a:#2f5d8a;--ok:#2e7d4f;--pozor:#b26b00;--zle:#b3261e;--sede:#c9c6bd}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--karta:#21211f;--text:#ecebe6;--tlumene:#a3a19a;--linka:#34332f;--a:#7fb0e0;--ok:#6cc391;--pozor:#e0a54a;--zle:#ef7b72;--sede:#4a4943}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:1040px;margin:0 auto;padding:40px 24px 64px}
-h1{font-size:2rem;margin:0 0 4px}h2{font-size:1.15rem;margin:40px 0 14px}
-.pod{color:var(--tlumene);margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:2rem;margin:0 0 4px}h2{font-size:1.3rem;margin:44px 0 6px}h3{font-size:1.05rem;margin:28px 0 10px}
+.pod{color:var(--tlumene);margin:0}.drobne{color:var(--tlumene);font-size:.88rem}
 .verdikt{margin:24px 0 0;padding:18px 22px;background:var(--karta);border-left:5px solid var(--a);border-radius:8px;font-size:1.05rem}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px}
-.kpi div{background:var(--karta);border:1px solid var(--linka);border-radius:10px;padding:16px 18px}
-.kpi b{display:block;font-size:2rem;line-height:1.1;white-space:nowrap}.kpi span{color:var(--tlumene);font-size:.9rem}
-.kpi .ok b{color:var(--ok)}.kpi .pozor b{color:var(--pozor)}
-.tr{background:var(--karta);border:1px solid var(--linka);border-radius:10px;padding:18px 20px}
-.radek{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 14px;margin:10px 0}
-.radek .pruh{grid-column:1/3;height:12px;border-radius:6px;background:var(--linka);overflow:hidden}
-.radek .pruh i{display:block;height:100%;border-radius:6px}
-.vse i{background:var(--a)}.pryc i{background:var(--sede)}.zbylo i{background:var(--pozor)}
-.radek em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.kpi a,.kpi div{display:block;background:var(--karta);border:1px solid var(--linka);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.kpi a:hover{border-color:var(--a)}
+.kpi b{display:block;font-size:1.9rem;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}.kpi span{color:var(--tlumene);font-size:.85rem}
+.kpi .o-cervena b,.o-cervena>summary .pocet{color:var(--zle)}.kpi .o-oranzova b,.o-oranzova>summary .pocet{color:var(--pozor)}
+.kpi .o-modra b,.o-modra>summary .pocet{color:var(--a)}.kpi .o-zelena b,.o-zelena>summary .pocet{color:var(--ok)}
 table{width:100%;border-collapse:collapse;background:var(--karta);border-radius:10px;overflow:hidden;border:1px solid var(--linka)}
-th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--linka)}th{font-size:.85rem;color:var(--tlumene);font-weight:600}
-td.c{text-align:right;font-variant-numeric:tabular-nums}
-.stav{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.82rem;font-weight:600}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--linka);vertical-align:top}th{font-size:.82rem;color:var(--tlumene);font-weight:600}
+td.c,th.c{text-align:right;font-variant-numeric:tabular-nums}tr.celkem td{font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:18px}
+details{background:var(--karta);border:1px solid var(--linka);border-radius:10px;margin:10px 0}
+details>summary{cursor:pointer;padding:12px 16px;list-style:none;display:flex;gap:12px;align-items:baseline}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";color:var(--tlumene);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary .t{flex:1}details>summary .pocet{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+details .vnitrek{padding:0 16px 14px 16px}
+details details{background:var(--bg);margin:8px 0}
+details details details{background:var(--karta)}
+.oddil>summary{font-size:1.15rem;font-weight:700;padding:16px 18px}
+.oddil>.vnitrek>p{margin:0 0 12px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:4px 0 10px}dt{color:var(--tlumene);font-size:.88rem;padding-top:2px}dd{margin:0}
+blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--pozor);background:color-mix(in srgb,var(--pozor) 7%,transparent);font-size:.9rem}
+.stav{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.78rem;font-weight:600;white-space:nowrap}
 .s-ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .s-pozor{background:color-mix(in srgb,var(--pozor) 18%,transparent);color:var(--pozor)}
 .s-sede{background:var(--linka);color:var(--tlumene)}
-.uk{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.uk article{background:var(--karta);border:1px solid var(--linka);border-radius:10px;padding:18px}
-.uk h3{margin:6px 0 4px;font-size:1rem}.uk p{margin:6px 0}.drobne{color:var(--tlumene);font-size:.88rem}
-blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--pozor);background:color-mix(in srgb,var(--pozor) 7%,transparent);font-size:.92rem}
 a{color:var(--a)}ol{padding-left:20px}ol li{margin:6px 0}
+.radek{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:4px 14px;margin:10px 0}
+.radek .pruh{grid-column:1/3;height:10px;border-radius:5px;background:var(--linka);overflow:hidden}.radek .pruh i{display:block;height:100%;background:var(--sede)}
+.radek em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:640px){dl{grid-template-columns:1fr}.stat{grid-template-columns:1fr}}
 </style></head><body><main>
 <h1>Kontrola českého práva</h1>
-<p class="pod">Účinné předpisy k {{{datumText}}}: {{{slozeni}}}. Data z otevřených dat e-Sbírky.</p>
-<div class="verdikt">Strojová kontrola prošla <b>{{{predpisu}}} předpisů</b> a <b>{{{N(odkazu)}}} odkazů</b> mezi nimi za necelé 3 minuty na notebooku.
-Našla <b>{{{N(spolehlive)}}} chyb ve dvou kategoriích, {{{(pres is null ? "které jsou podle dřívějšího ručního ověření spolehlivé" : "kde ruční ověření vzorku nenašlo žádný omyl")}}}</b>, a {{{N(kProvereni)}}} podezřelých odkazů na zrušené předpisy, které je ještě potřeba profiltrovat.</div>
+<p class="pod">Účinné předpisy Sbírky zákonů k {{{datumText}}}. Otevřená data e-Sbírky a Poslanecké sněmovny.</p>
+<div class="verdikt">Strojová kontrola prošla předpisů: <b>{{{N(predpisu)}}}</b>, odkazů mezi nimi: <b>{{{N(odkazu)}}}</b>.
+Počet nalezených problémů: <b>{{{N(nalezy.Count)}}}</b> ({{{VPredpisech(predpisuSNalezem)}}}).
+Podle stavu řešení: bez řešení <b>{{{N(Pocet("nikdo"))}}}</b>, přehlédnuto už vyhlášenou novelou {{{N(Pocet("trva"))}}}, dotčeno návrhem ve Sněmovně {{{N(Pocet("tisk"))}}}, už opraveno {{{N(Pocet("opraveno"))}}}.</div>
 <div class="kpi">
-<div><b>{{{predpisu}}}</b><span>zkontrolovaných předpisů</span></div>
-<div><b>{{{N(odkazu)}}}</b><span>odkazů mezi předpisy</span></div>
-<div class="ok"><b>{{{N(spolehlive)}}}</b><span>spolehlivých nálezů</span></div>
-<div class="pozor"><b>{{{N(kProvereni)}}}</b><span>kandidátů k ručnímu prověření</span></div>
-</div>
-<h2>Jak se z desítek tisíc odkazů stane pár desítek nálezů</h2>
-<div class="tr">
+<div><b>{{{N(predpisu)}}}</b><span>zkontrolovaných předpisů</span></div>
+<div><b>{{{N(nalezy.Count)}}}</b><span>{{{Cislovka(nalezy.Count, "problém", "problémy", "problémů")}}} {{{VPredpisech(predpisuSNalezem)}}}</span></div>
 """);
-foreach (var (popis, pocet, trida) in tr)
-{
-    var w = Math.Max(0.4, pocet / max * 100).ToString("0.##", CultureInfo.InvariantCulture);
-    sb.Append($"<div class=\"radek {trida}\"><span>{H(popis)}</span><em>{(trida == "pryc" ? "−" : "")}{N(pocet)}</em><div class=\"pruh\"><i style=\"width:{w}%\"></i></div></div>");
-}
+foreach (var o in oddily)
+    sb.Append($"<a class=\"{o.Trida}\" href=\"#{o.Klic}\"><b>{N(Pocet(o.Klic))}</b><span>{H(KpiPopisek(o.Klic))}</span></a>");
 sb.Append("</div>");
 
-sb.Append("<h2>Co kontrola hledá a jak moc se jí dá věřit</h2><table><tr><th>Typ chyby</th><th class=\"c\">Nálezů</th><th class=\"c\">Ručně ověřeno</th><th>Spolehlivost</th></tr>");
-void Radek(string nazev, string vysvetleni, long pocet, (long ok, long z) p, string stav, string trida)
-    => sb.Append($"<tr><td><b>{H(nazev)}</b><br><span class=\"drobne\">{H(vysvetleni)}</span></td><td class=\"c\">{N(pocet)}</td><td class=\"c\">{(p.z > 0 ? $"{p.ok} z {p.z}" : "–")}</td><td><span class=\"stav {trida}\">{H(stav)}</span></td></tr>");
-Radek("Odkaz se brzy rozbije", "Zákon odkazuje na předpis, jehož zrušení je už schválené do dvou let", Pocet("rozbije_se_brzy"), Pr("rozbije_se_brzy"), "spolehlivé", "s-ok");
-Radek("Překlep v účinném předpisu", "Zdvojené slovo jako „podle podle“", Pocet("zdvojene_slovo"), Pr("zdvojene_slovo"), "spolehlivé", "s-ok");
-Radek("Odkaz na zrušený předpis", "Zákon odkazuje na předpis, který už neplatí", kProvereni, Pr("odkaz_na_zruseny_predpis"), "zatím hodně šumu", "s-pozor");
-Radek("Odkaz na neexistující paragraf", "Ruční ověření: 1 skutečná chyba z 30, zbytek chyby převodu dat", 0, (0, 0), "vyřazeno", "s-sede");
-sb.Append("</table>");
-
-sb.Append("<h2>Tři ukázky</h2><div class=\"uk\">");
-int Rok(JsonNode n) => int.TryParse(n["zdroj"]?["citace"]?.GetValue<string>()?.Split(' ')[0].Split('/').LastOrDefault(), out var r) ? r : 0;
-var ukazky = nalezy.Where(n => n["ukazka"] is not null).Take(3).ToList();
-if (ukazky.Count == 0)
-    ukazky = [.. nalezy.Where(n => n["kategorie"]!.GetValue<string>() == "rozbije_se_brzy").OrderByDescending(Rok).Take(1),
-              .. nalezy.Where(n => n["kategorie"]!.GetValue<string>() == "zdvojene_slovo").OrderByDescending(Rok).Take(2)];
-foreach (var n in ukazky)
+// Statistiky
+sb.Append("<h2>Statistiky</h2><p class=\"drobne\">Kolik problémů je v jaké kategorii a v jakém stavu řešení.</p>");
+sb.Append("<h3>Podle typu problému a stavu řešení</h3><table><tr><th>Typ problému</th>");
+foreach (var o in oddily) sb.Append($"<th class=\"c\">{H(o.Nazev)}</th>");
+sb.Append("<th class=\"c\">Celkem</th></tr>");
+foreach (var k in kategorie)
 {
-    var z = n["zdroj"]!;
-    var kat = n["kategorie"]!.GetValue<string>();
-    var stitek = kat == "rozbije_se_brzy" ? "Odkaz se brzy rozbije" : "Překlep v účinném předpisu";
-    var text = z["text"]?.GetValue<string>() ?? "";
-    if (text.Length > 260) text = text[..260] + "…";
-    sb.Append($"<article><span class=\"stav {(kat == "rozbije_se_brzy" ? "s-pozor" : "s-ok")}\">{H(stitek)}</span>")
-      .Append($"<h3><a href=\"{H(z["url"]?.GetValue<string>())}\">{H(z["nazev"]?.GetValue<string>())}</a></h3>")
-      .Append($"<p class=\"drobne\">{H(z["citace"]?.GetValue<string>())}, {H(z["ustanoveni"]?.GetValue<string>())}</p>")
-      .Append($"<blockquote>{H(text)}</blockquote><p>{H(n["popis"]?.GetValue<string>())}</p>")
-      .Append($"<p class=\"drobne\"><b>Oprava:</b> {StavOpravy(n)}</p></article>");
+    var kn = nalezy.Where(n => Kat(n) == k.Klic).ToList();
+    if (kn.Count == 0) continue;
+    sb.Append($"<tr><td><b>{H(k.Nazev)}</b><br><span class=\"drobne\">{H(k.Vysvetleni)}</span></td>");
+    foreach (var o in oddily) sb.Append($"<td class=\"c\">{N(kn.Count(n => Reseni(n) == o.Klic))}</td>");
+    sb.Append($"<td class=\"c\"><b>{N(kn.Count)}</b></td></tr>");
 }
-sb.Append("</div>");
+sb.Append("<tr class=\"celkem\"><td>Celkem</td>");
+foreach (var o in oddily) sb.Append($"<td class=\"c\">{N(Pocet(o.Klic))}</td>");
+sb.Append($"<td class=\"c\">{N(nalezy.Count)}</td></tr></table>");
 
-// Je oprava na cestě? Jen spolehlivé kategorie, kandidáti na zrušené předpisy se nepočítají.
-var spol = nalezy.Where(n => n["kategorie"]!.GetValue<string>() is "rozbije_se_brzy" or "zdvojene_slovo" or "nemozne_datum").ToList();
-string Oprava(JsonNode n) => n["oprava_ve_sbirce"]?["stav"]?.GetValue<string>() ?? "bez_novely";
-bool VeSnemovne(JsonNode n) => n["snemovna"] is JsonArray a && a.Count > 0;
-var opraveno = spol.Where(n => Oprava(n) == "opraveno").ToList();
-var trva = spol.Where(n => Oprava(n) == "trva").ToList();
-var snem = spol.Where(n => Oprava(n) != "opraveno" && VeSnemovne(n)).ToList();
-var nic = spol.Where(n => Oprava(n) != "opraveno" && !VeSnemovne(n)).ToList();
-if (spol.Any(n => n["oprava_ve_sbirce"] is not null))
+sb.Append("<div class=\"stat\"><div><h3>Podle druhu předpisu</h3><table><tr><th>Druh předpisu</th><th class=\"c\">Předpisů s problémem</th><th class=\"c\">Problémů</th><th class=\"c\">Bez řešení</th></tr>");
+foreach (var g in nalezy.GroupBy(n => S(n["zdroj"]?["druh"])).OrderByDescending(g => g.Count()))
+    sb.Append($"<tr><td>{H(DruhMnoho(g.Key))}</td><td class=\"c\">{N(g.Select(n => S(n["zdroj"]?["citace"])).Distinct().Count())}</td><td class=\"c\">{N(g.Count())}</td><td class=\"c\">{N(g.Count(n => Reseni(n) == "nikdo"))}</td></tr>");
+sb.Append("</table></div>");
+
+sb.Append("<div><h3>Jak moc se dá nálezům věřit</h3><table><tr><th>Typ problému</th><th class=\"c\">Ručně ověřeno</th><th class=\"c\">Skutečná chyba</th></tr>");
+foreach (var k in kategorie)
 {
-    sb.Append("<h2>Je oprava na cestě?</h2><p class=\"drobne\">U každé spolehlivé chyby se kontroluje už vyhlášená, ale ještě neúčinná novela ve Sbírce a návrhy zákonů, které právě projednává Poslanecká sněmovna.</p><div class=\"tr\">");
-    var maxO = (double)Math.Max(1, spol.Count);
-    void RadekO(string popis, int pocet, string trida) =>
-        sb.Append($"<div class=\"radek {trida}\"><span>{H(popis)}</span><em>{N(pocet)}</em><div class=\"pruh\"><i style=\"width:{Math.Max(0.4, pocet / maxO * 100).ToString("0.##", CultureInfo.InvariantCulture)}%\"></i></div></div>");
-    RadekO("Oprava už vyšla ve Sbírce a čeká na účinnost", opraveno.Count, "vse");
-    RadekO("Sněmovna projednává novelu tohoto zákona (jestli chybu opraví, je potřeba ověřit v textu)", snem.Count, "zbylo");
-    RadekO("Nic se neděje, chyba zůstane", nic.Count, "pryc");
-    if (trva.Count > 0) sb.Append($"<p class=\"drobne\">Z toho {N(trva.Count)} chyb zůstává i ve znění po už vyhlášené novele, takže je nová novela přehlédla.</p>");
-    sb.Append("</div>");
-    var tisky = snem.SelectMany(n => n["snemovna"]!.AsArray().Select(t => (Tisk: t!, Nalez: n))).GroupBy(x => x.Tisk["tisk"]!.GetValue<int>())
-        .OrderByDescending(g => g.Count()).Take(8).ToList();
-    if (tisky.Count > 0)
+    var (ok, z) = Pr(k.Klic);
+    var poznamka = k.Klic switch
     {
-        sb.Append("<h2>Návrhy ve Sněmovně, které mění předpisy s chybou</h2><table><tr><th>Sněmovní tisk</th><th>Stav</th><th class=\"c\">Chyb v předpisu</th></tr>");
-        foreach (var g in tisky)
-        {
-            var t = g.First().Tisk;
-            sb.Append($"<tr><td><a href=\"{H(t["url"]?.GetValue<string>())}\">{H($"Tisk {g.Key}: {t["nazev"]?.GetValue<string>()}")}</a><br><span class=\"drobne\">mění {H(g.First().Nalez["zdroj"]?["citace"]?.GetValue<string>())} {H(g.First().Nalez["zdroj"]?["nazev"]?.GetValue<string>())}</span></td><td>{H(t["stav"]?.GetValue<string>())}</td><td class=\"c\">{N(g.Count())}</td></tr>");
-        }
-        sb.Append("</table>");
-    }
+        "zdvojene_slovo" or "nemozne_datum" => "chyba je přímo v textu",
+        "odkaz_na_zruseny_predpis" => "u vyhlášek a nařízení většinou chyba, u zákonů často záměr",
+        "zmocneni_ze_zruseneho_predpisu" => "nejisté případy posoudí právník",
+        _ => ""
+    };
+    sb.Append($"<tr><td>{H(k.Nazev)}<br><span class=\"drobne\">{H(poznamka)}</span></td><td class=\"c\">{(z > 0 ? N(z) : "–")}</td><td class=\"c\">{(z > 0 ? $"{N(ok)} ({Proc(ok, z)})" : "–")}</td></tr>");
 }
+sb.Append($"</table><p class=\"drobne\">Ověřoval Claude podle úryvků textu, ne právník. {N(zamerne.Count)} nálezů ruční ověření, doklady ze Sbírky nebo rozbor jazykového modelu označily za záměrný odkaz nebo přechodný stav, v seznamech nejsou.</p></div></div>");
 
-string StavOpravy(JsonNode n)
+// Trychtýř vyřazených odkazů, zabalený
+long Sum(params string[] cast) => vyl.Where(v => cast.Any(c => v.Key.Contains(c))).Sum(v => v.Item2);
+var tr = new List<(string Klic, string Popis, long Pocet)>
+{
+    ("zamerne", "Záměrné odkazy na dřívější právo (přechodná, zrušovací a novelizační místa)", Sum("záměrný", "novelizační", "plánované zrušení", "ve znění", "novela", "cíl byl zrušený", "nenovelizuje", "chráněného", "úvodní věta", "součástí názvu")),
+    ("chybi", "Odkazy na ustanovení, která v datech chybí (chyby převodu do e-Sbírky)", Sum("v datech chybí")),
+    ("nazvem", "Odkazy jen názvem a předpisy před rokem 1990", Sum("jen názvem", "před rokem 1990")),
+};
+var vporadku = odkazu - tr.Sum(t => t.Pocet) - vsechny.Count;
+tr.Insert(0, ("vporadku", "Odkazy na platné předpisy, v pořádku", vporadku));
+tr.Add(("nalez", "Zbylo jako nález", vsechny.Count));
+var max = (double)Math.Max(1, odkazu);
+sb.Append($"<details><summary><span class=\"t\"><b>Jak se z {N(odkazu)} odkazů stane {N(vsechny.Count)} {Cislovka(vsechny.Count, "nález", "nálezy", "nálezů")}</b></span></summary><div class=\"vnitrek\">");
+foreach (var (_, popis, pocet) in tr)
+    sb.Append($"<div class=\"radek\"><span>{H(popis)}</span><em>{N(pocet)}</em><div class=\"pruh\"><i style=\"width:{Math.Max(0.4, pocet / max * 100).ToString("0.##", CultureInfo.InvariantCulture)}%\"></i></div></div>");
+sb.Append("</div></details>");
+
+// Manažerský popis jednoho nálezu
+string Cil(JsonNode n) => $"{S(n["cil"]?["citace"])} {S(n["cil"]?["nazev"])}".Trim();
+// Text nálezu se skládá z úseků (text, nebo odkaz s adresou). HTML souhrn z nich skládá značky, JSON pro web je posílá
+// beze změny a web je vykreslí sám, takže v datech pro web není žádné HTML.
+Usek[] CilOdkaz(JsonNode n) => n["cil"]?["url"] is { } u ? [new Usek(Cil(n), S(u))] : [new Usek(Cil(n))];
+Usek[] Slozit(params object[] casti) => casti.SelectMany(c => c switch { string t => new[] { new Usek(t) }, Usek[] u => u, _ => throw new ArgumentException("Neznámá část textu.") }).ToArray();
+string Html(IEnumerable<Usek> useky) => string.Concat(useky.Select(u => u.Url is null ? H(u.Text) : $"<a href=\"{H(u.Url)}\">{H(u.Text)}</a>"));
+JsonArray UsekyJson(IEnumerable<Usek> useky) => new(useky.Select(u => (JsonNode)(u.Url is null
+    ? new JsonObject { ["typ"] = "text", ["text"] = u.Text }
+    : new JsonObject { ["typ"] = "odkaz", ["text"] = u.Text, ["url"] = u.Url })).ToArray());
+(Usek[] Co, string Proc, string Navrh) Popis(JsonNode n)
+{
+    var kdy = Dt(S(n["zruseno"]?["kdy"]));
+    return Kat(n) switch
+    {
+        "odkaz_na_zruseny_predpis" => (
+            Slozit("Ustanovení odkazuje na ", CilOdkaz(n), $", který je zrušený od {kdy}."),
+            "Kdo se ustanovením řídí, je odkázán na předpis, který už neplatí. Úřady i soudy musí dohledávat, co ho nahradilo, a vzniká prostor pro spory.",
+            "Při nejbližší novele nahradit odkaz platným předpisem, nebo ustanovení zrušit, pokud už nemá smysl."),
+        "rozbije_se_brzy" => (
+            Slozit("Ustanovení odkazuje na ", CilOdkaz(n), $", jehož zrušení je schválené k {kdy}."),
+            "Od toho dne bude odkaz mířit na neplatný předpis. Teď se to dá opravit v klidu, potom už jen dodatečně.",
+            $"Upravit odkaz novelou, která nabude účinnosti nejpozději {kdy}."),
+        "zmocneni_ze_zruseneho_predpisu" => (
+            Slozit("Předpis je vydaný k provedení ", CilOdkaz(n), $", který je zrušený od {kdy}. Sám zrušený není."),
+            "Prováděcí předpis bez zákona nemá zákonnou oporu. Není jasné, jestli ještě platí a v jakém rozsahu, a adresáti nevědí, jestli se jím mají řídit.",
+            "Předpis zrušit, nebo ho vydat znovu podle zákona, který zrušený zákon nahradil. Posoudit by to měl právník."),
+        "zdvojene_slovo" => (
+            Slozit($"V textu je {S(n["popis"]).TrimEnd('.').ToLower(cz)}."),
+            "Smysl ustanovení to nemění, ale v závazném textu státu jde o chybu, která snižuje jeho důvěryhodnost.",
+            "Opravit při nejbližší novele, nebo sdělením o opravě chyby."),
+        "nemozne_datum" => (
+            Slozit(S(n["popis"])),
+            "Datum, které neexistuje, nejde použít pro počítání lhůt ani účinnosti.",
+            "Opravit sdělením o opravě chyby."),
+        _ => (Slozit(S(n["popis"])), "", "")
+    };
+}
+Usek[] StavText(JsonNode n)
 {
     var o = n["oprava_ve_sbirce"];
-    var st = o?["stav"]?.GetValue<string>();
-    if (st == "opraveno") return $"už vyšla ve Sbírce, účinná od {H(DateOnly.Parse(o!["zneni_od"]!.GetValue<string>()).ToString("d. M. yyyy", cz))}.";
-    var s = st == "trva" ? $"ani novela účinná od {H(DateOnly.Parse(o!["zneni_od"]!.GetValue<string>()).ToString("d. M. yyyy", cz))} chybu neopravuje" : "ve Sbírce zatím žádná";
+    var st = S(o?["stav"]);
+    var od = Dt(S(o?["zneni_od"]));
+    var s = Reseni(n) switch
+    {
+        "opraveno" when st == "zrusi_se" => $"Předpis s chybou se ruší k {od}.",
+        "opraveno" => $"Oprava už vyšla ve Sbírce, účinná od {od}.",
+        "trva" => $"Novela účinná od {od} už vyšla, ale chybu ponechává.",
+        "tisk" => st == "trva" ? $"Novela účinná od {od} chybu ponechává. Sněmovna ale projednává další návrh, který předpis mění." : "Sněmovna projednává návrh, který předpis mění.",
+        _ => "Ve Sbírce ani ve Sněmovně se nic nechystá."
+    };
+    var textTisku = (n["doklady"]?["tisky"] as JsonArray)?.Where(t => t is not null).ToDictionary(t => t!["tisk"]!.GetValue<int>(), t => S(t!["stav"])) ?? [];
+    string Obsah(int cislo) => textTisku.TryGetValue(cislo, out var st) ? st switch
+    {
+        "nezminuje" => ", text návrhu vadné místo ani zrušený předpis nezmiňuje",
+        "zminuje_cil" => ", text návrhu zmiňuje zrušený předpis, ne vadné ustanovení",
+        "zminuje_ustanoveni" => ", text návrhu sahá na vadné ustanovení",
+        "zminuje_ustanoveni_i_cil" => ", text návrhu sahá na vadné ustanovení a zmiňuje zrušený předpis",
+        _ => ", text návrhu se nepodařilo stáhnout"
+    } : "";
+    var useky = new List<Usek> { new(s) };
     if (n["snemovna"] is JsonArray a && a.Count > 0)
-        s += $", Sněmovna projednává <a href=\"{H(a[0]!["url"]?.GetValue<string>())}\">tisk {a[0]!["tisk"]}</a> ({H(a[0]!["stav"]?.GetValue<string>())})";
-    return s + ".";
+        for (var i = 0; i < a.Count; i++)
+        {
+            var t = a[i]!;
+            useky.Add(new Usek(" "));
+            useky.Add(new Usek($"Tisk {t["tisk"]}", S(t["url"])));
+            useky.Add(new Usek($" ({S(t["stav"])}{(t["vladni"]?.GetValue<bool>() == true ? ", vládní návrh" : "")}{Obsah(t["tisk"]!.GetValue<int>())})."));
+        }
+    return useky.ToArray();
+}
+// Závažnost podle jazykového modelu a ověření nálezu jako klíče, ze kterých se skládají štítky v HTML i v JSON pro web.
+string ZavaznostKlic(JsonNode n) => S(n["rozbor"]?["zavaznost"]) is "vysoka" or "stredni" or "nizka" ? S(n["rozbor"]?["zavaznost"]) : "";
+string OvereniKlic(JsonNode n) => Verdikt(n) switch
+{
+    "spravne" => "spravne",
+    "nejiste" => "nejiste",
+    _ when Kat(n) == "odkaz_na_zruseny_predpis" && S(n["zdroj"]?["druh"]).StartsWith("ZAKON") => "zakony",
+    _ => ""
+};
+string Zavaznost(JsonNode n) => ZavaznostKlic(n) switch
+{
+    "vysoka" => "<span class=\"stav s-pozor\" title=\"posoudil jazykový model\">závažnost vysoká</span>",
+    "stredni" => "<span class=\"stav s-sede\" title=\"posoudil jazykový model\">závažnost střední</span>",
+    "nizka" => "<span class=\"stav s-sede\" title=\"posoudil jazykový model\">závažnost nízká</span>",
+    _ => ""
+};
+string Stitek(JsonNode n) => Zavaznost(n) + OvereniKlic(n) switch
+{
+    "spravne" => "<span class=\"stav s-ok\">ověřeno: skutečná chyba</span>",
+    "nejiste" => "<span class=\"stav s-pozor\">ověřeno: nejisté</span>",
+    "zakony" => "<span class=\"stav s-sede\">u zákonů ověřit</span>",
+    _ => ""
+};
+// Ustanovení z dat v čitelné podobě: "pril 3 bod 1" -> "příloha 3 bod 1", "cast 3" -> "část 3".
+string Cti(string ustanoveni) => System.Text.RegularExpressions.Regex.Replace(ustanoveni, @"\b(pril|cast)\b", m => m.Value == "pril" ? "příloha" : "část");
+// Nadpis nálezu jako prostý text: ustanovení a u odkazu cíl, na který míří (předpis a ustanovení, u celého předpisu jen citace).
+// U odkazu z celého předpisu je ustanovením cílové ustanovení.
+string NadpisNalezu(JsonNode n)
+{
+    var kde = Cti(S(n["zdroj"]?["ustanoveni"]));
+    if (n["cil"] is not { } c) return kde;
+    var citace = S(c["citace"]);
+    var kam = Cti(S(c["ustanoveni"]));
+    if (kde == "celý předpis")
+        return $"{(Kat(n) == "zmocneni_ze_zruseneho_predpisu" ? "zmocnění" : "odkaz")}: {kam} {citace}";
+    var cil = kam is "" or "celý předpis" ? citace : $"{citace} {kam}";
+    return cil.Length == 0 ? kde : kde.Length == 0 ? $"→ {cil}" : $"{kde} → {cil}";
+}
+void Nalez(JsonNode n)
+{
+    var z = n["zdroj"]!;
+    var (co, proc, _) = Popis(n);
+    var duvod = S(n["dopad"]?["duvod"]);
+    var nikdoNeresi = n["dopad"]?["nikdo_neresi"]?.GetValue<bool>() == true;
+    var text = S(z["text"]);
+    if (text.Length > 320) text = text[..320] + "…";
+    var nadpis = $"<b>{H(NadpisNalezu(n))}</b>";
+    sb.Append($"<details><summary><span class=\"t\">{nadpis} – {H(NazevKat(Kat(n)))}</span>{Stitek(n)}</summary><div class=\"vnitrek\"><dl>")
+      .Append($"<dt>Co je špatně</dt><dd>{Html(co)}</dd>")
+      .Append($"<dt>Proč to vadí</dt><dd>{H(proc)}</dd>")
+      .Append(duvod.Length == 0 ? "" : $"<dt>{(nikdoNeresi ? "Proč je to závažné" : "Proč to není naléhavé")}</dt><dd>{H(duvod)}</dd>")
+      .Append($"<dt>Kdo to může opravit</dt><dd>{H(Kdo(S(z["druh"])))}</dd>")
+      .Append($"<dt>Stav řešení</dt><dd>{Html(StavText(n))}</dd>");
+    if (n["dopad"]?["popis"] is { } dp) sb.Append($"<dt>Dopad v čase</dt><dd>{H(S(dp))}</dd>");
+    var r = n["rozbor"];
+    if (r?["komu_vadi"] is { } kv) sb.Append($"<dt>Komu to vadí</dt><dd>{H(S(kv))}</dd>");
+    if (r?["modelovy_priklad"] is { } mp) sb.Append($"<dt>Příklad</dt><dd>{H(S(mp))}</dd>");
+    if (r?["zduvodneni"] is { } zd) sb.Append($"<dt>Posouzení</dt><dd>{H(S(zd))} <span class=\"drobne\">(posoudil jazykový model)</span></dd>");
+    var dk = n["doklady"];
+    if (dk?["zruseni"] is JsonArray zr && zr.Count > 0)
+        sb.Append("<dt>Doklad zrušení</dt><dd>" + string.Join("<br>", zr.Select(x => $"<a href=\"{H(S(x!["url"]))}\">{H(S(x["predpis"]))}, {H(S(x["ustanoveni"]))}</a>{(x["ucinnost_predpisu"] is { } u ? $", účinnost {Dt(S(u))}" : "")}")) + "</dd>");
+    else if (S(dk?["zruseni_stav"]) == "nedohledano") sb.Append("<dt>Doklad zrušení</dt><dd>Zrušující ustanovení se v textu Sbírky nepodařilo dohledat, datum je jen z metadat.</dd>");
+    if (dk?["nastupce"] is JsonArray na && na.Count > 0)
+        sb.Append("<dt>Možný nástupce</dt><dd>" + string.Join("<br>", na.Select(x => $"<a href=\"{H(S(x!["url"]))}\">{H(S(x["predpis"]))} {H(S(x["nazev"]))}</a>")) + "</dd>");
+    if (n["overeni"]?["duvod"] is { } du) sb.Append($"<dt>Ruční ověření</dt><dd>{H(S(du))}</dd>");
+    sb.Append("</dl>");
+    if (text.Length > 0) sb.Append($"<blockquote>{H(text)}</blockquote>");
+    sb.Append($"<p class=\"drobne\"><a href=\"{H(S(z["url"]))}\">Ustanovení v e-Sbírce</a> · nález {H(S(n["id"]))}</p></div></details>");
+}
+
+// Oddíly podle stavu řešení: typ problému → předpis → nález
+foreach (var o in oddily)
+{
+    var on = nalezy.Where(n => Reseni(n) == o.Klic).ToList();
+    sb.Append($"<details class=\"oddil {o.Trida}\" id=\"{o.Klic}\"{(o.Klic == "nikdo" ? " open" : "")}><summary><span class=\"t\">{H(o.Nazev)}</span><span class=\"pocet\">{N(on.Count)}</span></summary><div class=\"vnitrek\"><p>{H(o.Popis)}</p>");
+    foreach (var k in kategorie)
+    {
+        var kn = on.Where(n => Kat(n) == k.Klic).ToList();
+        if (kn.Count == 0) continue;
+        var predpisy = kn.GroupBy(n => S(n["zdroj"]?["citace"])).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).ToList();
+        sb.Append($"<details><summary><span class=\"t\"><b>{H(k.Nazev)}</b> <span class=\"drobne\">{H(k.Vysvetleni)}</span></span><span class=\"pocet\">{N(kn.Count)} {VPredpisech(predpisy.Count)}</span></summary><div class=\"vnitrek\">");
+        foreach (var g in predpisy)
+        {
+            var z = g.First()["zdroj"]!;
+            sb.Append($"<details><summary><span class=\"t\">{H(g.Key)} <b>{H(S(z["nazev"]))}</b> <span class=\"drobne\">{H(DruhMnoho(S(z["druh"])))}</span></span><span class=\"pocet\">{N(g.Count())}</span></summary><div class=\"vnitrek\">");
+            foreach (var n in g.OrderByDescending(n => n["dopad"]?["nikdo_neresi"]?.GetValue<bool>() == true)) Nalez(n);
+            sb.Append("</div></details>");
+        }
+        sb.Append("</div></details>");
+    }
+    sb.Append("</div></details>");
 }
 
 sb.Append($$$"""
 <h2>Co z toho plyne</h2>
 <ol>
-<li><b>Metoda funguje.</b> Data e-Sbírky obsahují odkazy už propojené, takže kontrola nepotřebuje jazykový model ani drahý výpočet. Celé zpracování je zdarma a opakovatelné každý den.</li>
+<li><b>Většinu chyb nikdo neřeší.</b> {{{N(Pocet("nikdo"))}}} z {{{N(nalezy.Count)}}} problémů nemá opravu ve Sbírce ani návrh ve Sněmovně.</li>
+<li><b>Novely chyby přehlížejí.</b> U {{{N(Pocet("trva"))}}} problémů už vyšla novela předpisu, a chyba v něm přesto zůstává.</li>
 <li><b>Nejcennější je hlídání budoucnosti.</b> Odkazy, které se rozbijí plánovaným zrušením předpisu, jdou opravit dřív, než způsobí problém.</li>
-<li><b>Odkazy na zrušené předpisy potřebují ještě jedno kolo.</b> Většina zbylých kandidátů jsou záměrné odkazy v přechodných ustanoveních, které pravidla zatím nepoznají.</li>
-<li><b>Další krok:</b> u každého nálezu zjistit, jestli už oprava nevyšla ve Sbírce nebo se neprojednává ve Sněmovně, a pak pouštět kontrolu pravidelně na serveru.</li>
+<li><b>Kontrola je levná a opakovatelná.</b> Data e-Sbírky obsahují odkazy už propojené, takže samotné hledání chyb nepotřebuje jazykový model. Ten jen posuzuje nalezené chyby, a kontrola tak může běžet každý den.</li>
 </ol>
-<p class="drobne">Podrobný seznam všech nálezů: <a href="prehled.html">prehled.html</a>. Spolehlivost je změřena ručním posouzením náhodného vzorku nálezů.</p>
+<h2>Co chystáme dál</h2>
+<ul>
+<li><b>Jiné cesty ze slepé uličky.</b> Ověříme, jestli odkaz na zrušený předpis neopravuje převodní ustanovení („odkazem na X se rozumí odkaz na Y“) nebo přímo použitelné nařízení EU.</li>
+<li><b>Obecní a krajské vyhlášky.</b> Státní předpisy jsou zkontrolované všechny. Dál přijdou vyhlášky obcí a krajů ze Sbírky právních předpisů územních samosprávných celků, nejdřív vzorek obcí, pak postupně kraj po kraji.</li>
+<li><b>Návrhy v připomínkovém řízení.</b> Zjistíme, jestli opravu nechystá ministerstvo v návrhu, který ještě nedošel do Sbírky ani do Sněmovny.</li>
+<li><b>Ruční ověření.</b> Nálezy s vysokou závažností a nejisté nálezy projdeme ručně.</li>
+<li><b>Denní běh.</b> Kontrola poběží každý den a stránka ukáže, co přibylo a co se opravilo.</li>
+</ul>
+<p class="drobne">Technický seznam všech nálezů: <a href="prehled.html">prehled.html</a>. Spolehlivost je změřena ručním posouzením náhodného vzorku nálezů.</p>
 </main></body></html>
 """);
-File.WriteAllText(vystup, sb.ToString());
-Console.WriteLine($"Souhrn: {vystup}");
+// Soubory se nejdřív celé zapíšou vedle cílových pod dočasným jménem a pak se přejmenují, takže čtenář (web) nikdy neuvidí
+// napůl zapsaný soubor. Když zápis selže, dočasné soubory se smažou a cílové zůstanou, jaké byly.
+var zapis = new List<(string Cil, string Tmp)> { (vystup, vystup + ".tmp-" + Guid.NewGuid().ToString("N")) };
+if (vystupJson is not null) zapis.Add((vystupJson, vystupJson + ".tmp-" + Guid.NewGuid().ToString("N")));
+try
+{
+    File.WriteAllText(zapis[0].Tmp, sb.ToString());
+    if (vystupJson is not null)
+        File.WriteAllText(zapis[1].Tmp, SouhrnJson().ToJsonString(new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+    foreach (var (cil, tmp) in zapis) File.Move(tmp, cil, overwrite: true);
+}
+finally
+{
+    foreach (var (_, tmp) in zapis) if (File.Exists(tmp)) File.Delete(tmp);
+}
+Console.WriteLine($"Souhrn: {vystup}" + (vystupJson is null ? "" : $", JSON pro web: {vystupJson}"));
+return;
+
+// Stejný obsah jako HTML souhrn ve strojově čitelné podobě pro web. Texty s odkazy (co je špatně, stav řešení) jsou hotové
+// úryvky HTML ze stejných funkcí jako v souhrnu, ostatní pole jsou prostý text. Názvy typů, oddílů a druhů předpisů
+// nesou jen klíče, jejich znění si doplní web ve svých jazycích.
+JsonObject SouhrnJson()
+{
+    JsonObject Rozpis(IEnumerable<JsonNode> ns) => new(oddily.Select(o => KeyValuePair.Create(o.Klic, (JsonNode?)(long)ns.Count(n => Reseni(n) == o.Klic))));
+    void Dopln(JsonObject o, string klic, string? hodnota) { if (!string.IsNullOrEmpty(hodnota)) o[klic] = hodnota; }
+
+    JsonObject NalezJson(JsonNode n)
+    {
+        var z = n["zdroj"]!;
+        var dopad = n["dopad"];
+        var r = n["rozbor"];
+        var dk = n["doklady"];
+        var (co, proc, _) = Popis(n);
+        var text = S(z["text"]);
+        if (text.Length > 320) text = text[..320] + "…";
+        var o = new JsonObject { ["id"] = S(n["id"]), ["nadpis"] = NadpisNalezu(n), ["typ"] = Kat(n), ["druh"] = S(z["druh"]), ["co"] = UsekyJson(co), ["stav"] = UsekyJson(StavText(n)) };
+        Dopln(o, "zavaznost", ZavaznostKlic(n));
+        Dopln(o, "overeni", OvereniKlic(n));
+        Dopln(o, "duvod", S(dopad?["duvod"]));
+        if (S(dopad?["duvod"]).Length > 0) o["naleha"] = dopad?["nikdo_neresi"]?.GetValue<bool>() == true;
+        // Pole pro řazení na webu: zda to nikdo neřeší a od kdy odkaz míří na zrušený předpis (datum ISO, jen když ho nález má).
+        o["nikdoNeresi"] = dopad?["nikdo_neresi"]?.GetValue<bool>() == true;
+        if (DateOnly.TryParse(S(dopad?["od"]), out var od)) o["od"] = od.ToString("yyyy-MM-dd");
+        Dopln(o, "dopad", dopad?["popis"] is { } dp ? S(dp) : null);
+        Dopln(o, "komuVadi", r?["komu_vadi"] is { } kv ? S(kv) : null);
+        Dopln(o, "priklad", r?["modelovy_priklad"] is { } mp ? S(mp) : null);
+        Dopln(o, "posouzeni", r?["zduvodneni"] is { } zd ? S(zd) : null);
+        if (dk?["zruseni"] is JsonArray zr && zr.Count > 0)
+            o["zruseni"] = new JsonArray(zr.Select(x =>
+            {
+                var j = new JsonObject { ["url"] = S(x!["url"]), ["predpis"] = S(x["predpis"]), ["ustanoveni"] = S(x["ustanoveni"]) };
+                if (x["ucinnost_predpisu"] is { } u) j["ucinnost"] = Dt(S(u));
+                return (JsonNode)j;
+            }).ToArray());
+        else if (S(dk?["zruseni_stav"]) == "nedohledano") o["zruseniNedohledano"] = true;
+        if (dk?["nastupce"] is JsonArray na && na.Count > 0)
+            o["nastupce"] = new JsonArray(na.Select(x => (JsonNode)new JsonObject { ["url"] = S(x!["url"]), ["predpis"] = S(x["predpis"]), ["nazev"] = S(x["nazev"]) }).ToArray());
+        Dopln(o, "overeniDuvod", n["overeni"]?["duvod"] is { } du ? S(du) : null);
+        Dopln(o, "text", text);
+        o["url"] = S(z["url"]);
+        return o;
+    }
+
+    var oddilyJson = new JsonArray();
+    foreach (var o in oddily)
+    {
+        var on = nalezy.Where(n => Reseni(n) == o.Klic).ToList();
+        var typy = new JsonArray();
+        foreach (var k in kategorie)
+        {
+            var kn = on.Where(n => Kat(n) == k.Klic).ToList();
+            if (kn.Count == 0) continue;
+            var predpisy = new JsonArray();
+            var skupiny = kn.GroupBy(n => S(n["zdroj"]?["citace"])).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).ToList();
+            foreach (var g in skupiny)
+            {
+                var z = g.First()["zdroj"]!;
+                predpisy.Add(new JsonObject
+                {
+                    ["citace"] = g.Key, ["nazev"] = S(z["nazev"]), ["druh"] = S(z["druh"]), ["pocet"] = g.Count(),
+                    ["nalezy"] = new JsonArray(g.OrderByDescending(n => n["dopad"]?["nikdo_neresi"]?.GetValue<bool>() == true).Select(n => (JsonNode)NalezJson(n)).ToArray()),
+                });
+            }
+            typy.Add(new JsonObject { ["typ"] = k.Klic, ["pocet"] = kn.Count, ["predpisu"] = skupiny.Count, ["predpisy"] = predpisy });
+        }
+        oddilyJson.Add(new JsonObject { ["klic"] = o.Klic, ["trida"] = o.Trida, ["pocet"] = on.Count, ["typy"] = typy });
+    }
+
+    var typyStat = new JsonArray();
+    foreach (var k in kategorie)
+    {
+        var kn = nalezy.Where(n => Kat(n) == k.Klic).ToList();
+        if (kn.Count == 0) continue;
+        typyStat.Add(new JsonObject { ["typ"] = k.Klic, ["reseni"] = Rozpis(kn), ["celkem"] = kn.Count });
+    }
+    var druhyStat = new JsonArray();
+    foreach (var g in nalezy.GroupBy(n => S(n["zdroj"]?["druh"])).OrderByDescending(g => g.Count()))
+        druhyStat.Add(new JsonObject
+        {
+            ["druh"] = g.Key, ["predpisu"] = g.Select(n => S(n["zdroj"]?["citace"])).Distinct().Count(),
+            ["problemu"] = g.Count(), ["nikdo"] = g.Count(n => Reseni(n) == "nikdo"),
+        });
+    var spolehlivost = new JsonArray();
+    foreach (var k in kategorie)
+    {
+        var (ok, zk) = Pr(k.Klic);
+        spolehlivost.Add(new JsonObject { ["typ"] = k.Klic, ["zkontrolovano"] = zk, ["spravne"] = ok });
+    }
+    // Vysvětlení "Proč to vadí" je pro typ problému vždy stejné, proto je v tabulce typů a ne u každého nálezu.
+    var vysvetleni = new JsonObject();
+    foreach (var k in kategorie)
+        if (nalezy.FirstOrDefault(n => Kat(n) == k.Klic) is { } prvni) vysvetleni[k.Klic] = Popis(prvni).Proc;
+    var kdoOpravi = new JsonObject();
+    foreach (var dr in nalezy.Select(n => S(n["zdroj"]?["druh"])).Distinct()) kdoOpravi[dr] = Kdo(dr);
+
+    return new JsonObject
+    {
+        ["datum"] = S(d["datum_stavu"]),
+        ["predpisu"] = predpisu,
+        ["odkazu"] = odkazu,
+        ["problemu"] = nalezy.Count,
+        ["predpisuSNalezem"] = predpisuSNalezem,
+        ["zamernych"] = zamerne.Count,
+        ["reseni"] = Rozpis(nalezy),
+        ["statistiky"] = new JsonObject { ["typy"] = typyStat, ["druhy"] = druhyStat, ["spolehlivost"] = spolehlivost },
+        ["trychtyr"] = new JsonArray(tr.Select(t => (JsonNode)new JsonObject { ["klic"] = t.Klic, ["pocet"] = t.Pocet }).ToArray()),
+        ["nalezuVse"] = vsechny.Count,
+        ["procVadi"] = vysvetleni,
+        ["kdoOpravi"] = kdoOpravi,
+        ["oddily"] = oddilyJson,
+    };
+}
+
+/// <summary>Úsek textu nálezu: prostý text, nebo odkaz (když je vyplněná adresa).</summary>
+record Usek(string Text, string? Url = null);

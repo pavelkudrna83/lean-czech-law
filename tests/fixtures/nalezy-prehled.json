@@ -849,6 +849,547 @@
       "popis": "Smyšlený popis nálezu 30.",
       "typ_odkazu": "paragraf",
       "citace_v_textu": "§ 33"
+    },
+    {
+      "id": "N0101",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "201/2010 Sb.",
+        "nazev": "Vyhláška <o> testech & zkouškách",
+        "druh": "VYHLASKA",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 1",
+        "text": "Text ustanovení č. 101 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/101"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 101.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "oprava_ve_sbirce": {
+        "stav": "trva",
+        "zneni_od": "2027-01-01",
+        "eli": "/eli/z"
+      },
+      "rozbor": {
+        "verdikt": "chyba",
+        "zavaznost": "vysoka",
+        "komu_vadi": "Úřadům a žadatelům",
+        "modelovy_priklad": "Žadatel nenajde platný postup.",
+        "zduvodneni": "Odkaz míří na zrušený předpis."
+      },
+      "overeni": {
+        "verdikt": "spravne",
+        "duvod": "Ověřeno ručně."
+      },
+      "dopad": {
+        "od": "2020-03-01",
+        "do": null,
+        "popis": "Chyba trvá od roku 2020.",
+        "prechodny_stav": false,
+        "duvod": "Nikdo to neřeší.",
+        "nikdo_neresi": true
+      }
+    },
+    {
+      "id": "N0102",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "202/2011 Sb.",
+        "nazev": "Nařízení vlády o vzorcích",
+        "druh": "NARIZVLA",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 2 odst. 1",
+        "text": "Text ustanovení č. 102 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/102"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 102.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "oprava_ve_sbirce": {
+        "stav": "trva",
+        "zneni_od": "2027-02-01",
+        "eli": "/eli/z"
+      },
+      "snemovna": [
+        {
+          "tisk": 10,
+          "nazev": "Novela A",
+          "uplny_nazev": "A",
+          "stav": "1. čtení",
+          "predlozeno": "2026-01-01",
+          "vladni": true,
+          "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=10"
+        },
+        {
+          "tisk": 11,
+          "nazev": "Novela B",
+          "uplny_nazev": "B",
+          "stav": "2. čtení",
+          "predlozeno": "2026-01-02",
+          "vladni": false,
+          "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=11"
+        },
+        {
+          "tisk": 12,
+          "nazev": "Novela C",
+          "uplny_nazev": "C",
+          "stav": "Senát",
+          "predlozeno": "2026-01-03",
+          "vladni": false,
+          "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=12"
+        },
+        {
+          "tisk": 13,
+          "nazev": "Novela D",
+          "uplny_nazev": "D",
+          "stav": "1. čtení",
+          "predlozeno": "2026-01-04",
+          "vladni": false,
+          "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=13"
+        },
+        {
+          "tisk": 14,
+          "nazev": "Novela E",
+          "uplny_nazev": "E",
+          "stav": "1. čtení",
+          "predlozeno": "2026-01-05",
+          "vladni": false,
+          "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=14"
+        }
+      ],
+      "doklady": {
+        "zruseni": [
+          {
+            "predpis": "5/2019 Sb.",
+            "nazev": "Rušící",
+            "ucinnost_predpisu": "2020-03-01",
+            "ustanoveni": "§ 9",
+            "url": "https://e-sbirka.gov.cz/sb/2019/5#par_9"
+          },
+          {
+            "predpis": "6/2019 Sb.",
+            "nazev": "Další",
+            "ustanoveni": "§ 1",
+            "url": "https://e-sbirka.gov.cz/sb/2019/6"
+          }
+        ],
+        "zruseni_stav": "dolozeno",
+        "nastupce": [
+          {
+            "predpis": "7/2019 Sb.",
+            "nazev": "Nový zákon <A>",
+            "url": "https://e-sbirka.gov.cz/sb/2019/7"
+          }
+        ],
+        "tisky": [
+          {
+            "tisk": 10,
+            "stav": "nezminuje"
+          },
+          {
+            "tisk": 11,
+            "stav": "zminuje_cil"
+          },
+          {
+            "tisk": 12,
+            "stav": "zminuje_ustanoveni"
+          },
+          {
+            "tisk": 13,
+            "stav": "zminuje_ustanoveni_i_cil"
+          },
+          {
+            "tisk": 14,
+            "stav": "nestazeno"
+          }
+        ]
+      },
+      "rozbor": {
+        "verdikt": "chyba",
+        "zavaznost": "stredni"
+      },
+      "overeni": {
+        "verdikt": "nejiste",
+        "duvod": "Nejisté, posoudí právník."
+      },
+      "dopad": {
+        "od": "2020-03-01",
+        "do": null,
+        "popis": "Dopad je malý.",
+        "prechodny_stav": false,
+        "duvod": "Vadu řeší připravovaná novela.",
+        "nikdo_neresi": false
+      }
+    },
+    {
+      "id": "N0103",
+      "kategorie": "zmocneni_ze_zruseneho_predpisu",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "203/2012 Sb.",
+        "nazev": "Vyhláška vlády o zmocnění",
+        "druh": "VYHLASVL",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "celý předpis",
+        "text": "Text ustanovení č. 103 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/103"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 103.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "snemovna": [
+        {
+          "tisk": 20,
+          "nazev": "Novela F",
+          "uplny_nazev": "F",
+          "stav": "3. čtení",
+          "predlozeno": "2026-02-01",
+          "vladni": false,
+          "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=20"
+        }
+      ],
+      "rozbor": {
+        "verdikt": "chyba",
+        "zavaznost": "nizka"
+      },
+      "dopad": {
+        "popis": "Dopad nelze určit.",
+        "prechodny_stav": false
+      }
+    },
+    {
+      "id": "N0104",
+      "kategorie": "zdvojene_slovo",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "204/2013 Sb.",
+        "nazev": "Zákon o zdvojení",
+        "druh": "ZAKON",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 4",
+        "text": "Text ustanovení č. 104 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/104"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Zdvojené slovo „podle podle“.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "oprava_ve_sbirce": {
+        "stav": "opraveno",
+        "zneni_od": "2026-09-01",
+        "eli": "/eli/o"
+      },
+      "doklady": {
+        "zruseni_stav": "nedohledano"
+      }
+    },
+    {
+      "id": "N0105",
+      "kategorie": "nemozne_datum",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "205/2014 Sb.",
+        "nazev": "Oznámení o datech",
+        "druh": "OZNAMENI",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 5",
+        "text": "Text ustanovení č. 105 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/105"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Datum 31. 2. 2020 v kalendáři neexistuje.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "oprava_ve_sbirce": {
+        "stav": "zrusi_se",
+        "zneni_od": "2026-10-01",
+        "eli": "/eli/o"
+      }
+    },
+    {
+      "id": "N0106",
+      "kategorie": "rozbije_se_brzy",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "206/2015 Sb.",
+        "nazev": "Sdělení o plánech",
+        "druh": "SDELENI",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 6",
+        "text": "Text ustanovení č. 106 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/106"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 106.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "reseni": "nikdo",
+      "dopad": {
+        "popis": "Od budoucího data se odkaz rozbije.",
+        "prechodny_stav": false,
+        "duvod": "Je čas to opravit.",
+        "nikdo_neresi": false
+      }
+    },
+    {
+      "id": "N0107",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "207/2016 Sb.",
+        "nazev": "Zákon se záměrem",
+        "druh": "ZAKON",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 7",
+        "text": "Text ustanovení č. 107 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/107"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 107.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "overeni": {
+        "verdikt": "zamerne",
+        "duvod": "Přechodné ustanovení."
+      }
+    },
+    {
+      "id": "N0108",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "208/2017 Sb.",
+        "nazev": "Zákon s přechodem",
+        "druh": "ZAKON",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 8",
+        "text": "Text ustanovení č. 108 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/108"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 108.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "dopad": {
+        "popis": "Přechod.",
+        "prechodny_stav": true
+      }
+    },
+    {
+      "id": "N0109",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "209/2018 Sb.",
+        "nazev": "Zákon s rozborem",
+        "druh": "ZAKON",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 9",
+        "text": "Text ustanovení č. 109 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/109"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 109.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3",
+      "rozbor": {
+        "verdikt": "zamerny_odkaz"
+      }
+    },
+    {
+      "id": "N0110",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "210/2019 Sb.",
+        "nazev": "Zákon o celém předpisu",
+        "druh": "ZAKONUST",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "celý předpis",
+        "text": "Text ustanovení č. 110 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/110"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 110.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3"
+    },
+    {
+      "id": "N0111",
+      "kategorie": "nova_kategorie_z_budoucnosti",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "211/2020 Sb.",
+        "nazev": "Předpis s novým typem",
+        "druh": "ZAKON",
+        "eli": "/eli/x",
+        "kotva": "par_1",
+        "ustanoveni": "§ 11",
+        "text": "Text ustanovení č. 111 s odkazem.",
+        "url": "https://e-sbirka.gov.cz/sb/2001/111"
+      },
+      "cil": {
+        "citace": "9/1999 Sb.",
+        "nazev": "Zrušený zákon X",
+        "druh": "ZAKON",
+        "eli": "/eli/c",
+        "kotva": null,
+        "ustanoveni": "§ 3",
+        "url": "https://e-sbirka.gov.cz/sb/1999/9"
+      },
+      "zruseno": {
+        "kdy": "2020-03-01",
+        "cim": null
+      },
+      "roky_rozbito": 1.0,
+      "popis": "Smyšlený popis nálezu 111.",
+      "typ_odkazu": "predpis",
+      "citace_v_textu": "§ 3"
     }
   ]
 }

@@ -1,0 +1,189 @@
+#!/bin/bash
+# Denní běh kontroly českého práva na serveru mac-mini. Spouští ho serverové n8n (flow Pravo.DenniKontrola)
+# jako uživatel server:  sudo -u server -H /Users/server/pravo-lean/kod/server/denne.sh
+#
+# Co udělá:
+#   1. stáhne otevřené dumpy e-Sbírky a tisky.zip ze psp.cz (jen ty, které se od minula změnily),
+#   2. spustí testy, kontrolu výchozího a rozšířeného vzorku a všech druhů předpisů, ruční ověření, krok Sněmovna,
+#      doklady ze Sbírky a textů tisků, přenos rozboru z laptopu (rucni/rozbor.json), přehled a souhrn,
+#   3. porovná nálezy s předchozím úspěšným během (podpříkaz rozdil),
+#   4. zapíše stav.json (health check) a řádek do udalosti.jsonl. iMessage posílá laptopový hlídač
+#      (flow Pravo.Hlidac v lokálním n8n), protože server zprávy posílat neumí.
+#
+# Rozložení adresáře úlohy ($ULOHA, výchozí /Users/server/pravo-lean):
+#   kod/                kopie repa pravo-lean (rsync z laptopu)
+#   data/               dumpy e-Sbírky, data/psp/tisky.zip a rozbalené data/psp/tisky/, texty tisků v data/psp/texty/
+#   rucni/              overeni.json a nalezy-beh4.json pro přenesení ručního ověření, rozbor.json z laptopového rozboru
+#   behy/<datum>/       výstupy běhu: vystup/, vystup-sirsi/ a vystup-vse/ (nalezy.json, rozdil.json, prehled.html, souhrn.html)
+#   posledni            odkaz na poslední úspěšný běh
+#   stav.json           stav posledního běhu, čte ho hlídač
+#   udalosti.jsonl      jeden řádek za každý běh
+# Log: $LOG (výchozí ~/Library/Logs/pravo-lean.log), ořezává se na posledních 20 000 řádků.
+#
+# Proměnné pro zkoušku jinde: ULOHA, DOTNET, LOG, BEZ_STAHOVANI=1 (použije data, která už leží v data/).
+
+set -uo pipefail
+
+ULOHA="${ULOHA:-/Users/server/pravo-lean}"
+DOTNET="${DOTNET:-/Users/server/dotnet11/dotnet}"
+LOG="${LOG:-$HOME/Library/Logs/pravo-lean.log}"
+DRUHY_SIRSI="ZAKON,ZAKONUST,VYHLASKA,NARIZVLA"
+DUMPY=(001PravniAktZneni 003PravniAktZneniFragment 004PravniAktFragment 006PravniAktMetadata 008PravniAktOdkaz)
+ZDROJ_ESBIRKA="https://opendata.eselpoint.gov.cz/datove-sady-esbirka"
+ZDROJ_TISKY="https://www.psp.cz/eknih/cdrom/opendata/tisky.zip"
+DRZET_BEHU=14
+
+export DOTNET_ROOT="$(dirname "$DOTNET")"
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_NOLOGO=1
+export PATH="$DOTNET_ROOT:/usr/bin:/bin:/usr/sbin:/sbin"
+
+KOD="$ULOHA/kod"
+DATA="$ULOHA/data"
+DEN="$(date +%F)"
+BEH="$ULOHA/behy/$DEN"
+PRACE="$ULOHA/behy/.rozpracovany"
+HOTOVO=0
+BEH_ID="$(date +%Y-%m-%dT%H:%M:%S)"
+START="$BEH_ID"
+KROK="start"
+ZAMEK="$ULOHA/.zamek"
+
+mkdir -p "$(dirname "$LOG")" "$DATA/psp" "$ULOHA/behy" "$ULOHA/rucni"
+
+log() { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$LOG"; }
+
+# Stav a událost zapíše na konci běhu, i při selhání. Zápis přes dočasný soubor, aby hlídač nečetl půlku.
+zapis_stav() {
+    local vysledek="$1" chyba="${2:-}"
+    local konec; konec="$(date +%Y-%m-%dT%H:%M:%S)"
+    local posledni_uspech=""
+    [ -f "$ULOHA/stav.json" ] && posledni_uspech="$(jq -r '.posledni_uspech // ""' "$ULOHA/stav.json" 2>/dev/null)"
+    [ "$vysledek" = "ok" ] && posledni_uspech="$konec"
+    local vzorky='{}'
+    for v in vystup vystup-sirsi vystup-vse; do
+        local r="$BEH/$v/rozdil.json"
+        [ "$vysledek" = "ok" ] && [ -f "$r" ] || continue
+        local reseni; reseni="$(jq -c '.snemovna_stav.reseni // null' "$BEH/$v/nalezy.json" 2>/dev/null || echo null)"
+        vzorky="$(jq --arg v "$v" --slurpfile r "$r" --argjson reseni "$reseni" '. + {($v): {
+            pocet: $r[0].pocet, predchozi_pocet: $r[0].predchozi_pocet, prvni_beh: ($r[0].prvni_beh // false), reseni: $reseni,
+            nove: ($r[0].nove | length), zmizele: ($r[0].zmizele | length),
+            ukazky_nove: [$r[0].nove[:5][] | {kategorie, zdroj, ustanoveni, cil, url}],
+            ukazky_zmizele: [$r[0].zmizele[:5][] | {kategorie, zdroj, ustanoveni, cil, url}]}}' <<< "$vzorky")"
+    done
+    jq -n --arg beh_id "$BEH_ID" --arg start "$START" --arg konec "$konec" --arg vysledek "$vysledek" \
+        --arg krok "$KROK" --arg chyba "$chyba" --arg posledni_uspech "$posledni_uspech" --arg den "$DEN" \
+        --arg beh "$BEH" --argjson vzorky "$vzorky" \
+        '{beh_id: $beh_id, den: $den, start: $start, konec: $konec, vysledek: $vysledek,
+          krok_chyby: (if $vysledek == "ok" then null else $krok end), chyba: (if $chyba == "" then null else $chyba end),
+          posledni_uspech: (if $posledni_uspech == "" then null else $posledni_uspech end),
+          vystupy: (if $vysledek == "ok" then $beh else null end), vzorky: $vzorky}' > "$ULOHA/stav.json.tmp" \
+        && mv "$ULOHA/stav.json.tmp" "$ULOHA/stav.json"
+    jq -c 'del(.vzorky[]?.ukazky_nove, .vzorky[]?.ukazky_zmizele)' "$ULOHA/stav.json" >> "$ULOHA/udalosti.jsonl"
+}
+
+selhani() {
+    local chyba="$1"
+    HOTOVO=1
+    log "SELHÁNÍ v kroku $KROK: $chyba"
+    zapis_stav "chyba" "$chyba"
+    rmdir "$ZAMEK" 2>/dev/null
+    exit 1
+}
+
+# Spustí krok, výstup jde do logu. Při nenulovém kódu běh skončí selháním s posledními řádky výstupu.
+krok() {
+    KROK="$1"; shift
+    log "krok $KROK"
+    local vystup
+    vystup="$("$@" 2>&1)"
+    local kod=$?
+    printf '%s\n' "$vystup" | sed 's/^/    /' >> "$LOG"
+    [ $kod -eq 0 ] || selhani "$(printf '%s' "$vystup" | tail -3 | tr '\n' ' ' | cut -c1-400) (kód $kod)"
+}
+
+# Stáhne soubor, jen když je na serveru novější než místní kopie. Stažený gzip ověří, než přepíše starý.
+stahni() {
+    local url="$1" cil="$2"
+    local cast="$cil.part"
+    rm -f "$cast"
+    local z=(); [ -f "$cil" ] && z=(-z "$cil")
+    curl -fsS --retry 3 --retry-delay 30 --connect-timeout 30 -R "${z[@]}" -o "$cast" "$url" || { rm -f "$cast"; return 1; }
+    if [ -s "$cast" ]; then
+        case "$cil" in *.gz) gzip -t "$cast" || { rm -f "$cast"; echo "poškozený gzip $url"; return 1; } ;; esac
+        mv "$cast" "$cil"
+        echo "staženo $(basename "$cil") ($(du -h "$cil" | cut -f1))"
+    else
+        rm -f "$cast"
+        echo "beze změny $(basename "$cil")"
+    fi
+}
+
+stahni_vse() {
+    for d in "${DUMPY[@]}"; do stahni "$ZDROJ_ESBIRKA/$d.json.gz" "$DATA/$d.json.gz" || return 1; done
+    stahni "$ZDROJ_TISKY" "$DATA/psp/tisky.zip" || return 1
+    rm -rf "$DATA/psp/tisky.new" && mkdir -p "$DATA/psp/tisky.new" \
+        && unzip -q -o "$DATA/psp/tisky.zip" -d "$DATA/psp/tisky.new" \
+        && rm -rf "$DATA/psp/tisky" && mv "$DATA/psp/tisky.new" "$DATA/psp/tisky" \
+        && touch -r "$DATA/psp/tisky.zip" "$DATA/psp/tisky/tisky.unl"
+}
+
+pravo() { (cd "$KOD" && "$DOTNET" run src/pravo.cs -- "$@"); }
+
+if ! mkdir "$ZAMEK" 2>/dev/null; then
+    # Zámek starší než 6 hodin patří běhu, který spadl bez úklidu.
+    if [ -n "$(find "$ZAMEK" -maxdepth 0 -mmin +360 2>/dev/null)" ]; then
+        log "odstraňuji starý zámek"; rmdir "$ZAMEK"; mkdir "$ZAMEK"
+    else
+        log "běh přeskočen, předchozí ještě běží"; echo "běží jiný běh"; exit 0
+    fi
+fi
+trap 'selhani "přerušeno signálem"' INT TERM HUP
+trap '[ "$HOTOVO" = 1 ] || selhani "neočekávaný konec skriptu"' EXIT
+
+log "=== start běhu $BEH_ID"
+[ -x "$DOTNET" ] || selhani "chybí $DOTNET"
+[ -f "$KOD/src/pravo.cs" ] || selhani "chybí kód v $KOD"
+
+# Běh píše do rozpracovaného adresáře a do behy/<datum> ho přesune až po úspěchu,
+# takže selhání nepoškodí poslední úspěšný výsledek, se kterým se příště porovnává.
+PREDCHOZI=""
+[ -L "$ULOHA/posledni" ] && [ -d "$ULOHA/posledni/" ] && PREDCHOZI="$(readlink "$ULOHA/posledni")"
+rm -rf "$PRACE"; mkdir -p "$PRACE"
+
+if [ "${BEZ_STAHOVANI:-0}" != "1" ]; then krok stahovani stahni_vse; fi
+krok testy pravo test
+krok kontrola pravo kontrola "$DATA" "$PRACE/vystup" "$DEN"
+krok kontrola-sirsi env PRAVO_DRUHY="$DRUHY_SIRSI" bash -c 'cd "$1" && "$2" run src/pravo.cs -- kontrola "$3" "$4" "$5"' _ "$KOD" "$DOTNET" "$DATA" "$PRACE/vystup-sirsi" "$DEN"
+krok kontrola-vse env PRAVO_DRUHY=VSE bash -c 'cd "$1" && "$2" run src/pravo.cs -- kontrola "$3" "$4" "$5"' _ "$KOD" "$DOTNET" "$DATA" "$PRACE/vystup-vse" "$DEN"
+if [ -f "$ULOHA/rucni/overeni.json" ] && [ -f "$ULOHA/rucni/nalezy-beh4.json" ]; then
+    # Ukázky: id nálezů staršího běhu, které ruční ověření vybralo jako nejsrozumitelnější skutečné chyby (stejně jako beh.sh).
+    krok overeni pravo overeni "$ULOHA/rucni/nalezy-beh4.json" "$ULOHA/rucni/overeni.json" "$PRACE/vystup/nalezy.json" N0933 N0828 N0918
+fi
+# Ruční ověření všech druhů je v repu (overeni/), takže přijde na server s kódem.
+krok overeni-vse pravo overeni "$KOD/overeni/nalezy-vse-2026-12-13.json" "$KOD/overeni/overeni-vse-2026-12-13.json" "$PRACE/vystup-vse/nalezy.json" N0027 N0342 N0284
+for v in vystup vystup-sirsi vystup-vse; do
+    krok "snemovna-$v" pravo snemovna "$DATA/psp/tisky" "$PRACE/$v/nalezy.json"
+done
+# Doklady ze Sbírky a z textů tisků (kde se cíl ruší, nástupce, přechodná ustanovení, období bez řešení) pro všechny vzorky naráz.
+krok doklady pravo doklady "$DATA" "$DEN" "$DATA/psp/texty" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
+# Rozbor jazykovým modelem dělá laptop (ClaudePool), sem nahrává cache. Server ji jen přenese k nálezům se stejným otiskem.
+if [ -f "$ULOHA/rucni/rozbor.json" ]; then
+    krok rozbor-prenos pravo rozbor "$ULOHA/rucni/rozbor.json" --bez-llm "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
+fi
+for v in vystup vystup-sirsi vystup-vse; do
+    krok "rozdil-$v" pravo rozdil "${PREDCHOZI:-/neexistuje}/$v/nalezy.json" "$PRACE/$v/nalezy.json" "$PRACE/$v/rozdil.json"
+    krok "prehled-$v" bash -c 'cd "$1" && "$2" run src/prehled.cs -- "$3/nalezy.json" "$3/prehled.html"' _ "$KOD" "$DOTNET" "$PRACE/$v"
+    krok "souhrn-$v" bash -c 'cd "$1" && "$2" run src/souhrn.cs -- "$3/nalezy.json" "$3/souhrn.html"' _ "$KOD" "$DOTNET" "$PRACE/$v"
+done
+
+KROK="uklid"
+rm -rf "$BEH" && mv "$PRACE" "$BEH" || selhani "nepodařilo se přesunout výstupy do $BEH"
+ln -sfn "$BEH" "$ULOHA/posledni"
+ls -1d "$ULOHA"/behy/????-??-?? 2>/dev/null | sort -r | tail -n +"$((DRZET_BEHU + 1))" | while read -r stary; do rm -rf "$stary"; done
+zapis_stav "ok"
+HOTOVO=1
+log "=== hotovo $(jq -c '.vzorky | map_values({pocet, nove, zmizele})' "$ULOHA/stav.json")"
+tail -n 20000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+rmdir "$ZAMEK" 2>/dev/null
+cat "$ULOHA/stav.json"

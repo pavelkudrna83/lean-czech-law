@@ -1,0 +1,234 @@
+{
+  "name": "Pravo.Hlidac",
+  "nodes": [
+    {
+      "name": "Každou hodinu",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Zjistit stav na serveru",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "command": "~/RiderProjects/pravo-lean/server/hlidac.sh zjisti"
+      }
+    },
+    {
+      "name": "Přečíst rozhodnutí",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Výstup hlídače je jeden JSON objekt {notify, text, klic, duvod}. Text jde do iMessage v base64.\nconst r = JSON.parse($input.first().json.stdout);\nreturn [{ json: { ...r, textBase64: r.text ? Buffer.from(r.text, \"utf8\").toString(\"base64\") : \"\" } }];"
+      }
+    },
+    {
+      "name": "Je co hlásit?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.notify }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Poslat iMessage",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -100
+      ],
+      "parameters": {
+        "command": "=~/n8n/scripts/imessage-send.sh - '{{ $json.textBase64 }}'",
+        "executeOnce": true
+      }
+    },
+    {
+      "name": "Odešlo?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// imessage-send.sh vrací {\"sent\":true|false} a končí vždy nulou. Klíč se potvrdí jen po odeslání.\nconst r = JSON.parse($input.first().json.stdout);\nreturn [{ json: { sent: r.sent === true, reason: r.reason ?? null, klic: $(\"Přečíst rozhodnutí\").first().json.klic } }];"
+      }
+    },
+    {
+      "name": "Odesláno?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1320,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.sent }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Zapamatovat odeslání",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        -200
+      ],
+      "parameters": {
+        "command": "=~/RiderProjects/pravo-lean/server/hlidac.sh potvrd '{{ $json.klic }}'"
+      }
+    }
+  ],
+  "connections": {
+    "Každou hodinu": {
+      "main": [
+        [
+          {
+            "node": "Zjistit stav na serveru",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zjistit stav na serveru": {
+      "main": [
+        [
+          {
+            "node": "Přečíst rozhodnutí",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Přečíst rozhodnutí": {
+      "main": [
+        [
+          {
+            "node": "Je co hlásit?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Je co hlásit?": {
+      "main": [
+        [
+          {
+            "node": "Poslat iMessage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Poslat iMessage": {
+      "main": [
+        [
+          {
+            "node": "Odešlo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odešlo?": {
+      "main": [
+        [
+          {
+            "node": "Odesláno?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odesláno?": {
+      "main": [
+        [
+          {
+            "node": "Zapamatovat odeslání",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Prague"
+  }
+}

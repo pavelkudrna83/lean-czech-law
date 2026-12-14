@@ -51,7 +51,7 @@ public static class Overeni
         var pr = new JsonObject();
         foreach (var (kat, p) in presnost) pr[kat] = new JsonObject(p.Select(x => KeyValuePair.Create(x.Key, (JsonNode?)x.Value)));
         doc["presnost"] = pr;
-        doc["presnost_pred_upravou_pravidel"] = overeni["presnost"]!.DeepClone();
+        doc["presnost_pred_upravou_pravidel"] = overeni["presnost"]?.DeepClone();
         doc["presnost_metoda"] = "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.";
 
         // Ukázky v pořadí, v jakém byly vybrány.

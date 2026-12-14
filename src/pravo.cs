@@ -3,10 +3,14 @@
 #:property Nullable=enable
 #:property ImplicitUsings=enable
 #:property PublishAot=false
+#:property RollForward=Major
 #:include Pravidla.cs
 #:include Zpracovani.cs
 #:include Overeni.cs
 #:include Snemovna.cs
+#:include Rozdil.cs
+#:include Doklady.cs
+#:include Rozbor.cs
 #:include ../tests/Testy.cs
 
 // Kontrola konzistence českého práva z otevřených dat e-Sbírky.
@@ -14,6 +18,9 @@
 //   dotnet run src/pravo.cs -- kontrola [data] [vystup] [YYYY-MM-DD]
 //   dotnet run src/pravo.cs -- overeni <stary-beh.json> <overeni.json> <nalezy.json> [id ukázek starého běhu…]
 //   dotnet run src/pravo.cs -- snemovna <složka tisků psp.cz> <nalezy.json>
+//   dotnet run src/pravo.cs -- rozdil <předchozí nalezy.json> <nový nalezy.json> <rozdil.json>
+//   dotnet run src/pravo.cs -- doklady <data> <YYYY-MM-DD> <složka textů tisků> <nalezy.json>…
+//   dotnet run src/pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
 using PravoLean;
 
 var prikaz = args.Length > 0 ? args[0] : "test";
@@ -26,6 +33,9 @@ return prikaz switch
         args.Length > 3 ? DateOnly.Parse(args[3]) : DateOnly.FromDateTime(DateTime.Today)),
     "overeni" => Overeni.Spust(args[1], args[2], args[3], args[4..]),
     "snemovna" => Snemovna.Spust(args[1], args[2]),
+    "rozdil" => Rozdil.Spust(args[1], args[2], args[3]),
+    "doklady" => Doklady.Spust(args[1], DateOnly.Parse(args[2]), args[3], args[4..]),
+    "rozbor" => Rozbor.Spust(args[1..]),
     _ => Chyba(),
 };
 

@@ -19,6 +19,19 @@ public static class Snemovna
         foreach (var r in File.ReadLines(soubor, Encoding.GetEncoding(1250))) yield return r.Split('|');
     }
 
+    /// <summary>Aktuální volební období je to, ve kterém byl předložen nejnovější tisk. Data z budoucnosti
+    /// (v datech je například „31.03.3021“) se nepočítají.</summary>
+    public static long AktualniObdobi(IEnumerable<(long Obdobi, DateOnly? Predlozeno)> tisky, DateOnly dnes) =>
+        tisky.Where(t => t.Predlozeno is { } p && p <= dnes).MaxBy(t => t.Predlozeno)!.Obdobi;
+
+    /// <summary>Pořadí volebního období v adresách psp.cz (období 174 od roku 2025 je 10).</summary>
+    public static int CisloObdobiProAdresu(long obdobi) => (int)(obdobi - 164);
+
+    /// <summary>Kdo nález řeší: vyhlášená novela ho opravuje (opraveno), Sněmovna projednává návrh, který předpis mění (tisk),
+    /// vyhlášená novela ho přehlédla (trva), nebo se neděje nic (nikdo).</summary>
+    public static string Reseni(string? opravaVeSbirce, bool maTisk) =>
+        opravaVeSbirce is "opraveno" or "zrusi_se" ? "opraveno" : maTisk ? "tisk" : opravaVeSbirce == "trva" ? "trva" : "nikdo";
+
     public static int Spust(string slozkaTisku, string nalezySoubor)
     {
         var typStavu = Unl(Path.Combine(slozkaTisku, "typ_stavu.unl")).ToDictionary(r => int.Parse(r[0]), r => r[1]);
@@ -28,9 +41,8 @@ public static class Snemovna
             long.TryParse(r[7], out var o) ? o : 0, r[10], r[15],
             DateOnly.TryParseExact(r[11], "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null)).ToList();
 
-        // Aktuální volební období je to, ve kterém byl předložen nejnovější tisk.
-        var obdobi = tisky.Where(t => t.Predlozeno is not null).MaxBy(t => t.Predlozeno)!.Obdobi;
-        var cisloObdobi = 10; // pořadí volebního období PS v adresách psp.cz (2025 = 10)
+        var obdobi = AktualniObdobi(tisky.Select(t => (t.Obdobi, t.Predlozeno)), DateOnly.FromDateTime(DateTime.Today));
+        var cisloObdobi = CisloObdobiProAdresu(obdobi);
         int TypStavu(Tisk t) => stavNaTyp.GetValueOrDefault(t.Stav, -1);
         var projednavane = tisky.Where(t => t.Obdobi == obdobi && t.Druh is 1 or 2 && TypStavu(t) is not (6 or 11 or -1)).ToList();
 
@@ -41,10 +53,18 @@ public static class Snemovna
 
         var doc = JsonNode.Parse(File.ReadAllText(nalezySoubor))!;
         int sTiskem = 0;
+        var podleKategorie = new SortedDictionary<string, Dictionary<string, int>>();
         foreach (var n in doc["nalezy"]!.AsArray())
         {
             var citace = n!["zdroj"]?["citace"]?.GetValue<string>();
-            if (citace is null || !podleCitace.TryGetValue(citace, out var l)) { n.AsObject().Remove("snemovna"); continue; }
+            var maTisk = citace is not null && podleCitace.ContainsKey(citace);
+            var reseni = Reseni(n["oprava_ve_sbirce"]?["stav"]?.GetValue<string>(), maTisk);
+            n["reseni"] = reseni;
+            var kat = n["kategorie"]?.GetValue<string>() ?? "";
+            var rk = podleKategorie.TryGetValue(kat, out var x) ? x : podleKategorie[kat] = new() { ["opraveno"] = 0, ["tisk"] = 0, ["trva"] = 0, ["nikdo"] = 0 };
+            rk[reseni]++;
+            if (!maTisk) { n.AsObject().Remove("snemovna"); continue; }
+            var l = podleCitace[citace!];
             sTiskem++;
             n["snemovna"] = new JsonArray(l.Select(t => (JsonNode)new JsonObject
             {
@@ -63,9 +83,13 @@ public static class Snemovna
             ["projednavanych_navrhu"] = projednavane.Count,
             ["menenych_predpisu"] = podleCitace.Count,
             ["nalezu_s_navrhem"] = sTiskem,
+            ["volebni_obdobi"] = cisloObdobi,
+            ["reseni"] = new JsonObject(new[] { "opraveno", "tisk", "trva", "nikdo" }.Select(k => KeyValuePair.Create(k, (JsonNode?)podleKategorie.Values.Sum(v => v[k])))),
+            ["reseni_podle_kategorie"] = new JsonObject(podleKategorie.Select(kv => KeyValuePair.Create(kv.Key, (JsonNode?)new JsonObject(kv.Value.Select(v => KeyValuePair.Create(v.Key, (JsonNode?)v.Value)))))),
         };
         File.WriteAllText(nalezySoubor, doc.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
-        Console.WriteLine($"Sněmovna: {projednavane.Count} projednávaných návrhů zákonů mění {podleCitace.Count} předpisů, nálezů v předpisech s návrhem: {sTiskem}");
+        Console.WriteLine($"Sněmovna ({cisloObdobi}. volební období): {projednavane.Count} projednávaných návrhů zákonů mění {podleCitace.Count} předpisů, nálezů v předpisech s návrhem: {sTiskem}");
+        Console.WriteLine($"Řešení nálezů: opraveno ve Sbírce {podleKategorie.Values.Sum(v => v["opraveno"])}, tisk ve Sněmovně {podleKategorie.Values.Sum(v => v["tisk"])}, novela chybu přehlédla {podleKategorie.Values.Sum(v => v["trva"])}, nikdo {podleKategorie.Values.Sum(v => v["nikdo"])}");
         return 0;
     }
 }

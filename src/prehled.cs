@@ -3,6 +3,7 @@
 #:property Nullable=enable
 #:property ImplicitUsings=enable
 #:property PublishAot=false
+#:property RollForward=Major
 
 // Grafický HTML přehled nálezů pro laika. Jediný soubor bez externích závislostí.
 //   dotnet run src/prehled.cs -- vystup/nalezy.json vystup/prehled.html
@@ -25,6 +26,7 @@ var kategorie = new (string Kod, string Nazev, string Napoveda)[]
     ("nemozne_datum", "Nemožné datum", "Datum, které v kalendáři neexistuje, třeba 31. dubna."),
     ("zdvojene_slovo", "Zdvojené slovo", "Překlep typu „podle podle“."),
     ("rozbije_se_brzy", "Rozbije se brzy", "Cíl odkazu má zrušení naplánované do budoucna."),
+    ("zmocneni_ze_zruseneho_predpisu", "Prováděcí předpis bez zákona", "Předpis je vydaný podle zákona, který je zrušený nebo se brzy zruší, a sám zrušený není."),
 };
 string NazevKat(string kod) => kategorie.FirstOrDefault(k => k.Kod == kod).Nazev ?? Humanizuj(kod);
 static string Humanizuj(string s) { s = s.Replace('_', ' '); return s.Length == 0 ? s : char.ToUpper(s[0]) + s[1..]; }
@@ -266,6 +268,12 @@ table.mala{max-width:640px}
 footer{padding:20px 16px 48px;margin-top:44px;border-top:1px solid var(--cara);color:var(--tlum);font-size:.9rem}
 .upozorneni{font-weight:600;color:var(--text)}
 .prazdno{color:var(--tlum)}
+.rozbor{margin:8px 0;padding:8px 10px;background:#faf9f6;border-radius:8px}
+.rozbor p{margin:6px 0}
+.v-skutecna_chyba{background:var(--akc2);color:#7a2a14}.v-zamerny_odkaz,.v-prechodny_stav{background:#e3efe3;color:#24502a}.v-nejiste{background:#eee;color:#444}
+.z-vysoka{background:#b4472b;color:#fff}.z-stredni{background:#f0c78a;color:#5a3a06}.z-nizka{background:#e7e5de;color:#444}
+details.doklady summary{cursor:pointer;color:var(--mod);font-size:.85rem}
+details.doklady ul{margin:6px 0;padding-left:18px;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -333,7 +341,8 @@ function datum(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+
 function odkaz(url,t){return /^https?:\/\//.test(url||'')?'<a href="'+e(url)+'" target="_blank" rel="noopener">'+e(t)+'</a>':e(t);}
 function zvyrazni(t,c){t=t||'';var i=c?t.indexOf(c):-1;return i<0?e(t):e(t.slice(0,i))+'<mark>'+e(c)+'</mark>'+e(t.slice(i+c.length));}
 function roky(r){r=Math.round(r*10)/10;if(r<1)return 'méně než rok';if(r===Math.floor(r))return r===1?'1 rok':(r<5?r+' roky':r+' let');return String(r).replace('.',',')+' roku';}
-N.forEach(function(n){var z=n.zdroj||{},c=n.cil||{};n._h=[n.id,z.citace,z.nazev,z.ustanoveni,z.text,c.citace,c.nazev,c.ustanoveni,n.popis,KAT[n.kategorie]].join(' ').toLowerCase();});
+var VERDH={skutecna_chyba:'skutečná chyba',zamerny_odkaz:'záměrný odkaz',prechodny_stav:'přechodný stav',nejiste:'nejisté'};
+N.forEach(function(n){var z=n.zdroj||{},c=n.cil||{};n._h=[n.id,z.citace,z.nazev,z.ustanoveni,z.text,c.citace,c.nazev,c.ustanoveni,n.popis,KAT[n.kategorie],n.rozbor&&n.rozbor.modelovy_priklad,n.rozbor&&VERDH[n.rozbor.verdikt]].join(' ').toLowerCase();});
 N.sort(function(a,b){var x=a.roky_rozbito==null?-1:a.roky_rozbito,y=b.roky_rozbito==null?-1:b.roky_rozbito;return y-x||(a.id<b.id?-1:1);});
 var sel=document.getElementById('filtr-kategorie');
 var poc={};N.forEach(function(n){poc[n.kategorie]=(poc[n.kategorie]||0)+1;});
@@ -346,7 +355,28 @@ function radek(n){
  if(n.roky_rozbito!=null)kdy+='<br><span class="drobne">rozbité '+e(roky(n.roky_rozbito))+'</span>';
  return '<tr><td data-label="Kde"><span class="stitek'+(n.kategorie==='rozbije_se_brzy'?' jiny':'')+'">'+e(KAT[n.kategorie]||n.kategorie)+'</span><br>'+odkaz(z.url,z.citace||'')+' '+e(z.nazev||'')+kde+'</td>'
   +'<td class="uryvek" data-label="Úryvek">'+zvyrazni(z.text,n.citace_v_textu)+'</td>'
-  +'<td data-label="Na co odkazuje">'+cil+'</td><td data-label="Zrušeno">'+kdy+'</td><td data-label="Popis">'+e(n.popis||'')+'</td></tr>';
+  +'<td data-label="Na co odkazuje">'+cil+'</td><td data-label="Zrušeno">'+kdy+'</td><td data-label="Popis">'+e(n.popis||'')+rozsireni(n)+'</td></tr>';
+}
+var VERD={skutecna_chyba:'skutečná chyba',zamerny_odkaz:'záměrný odkaz',prechodny_stav:'přechodný stav',nejiste:'nejisté'};
+var ZAV={vysoka:'vysoká',stredni:'střední',nizka:'nízká'};
+var TISK={nezminuje:'text návrhu vadné ustanovení ani cíl nezmiňuje, chybu tedy neopravuje',zminuje_cil:'text návrhu zmiňuje cíl odkazu, ale ne vadné ustanovení',zminuje_ustanoveni:'text návrhu mění vadné ustanovení, oprava je možná',zminuje_ustanoveni_i_cil:'text návrhu mění vadné ustanovení a zmiňuje cíl, oprava je pravděpodobná',nestazeno:'text návrhu se nepodařilo stáhnout'};
+function rozsireni(n){
+ var h='',r=n.rozbor,d=n.doklady||{},p=n.dopad,dd=[];
+ if(r)h+='<div class="rozbor"><span class="stitek v-'+e(r.verdikt)+'">'+e(VERD[r.verdikt]||r.verdikt)+'</span> <span class="stitek z-'+e(r.zavaznost)+'">závažnost '+e(ZAV[r.zavaznost]||r.zavaznost)+'</span><p>'+e(r.modelovy_priklad)+'</p><p class="drobne">'+e(r.zduvodneni)+(r.komu_vadi?' Komu vadí: '+e(r.komu_vadi)+'.':'')+' Posoudil jazykový model podle dokladů, ne právník.</p></div>';
+ if(p&&p.duvod)h+='<p><b>'+(p.nikdo_neresi?'Proč je to závažné:':'Proč to není naléhavé:')+'</b> '+e(p.duvod)+'</p>';
+ else if(p)h+='<p><b>Období bez řešení:</b> '+e(p.popis)+'</p>';
+ (d.zruseni||[]).slice(0,2).forEach(function(z){dd.push('Zrušení: '+odkaz(z.url,(z.predpis||'')+' '+(z.ustanoveni||''))+(z.cely_predpis?'':' (ruší jen část)')+(z.casova_platnost?' (předpis s časovou platností)':'')+', „'+e(z.text)+'“');});
+ if(d.zruseni_stav==='nedohledano')dd.push('Ustanovení, které cíl ruší, se v textech Sbírky dohledat nepodařilo. Datum zrušení je jen z metadat.');
+ if(d.prevod_odkazu){var v=d.prevod_odkazu;dd.push('Převodní ustanovení: '+odkaz(v.url,(v.predpis||'')+' '+(v.ustanoveni||''))+', „'+e(v.text)+'“');}
+ else if(d.zruseni_stav)dd.push('Převodní ustanovení, které by určovalo, jak odkaz na zrušený předpis číst, se v celé Sbírce nenašlo.');
+ if(d.prechodne_ustanoveni){var q=d.prechodne_ustanoveni;dd.push('Přechodné ustanovení: '+odkaz(q.url,(q.predpis||'')+' '+(q.ustanoveni||''))+', „'+e(q.text)+'“');}
+ (d.nastupce||[]).slice(0,2).forEach(function(x){dd.push('Možný nástupce ('+e(x.shoda)+'): '+odkaz(x.url,x.predpis)+' '+e(x.nazev||'')+', účinnost od '+e(datum(x.ucinnost_od))+(x.zruseni?', zrušen '+e(datum(x.zruseni)):''));});
+ if(d.nastupce&&!d.nastupce.length)dd.push('Nástupce zrušeného předpisu se ve Sbírce nenašel.');
+ (d.zminky_v_rusicim||[]).slice(0,2).forEach(function(x){if(d.prechodne_ustanoveni&&x.url===d.prechodne_ustanoveni.url)return;dd.push('Rušící předpis o předpisu s nálezem: '+odkaz(x.url,(x.predpis||'')+' '+(x.ustanoveni||''))+', „'+e(x.text)+'“');});
+ (d.tisky||[]).forEach(function(t){dd.push('Sněmovní tisk '+odkaz(t.url_textu,String(t.tisk))+': '+e(TISK[t.stav]||t.stav)+(t.uryvek_ustanoveni?', „'+e(t.uryvek_ustanoveni)+'“':''));});
+ if(d.pripominkove_rizeni)dd.push('Návrhy vyhlášek a nařízení v připomínkovém řízení: automaticky neověřeno, '+odkaz(d.pripominkove_rizeni.kde_hledat,'hledat v ODok')+'.');
+ if(dd.length)h+='<details class="doklady"><summary>Doklady ze Sbírky a Sněmovny</summary><ul>'+dd.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></details>';
+ return h;
 }
 function stranky(){
  var pocet=Math.max(1,Math.ceil(vyfiltrovano.length/PO));

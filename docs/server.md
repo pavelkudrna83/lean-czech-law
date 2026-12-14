@@ -1,0 +1,86 @@
+---
+title: Denní běh kontroly na serveru mac-mini
+created: 2026-12-13
+status: draft
+tags: [pravo-lean, server, n8n]
+---
+
+# Denní běh kontroly na serveru
+
+Kontrola běží každý den na serveru mac-mini. Laptop hlásí iMessagem jen změny a selhání, protože server zprávy posílat neumí.
+
+## Jak to jde za sebou
+
+1. **Serverové n8n**, flow `Pravo.DenniKontrola` ([n8n/Pravo.DenniKontrola.json](../n8n/Pravo.DenniKontrola.json)), každý den v 7.30 spustí `sudo -u server -H /Users/server/pravo-lean/kod/server/denne.sh`. Dumpy e-Sbírky vycházejí kolem šesté ráno.
+2. **[server/denne.sh](../server/denne.sh)**
+   - stáhne dumpy 001, 003, 004, 006 a 008 a `tisky.zip`, jen když jsou novější než místní kopie,
+   - spustí testy, kontrolu výchozího a rozšířeného vzorku, přenesení ručního ověření, krok Sněmovna, přehled a souhrn,
+   - porovná nálezy s posledním úspěšným během (`pravo.cs -- rozdil`),
+   - zapíše `stav.json` a řádek do `udalosti.jsonl`.
+3. **Doklady a rozbor.** Denní běh po kroku Sněmovna spustí `doklady` (zrušovací ustanovení, nástupci, přechodná ustanovení, texty tisků a období bez řešení, texty tisků se ukládají do `data/psp/texty/`) a přenese rozbor z `rucni/rozbor.json`, který nahrává laptop.
+4. **Laptopové n8n**, flow `Pravo.Rozbor` ([n8n/Pravo.Rozbor.json](../n8n/Pravo.Rozbor.json)), každou hodinu ve 40. minutě spustí [server/rozbor.sh](../server/rozbor.sh). Když hlídač stáhl nové výstupy, pošle nové a změněné nálezy přes ClaudePool, přegeneruje přehled a souhrn ve `vystup-server/` a cache nahraje na server. Selhání hlásí iMessagem nejvýš jednou za den, log je v `~/Library/Logs/pravo-lean-rozbor.log`.
+5. **Laptopové n8n**, flow `Pravo.Hlidac` ([n8n/Pravo.Hlidac.json](../n8n/Pravo.Hlidac.json)), se každou hodinu zeptá [server/hlidac.sh](../server/hlidac.sh). Ten přečte stav přes SSH, stáhne poslední výstupy do `vystup-server/` a rozhodne, jestli poslat iMessage.
+
+## Kdy přijde zpráva
+
+| Situace | Zpráva |
+|---|---|
+| Přibyly nebo zmizely nálezy | jednou za běh, počty a až tři ukázky |
+| První běh na serveru | jednou |
+| Běh selhal | jednou za běh, krok a poslední řádky chyby |
+| Poslední úspěch je starší než 26 hodin | jednou za den |
+| Server je nedostupný | nic, to hlídá `TrayApp.ServerReachability` |
+
+Zpráva odchází, až když se laptop probudí. Klíč odeslané zprávy si hlídač pamatuje v `~/.local/state/pravo-lean/hlidac.json`, a to až po úspěšném odeslání.
+
+## Nález v čase
+
+Čísla nálezů (`N0001`) se mezi běhy mění. Rozdíl proto pozná nález podle klíče:
+
+- kategorie, předpis a ustanovení zdroje, předpis a ustanovení cíle a citace v textu,
+- u textových nálezů a u nálezů v přílohách (zdroj bez kotvy) navíc úryvek textu.
+
+## Na serveru
+
+| Cesta | Co tam je |
+|---|---|
+| `/Users/server/pravo-lean/kod/` | kopie repa, nahrává ji `server/nasad.sh` |
+| `/Users/server/pravo-lean/data/` | dumpy a `psp/tisky/` |
+| `/Users/server/pravo-lean/rucni/` | `overeni.json` a `nalezy-beh4.json` pro přenesení ručního ověření |
+| `/Users/server/pravo-lean/behy/<datum>/` | výstupy úspěšných běhů za posledních 14 dní |
+| `/Users/server/pravo-lean/posledni` | odkaz na poslední úspěšný běh |
+| `/Users/server/pravo-lean/stav.json` | health check, čte ho hlídač |
+| `/Users/server/pravo-lean/udalosti.jsonl` | jeden řádek za běh |
+| `~/Library/Logs/pravo-lean.log` | log, drží posledních 20 000 řádků |
+
+Běh píše nejdřív do `behy/.rozpracovany` a do `behy/<datum>` ho přesune až po úspěchu. Selhání tak nepoškodí výsledek, se kterým se příště porovnává. Zámek `.zamek` brání dvěma souběžným během.
+
+## .NET
+
+Na serveru se používá jen `/Users/server/dotnet11`. Skripty cílí na `net10.0` s `RollForward=Major`, takže na laptopu běží s .NET 10 a na serveru s runtime 11.
+
+## Nasazení
+
+```bash
+server/nasad.sh --spustit
+```
+
+Zkopíruje kód a ruční ověření, ověří runtime .NET 11, nástroje a volné místo, spustí testy, nasadí oba flowy a pustí jeden běh. Po úpravě pravidel stačí `server/nasad.sh --jen-kod`.
+
+## Testy
+
+```bash
+dotnet run src/pravo.cs -- test
+```
+
+```bash
+tests/test-hlidac.sh
+```
+
+Celý běh se dá vyzkoušet i na laptopu, s adresářem úlohy v dočasné složce:
+
+```bash
+ULOHA=/tmp/pravo-uloha DOTNET=~/.dotnet/dotnet LOG=/tmp/pravo-uloha/log server/denne.sh
+```
+
+V `kod/` musí ležet kopie repa a v `data/` dumpy (`BEZ_STAHOVANI=1` přeskočí stahování).

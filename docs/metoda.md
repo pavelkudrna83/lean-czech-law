@@ -23,11 +23,21 @@ Odkazy tedy nehledáme v textu sami. Bereme propojení, která připravila e-Sb�
 
 ## Rozsah
 
-Předpisy účinné ke dni kontroly, s územní platností pro Českou republiku. Výchozí vzorek tvoří zákony a ústavní zákony včetně Listiny, rozšířený vzorek přidává vyhlášky a nařízení vlády. Vynechávají se:
+Předpisy účinné ke dni kontroly, s územní platností pro Českou republiku. Kontrola má tři vzorky:
 
-- čisté novely (předpis, který jen mění jiný předpis, nemá vlastní obsah, který by mohl zastarat),
-- jednorázové zákony (státní rozpočet, státní závěrečný účet),
+| Vzorek | Druhy předpisů | Spuštění |
+|---|---|---|
+| výchozí | zákony a ústavní zákony včetně Listiny | `./beh.sh` |
+| rozšířený | navíc vyhlášky a nařízení vlády | `PRAVO_DRUHY=ZAKON,ZAKONUST,VYHLASKA,NARIZVLA` |
+| všechny předpisy | všech 31 druhů ve Sbírce zákonů (zhruba 15 000 předpisů) | `./beh-vse.sh` |
+
+Vynechávají se:
+
+- čisté novely (předpis, který jen mění jiný předpis, nemá vlastní obsah, který by mohl zastarat), včetně starších názvů s vydavatelem („Vyhláška federálního ministerstva dopravy o změně vyhlášky …“),
+- jednorázové předpisy (státní rozpočet, státní závěrečný účet, roční program statistických zjišťování, roční úprava náhrady za ztrátu na výdělku),
 - předpisy s územní platností jen pro Slovensko z doby federace.
+
+Odkazové kategorie se počítají jen v předpisech, které se novelizují a mají držet krok s platným právem (zákony, ústavní zákony, vyhlášky, nařízení vlády, nařízení, vládní vyhlášky a zákonná opatření, k tomu Listina). Nálezy Ústavního soudu, úplná znění, sdělení, oznámení, usnesení, rozhodnutí a opatření jsou texty k době vydání a odkaz na tehdy platné právo je v nich správně. Překlepy a nemožná data se hledají ve všech druzích kromě opravy chyby, která chybný text cituje schválně.
 
 ## Co se hledá
 
@@ -36,7 +46,8 @@ Předpisy účinné ke dni kontroly, s územní platností pro Českou republiku
 | Odkaz se brzy rozbije | Odkaz míří na předpis, jehož zrušení je už schválené a nastane do dvou let |
 | Překlep | Zdvojené funkční slovo nebo přídavné jméno („podle podle“, „humánního humánního“) |
 | Nemožné datum | Datum, které v kalendáři neexistuje |
-| Odkaz na zrušený předpis | Odkaz míří na předpis, který už neplatí. Zatím jen kandidáti, viz Omezení |
+| Odkaz na zrušený předpis | Odkaz míří na předpis, který už neplatí. Spolehlivé hlavně u vyhlášek a nařízení, viz Měření spolehlivosti |
+| Prováděcí předpis bez zákona | Úvodní věta předpisu („Ministerstvo stanoví podle § … zákona č. …:“) se opírá o zákon, který je zrušený nebo se brzy zruší, a předpis sám zrušený není |
 
 Kategorie „odkaz na neexistující ustanovení“ se počítá, ale nezveřejňuje se. Při ručním ověření byla skutečnou chybou jen 1 z 30, zbytek byly chyby převodu dat (přílohy, mezinárodní smlouvy, číslování bodů).
 
@@ -49,7 +60,16 @@ Většina odkazů na zrušené předpisy je v pořádku, protože je tam zákono
 - citace v řetězu „ve znění zákona č. …“,
 - odkazy jen názvem, kde text číslo předpisu necituje a propojení je dílem e-Sbírky,
 - odkazy v předpisech starších než rok 1990, které pocházejí z doby vzniku textu,
-- odkazy na předpisy, které samy jsou novelou (historický výčet změn).
+- odkazy na předpisy, které samy jsou novelou (historický výčet změn),
+- číslo, které je součástí názvu jiného předpisu („zákon č. 56/2001 Sb., … a o změně zákona č. 168/1999 Sb.“),
+- odkazy na předpis, který byl zrušený už v den účinnosti zdroje nebo dřív (rehabilitace a restituce odkazují na zákony z 50. let vědomě),
+- předměty zřízené podle starého zákona („území vyhlášená podle § 8 zákona č. 40/1956 Sb. jsou nadále chráněna“) a nadpisy novelizačních částí („Změna a doplnění zákona č. …“).
+
+U odkazu, který se brzy rozbije, se vyřazuje zdroj, který zanikne nejpozději se svým cílem (prováděcí vyhláška se ruší spolu se zákonem). U prováděcího předpisu bez zákona se vyřazuje úvodní věta, která cituje ústavní zákon jako tehdejší základ pravomoci, a předpisy, které jen prohlašují předmět ochrany (chráněné území, léčivý zdroj, ochranné pásmo), protože ten trvá podle přechodných ustanovení nového zákona.
+
+U nemožného data se nehlásí den nad 31. Vzniká z tabulky převedené do textu bez mezer, kde „Praha 8“ a „9. prosince“ dají „89. prosince“.
+
+Metadata e-Sbírky mají u zhruba 500 předpisů víc záznamů. Platí ten s nejvyšším `metadata-id`, jinak by starší záznam bez data zrušení vydával zrušený předpis za účinný.
 
 U překlepů se ignoruje zdvojené podstatné jméno, které bývá správně („náklady náklady, které…“), zvratné „se se“ a tabulky převedené do textu bez mezer mezi buňkami.
 
@@ -74,11 +94,30 @@ Stav k 11. 12. 2026 (výchozí vzorek zákonů):
 | Překlep | 4 | 4 |
 | Odkaz na zrušený předpis | 13 | 0 |
 
-Rozšířený vzorek s vyhláškami a nařízeními ručně ověřený zatím není.
+Stav k 13. 12. 2026 (všechny předpisy, verdikty v `overeni/overeni-vse-2026-12-13.json`):
+
+Návrhový vzorek (30 odkazů na zrušený předpis, seed 42, a všechny dvojice zdroj → cíl u nových kategorií) posloužil k úpravě pravidel. Před úpravou bylo skutečnou chybou 13 z 30 odkazů na zrušený předpis. Na nálezech, které po úpravě zůstaly, je to 13 z 16, ale to je odhad příliš příznivý, protože pravidla vznikla právě z tohoto vzorku.
+
+Poctivý odhad dává kontrolní vzorek 20 dosud neviděných nálezů (seed 7), posouzený až po úpravě pravidel:
+
+| Kategorie | Kontrolní vzorek | Skutečná chyba | Záměrné | Nejisté |
+|---|---|---|---|---|
+| Odkaz na zrušený předpis, celkem | 20 | 11 | 8 | 1 |
+| z toho vyhlášky a nařízení vlády | 10 | 9 | 0 | 1 |
+| z toho zákony | 10 | 2 | 8 | 0 |
+
+Dva záměrné nálezy kontrolního vzorku (nadpisy „Změna a doplnění zákona“) vyřadilo pravidlo přidané po něm, takže na zbylých je to 11 z 18.
+
+| Kategorie (návrhový vzorek, po dvojicích) | Ověřeno | Skutečná chyba | Nejisté |
+|---|---|---|---|
+| Prováděcí předpis bez zákona, po úpravě pravidel | 13 | 8 | 5 |
+| Odkaz se brzy rozbije, mimo zákony | 4 | 4 | 0 |
 
 ## Omezení
 
-- Kategorie „odkaz na zrušený předpis“ je zatím převážně šum. Zbylé případy jsou hlavně záměrné odkazy v přechodných ustanoveních, která e-Sbírka neoznačila typem fragmentu.
+- Kategorie „odkaz na zrušený předpis“ je spolehlivá u vyhlášek a nařízení vlády, kde jde téměř vždy o odkaz, který po zrušení cíle nikdo neaktualizoval. U zákonů zůstávají hlavně záměrné odkazy v historických zákonech z let 1990 a 1991 (rehabilitace, restituce, jednorázové úpravy) a v dočasných zákonech, které e-Sbírka nijak neoznačuje.
+- „Prováděcí předpis bez zákona“ je nejisté tam, kde předpis provádí i jiný zákon, který dál platí. Kontrola zatím nepozná, jestli nový zákon starý prováděcí předpis výslovně ponechal v přechodných ustanoveních.
+- Ověření z 13. 12. 2026 dělal jazykový model podle úryvků, cíle a data zrušení, ne člověk s právním vzděláním. Verdikty stojí za kontrolu právníkem, hlavně u nejistých.
 - Kontrola věří propojení odkazů v e-Sbírce. Když e-Sbírka odkaz propojí špatně, kontrola chybu e-Sbírky vydá za chybu předpisu, proto se odkazy jen názvem vyřazují.
 - Úryvky v nálezech jsou krátké, takže ruční ověření může být nejisté tam, kde rozhoduje širší kontext.
 
@@ -98,4 +137,12 @@ PRAVO_DRUHY=ZAKON,ZAKONUST,VYHLASKA,NARIZVLA dotnet run src/pravo.cs -- kontrola
 dotnet run src/pravo.cs -- snemovna data/psp/tisky vystup-sirsi/nalezy.json
 ```
 
-Formát výstupu popisuje [nalezy-schema.md](nalezy-schema.md).
+Všechny předpisy včetně přenesení ručního ověření, Sněmovny a HTML výstupů ve `vystup-vse/` (zhruba pět minut):
+
+```bash
+./beh-vse.sh 2026-12-11
+```
+
+Výsledky běhu z 13. 12. 2026 shrnuje [vysledky-vse-2026-12-13.md](vysledky-vse-2026-12-13.md).
+
+Formát výstupu popisuje [nalezy-schema.md](nalezy-schema.md). Denní běh na serveru a hlášení změn popisuje [server.md](server.md).

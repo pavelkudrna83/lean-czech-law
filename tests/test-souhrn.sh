@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# Test generátoru souhrnu: JSON pro web vznikne, počty sedí s HTML souhrnem a HTML bez třetího argumentu zůstane stejné.
+# Fixture pokrývá všechny větve (stavy řešení, rozbor, doklady, Sněmovna, záměrné nálezy, neznámý typ) a výsledné HTML
+# se porovnává s uloženým snímkem. Po záměrné změně HTML: UPDATE_GOLDEN=1 bash tests/test-souhrn.sh
+set -u
+cd "$(dirname "$0")/.."
+fx=tests/fixtures/nalezy-prehled.json
+tmp=$(mktemp -d -t souhrn.XXXXXX)
+trap 'rm -rf "$tmp"' EXIT
+fail=0
+ok()  { echo "OK    $1"; }
+bad() { echo "CHYBA $1"; fail=1; }
+
+dotnet run src/souhrn.cs -- "$fx" "$tmp/a.html" >/dev/null || { echo "CHYBA generátor bez JSON selhal"; exit 1; }
+dotnet run src/souhrn.cs -- "$fx" "$tmp/b.html" "$tmp/s.json" >/dev/null || { echo "CHYBA generátor s JSON selhal"; exit 1; }
+[ -s "$tmp/s.json" ] && ok "JSON vznikl" || bad "JSON nevznikl"
+jq -e . "$tmp/s.json" >/dev/null && ok "JSON je platný" || bad "JSON je neplatný"
+cmp -s "$tmp/a.html" "$tmp/b.html" && ok "HTML se třetím argumentem je stejné" || bad "HTML se liší"
+
+problemu=$(jq '.problemu' "$tmp/s.json")
+v=$(grep -o 'Počet nalezených problémů: <b>[0-9  ]*' "$tmp/b.html" | grep -o '[0-9][0-9  ]*' | tr -d ' ' | tr -d ' ')
+[ "$problemu" = "$v" ] && ok "počet problémů sedí s HTML ($problemu)" || bad "problémů JSON=$problemu HTML=$v"
+soucet=$(jq '[.reseni[]]|add' "$tmp/s.json")
+[ "$soucet" = "$problemu" ] && ok "součet stavů řešení = počet problémů" || bad "součet stavů $soucet != $problemu"
+for r in nikdo trva tisk opraveno; do
+  j=$(jq ".reseni.$r" "$tmp/s.json")
+  h=$(grep -o "href=\"#$r\"><b>[0-9  ]*</b>" "$tmp/b.html" | grep -o '<b>[0-9  ]*' | grep -o '[0-9][0-9  ]*' | tr -d ' ' | tr -d ' ')
+  [ "$j" = "$h" ] && ok "stav $r: $j" || bad "stav $r JSON=$j HTML=$h"
+done
+nalezu=$(jq '[.oddily[].typy[].predpisy[].nalezy[]]|length' "$tmp/s.json")
+karet=$(grep -o 'Ustanovení v e-Sbírce' "$tmp/b.html" | wc -l | tr -d ' ')
+[ "$nalezu" = "$karet" ] && ok "počet nálezů sedí s kartami v HTML" || bad "nálezů $nalezu, karet v HTML $karet"
+jq -e '.statistiky.typy and .statistiky.druhy and .statistiky.spolehlivost and (.trychtyr|length>0)' "$tmp/s.json" >/dev/null && ok "statistiky a trychtýř jsou přítomné" || bad "chybí statistiky"
+
+# Počty musí sedět všude: problémy = nálezy ve stromu = součet statistik = součet oddílů.
+tree=$(jq '[.oddily[].typy[].predpisy[].nalezy[]]|length' "$tmp/s.json")
+stat=$(jq '[.statistiky.typy[].celkem]|add' "$tmp/s.json")
+oddily=$(jq '[.oddily[].pocet]|add' "$tmp/s.json")
+typy=$(jq '[.oddily[].typy[].pocet]|add' "$tmp/s.json")
+druhy=$(jq '[.statistiky.druhy[].problemu]|add' "$tmp/s.json")
+[ "$problemu" = "$tree" ] && ok "problémů = nálezů ve stromu ($tree)" || bad "problémů $problemu, ve stromu $tree"
+[ "$problemu" = "$stat" ] && ok "problémů = součet statistik typů ($stat)" || bad "problémů $problemu, součet statistik $stat"
+[ "$problemu" = "$oddily" ] && [ "$problemu" = "$typy" ] && ok "problémů = součet oddílů a typů" || bad "oddíly $oddily typy $typy problémů $problemu"
+[ "$problemu" = "$druhy" ] && ok "problémů = součet podle druhu předpisu" || bad "druhy $druhy problémů $problemu"
+jq -e '[.statistiky.typy[].typ]|index("nova_kategorie_z_budoucnosti") != null' "$tmp/s.json" >/dev/null && ok "neznámý typ nálezu se nezahodí" || bad "neznámý typ chybí ve statistikách"
+jq -e '[.statistiky.typy[].typ]|(index("odkaz_na_zruseny_paragraf") != null)' "$tmp/s.json" >/dev/null && ok "typ odkaz_na_zruseny_paragraf je ve statistikách" || bad "odkaz_na_zruseny_paragraf chybí"
+
+# Texty nálezů pro web jsou strukturované úseky, ne HTML.
+jq -e '[.oddily[].typy[].predpisy[].nalezy[] | (.co,.stav) | type] | all(. == "array")' "$tmp/s.json" >/dev/null && ok "co a stav jsou pole úseků" || bad "co/stav nejsou pole"
+jq -e '[.. | objects | select(has("typ") and has("text") and (.typ=="odkaz")) | has("url")] | length > 0 and all' "$tmp/s.json" >/dev/null && ok "odkazy mají url" || bad "odkaz bez url nebo žádný odkaz"
+jq -e '[.oddily[].typy[].predpisy[].nalezy[] | (.co,.stav)[]] as $a | [$a[] | select((.typ=="text" or .typ=="odkaz") and ((keys-["typ","text","url"])|length==0))] | length == ($a|length)' "$tmp/s.json" >/dev/null && ok "úseky mají jen typ text a odkaz" || bad "neznámý úsek v co/stav"
+jq -e '[.oddily[].typy[].predpisy[].nalezy[] | (.co,.stav)[] | select(.typ=="text") | .text | select(test("<a |</a>|&(amp|lt|gt|quot);"))] | length == 0' "$tmp/s.json" >/dev/null && ok "texty úseků jsou bez HTML" || bad "text úseku obsahuje HTML nebo entity"
+jq -e '[.oddily[].typy[].predpisy[].nalezy[] | select(.nadpis|test("<|&"))] | length == 0' "$tmp/s.json" >/dev/null && ok "nadpisy jsou prostý text" || bad "nadpis má entity"
+
+# Pole pro řazení nálezů na webu: nikdoNeresi je u každého nálezu pravdivostní hodnota, od je datum ISO jen tam, kde ho nález v datech má.
+jq -e '[.oddily[].typy[].predpisy[].nalezy[] | .nikdoNeresi | type] | all(. == "boolean")' "$tmp/s.json" >/dev/null && ok "nikdoNeresi je u každého nálezu boolean" || bad "nikdoNeresi chybí nebo není boolean"
+jq -e '[.oddily[].typy[].predpisy[].nalezy[] | select(has("od")) | .od | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")] | length > 0 and all' "$tmp/s.json" >/dev/null && ok "od je datum ISO" || bad "od chybí nebo není datum ISO"
+for spec in "30:2020-03-01:true" "31:2020-03-01:false" "35:null:false" "32:null:false"; do
+  i=${spec%%:*}; rest=${spec#*:}; od=${rest%%:*}; nn=${rest#*:}
+  id=$(jq -r ".nalezy[$i].id" "$fx")
+  got=$(jq -r --arg id "$id" '[.oddily[].typy[].predpisy[].nalezy[] | select(.id==$id)][0] | "\(.od // "null"):\(.nikdoNeresi)"' "$tmp/s.json")
+  [ "$got" = "$od:$nn" ] && ok "nález $id: od a nikdoNeresi ($got)" || bad "nález $id má $got, čekáno $od:$nn"
+done
+
+# Shoda s číslovkou.
+if grep -q 'v 1 předpisech' "$tmp/b.html"; then bad "v HTML zůstalo 'v 1 předpisech'"; else ok "HTML bez 'v 1 předpisech'"; fi
+grep -q 'v 1 předpisu' "$tmp/b.html" && ok "HTML má 'v 1 předpisu'" || bad "HTML nemá 'v 1 předpisu'"
+if grep -q ' jsou v předpisech, které mění\| už jsou opravené' "$tmp/b.html"; then bad "verdikt má větu závislou na čísle"; else ok "verdikt nezávisí na čísle"; fi
+
+# KPI popisky jsou samostatné texty, ne zmenšený název oddílu: velká písmena vlastních jmen zůstanou.
+grep -q '<span>už opraveno ve Sbírce</span>' "$tmp/b.html" && ok "KPI: už opraveno ve Sbírce" || bad "KPI popisek 'už opraveno ve Sbírce' chybí"
+grep -q '<span>na cestě ve Sněmovně</span>' "$tmp/b.html" && ok "KPI: na cestě ve Sněmovně" || bad "KPI popisek 'na cestě ve Sněmovně' chybí"
+if grep -q 've sbírce\|ve sněmovně' "$tmp/b.html"; then bad "KPI má vlastní jméno malým písmenem"; else ok "KPI bez malých vlastních jmen"; fi
+
+# Shoda s číslovkou v počtech: 1 nález / 2 nálezy / 5 nálezů, 1 problém / 2 problémy / 5 problémů.
+tvar() { if [ "$1" = 1 ]; then echo "$2"; elif [ "$1" -ge 2 ] && [ "$1" -le 4 ]; then echo "$3"; else echo "$4"; fi; }
+for n in 1 2 5; do
+  jq --argjson n "$n" '.nalezy |= .[0:$n]' "$fx" > "$tmp/slice.json"
+  dotnet run src/souhrn.cs -- "$tmp/slice.json" "$tmp/slice.html" "$tmp/slice-s.json" >/dev/null || { bad "generátor pro $n nálezů selhal"; continue; }
+  p=$(jq '.problemu' "$tmp/slice-s.json"); v=$(jq '.nalezuVse' "$tmp/slice-s.json")
+  fp=$(tvar "$p" problém problémy problémů); fv=$(tvar "$v" nález nálezy nálezů)
+  grep -q "<span>$fp v [0-9]* př" "$tmp/slice.html" && ok "KPI: $p $fp" || bad "KPI pro $p problémů nemá tvar '$fp'"
+  grep -q "stane $v $fv</b>" "$tmp/slice.html" && ok "trychtýř: $v $fv" || bad "trychtýř pro $v nálezů nemá tvar '$fv'"
+done
+
+# Nadpis nálezu nese cíl odkazu a ustanovení jsou čitelná (pril -> příloha, cast -> část).
+jq '.nalezy[0].zdroj.ustanoveni="pril 1 bod 1:2 bod 1 bod 2" | .nalezy[0].cil.ustanoveni="pril 3 bod 1"
+  | .nalezy[1].zdroj.ustanoveni="§ 22 odst. 4 písm. c)" | .nalezy[1].cil.ustanoveni="§ 20 odst. 6"
+  | .nalezy[2].zdroj.ustanoveni="§ 5" | .nalezy[2].cil.ustanoveni="celý předpis"
+  | .nalezy[3].zdroj.ustanoveni="cast 3" | .nalezy[3].cil=null' "$fx" > "$tmp/nad.json"
+dotnet run src/souhrn.cs -- "$tmp/nad.json" "$tmp/nad.html" "$tmp/nad-s.json" >/dev/null || bad "generátor pro nadpisy selhal"
+nadpis() { jq -r --arg id "$1" '[.oddily[].typy[].predpisy[].nalezy[] | select(.id==$id)][0].nadpis' "$tmp/nad-s.json"; }
+c0=$(jq -r '.nalezy[0].cil.citace' "$tmp/nad.json"); c1=$(jq -r '.nalezy[1].cil.citace' "$tmp/nad.json"); c2=$(jq -r '.nalezy[2].cil.citace' "$tmp/nad.json")
+[ "$(nadpis N0001)" = "příloha 1 bod 1:2 bod 1 bod 2 → $c0 příloha 3 bod 1" ] && ok "nadpis: příloha a cíl" || bad "nadpis N0001: $(nadpis N0001)"
+[ "$(nadpis N0002)" = "§ 22 odst. 4 písm. c) → $c1 § 20 odst. 6" ] && ok "nadpis: zdroj → cíl s ustanovením" || bad "nadpis N0002: $(nadpis N0002)"
+[ "$(nadpis N0003)" = "§ 5 → $c2" ] && ok "nadpis: cíl celý předpis je jen citace" || bad "nadpis N0003: $(nadpis N0003)"
+[ "$(nadpis N0004)" = "část 3" ] && ok "nadpis: bez cíle zůstane jen zdroj, cast -> část" || bad "nadpis N0004: $(nadpis N0004)"
+grep -q "<b>příloha 1 bod 1:2 bod 1 bod 2 → $c0 příloha 3 bod 1</b>" "$tmp/nad.html" && ok "HTML má nadpis s cílem" || bad "HTML nemá nadpis s cílem"
+if grep -q 'pril ' "$tmp/nad.html"; then bad "HTML obsahuje surové 'pril '"; else ok "HTML bez surového 'pril '"; fi
+
+# HTML a JSON se zapisují atomicky přes dočasný soubor, po běhu žádný nezůstane a starý soubor se přepíše celý.
+out="$tmp/atomic"; mkdir -p "$out"; echo "starý obsah" > "$out/s.html"
+dotnet run src/souhrn.cs -- "$fx" "$out/s.html" "$out/s.json" >/dev/null || bad "zápis do existujících souborů selhal"
+left=$(ls -A "$out" | grep -v '^s\.html$' | grep -v '^s\.json$' | wc -l | tr -d ' ')
+[ "$left" = "0" ] && ok "po zápisu nezůstal dočasný soubor" || bad "zbyly dočasné soubory: $(ls -A "$out")"
+grep -q 'starý obsah' "$out/s.html" && bad "starý obsah HTML zůstal" || ok "HTML přepsáno celé"
+# Zápis do neexistující složky selže nahlas a nenechá po sobě nic.
+if dotnet run src/souhrn.cs -- "$fx" "$tmp/nenalezeno/s.html" >/dev/null 2>&1; then bad "zápis do neexistující složky měl selhat"; else ok "zápis do neexistující složky selže"; fi
+
+# Snímek HTML výstupu hlídá, že se HTML nemění bez záměru.
+golden=tests/fixtures/souhrn-golden.html
+if [ "${UPDATE_GOLDEN:-}" = "1" ]; then cp "$tmp/b.html" "$golden"; echo "SNÍMEK přepsán: $golden"; fi
+if [ -f "$golden" ] && cmp -s "$tmp/b.html" "$golden"; then ok "HTML odpovídá snímku"; else bad "HTML se liší od snímku $golden (diff: diff $golden <vygenerované>)"; [ -f "$golden" ] && diff "$golden" "$tmp/b.html" | head -20; fi
+# Kontrakt generátor -> web: web testuje načtení JSON vyrobeného z této fixture. Kopie ve webu musí odpovídat výstupu generátoru.
+# Cestu lze změnit proměnnou WEB_FIXTURE, UPDATE_GOLDEN=1 kopii přepíše.
+webfx="${WEB_FIXTURE:-/Users/pavelkudrna/RiderProjects/personix-web-failing-state/test/Web.Tests/Law/Data/pravo-souhrn-fixture.json}"
+if [ "${UPDATE_GOLDEN:-}" = "1" ]; then mkdir -p "$(dirname "$webfx")" && cp "$tmp/s.json" "$webfx" && echo "KOPIE pro web přepsána: $webfx"; fi
+if [ -f "$webfx" ] && cmp -s "$tmp/s.json" "$webfx"; then ok "kopie JSON ve webu odpovídá generátoru"; else bad "kopie JSON ve webu ($webfx) se liší od výstupu generátoru, přegeneruj UPDATE_GOLDEN=1 bash tests/test-souhrn.sh"; fi
+exit $fail

@@ -60,7 +60,7 @@ public static partial class Pravidla
 
     /// <summary>Je to jednorázový zákon na jeden rok (státní rozpočet, státní závěrečný účet)? Formálně zůstává v účinnosti, ale nic dalšího neupravuje.</summary>
     public static bool JeJednorazovy(string? nazev) =>
-        nazev is not null && Regex.IsMatch(nazev, @"o\s+státním\s+rozpočtu|státním\s+závěrečném\s+účtu|o\s+rozpočtu\s+.*\bna\s+rok\s+\d{4}", RegexOptions.IgnoreCase);
+        nazev is not null && Regex.IsMatch(nazev, @"o\s+státním\s+rozpočtu|státním\s+závěrečném\s+účtu|programu\s+statistických\s+zjišťování\s+na\s+rok|o\s+úpravě\s+náhrady\s+za\s+ztrátu\s+na\s+výdělku|o\s+rozpočtu\s+.*\bna\s+rok\s+\d{4}", RegexOptions.IgnoreCase);
 
     static readonly Dictionary<string, string> Zkratky = new()
     {
@@ -118,7 +118,67 @@ public static partial class Pravidla
     [GeneratedRegex(@"(?<!\d)(\d{1,2})\.\s*(ledna|února|března|dubna|května|června|července|srpna|září|října|listopadu|prosince)(?:\s+(\d{4}))?", RegexOptions.IgnoreCase)]
     private static partial Regex DatumRe();
 
-    /// <summary>Najde v textu data, která neexistují („31. dubna", „30. února", „29. února 2023").</summary>
+    /// <summary>Metadata e-Sbírky mají u některých aktů víc záznamů. Platí ten s nejvyšším metadata-id (novější),
+    /// starší záznam bez data zrušení by jinak zrušený předpis vydával za účinný.</summary>
+    public static bool NovejsiMetadata(long? puvodniId, long? noveId) => puvodniId is null || (noveId ?? 0) > puvodniId;
+
+    /// <summary>Zdroj zanikne nejpozději s cílem (prováděcí vyhláška se ruší spolu se zákonem), takže se odkaz nerozbije.</summary>
+    public static bool ZanikneSCilem(DateOnly? zruseniZdroje, DateOnly zruseniCile) => zruseniZdroje is { } z && z <= zruseniCile;
+
+    [GeneratedRegex(@"\b(stanoví|nařizuje|se\s+usnesl[oa]|vyhlašuje)\b")]
+    private static partial Regex UvodniSlovesoRe();
+    [GeneratedRegex(@"\b(podle|k\s+provedení|na\s+základě)\b")]
+    private static partial Regex UvodniZakladRe();
+
+    /// <summary>Úvodní (zmocňovací) věta předpisu: „Ministerstvo stanoví podle § 5 zákona č. …:", „Vláda nařizuje k provedení …:".
+    /// Zaznamenává právní základ k době vydání. Když je ten zákon zrušený, nejde o překlep, ale o prováděcí předpis bez zákona.</summary>
+    public static bool UvodniVeta(string text)
+    {
+        var t = text.Trim();
+        if (!t.EndsWith(':') || t.Length < 15) return false;
+        if (t[0] == '(' || char.IsDigit(t[0]) || char.IsLower(t[0])) return false;
+        if (Regex.IsMatch(t, @"\b(vyhláškou|nařízením|předpisem)\b")) return false;
+        return UvodniSlovesoRe().IsMatch(t) && UvodniZakladRe().IsMatch(t);
+    }
+
+    /// <summary>Cíl byl zrušený už v den účinnosti zdroje nebo dřív, takže zákonodárce odkazoval na staré právo vědomě
+    /// (rehabilitace a restituce odkazují na zákony z 50. let, nový zákon na ten, který sám nahradil).</summary>
+    public static bool ZrusenUzPredUcinnosti(DateOnly? ucinnostZdroje, DateOnly zruseniCile) => ucinnostZdroje is { } u && zruseniCile <= u;
+
+    /// <summary>Předpis, který jen prohlašuje nebo zřizuje předmět ochrany (chráněné území, léčivý zdroj, ochranné pásmo).
+    /// Předmět trvá i po zrušení zákona, podle kterého vznikl (přechodná ustanovení nového zákona), takže zrušený zákon
+    /// v úvodní větě není prováděcí předpis bez zákona.</summary>
+    public static bool DeklaratorniAkt(string? nazev) => nazev is not null &&
+        Regex.IsMatch(nazev, @"\b(kterou|kterým|jímž|jíž)\s+se\s+(prohlašuj|vyhlašuj)\p{L}*|\bo\s+zřízení\s+(chráněn|národní|státní|přírodní|ochrann)|\bo\s+ochranných\s+pásmech|\bo\s+vyhlášení\s+(chráněn|národní|přírodní|ochrann)", RegexOptions.IgnoreCase);
+
+    /// <summary>Stav nálezu ve Sbírce: předpis s chybou se vyhlášeně ruší (zrusi_se), vyhlášené budoucí znění chybu
+    /// nemá (opraveno) nebo ji ponechává (trva), nebo předpis žádnou vyhlášenou změnu nemá (bez_novely).</summary>
+    public static string StavOpravy(DateOnly? zruseniZdroje, DateOnly den, bool maBudouciZneni, bool trvaVBudoucim) =>
+        zruseniZdroje is { } z && z > den ? "zrusi_se" : !maBudouciZneni ? "bez_novely" : trvaVBudoucim ? "trva" : "opraveno";
+
+    /// <summary>Úvodní věta cituje ústavní zákon jako základ působnosti vydavatele („se usneslo podle čl. 121 ústavního zákona …").
+    /// Jde o tehdejší pravomoc, ne o zákon, který by předpis prováděl.</summary>
+    public static bool UstavniZakladPusobnosti(string text, string druhCile) => druhCile is "ZAKONUST" && UvodniVeta(text);
+
+    /// <summary>Číslo předpisu je součástí názvu jiného předpisu („zákon č. 56/2001 Sb., … a o změně zákona č. 168/1999 Sb."),
+    /// takže text na starý předpis neodkazuje.</summary>
+    public static bool VNazvuJinehoPredpisu(string text, string cislo)
+    {
+        var poz = text.IndexOf(cislo, StringComparison.Ordinal);
+        if (poz < 0) return false;
+        var pred = text[Math.Max(0, poz - 120)..poz];
+        return Regex.IsMatch(pred, @"\bo\s+změně(\s+a\s+doplnění)?\s+(zákona|vyhlášky|nařízení(\s+vlády)?)(\s+\p{L}+){0,4}\s+č\.\s*$");
+    }
+
+    /// <summary>Druhy předpisů, které se novelizují a mají držet krok s platným právem. Ostatní (nálezy, úplná znění,
+    /// sdělení, oznámení, usnesení, rozhodnutí, opatření) jsou texty k době vydání a odkaz na tehdy platné právo je v nich správně.</summary>
+    public static bool MeniSeNovelami(string druh) => druh is "ZAKON" or "ZAKONUST" or "VYHLASKA" or "NARIZVLA" or "NARIZENI" or "VYHLASVL" or "OPATRZAK";
+
+    /// <summary>Jestli se v předpisu hledají překlepy a nemožná data. Oprava chyby (OZNREDAK) chybný text cituje schválně.</summary>
+    public static bool TextoveKontroly(string druh) => druh != "OZNREDAK";
+
+    /// <summary>Najde v textu data, která neexistují („31. dubna", „30. února", „29. února 2023").
+    /// Den nad 31 se nehlásí: vzniká z tabulky převedené do textu bez mezer („Praha 8" a „9. prosince" dá „89. prosince").</summary>
     public static List<string> NemoznaData(string text)
     {
         var vysledek = new List<string>();
@@ -128,6 +188,7 @@ public static partial class Pravidla
             var mesic = Mesice[m.Groups[2].Value.ToLowerInvariant()];
             int? rok = m.Groups[3].Success ? int.Parse(m.Groups[3].Value) : null;
             var max = mesic == 2 ? (rok is { } r && !DateTime.IsLeapYear(r) ? 28 : 29) : DateTime.DaysInMonth(2001, mesic);
+            if (den > 31) continue;
             if (den < 1 || den > max)
                 vysledek.Add(rok is null ? $"{den}. {m.Groups[2].Value}" : $"{den}. {m.Groups[2].Value} {rok}");
         }
@@ -174,13 +235,15 @@ public static partial class Pravidla
         return vysledek;
     }
 
-    [GeneratedRegex(@"dosavadní|zrušuj[eí] se|zrušují se|se zrušuj|mění takto|se mění|se doplňuje|se vkládá|se vkládají|se nahrazuj|se připojuj|se zrušuj|zní:|znějí:|ve znění účinném|přechodn[áé]\s+(a\s+\p{L}+\s+)?ustanovení|zrušovací\s+ustanovení|^\s*změn[aeyě]\s+(zákona|zákonů|předpis|vyhlášky|nařízení)|\b(byl|byla|bylo|byly)\s+zrušen|přede dnem nabytí účinnosti|ode dne nabytí účinnosti tohoto|řízení zahájen|zůstávají zachován|zůstávají v platnosti|se považuj|podle dřívějších|vydan[éáý] podle zákona|\b(byl|byla|bylo|byly|došlo|nabyl|nabyla|nabylo|vznikl|vznikla|vzniklo|vznikly)-li\b|\bvznikl[aoyé]?\s+podle|\bpřiznan[éáýá]\s+podle|\bpřed\s+\d{1,2}\.\s*\p{L}+\s+\d{4}", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"dosavadní|zrušuj[eí] se|zrušují se|se zrušuj|mění takto|se mění|se doplňuje|se vkládá|se vkládají|se nahrazuj|se připojuj|se zrušuj|zní:|znějí:|ve znění účinném|přechodn[áé]\s+(a\s+\p{L}+\s+)?ustanovení|zrušovací\s+ustanovení|^\s*změn[aeyě]\s+(a\s+doplněn\p{L}*\s+)?(zákona|zákonů|předpis|vyhlášky|nařízení)|\b(byl|byla|bylo|byly)\s+zrušen|přede dnem nabytí účinnosti|ode dne nabytí účinnosti tohoto|řízení zahájen|zůstávají zachován|zůstávají v platnosti|se považuj|podle dřívějších|vydan[éáý] podle zákona|\b(vyhlášen|zřízen|uzavřen)\p{L}*\s+podle|\b(byl|byla|bylo|byly|došlo|nabyl|nabyla|nabylo|vznikl|vznikla|vzniklo|vznikly)-li\b|\bvznikl[aoyé]?\s+podle|\bpřiznan[éáýá]\s+podle|\bpřed\s+\d{1,2}\.\s*\p{L}+\s+\d{4}", RegexOptions.IgnoreCase)]
     private static partial Regex ZamernyRe();
 
     /// <summary>Text, kde odkaz na zrušený předpis bývá záměrný (přechodná a zrušovací ustanovení, „dosavadní předpisy", novelizační body).</summary>
     public static bool ZamernyOdkazNaZruseny(string? text) => text is not null && ZamernyRe().IsMatch(text);
 
-    [GeneratedRegex(@"^\s*(ústavní\s+zákon|zákon|vyhláška|nařízení(\s+vlády)?|zákonné\s+opatření(\s+senátu)?)\s*,?\s*(kterým|kterou|jímž|jíž)\s+se\s+(mění|doplňuje|ruší|zrušuj)|^\s*(ústavní\s+zákon|zákon|vyhláška|nařízení(\s+vlády)?)\s+o\s+(změně|zrušení)", RegexOptions.IgnoreCase)]
+    // Mezi druhem a slovesem může stát vydavatel („Vyhláška federálního ministerstva dopravy o změně …"). Vydavatel nikdy
+    // neobsahuje samostatné „o", takže „Zákon o daních z příjmů a o změně zákona …" zůstane samostatným zákonem.
+    [GeneratedRegex(@"^\s*(ústavní\s+zákon|zákon|vyhláška|nařízení(\s+vlády)?|zákonné\s+opatření(\s+senátu)?)(\s+(?!o\s|kter|jímž|jíž)\S+){0,14}?\s*,?\s*(kterým|kterou|jímž|jíž)\s+se\s+(mění|doplňuje|ruší|zrušuj)|^\s*(ústavní\s+zákon|zákon|vyhláška|nařízení(\s+vlády)?)(\s+(?!o\s|kter|jímž|jíž)\S+){0,14}?\s+o\s+(změně|zrušení|doplnění)\b", RegexOptions.IgnoreCase)]
     private static partial Regex NovelaRe();
 
     /// <summary>Je akt čistá novela („Zákon, kterým se mění zákon …")? Její text po zapracování už nic neupravuje.</summary>

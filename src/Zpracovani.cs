@@ -27,7 +27,9 @@ public static class Zpracovani
         log?.Flush();
     }
 
-    // Druhy předpisů ve vzorku, PRAVO_DRUHY=ZAKON,ZAKONUST,VYHLASKA,NARIZVLA rozšíří kontrolu i na podzákonné předpisy.
+    // Druhy předpisů ve vzorku, PRAVO_DRUHY=ZAKON,ZAKONUST,VYHLASKA,NARIZVLA rozšíří kontrolu i na podzákonné předpisy,
+    // PRAVO_DRUHY=VSE vezme všechny druhy ve Sbírce zákonů.
+    static readonly bool VsechnyDruhy = Environment.GetEnvironmentVariable("PRAVO_DRUHY") == "VSE";
     static readonly HashSet<string> DruhyVzorku = [.. (Environment.GetEnvironmentVariable("PRAVO_DRUHY") ?? "ZAKON,ZAKONUST").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
     static readonly HashSet<string> MimoVzorekAleUstavni = ["2/1993 Sb."]; // Listina základních práv a svobod je usnesení předsednictva ČNR
     static readonly HashSet<string> NovelizacniTypy = ["Bod_novely", "Clanek_novely", "Veta_Novelblok", "Novela", "Block_Novelizacni_blok", "Block_Novelizacni_bod",
@@ -41,10 +43,14 @@ public static class Zpracovani
 
         // 1. Metadata aktů
         var akty = new Dictionary<string, Akt>();
+        var metadataId = new Dictionary<string, long?>();
         foreach (var p in Polozky(Path.Combine(data, "006PravniAktMetadata.json.gz"), "metadata"))
         {
             var iri = p.Str("akt-iri");
             if (iri is null) continue;
+            var idZaznamu = p.Long("metadata-id");
+            if (!Pravidla.NovejsiMetadata(metadataId.GetValueOrDefault(iri), idZaznamu)) continue;
+            metadataId[iri] = idZaznamu;
             akty[iri] = new Akt(iri, p.Str("metadata-citace") ?? "", p.Str("metadata-název") ?? "", p.Str("cis-esb-druh-aktu-položka") ?? "",
                 Datum(p.Str("metadata-datum-účinnosti-od")), Datum(p.Str("metadata-datum-zrušení")), p.Str("metadata-zrušení-textem"),
                 p.Str("cis-esb-územní-platnost-položka") ?? "CR");
@@ -73,7 +79,7 @@ public static class Zpracovani
 
         // 3. Vzorek: Ústava, ústavní zákony, Listina a zákony v účinnosti s platností v ČR, bez čistých novel
         var vzorek = akty.Values
-            .Where(a => a.Iri.Contains("/sb/") && (DruhyVzorku.Contains(a.Druh) || MimoVzorekAleUstavni.Contains(a.Citace)))
+            .Where(a => a.Iri.Contains("/sb/") && (VsechnyDruhy || DruhyVzorku.Contains(a.Druh) || MimoVzorekAleUstavni.Contains(a.Citace)))
             .Where(VUcinnosti)
             .ToList();
         var slovenskych = vzorek.Count(a => a.Uzemi != "CR");
@@ -212,6 +218,7 @@ public static class Zpracovani
             if (!veVzorku) continue;
             texty[id] = (text, typ);
             if (NovelizacniTypy.Contains(typ)) continue;
+            if (!Pravidla.TextoveKontroly(akty[docVzorku[misto.Doc]].Druh)) continue;
             var stary = RokPredpisu(akty[docVzorku[misto.Doc]]) is < 1990;
             if (!stary) foreach (var d in Pravidla.NemoznaData(text)) textoveNalezy.Add((misto.Doc, kotvyTabulka[misto.Kotva], "nemozne_datum", d, text));
             if (!Pravidla.SlepenaTabulka(text)) foreach (var d in Pravidla.ZdvojenaSlova(text)) textoveNalezy.Add((misto.Doc, kotvyTabulka[misto.Kotva], "zdvojene_slovo", d, text));
@@ -225,10 +232,12 @@ public static class Zpracovani
         var aktPodleDoc = docVzorku;
 
         // Stav nálezu v nejvzdálenějším vyhlášeném znění: opraveno, trvá, nebo žádná novela ve Sbírce.
-        JsonObject Oprava(string akt, Func<bool> trvaVBudoucim)
+        JsonObject Oprava(Akt akt, Func<bool> trvaVBudoucim)
         {
-            if (!budouci.TryGetValue(akt, out var bz)) return new JsonObject { ["stav"] = "bez_novely" };
-            var stav = trvaVBudoucim() ? "trva" : "opraveno";
+            var maBudouci = budouci.TryGetValue(akt.Iri, out var bz);
+            var stav = Pravidla.StavOpravy(akt.Zruseni, den, maBudouci, maBudouci && trvaVBudoucim());
+            if (stav == "zrusi_se") return new JsonObject { ["stav"] = stav, ["zneni_od"] = akt.Zruseni!.Value.ToString("yyyy-MM-dd") };
+            if (stav == "bez_novely") return new JsonObject { ["stav"] = stav };
             return new JsonObject { ["stav"] = stav, ["zneni_od"] = bz.Od!.Value.ToString("yyyy-MM-dd"), ["eli"] = eliZneni.GetValueOrDefault(bz.DokumentId) };
         }
 
@@ -269,18 +278,40 @@ public static class Zpracovani
                 if (Pravidla.JeNovela(cil.Nazev)) { Vyluc("cíl je novela, citace je historický výčet změn"); continue; }
                 if (!Pravidla.CitujeCislo(text, cil.Citace)) { Vyluc("odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis"); continue; }
                 if (RokPredpisu(zdrojAkt) is < 1990) { Vyluc("předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku"); continue; }
+                if (Pravidla.ZrusenUzPredUcinnosti(zdrojAkt.UcinnostOd, cil.Zruseni!.Value)) { Vyluc("cíl byl zrušený už při účinnosti zdroje, odkaz na staré právo je vědomý"); continue; }
                 if (Pravidla.VeZneniRetezce(text, cil.Citace.Split(' ')[0])) { Vyluc("citace v řetězu „ve znění zákona č. …“"); continue; }
-                kategorie = "odkaz_na_zruseny_predpis";
+                if (Pravidla.VNazvuJinehoPredpisu(text, cil.Citace.Split(' ')[0])) { Vyluc("číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)"); continue; }
+                if (Pravidla.UstavniZakladPusobnosti(text, cil.Druh)) { Vyluc("úvodní věta cituje ústavní zákon jako tehdejší základ působnosti"); continue; }
                 roky = Math.Round((den.DayNumber - cil.Zruseni!.Value.DayNumber) / 365.25, 1);
-                popis = $"Odkaz míří na předpis {cil.Citace}, který byl zrušen k {cil.Zruseni:d. M. yyyy}.";
+                if (Pravidla.UvodniVeta(text) && Pravidla.DeklaratorniAkt(zdrojAkt.Nazev)) { Vyluc("prohlášení chráněného území nebo léčivého zdroje, předmět trvá podle přechodných ustanovení"); continue; }
+                if (Pravidla.UvodniVeta(text))
+                {
+                    kategorie = "zmocneni_ze_zruseneho_predpisu";
+                    popis = $"Předpis je vydaný podle předpisu {cil.Citace}, který byl zrušen k {cil.Zruseni:d. M. yyyy}, a sám zrušený není.";
+                }
+                else
+                {
+                    kategorie = "odkaz_na_zruseny_predpis";
+                    popis = $"Odkaz míří na předpis {cil.Citace}, který byl zrušen k {cil.Zruseni:d. M. yyyy}.";
+                }
             }
             else if (cil.Zruseni is { } planovane && planovane.DayNumber - den.DayNumber <= 730)
             {
                 var (nov, zam) = Kontext(o.ZdrojIri);
                 if (nov || zam) { Vyluc("plánované zrušení cíle, ale zdroj je novelizační nebo přechodné místo"); continue; }
                 if (Pravidla.VeZneniRetezce(text, cil.Citace.Split(' ')[0])) { Vyluc("citace v řetězu „ve znění zákona č. …“"); continue; }
-                kategorie = "rozbije_se_brzy";
-                popis = $"Předpis {cil.Citace} má zrušení naplánované k {planovane:d. M. yyyy}.";
+                if (Pravidla.ZanikneSCilem(zdrojAkt.Zruseni, planovane)) { Vyluc("plánované zrušení cíle, ale zdroj zanikne nejpozději s ním"); continue; }
+                if (Pravidla.VNazvuJinehoPredpisu(text, cil.Citace.Split(' ')[0])) { Vyluc("číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)"); continue; }
+                if (Pravidla.UvodniVeta(text))
+                {
+                    kategorie = "zmocneni_ze_zruseneho_predpisu";
+                    popis = $"Předpis je vydaný podle předpisu {cil.Citace}, jehož zrušení je naplánované k {planovane:d. M. yyyy}, a sám zrušení naplánované nemá.";
+                }
+                else
+                {
+                    kategorie = "rozbije_se_brzy";
+                    popis = $"Předpis {cil.Citace} má zrušení naplánované k {planovane:d. M. yyyy}.";
+                }
             }
             else if (o.Kotva is not null && aktualni.TryGetValue(o.CilAkt, out var cilDoc))
             {
@@ -301,6 +332,11 @@ public static class Zpracovani
                 }
             }
             if (kategorie is null) continue;
+            if (!Pravidla.MeniSeNovelami(zdrojAkt.Druh) && !MimoVzorekAleUstavni.Contains(zdrojAkt.Citace))
+            {
+                Vyluc("předpis se nenovelizuje (nález, úplné znění, sdělení, oznámení, usnesení, rozhodnutí, opatření), odkaz odpovídá době vydání");
+                continue;
+            }
 
             var zdrojKotva = Pravidla.Kotva(o.ZdrojIri);
             nalezy.Add(new JsonObject
@@ -314,7 +350,7 @@ public static class Zpracovani
                 ["popis"] = popis,
                 ["typ_odkazu"] = o.Typ,
                 ["citace_v_textu"] = o.CitaceCil,
-                ["oprava_ve_sbirce"] = Oprava(zdrojAkt.Iri, () => budouciOdkazy.Contains((zdrojAkt.Iri, zdrojKotva ?? "", cil.Iri, o.Kotva))),
+                ["oprava_ve_sbirce"] = Oprava(zdrojAkt, () => budouciOdkazy.Contains((zdrojAkt.Iri, zdrojKotva ?? "", cil.Iri, o.Kotva))),
             });
         }
         foreach (var n in textoveNalezy.DistinctBy(n => (n.Doc, n.Kotva, n.Co)))
@@ -327,7 +363,7 @@ public static class Zpracovani
                 ["zdroj"] = Misto(a, eliZneni.GetValueOrDefault(n.Doc), string.IsNullOrEmpty(n.Kotva) ? null : n.Kotva, Uryvek(n.Text, n.Co)),
                 ["cil"] = null, ["zruseno"] = null, ["roky_rozbito"] = null,
                 ["popis"] = n.Kategorie == "nemozne_datum" ? $"Datum „{n.Co}“ neexistuje." : $"Zdvojené slovo „{n.Co}“.",
-                ["oprava_ve_sbirce"] = Oprava(a.Iri, () => budouciTexty.Contains((a.Iri, n.Kotva ?? "", n.Co))),
+                ["oprava_ve_sbirce"] = Oprava(a, () => budouciTexty.Contains((a.Iri, n.Kotva ?? "", n.Co))),
             });
         }
 
@@ -352,7 +388,9 @@ public static class Zpracovani
             ["vygenerovano"] = DateTime.Now.ToString("s"),
             ["datum_stavu"] = den.ToString("yyyy-MM-dd"),
             ["zdroj_dat"] = "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
-            ["vzorek"] = "Ústava, ústavní zákony, Listina a zákony v účinnosti, bez čistých novel",
+            ["vzorek"] = VsechnyDruhy ? "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel"
+                : DruhyVzorku.SetEquals(["ZAKON", "ZAKONUST"]) ? "Ústava, ústavní zákony, Listina a zákony v účinnosti, bez čistých novel"
+                : "Ústava, Listina a předpisy druhů " + string.Join(", ", DruhyVzorku.Order()) + " v účinnosti, bez čistých novel",
             ["pokryti"] = new JsonObject
             {
                 ["predpisu_v_ucinnosti"] = vzorek.Count + novely,
@@ -379,7 +417,7 @@ public static class Zpracovani
     static int Poradi(string k) => k switch
     {
         "odkaz_na_zruseny_predpis" => 0, "odkaz_na_zruseny_paragraf" => 1, "odkaz_na_neexistujici_ustanoveni" => 2,
-        "rozbije_se_brzy" => 3, "nemozne_datum" => 4, _ => 5,
+        "rozbije_se_brzy" => 3, "zmocneni_ze_zruseneho_predpisu" => 4, "nemozne_datum" => 5, _ => 6,
     };
 
     static int? RokPredpisu(Akt a) => a.Citace.Split(' ')[0].Split('/') is [_, var r] && int.TryParse(r, out var rok) ? rok : null;
@@ -413,9 +451,9 @@ public static class Zpracovani
     }
 
     static readonly Regex Znacky = new("<[^>]+>", RegexOptions.Compiled);
-    static string BezZnacek(string? s) => s is null ? "" : System.Net.WebUtility.HtmlDecode(Znacky.Replace(s, "")).Trim();
+    internal static string BezZnacek(string? s) => s is null ? "" : System.Net.WebUtility.HtmlDecode(Znacky.Replace(s, "")).Trim();
 
-    static DateOnly? Datum(string? s) => s is { Length: >= 10 } && DateOnly.TryParse(s[..10], out var d) && d.Year > 1 ? d : null;
+    internal static DateOnly? Datum(string? s) => s is { Length: >= 10 } && DateOnly.TryParse(s[..10], out var d) && d.Year > 1 ? d : null;
 
     // ---- Proudové čtení ----
 
@@ -438,7 +476,7 @@ public static class Zpracovani
         public long? Long(string klic, int odsazeni = 2) => long.TryParse(Str(klic, odsazeni), out var v) ? v : null;
     }
 
-    static IEnumerable<Polozka> Polozky(string soubor, string popis, Func<string, bool>? predfiltr = null)
+    internal static IEnumerable<Polozka> Polozky(string soubor, string popis, Func<string, bool>? predfiltr = null)
     {
         foreach (var radky in Bloky(soubor, popis, predfiltr)) yield return new Polozka(radky);
     }

@@ -1,0 +1,145 @@
+{
+  "name": "Pravo.Rozbor",
+  "nodes": [
+    {
+      "name": "Každou hodinu",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 40
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rozebrat nové nálezy",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "command": "~/RiderProjects/pravo-lean/server/rozbor.sh"
+      }
+    },
+    {
+      "name": "Přečíst výsledek",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Výstup rozboru je jeden JSON objekt {notify, text, duvod}. Text jde do iMessage v base64.\nconst r = JSON.parse($input.first().json.stdout);\nreturn [{ json: { ...r, textBase64: r.text ? Buffer.from(r.text, \"utf8\").toString(\"base64\") : \"\" } }];"
+      }
+    },
+    {
+      "name": "Je co hlásit?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.notify }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Poslat iMessage",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -100
+      ],
+      "parameters": {
+        "command": "=~/n8n/scripts/imessage-send.sh - '{{ $json.textBase64 }}'",
+        "executeOnce": true
+      }
+    }
+  ],
+  "connections": {
+    "Každou hodinu": {
+      "main": [
+        [
+          {
+            "node": "Rozebrat nové nálezy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rozebrat nové nálezy": {
+      "main": [
+        [
+          {
+            "node": "Přečíst výsledek",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Přečíst výsledek": {
+      "main": [
+        [
+          {
+            "node": "Je co hlásit?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Je co hlásit?": {
+      "main": [
+        [
+          {
+            "node": "Poslat iMessage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "timezone": "Europe/Prague"
+  }
+}

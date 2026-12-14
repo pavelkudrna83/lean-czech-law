@@ -1,0 +1,59 @@
+{
+  "name": "Pravo.DenniKontrola",
+  "nodes": [
+    {
+      "name": "Každý den v 7:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Spustit denní kontrolu",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "notes": "Stáhne dumpy e-Sbírky a tisky psp.cz, spustí kontrolu obou vzorků, Sněmovnu, rozdíl, přehled a souhrn. Stav v /Users/server/pravo-lean/stav.json, log ~/Library/Logs/pravo-lean.log. Nenulový kód = selhání, stav.json ho popisuje a laptopový hlídač Pravo.Hlidac ho nahlásí.",
+      "parameters": {
+        "command": "sudo -u server -H /Users/server/pravo-lean/kod/server/denne.sh"
+      }
+    }
+  ],
+  "connections": {
+    "Každý den v 7:30": {
+      "main": [
+        [
+          {
+            "node": "Spustit denní kontrolu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "executionTimeout": 7200,
+    "timezone": "Europe/Prague"
+  }
+}

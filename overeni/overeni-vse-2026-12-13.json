@@ -1,0 +1,409 @@
+{
+ "metoda": "Dva náhodné vzorky nálezů ze všech druhů předpisů, ruční posouzení podle úryvku, cíle a data zrušení bez externích zdrojů. Návrhový vzorek (vzorek=navrh): 30 nálezů odkaz_na_zruseny_predpis (random.seed(42) nad nálezy seřazenými podle id) a všechny dvojice zdroj → cíl kategorií zmocneni_ze_zruseneho_predpisu a rozbije_se_brzy mimo zákony, podle něj vznikla pravidla R1 až R6. Kontrolní vzorek (vzorek=kontrolni): 20 dosud neviděných nálezů odkaz_na_zruseny_predpis (random.seed(7)) po úpravě pravidel, pro poctivý odhad přesnosti. Id odpovídají základnímu běhu overeni/nalezy-vse-2026-12-13.json.",
+ "datum": "2026-12-13",
+ "presnost": {
+  "odkaz_na_zruseny_predpis": {
+   "zkontrolovano": 30,
+   "spravne": 13,
+   "zamerne": 17,
+   "chyba_dat": 0,
+   "nejiste": 0
+  },
+  "zmocneni_ze_zruseneho_predpisu": {
+   "zkontrolovano": 29,
+   "spravne": 8,
+   "zamerne": 16,
+   "chyba_dat": 0,
+   "nejiste": 5
+  },
+  "rozbije_se_brzy": {
+   "zkontrolovano": 4,
+   "spravne": 4,
+   "zamerne": 0,
+   "chyba_dat": 0,
+   "nejiste": 0
+  }
+ },
+ "presnost_kontrolni": {
+  "odkaz_na_zruseny_predpis": {
+   "zkontrolovano": 20,
+   "spravne": 11,
+   "zamerne": 8,
+   "chyba_dat": 0,
+   "nejiste": 1
+  }
+ },
+ "verdikty": [
+  {
+   "id": "N0214",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Účinná vyhláška odkazuje na registraci podle zákona zrušeného v roce 2012.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0107",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Požadavek kvalifikace podle vyhlášky zrušené v roce 2008.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0093",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Požadavek kvalifikace podle vyhlášky zrušené v roce 2008.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0083",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon odkazuje na vyhlášku o technických požadavcích na stavby zrušenou v roce 2024.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0041",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Nařízení odkazuje na zákon o sociálním zabezpečení zrušený v roce 2012, celé nařízení je přežité.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0212",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Odkaz na nařízení o mléčných kvótách zrušené v roce 2015.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0027",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon o ochraně svědka odkazuje na zákon o ochraně osobních údajů zrušený v roce 2019.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0176",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Výluka staršího zákona o dražbách pro jednorázové převody majetku z roku 1990.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0080",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon odkazuje na vyhlášku o technických požadavcích na stavby zrušenou v roce 2024.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0088",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon odkazuje na § 94j stavebního zákona zrušeného v roce 2024.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0182",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Osnova zkoušky uvádí chemický zákon zrušený v roce 2012.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0070",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon odkazuje na vyhlášku o technických požadavcích na stavby zrušenou v roce 2024.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0204",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Dočasný covidový zákon vyjmenovává ustanovení tehdy platných vyhlášek.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0186",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Analytická metoda odkazuje na vyhlášku o kosmetice zrušenou v roce 2010.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0197",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Dočasný covidový zákon vyjmenovává ustanovení tehdy platných vyhlášek.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0081",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon odkazuje na vyhlášku o technických požadavcích na stavby zrušenou v roce 2024.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0337",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "nejiste",
+   "duvod": "Vyhláška provádí i jiný, platný zákon, stavební zákon je jen jeden ze základů.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0339",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška k zákonu o přepočtu devizových aktiv, zákon zrušen v roce 2024, vyhláška ne.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0342",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Nařízení k zákonu o státní službě, který byl zrušen k 1. 11. 2026.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0343",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška jen pro účastnické fondy důchodového spoření, které zaniklo v roce 2018.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0347",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Nařízení k zákonu o státní službě, který byl zrušen k 1. 11. 2026.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0348",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "nejiste",
+   "duvod": "Nařízení se opírá i o zákon o doplňkovém penzijním spoření, který platí.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0350",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Nařízení o bezpečnosti práce ve výškách vydané podle zákoníku práce zrušeného v roce 2007.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0351",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "nejiste",
+   "duvod": "Závaznost doplňku lékopisu, nástupnický základ v zákoně o léčivech nelze z úryvku posoudit.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0353",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "nejiste",
+   "duvod": "Vyhláška se opírá i o zákon o doplňkovém penzijním spoření, který platí.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0356",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška o úřednické zkoušce k zákonu o státní službě, který byl zrušen k 1. 11. 2026.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0357",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Nařízení z roku 1990 k zákonu o sociálním zabezpečení zrušenému v roce 2012.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0360",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška jen pro účastnické fondy důchodového spoření, které zaniklo v roce 2018.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0364",
+   "kategorie": "zmocneni_ze_zruseneho_predpisu",
+   "verdikt": "nejiste",
+   "duvod": "Závaznost oprav lékopisu, nástupnický základ v zákoně o léčivech nelze z úryvku posoudit.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0284",
+   "kategorie": "rozbije_se_brzy",
+   "verdikt": "spravne",
+   "duvod": "Nařízení o výtazích odkazuje na nařízení o strojních zařízeních, které končí 20. 1. 2027.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0310",
+   "kategorie": "rozbije_se_brzy",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška o koupalištích odkazuje na stavební vyhlášku, která končí 1. 1. 2027.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0322",
+   "kategorie": "rozbije_se_brzy",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška o znečišťování odkazuje na vyhlášku o územně analytických podkladech, která končí 1. 1. 2027.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0332",
+   "kategorie": "rozbije_se_brzy",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška z roku 2024 odkazuje na zákon o podpoře výzkumu, který končí 1. 1. 2027.",
+   "vzorek": "navrh"
+  },
+  {
+   "id": "N0175",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Účinná vyhláška vylučuje použití vyhlášky zrušené v roce 2013.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0084",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon odkazuje na vyhlášku o technických požadavcích na stavby zrušenou v roce 2024.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0219",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Účinná vyhláška odkazuje na registraci podle zákona zrušeného v roce 2012.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0025",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Soudní rehabilitace vyjmenovává trestné činy podle trestního zákona z roku 1961.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0039",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Jednorázový zákon z roku 1990 o služebním poměru příslušníků SNB.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0051",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Vzor průkazu odkazuje na vyhlášku o občanských průkazech zrušenou v roce 2021.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0201",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Dočasný covidový zákon vyjmenovává ustanovení tehdy platných vyhlášek.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0031",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Nadpis novelizační části zákona.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0276",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška odkazuje na přílohu vyhlášky o skládkách zrušené v roce 2021.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0119",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška o registraci léčiv odkazuje na nařízení vlády zrušené v roce 2015.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0020",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Soudní rehabilitace vyjmenovává trestné činy podle trestního zákona z roku 1961.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0047",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Vzor průkazu odkazuje na vyhlášku o občanských průkazech zrušenou v roce 2021.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0239",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "nejiste",
+   "duvod": "Odkaz na předchozí agroenvironmentální program může být záměrný (souběh závazků).",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0231",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Položka výčtu zrušovaného předpisu.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0037",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Jednorázový zákon z roku 1990 o služebním poměru příslušníků SNB.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0133",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Vyhláška odkazuje na vyhlášku o uveřejňování formulářů zrušenou v roce 2024.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0049",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Vzor průkazu odkazuje na vyhlášku o občanských průkazech zrušenou v roce 2021.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0234",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Odkaz na nařízení o mléčných kvótách zrušené v roce 2015.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0032",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "zamerne",
+   "duvod": "Nadpis novelizační části zákona.",
+   "vzorek": "kontrolni"
+  },
+  {
+   "id": "N0066",
+   "kategorie": "odkaz_na_zruseny_predpis",
+   "verdikt": "spravne",
+   "duvod": "Zákon odkazuje na vyhlášku o technických požadavcích na stavby zrušenou v roce 2024.",
+   "vzorek": "kontrolni"
+  }
+ ]
+}

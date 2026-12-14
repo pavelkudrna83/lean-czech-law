@@ -60,6 +60,8 @@ public static class Testy
             Rovno(true, Pravidla.JeJednorazovy("Zákon o státním rozpočtu České republiky na rok 2009"), "státní rozpočet");
             Rovno(true, Pravidla.JeJednorazovy("Zákon o státním závěrečném účtu České republiky za rok 1995"), "závěrečný účet");
             Rovno(false, Pravidla.JeJednorazovy("Zákon o rozpočtových pravidlech"), "rozpočtová pravidla platí trvale");
+            Rovno(true, Pravidla.JeJednorazovy("Vyhláška o Programu statistických zjišťování na rok 2021"), "statistický program na jeden rok");
+            Rovno(true, Pravidla.JeJednorazovy("Nařízení vlády o úpravě náhrady za ztrátu na výdělku po skončení pracovní neschopnosti vzniklé pracovním úrazem nebo nemocí z povolání"), "roční valorizace náhrady");
         });
 
         Bezpecne("CitujeCislo", () =>
@@ -120,6 +122,8 @@ public static class Testy
             Seznam(["29. února 2023"], Pravidla.NemoznaData("do 29. února 2023"), "29. února nepřestupného roku");
             Seznam([], Pravidla.NemoznaData("do 29. února 2024 a 31. března"), "platná data");
             Seznam(["31. listopadu"], Pravidla.NemoznaData("k 31.listopadu"), "bez mezery");
+            Seznam([], Pravidla.NemoznaData("Pod Vodárenskou věží 4, 182 08 Praha 89. prosince 20204. ledna 2026"), "tabulka bez mezer slepí PSČ a den, den nad 31 není chyba");
+            Seznam(["31. června 1990"], Pravidla.NemoznaData("Praha, dne 31. června 1990."), "31. června je chyba");
         });
 
         Bezpecne("ZdvojenaSlova", () =>
@@ -178,6 +182,264 @@ public static class Testy
             Rovno(true, Pravidla.JeNovela("Zákon, kterým se zrušují některé zastaralé právní předpisy"), "zrušovací zákon");
             Rovno(true, Pravidla.JeNovela("Zákon o zrušení některých právních předpisů"), "o zrušení");
             Rovno(false, Pravidla.JeNovela("Zákon o daních z příjmů a o změně zákona č. 1/1990 Sb."), "samostatný zákon, který mimochodem mění jiný");
+            Rovno(true, Pravidla.JeNovela("Vyhláška federálního ministerstva dopravy o změně vyhlášky č. 1/1980 Sb., kterou se vydávají základní podmínky"), "vydavatel mezi druhem a „o změně“");
+            Rovno(true, Pravidla.JeNovela("Vyhláška federálního ministerstva paliv a energetiky o změně a doplnění vyhlášky federálního ministerstva paliv a energetiky č. 106/1977 Sb."), "o změně a doplnění");
+            Rovno(true, Pravidla.JeNovela("Vyhláška Českého úřadu zeměměřického a katastrálního o doplnění vyhlášky Českého úřadu zeměměřického a katastrálního č. 126/1993 Sb."), "o doplnění vyhlášky");
+            Rovno(true, Pravidla.JeNovela("Nařízení vlády České a Slovenské Federativní Republiky, kterým se mění a doplňuje nařízení vlády Československé socialistické republiky č. 223/1988 Sb."), "vydavatel před „kterým se mění“");
+            Rovno(false, Pravidla.JeNovela("Vyhláška ministerstva životního prostředí České republiky o zřízení chráněné krajinné oblasti"), "vydavatel a vlastní obsah");
+            Rovno(false, Pravidla.JeNovela("Nařízení vlády o podmínkách provádění agroenvironmentálních opatření"), "vlastní obsah");
+            Rovno(false, Pravidla.JeNovela("Nařízení vlády, kterým se stanoví výše příspěvku a kterým se mění nařízení vlády č. 1/2000 Sb."), "vlastní obsah a k tomu změna jiného");
+        });
+
+        Bezpecne("Rozdil", () =>
+        {
+            static System.Text.Json.Nodes.JsonObject N(string id, string kat, string zdroj, string? kotva, string? cil, string? cilKotva, string text) => new()
+            {
+                ["id"] = id, ["kategorie"] = kat,
+                ["zdroj"] = new System.Text.Json.Nodes.JsonObject { ["citace"] = zdroj, ["kotva"] = kotva, ["text"] = text },
+                ["cil"] = cil is null ? null : new System.Text.Json.Nodes.JsonObject { ["citace"] = cil, ["kotva"] = cilKotva },
+            };
+            var a = N("N0001", "rozbije_se_brzy", "1/2000 Sb.", "par_1", "2/2001 Sb.", "par_5", "text A");
+            var aPrecislovany = N("N0007", "rozbije_se_brzy", "1/2000 Sb.", "par_1", "2/2001 Sb.", "par_5", "text A po novele jinde v odstavci");
+            var b = N("N0002", "zdvojene_slovo", "3/2003 Sb.", "par_2", null, null, "podle podle zákona");
+            var bJinyText = N("N0003", "zdvojene_slovo", "3/2003 Sb.", "par_2", null, null, "a a dále");
+            Rovno(Rozdil.Klic(a), Rozdil.Klic(aPrecislovany), "odkaz se pozná podle zdroje a cíle, ne podle id ani textu");
+            Rovno(false, Rozdil.Klic(b) == Rozdil.Klic(bJinyText), "textový nález se rozlišuje i textem");
+            Rovno(false, Rozdil.Klic(N("N0004", "odkaz_na_zruseny_predpis", "4/2004 Sb.", null, "2/2001 Sb.", null, "řádek 1 přílohy"))
+                == Rozdil.Klic(N("N0005", "odkaz_na_zruseny_predpis", "4/2004 Sb.", null, "2/2001 Sb.", null, "řádek 2 přílohy")), "odkazy v příloze bez kotvy se rozlišují textem");
+            var (nove, zmizele) = Rozdil.Porovnej([a, b], [aPrecislovany, bJinyText]);
+            Seznam(["N0003"], nove.Select(n => n["id"]!.GetValue<string>()), "nové nálezy");
+            Seznam(["N0002"], zmizele.Select(n => n["id"]!.GetValue<string>()), "zmizelé nálezy");
+            var (bezZmen, nic) = Rozdil.Porovnej([a], [a]);
+            Rovno(0, bezZmen.Count + nic.Count, "stejný běh nemá rozdíl");
+        });
+
+        Bezpecne("MeniSeNovelami", () =>
+        {
+            foreach (var d in new[] { "ZAKON", "ZAKONUST", "VYHLASKA", "NARIZVLA", "NARIZENI", "VYHLASVL", "OPATRZAK" })
+                Rovno(true, Pravidla.MeniSeNovelami(d), $"{d} se drží aktuální novelami");
+            foreach (var d in new[] { "NALEZ", "ZNENIUPL", "SDELENI", "SDELENIUS", "OZNAMENI", "USNESENI", "ROZHOD", "OPATRENI", "OZNREDAK", "DEKRET" })
+                Rovno(false, Pravidla.MeniSeNovelami(d), $"{d} je text k době vydání, odkaz na tehdejší právo je správně");
+        });
+        Bezpecne("NovejsiMetadata", () =>
+        {
+            Rovno(true, Pravidla.NovejsiMetadata(null, 18840), "první záznam se bere");
+            Rovno(true, Pravidla.NovejsiMetadata(18840, 47108), "novější záznam (se zrušením) nahradí starší");
+            Rovno(false, Pravidla.NovejsiMetadata(47474, 18086), "starší záznam bez zrušení nepřepíše novější");
+        });
+        Bezpecne("ZanikneSCilem", () =>
+        {
+            Rovno(true, Pravidla.ZanikneSCilem(new DateOnly(2027, 1, 1), new DateOnly(2027, 1, 1)), "prováděcí vyhláška končí se zákonem");
+            Rovno(true, Pravidla.ZanikneSCilem(new DateOnly(2026, 6, 1), new DateOnly(2027, 1, 1)), "zdroj končí dřív");
+            Rovno(false, Pravidla.ZanikneSCilem(null, new DateOnly(2027, 1, 1)), "zdroj zrušený není");
+            Rovno(false, Pravidla.ZanikneSCilem(new DateOnly(2028, 1, 1), new DateOnly(2027, 1, 1)), "zdroj přežije cíl");
+        });
+        Bezpecne("UvodniVeta", () =>
+        {
+            Rovno(true, Pravidla.UvodniVeta("Česká národní banka stanoví podle § 110 odst. 1 zákona č. 426/2011 Sb., o důchodovém spoření:"), "vyhláška stanoví podle");
+            Rovno(true, Pravidla.UvodniVeta("Vláda nařizuje k provedení zákona č. 220/1999 Sb., o průběhu základní nebo náhradní služby:"), "vláda nařizuje k provedení");
+            Rovno(true, Pravidla.UvodniVeta("Federální ministerstvo financí na základě § 4 a § 2 odst. 3 zákona č. 499/1990 Sb., o přepočtu devizových aktiv, stanoví:"), "na základě … stanoví");
+            Rovno(true, Pravidla.UvodniVeta("Předsednictvo České národní rady se usneslo podle čl. 121 odst. 3 ústavního zákona č. 143/1968 Sb., o československé federaci, na tomto zákonném opatření:"), "zákonné opatření");
+            Rovno(true, Pravidla.UvodniVeta("Vláda České a Slovenské Federativní Republiky podle čl. 79 ústavního zákona č. 143/1968 Sb., o československé federaci, na základě § 70 odst. 3 hospodářského zákoníku nařizuje:"), "vláda podle … nařizuje");
+            Rovno(false, Pravidla.UvodniVeta("(3) Orgán veřejné správy postupuje podle § 26 zákona č. 320/2001 Sb."), "běžné ustanovení");
+            Rovno(false, Pravidla.UvodniVeta("Ministerstvo stanoví podle § 5 zákona č. 1/2000 Sb. vyhláškou podrobnosti o:"), "zmocnění v těle zákona není úvodní věta");
+        });
+        Bezpecne("ZrusenUzPredUcinnosti", () =>
+        {
+            Rovno(true, Pravidla.ZrusenUzPredUcinnosti(new DateOnly(1990, 7, 1), new DateOnly(1962, 1, 1)), "rehabilitace odkazuje na trestní zákon zrušený dávno před ní");
+            Rovno(true, Pravidla.ZrusenUzPredUcinnosti(new DateOnly(1991, 1, 1), new DateOnly(1991, 1, 1)), "cíl zrušen v den účinnosti zdroje (zdroj ho nahradil)");
+            Rovno(false, Pravidla.ZrusenUzPredUcinnosti(new DateOnly(2001, 6, 1), new DateOnly(2019, 4, 24)), "cíl zrušen až později, odkaz zastaral");
+            Rovno(false, Pravidla.ZrusenUzPredUcinnosti(null, new DateOnly(2019, 4, 24)), "bez data účinnosti zdroje");
+        });
+        Bezpecne("ZamernyOdkaz – předmět zřízený podle starého zákona", () =>
+        {
+            Rovno(true, Pravidla.ZamernyOdkazNaZruseny("(10) Národní parky a chráněné krajinné oblasti vyhlášené podle § 8 zákona č. 40/1956 Sb. jsou nadále chráněny jako národní parky"), "vyhlášené podle");
+            Rovno(true, Pravidla.ZamernyOdkazNaZruseny("w) stanoví převod zvláště chráněných území zřízených podle zákona č. 40/1956 Sb., o státní ochraně přírody,"), "zřízených podle");
+            Rovno(true, Pravidla.ZamernyOdkazNaZruseny("Změna a doplnění zákona České národní rady č. 550/1991 Sb., o všeobecném zdravotním pojištění"), "nadpis novelizační části „Změna a doplnění zákona“");
+            Rovno(true, Pravidla.ZamernyOdkazNaZruseny("ZMĚNA A DOPLNĚNÍ ZÁKONA Č. 42/1994 SB., O PENZIJNÍM PŘIPOJIŠTĚNÍ"), "nadpis velkými písmeny");
+            Rovno(false, Pravidla.ZamernyOdkazNaZruseny("(2) Na činnost policie se vztahuje zákon č. 101/2000 Sb., o ochraně osobních údajů, s výjimkou § 16 až 19"), "obyčejný odkaz");
+            Rovno(false, Pravidla.ZamernyOdkazNaZruseny("Pro příslušnost stavebního úřadu se použije § 94j zákona č. 183/2006 Sb. obdobně."), "použije se obdobně");
+        });
+        Bezpecne("DeklaratorniAkt", () =>
+        {
+            Rovno(true, Pravidla.DeklaratorniAkt("Vyhláška ministerstva životního prostředí České republiky o zřízení chráněné krajinné oblasti Železné hory"), "zřízení CHKO");
+            Rovno(true, Pravidla.DeklaratorniAkt("Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic"), "zřízení rezervací");
+            Rovno(true, Pravidla.DeklaratorniAkt("Vyhláška Ministerstva zdravotnictví, kterou se prohlašují další zdroje přirozeně se vyskytujících minerálních vod za přírodní léčivý zdroj"), "prohlášení léčivého zdroje");
+            Rovno(true, Pravidla.DeklaratorniAkt("Vyhláška Ministerstva zdravotnictví o ochranných pásmech přírodního léčivého zdroje v Hronově"), "ochranná pásma");
+            Rovno(false, Pravidla.DeklaratorniAkt("Vyhláška o rozsahu činností depozitáře účastnického fondu"), "běžná prováděcí vyhláška");
+            Rovno(false, Pravidla.DeklaratorniAkt("Vyhláška ministerstva zdravotnictví České republiky o závaznosti Doplňku k Československému lékopisu"), "lékopis není prohlášení předmětu");
+        });
+        Bezpecne("Snemovna.AktualniObdobi", () =>
+        {
+            var d = (int r, int m, int dd) => (DateOnly?)new DateOnly(r, m, dd);
+            var dnes = new DateOnly(2026, 12, 13);
+            Rovno(174L, Snemovna.AktualniObdobi([(172L, d(3021, 3, 31)), (173L, d(2025, 6, 11)), (174L, d(2026, 11, 2)), (172L, d(2020, 8, 27))], dnes), "překlep v datu z budoucnosti období neurčuje");
+            Rovno(173L, Snemovna.AktualniObdobi([(173L, d(2025, 6, 11)), (172L, null)], dnes), "tisk bez data se nepočítá");
+            Rovno(10, Snemovna.CisloObdobiProAdresu(174), "období 174 je v adresách psp.cz 10");
+            Rovno(9, Snemovna.CisloObdobiProAdresu(173), "období 173 je 9");
+        });
+        Bezpecne("Snemovna.Reseni", () =>
+        {
+            Rovno("opraveno", Snemovna.Reseni("opraveno", true), "vyhlášená oprava má přednost před tiskem");
+            Rovno("tisk", Snemovna.Reseni("trva", true), "novela chybu nechává, ale Sněmovna předpis mění");
+            Rovno("tisk", Snemovna.Reseni("bez_novely", true), "jen tisk");
+            Rovno("trva", Snemovna.Reseni("trva", false), "novela vyšla a chybu přehlédla");
+            Rovno("nikdo", Snemovna.Reseni("bez_novely", false), "nic se neděje");
+            Rovno("nikdo", Snemovna.Reseni(null, false), "bez údaje o Sbírce");
+            Rovno("opraveno", Snemovna.Reseni("zrusi_se", false), "předpis s chybou se vyhlášeně ruší");
+            Rovno("zrusi_se", Pravidla.StavOpravy(new DateOnly(2026, 12, 14), new DateOnly(2026, 12, 11), true, false), "plánované zrušení zdroje má přednost");
+            Rovno("opraveno", Pravidla.StavOpravy(null, new DateOnly(2026, 12, 11), true, false), "budoucí znění chybu nemá");
+            Rovno("trva", Pravidla.StavOpravy(null, new DateOnly(2026, 12, 11), true, true), "budoucí znění chybu ponechává");
+            Rovno("bez_novely", Pravidla.StavOpravy(new DateOnly(2020, 1, 1), new DateOnly(2026, 12, 11), false, false), "zrušení v minulosti se nepočítá");
+        });
+        Bezpecne("UstavniZakladPusobnosti", () =>
+        {
+            var veta = "Předsednictvo České národní rady se usneslo podle čl. 121 odst. 3 ústavního zákona č. 143/1968 Sb., o československé federaci, na tomto zákonném opatření:";
+            Rovno(true, Pravidla.UstavniZakladPusobnosti(veta, "ZAKONUST"), "úvodní věta cituje ústavní zákon jako základ působnosti");
+            Rovno(false, Pravidla.UstavniZakladPusobnosti("Vláda nařizuje k provedení zákona č. 220/1999 Sb., o průběhu služby:", "ZAKON"), "prováděcí předpis k zákonu");
+            Rovno(false, Pravidla.UstavniZakladPusobnosti("(1) Podle čl. 5 ústavního zákona č. 143/1968 Sb. se postupuje", "ZAKONUST"), "běžné ustanovení");
+        });
+        Bezpecne("VNazvuJinehoPredpisu", () =>
+        {
+            Rovno(true, Pravidla.VNazvuJinehoPredpisu("podle § 91 odst. 1 zákona č. 56/2001 Sb., o podmínkách provozu vozidel na pozemních komunikacích a o změně zákona č. 168/1999 Sb., o pojištění", "168/1999"), "a o změně zákona č. X v názvu");
+            Rovno(true, Pravidla.VNazvuJinehoPredpisu("zákona č. 325/1999 Sb., o azylu a o změně zákona č. 283/1991 Sb., o Policii České republiky", "283/1991"), "zákon o azylu");
+            Rovno(false, Pravidla.VNazvuJinehoPredpisu("postupuje se podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.", "100/1988"), "přímý odkaz");
+            Rovno(false, Pravidla.VNazvuJinehoPredpisu("o změně registrace podle zákona č. 160/1992 Sb., o zdravotní péči", "160/1992"), "„o změně registrace“ není název předpisu");
+        });
+        Bezpecne("TextoveKontroly", () =>
+        {
+            Rovno(false, Pravidla.TextoveKontroly("OZNREDAK"), "oprava chyby cituje chybný text schválně");
+            Rovno(true, Pravidla.TextoveKontroly("SDELENI"), "sdělení (mezinárodní smlouvy) se kontroluje");
+            Rovno(true, Pravidla.TextoveKontroly("ZAKON"), "zákon se kontroluje");
+        });
+
+        Bezpecne("Doklady.ZrusovaciSeznam", () =>
+        {
+            Rovno(true, Doklady.ZacatekZrusovacihoSeznamu("Zrušují se:"), "„Zrušují se:“ otevírá seznam");
+            Rovno(true, Doklady.ZacatekZrusovacihoSeznamu("Zrušuje se:"), "„Zrušuje se:“ otevírá seznam");
+            Rovno(false, Doklady.ZacatekZrusovacihoSeznamu("„Zrušují se:"), "citovaný text novely seznam neotevírá");
+            Rovno(true, Doklady.ZacatekZrusovacihoSeznamu("Zrušují se"), "bez dvojtečky");
+            Rovno(false, Doklady.ZacatekZrusovacihoSeznamu("V § 5 se zrušují tato slova:"), "novela ruší slova");
+            Rovno(false, Doklady.ZacatekZrusovacihoSeznamu("14. Za řádkem 1.2 se zrušují tyto položky:"), "novela ruší položky tabulky");
+            Rovno(true, Doklady.ZacatekZrusovacihoSeznamu("Tímto výnosem se zrušují:"), "výnos");
+            Rovno(true, Doklady.ZacatekZrusovacihoSeznamu("Zrušují se s působností pro Českou republiku:"), "s působností");
+            Rovno(true, Doklady.ZacatekZrusovacihoSeznamu("Zrušují se všechny předpisy, pokud odporují této vyhlášce, zejména:"), "zejména");
+            Rovno(true, Doklady.SamZanika("(2) Toto nařízení pozbývá platnosti uplynutím dne 31. prosince 2023."), "nařízení s časovou platností");
+            Rovno(true, Doklady.SamZanika("Tento zákon pozbývá platnosti dnem 31. prosince 2025."), "zákon s časovou platností");
+            Rovno(false, Doklady.SamZanika("Rozhodnutí pozbývá platnosti uplynutím lhůty."), "rozhodnutí není předpis");
+            Rovno(false, Doklady.ZacatekZrusovacihoSeznamu("34. V § 32 odst. 1 se písmeno b) zrušuje."), "novelizační bod");
+            Rovno(("146/2024 Sb.", true), Doklady.PolozkaSeznamu("10. Vyhláška č. 146/2024 Sb., o požadavcích na výstavbu."), "celá vyhláška");
+            Rovno(("148/2023 Sb.", true), Doklady.PolozkaSeznamu("1. Zákon č. 148/2023 Sb., o jednotném environmentálním stanovisku."), "celý zákon");
+            Rovno(("36/2019 Sb.", true), Doklady.PolozkaSeznamu("3. Nařízení vlády č. 36/2019 Sb., o podrobnostech služebního hodnocení."), "nařízení vlády");
+            Rovno(("550/1991 Sb.", true), Doklady.PolozkaSeznamu("1. zákon České národní rady č. 550/1991 Sb., o všeobecném zdravotním pojištění"), "malé písmeno v položce");
+            Rovno(("100/1970 Sb.", false), Doklady.PolozkaSeznamu("1. § 48 odst. 1 věta druhá zákona č. 100/1970 Sb., o služebním poměru"), "jen paragrafy");
+            Rovno(("465/2023 Sb.", false), Doklady.PolozkaSeznamu("2. Část šestá zákona č. 465/2023 Sb., kterým se mění zákon č. 416/2009 Sb."), "jen část předpisu");
+            Rovno<(string, bool)?>(null, Doklady.PolozkaSeznamu("ČÁST PADESÁTÁ SEDMÁ"), "nadpis seznam ukončí");
+            Rovno(("234/2014 Sb.", true), Doklady.ZrusujeVeVete("Zákon č. 234/2014 Sb., o státní službě, se zrušuje."), "zákon se zrušuje");
+            Rovno(("234/2014 Sb.", true), Doklady.ZrusujeVeVete("Zrušuje se zákon č. 234/2014 Sb., o státní službě."), "zrušuje se zákon");
+            Rovno(("452/2024 Sb.", true), Doklady.ZrusujeVeVete("Vyhláška č. 452/2024 Sb., o úřednické zkoušce, se zrušuje."), "vyhláška se zrušuje");
+            Rovno<(string, bool)?>(null, Doklady.ZrusujeVeVete("V § 5 zákona č. 234/2014 Sb. se odstavec 3 zrušuje."), "zrušení odstavce není zrušení předpisu");
+            Rovno<(string, bool)?>(null, Doklady.ZrusujeVeVete("„Zrušuje se zákon č. 1/2000 Sb.“"), "citovaný text novely");
+        });
+        Bezpecne("Doklady.Nazvy", () =>
+        {
+            Rovno(true, Doklady.StejnyNazev("o požadavcích na výstavbu", "O požadavcích na výstavbu"), "stejný název bez ohledu na velikost");
+            Rovno(false, Doklady.StejnyNazev("o požadavcích na výstavbu", "kterou se mění vyhláška č. 146/2024 Sb., o požadavcích na výstavbu"), "novela není nástupce");
+            Rovno(true, Doklady.PodobnyNazev("o podrobnostech služebního hodnocení státních zaměstnanců a vazbě osobního příplatku", "o služebním hodnocení státních zaměstnanců a vazbě osobního příplatku"), "podobný název");
+            Rovno(false, Doklady.PodobnyNazev("o služebním hodnocení státních zaměstnanců", "o cestovních náhradách státních zaměstnanců"), "jen společné slovo");
+        });
+        Bezpecne("Doklady.RozporMetadat", () =>
+        {
+            Rovno(false, Doklady.RozporMetadat([new DateOnly(2027, 1, 1), null]), "starší záznam bez zrušení není rozpor, platí novější");
+            Rovno(true, Doklady.RozporMetadat([new DateOnly(2027, 1, 1), new DateOnly(2028, 1, 1)]), "dvě různá data zrušení");
+            Rovno(false, Doklady.RozporMetadat([new DateOnly(2027, 1, 1), new DateOnly(2027, 1, 1)]), "shodné záznamy");
+            Rovno(false, Doklady.RozporMetadat([null]), "jediný záznam");
+        });
+        Bezpecne("Doklady.PrechodneZachovava", () =>
+        {
+            Rovno(true, Doklady.PrechodneZachovava("(31) Do nabytí účinnosti nařízení vlády podle § 72 odst. 7 se postupuje podle nařízení vlády č. 36/2019 Sb., o podrobnostech služebního hodnocení, ve znění účinném ke dni nabytí účinnosti tohoto zákona."), "postupuje se podle starého nařízení");
+            Rovno(true, Doklady.PrechodneZachovava("Vyhláška č. 5/2001 Sb. zůstává v platnosti do dne nabytí účinnosti prováděcího předpisu."), "zůstává v platnosti");
+            Rovno(true, Doklady.PrechodneZachovava("Prováděcí předpis vydaný podle zákona č. 1/2000 Sb. se považuje za prováděcí předpis vydaný podle tohoto zákona."), "považuje se za prováděcí předpis");
+            Rovno(true, Doklady.PrechodneZachovava("(27) Rovnocennost úřednických zkoušek se do nabytí účinnosti nařízení vlády podle § 68 odst. 2 a 3 posuzuje podle nařízení vlády č. 136/2015 Sb., o rovnocennosti."), "do nabytí účinnosti se posuzuje podle");
+            Rovno(false, Doklady.PrechodneZachovava("V § 5 zákona č. 1/2000 Sb. se slova „ministerstvo“ nahrazují slovy „úřad“."), "běžná novela");
+        });
+        Bezpecne("Doklady.Mezera", () =>
+        {
+            var den = new DateOnly(2026, 12, 13);
+            Rovno("Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Opravu nikdo nevyhlásil ani nenavrhl, takže konec není v dohledu.",
+                Doklady.PopisMezery(den, new DateOnly(2027, 1, 1), null, "nikdo"), "budoucí rozbití bez opravy");
+            Rovno("Od 1. 1. 2027 do 1. 9. 2027 bude odkaz mířit na zrušený předpis, pak platí vyhlášená oprava.",
+                Doklady.PopisMezery(den, new DateOnly(2027, 1, 1), new DateOnly(2027, 9, 1), "opraveno"), "mezera do vyhlášené opravy");
+            Rovno("Odkaz míří na zrušený předpis od 1. 11. 2026. Sněmovna projednává návrh, který předpis mění, termín opravy není jistý.",
+                Doklady.PopisMezery(den, new DateOnly(2026, 11, 1), null, "tisk"), "trvající mezera s tiskem");
+            Rovno("Odkaz míří na zrušený předpis od 1. 1. 2012. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+                Doklady.PopisMezery(den, new DateOnly(2012, 1, 1), null, "trva"), "novela chybu přehlédla");
+        });
+        Bezpecne("Doklady.DuvodZavaznosti", () =>
+        {
+            var den = new DateOnly(2026, 12, 13);
+            Rovno(("Odkaz míří na zrušený předpis už 2 roky. Ve Sbírce ani ve Sněmovně se oprava nechystá. Nesoulad tedy trvá a nikdo ho neřeší.", true),
+                Doklady.DuvodZavaznosti(den, new DateOnly(2024, 1, 1), "nikdo", null, [], false, null), "nikdo neřeší");
+            Rovno(("Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 9. 2020 chybu ponechala. Ve Sbírce je možná náhrada zrušeného předpisu (255/2026 Sb.), odkaz na ni ale nevede. Nesoulad tedy trvá a nikdo ho neřeší.", true),
+                Doklady.DuvodZavaznosti(den, new DateOnly(2012, 1, 1), "trva", new DateOnly(2020, 9, 1), [], false, "255/2026 Sb."), "novela chybu nechala, nástupce existuje");
+            Rovno(("Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.", true),
+                Doklady.DuvodZavaznosti(den, new DateOnly(2027, 1, 1), "trva", new DateOnly(2027, 9, 1), [], false, null), "budoucí rozbití");
+            Rovno(("Odkaz míří na zrušený předpis už rok. Sněmovna sice projednává návrh, který předpis mění, ale vadné místo v něm není. Nesoulad tedy trvá a nikdo ho neřeší.", true),
+                Doklady.DuvodZavaznosti(den, new DateOnly(2025, 11, 1), "tisk", null, ["nezminuje"], false, null), "tisk chybu neopravuje");
+            Rovno(("Odkaz míří na zrušený předpis už 6 měsíců. Sněmovna projednává návrh, který vadné místo mění.", false),
+                Doklady.DuvodZavaznosti(den, new DateOnly(2026, 6, 1), "tisk", null, ["nezminuje", "zminuje_ustanoveni"], false, null), "tisk chybu opravuje");
+            Rovno(("Odkaz míří na zrušený předpis už měsíc. Oprava už vyšla ve Sbírce.", false),
+                Doklady.DuvodZavaznosti(den, new DateOnly(2026, 11, 1), "opraveno", new DateOnly(2027, 1, 1), [], false, null), "oprava vyšla");
+            Rovno(("Nejde o chybu. Zákon, který cíl zrušil, starý předpis výslovně zachovává do vydání náhrady.", false),
+                Doklady.DuvodZavaznosti(den, new DateOnly(2026, 11, 1), "nikdo", null, [], true, null), "přechodný stav");
+        });
+        Bezpecne("Doklady.Prevod", () =>
+        {
+            Rovno(true, Doklady.PrevodniVeta("Odkazem na nařízení vlády č. 176/2008 Sb. se rozumí odkaz na nařízení Evropského parlamentu a Rady (EU) 2023/1230."), "odkazem se rozumí");
+            Rovno(true, Doklady.PrevodniVeta("Odkazy na zákon č. 234/2014 Sb. v jiných právních předpisech se považují za odkazy na tento zákon."), "odkazy se považují");
+            Rovno(true, Doklady.PrevodniVeta("Kde se v jiných právních předpisech hovoří o zákonu o státní službě, rozumí se tím zákon o státních zaměstnancích."), "kde se hovoří");
+            Rovno(false, Doklady.PrevodniVeta("Pro účely tohoto zákona se rozumí"), "definice");
+            Rovno(false, Doklady.PrevodniVeta("1. Nařízení vlády č. 176/2008 Sb., o technických požadavcích na strojní zařízení."), "položka zrušení");
+            Rovno(false, Doklady.PrevodniVeta("(1) Odkazuje-li přímo použitelný předpis Evropské unie v oblasti strojních zařízení na vnitrostátní orgán, je tímto orgánem v České republice orgán dozoru."), "orgán podle předpisu EU");
+            Rovno(true, Doklady.PrevodCile("Odkazem na nařízení vlády č. 176/2008 Sb. se rozumí odkaz na nařízení (EU) 2023/1230.", "176/2008 Sb.", "o technických požadavcích na strojní zařízení") is not null, "převod podle čísla");
+            Rovno(true, Doklady.PrevodCile("Odkazem na nařízení vlády o technických požadavcích na strojní zařízení se rozumí odkaz na přímo použitelný předpis Evropské unie.", "176/2008 Sb.", "o technických požadavcích na strojní zařízení") is not null, "převod podle názvu");
+            Rovno(true, Doklady.PrevodCile("Odkazem na nařízení vlády č. 176/2008 Sb. se rozumí odkaz na nařízení (EU) 2023/1230.", "122/2016 Sb.", "o posuzování shody výtahů") is null, "jiný cíl");
+            Rovno(("Odkaz míří na zrušený předpis už 2 roky. Předpis 1/2026 Sb. v § 5 ale určuje, jak odkaz na zrušený předpis číst, takže nesoulad je vyřešený.", false),
+                Doklady.DuvodZavaznosti(new DateOnly(2026, 12, 13), new DateOnly(2024, 1, 1), "nikdo", null, [], false, null, "1/2026 Sb. v § 5"), "převodní ustanovení");
+        });
+        Bezpecne("Doklady.ZminkaVTextu", () =>
+        {
+            var tisk = "Čl. II\nZákon č. 151/2025 Sb., o dávce státní sociální pomoci, se mění takto:\n1. V § 22 odst. 4 písm. c) se slova „vyhlášky č. 146/2024 Sb.“ nahrazují slovy „nařízení vlády“.";
+            Rovno(true, Doklady.ZminkaVTextu(tisk, "146/2024 Sb.") is not null, "tisk zmiňuje cíl");
+            Rovno(true, Doklady.ZminkaUstanoveni(tisk, "§ 22 odst. 4 písm. c)") is not null, "tisk mění vadné ustanovení");
+            Rovno(true, Doklady.ZminkaUstanoveni(tisk, "§ 22 odst. 4") is not null, "zápis odstavce");
+            Rovno<string?>(null, Doklady.ZminkaUstanoveni(tisk, "§ 2"), "§ 2 není § 22");
+            Rovno<string?>(null, Doklady.ZminkaVTextu(tisk, "46/2024 Sb."), "46/2024 není 146/2024");
+        });
+        Bezpecne("Doklady.TextDocx", () =>
+        {
+            using var ms = new MemoryStream();
+            using (var zip = new System.IO.Compression.ZipArchive(ms, System.IO.Compression.ZipArchiveMode.Create, true))
+            using (var w = new StreamWriter(zip.CreateEntry("word/document.xml").Open()))
+                w.Write("<w:document xmlns:w=\"x\"><w:body><w:p><w:r><w:t>Zákon č. 151/2025 Sb.</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">§ 22 </w:t></w:r><w:r><w:t>odst. 4</w:t></w:r></w:p></w:body></w:document>");
+            Rovno("Zákon č. 151/2025 Sb.\n§ 22 odst. 4", Doklady.TextDocx(ms.ToArray()), "odstavce na řádky, běhy slepené");
+        });
+
+        Bezpecne("Rozbor.Odpoved", () =>
+        {
+            var odp = "Tady je výsledek:\n```json\n[{\"id\":\"N0001\",\"verdikt\":\"skutecna_chyba\",\"zavaznost\":\"vysoka\",\"zduvodneni\":\"Text.\",\"komu_vadi\":\"žadatelům\",\"modelovy_priklad\":\"Modelový příklad: …\"},{\"id\":\"N0002\",\"verdikt\":\"blbost\"}]\n```";
+            var r = Rozbor.ParseOdpoved(odp);
+            Rovno(1, r.Count, "neplatný verdikt se zahodí");
+            Rovno("vysoka", r["N0001"]["zavaznost"]!.GetValue<string>(), "závažnost");
+            Rovno(0, Rozbor.ParseOdpoved("nic").Count, "odpověď bez JSON");
+        });
+        Bezpecne("Rozbor.Otisk", () =>
+        {
+            var a = System.Text.Json.Nodes.JsonNode.Parse("{\"kategorie\":\"k\",\"zdroj\":{\"citace\":\"1/2000 Sb.\",\"kotva\":\"par_1\",\"text\":\"t\"},\"cil\":{\"citace\":\"2/2000 Sb.\",\"kotva\":null},\"citace_v_textu\":\"x\",\"reseni\":\"nikdo\",\"id\":\"N0001\"}")!;
+            var b = System.Text.Json.Nodes.JsonNode.Parse("{\"kategorie\":\"k\",\"zdroj\":{\"citace\":\"1/2000 Sb.\",\"kotva\":\"par_1\",\"text\":\"t\"},\"cil\":{\"citace\":\"2/2000 Sb.\",\"kotva\":null},\"citace_v_textu\":\"x\",\"reseni\":\"nikdo\",\"id\":\"N0999\"}")!;
+            Rovno(Rozbor.Otisk(a), Rozbor.Otisk(b), "jiné číslo nálezu otisk nemění");
+            b["reseni"] = "tisk";
+            Rovno(false, Rozbor.Otisk(a) == Rozbor.Otisk(b), "změna řešení vyžádá nový rozbor");
         });
 
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
