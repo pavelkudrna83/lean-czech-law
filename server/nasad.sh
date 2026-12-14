@@ -44,7 +44,9 @@ if [ -n "$id" ]; then vysledek="$(api -X PUT "$N8N_SERVER/api/v1/workflows/$id" 
 else vysledek="$(api -X POST "$N8N_SERVER/api/v1/workflows" --data "$body")"; fi
 id="$(jq -r '.id // empty' <<< "$vysledek")"
 [ -n "$id" ] || { echo "nasazení selhalo: $(jq -r '.message // .' <<< "$vysledek" | head -c 400)" >&2; exit 1; }
-api -X POST "$N8N_SERVER/api/v1/workflows/$id/activate" | jq -r '"aktivní: \(.active)"'
+aktivace="$(api -X POST "$N8N_SERVER/api/v1/workflows/$id/publish")"
+if [ "$(jq -r '.active // empty' <<< "$aktivace")" = "true" ]; then echo "aktivní: true"
+else echo "AKTIVACE SELHALA: $(jq -r '.message // .' <<< "$aktivace" | head -c 200). API klíč potřebuje oprávnění workflow:publish." >&2; exit 1; fi
 echo "Pravo.DenniKontrola id=$id"
 
 echo "== flowy Pravo.Hlidac a Pravo.Rozbor v lokálním n8n"

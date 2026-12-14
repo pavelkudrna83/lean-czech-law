@@ -103,12 +103,13 @@ krok() {
 }
 
 # Stáhne soubor, jen když je na serveru novější než místní kopie. Stažený gzip ověří, než přepíše starý.
+# Stahuje přes IPv4, protože TLS přes IPv6 na opendata.eselpoint.gov.cz ze serveru visí.
 stahni() {
     local url="$1" cil="$2"
     local cast="$cil.part"
     rm -f "$cast"
     local z=(); [ -f "$cil" ] && z=(-z "$cil")
-    curl -fsS --retry 3 --retry-delay 30 --connect-timeout 30 -R "${z[@]}" -o "$cast" "$url" || { rm -f "$cast"; return 1; }
+    curl --ipv4 -fsS --retry 3 --retry-delay 30 --connect-timeout 30 -R ${z[@]+"${z[@]}"} -o "$cast" "$url" || { rm -f "$cast"; return 1; }
     if [ -s "$cast" ]; then
         case "$cil" in *.gz) gzip -t "$cast" || { rm -f "$cast"; echo "poškozený gzip $url"; return 1; } ;; esac
         mv "$cast" "$cil"
