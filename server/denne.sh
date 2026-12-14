@@ -20,7 +20,7 @@
 #   udalosti.jsonl      jeden řádek za každý běh
 # Log: $LOG (výchozí ~/Library/Logs/pravo-lean.log), ořezává se na posledních 20 000 řádků.
 #
-# Proměnné pro zkoušku jinde: ULOHA, DOTNET, LOG, BEZ_STAHOVANI=1 (použije data, která už leží v data/).
+# Proměnné pro zkoušku jinde: ULOHA, DOTNET, LOG, PRAVO_WEB_DATA (adresáře dat webu, výchozí staging), BEZ_STAHOVANI=1 (použije data, která už leží v data/).
 
 set -uo pipefail
 
@@ -131,6 +131,20 @@ stahni_vse() {
 
 pravo() { (cd "$KOD" && "$DOTNET" run src/pravo.cs -- "$@"); }
 
+# Předá souhrn webu: do každého adresáře z PRAVO_WEB_DATA (oddělené dvojtečkou) zapíše pravo-souhrn.json
+# přes dočasný soubor a přejmenování, takže web nikdy nečte rozepsaný soubor. Neplatný JSON nezapíše.
+publikuj_web() {
+    local souhrn="$1" cil
+    jq -e . "$souhrn" > /dev/null || { log "souhrn pro web není platný JSON: $souhrn"; return 1; }
+    local IFS=:
+    for cil in ${PRAVO_WEB_DATA:-/Users/server/stage/personix-web-publish/App_Data}; do
+        if [ ! -d "$cil" ]; then log "adresář dat webu chybí, přeskakuji: $cil"; continue; fi
+        cp "$souhrn" "$cil/.pravo-souhrn.json.tmp-$$" && mv "$cil/.pravo-souhrn.json.tmp-$$" "$cil/pravo-souhrn.json" \
+            || { rm -f "$cil/.pravo-souhrn.json.tmp-$$"; log "zápis souhrnu do $cil selhal"; return 1; }
+        log "souhrn předán webu: $cil"
+    done
+}
+
 if ! mkdir "$ZAMEK" 2>/dev/null; then
     # Zámek starší než 6 hodin patří běhu, který spadl bez úklidu.
     if [ -n "$(find "$ZAMEK" -maxdepth 0 -mmin +360 2>/dev/null)" ]; then
@@ -175,8 +189,9 @@ fi
 for v in vystup vystup-sirsi vystup-vse; do
     krok "rozdil-$v" pravo rozdil "${PREDCHOZI:-/neexistuje}/$v/nalezy.json" "$PRACE/$v/nalezy.json" "$PRACE/$v/rozdil.json"
     krok "prehled-$v" bash -c 'cd "$1" && "$2" run src/prehled.cs -- "$3/nalezy.json" "$3/prehled.html"' _ "$KOD" "$DOTNET" "$PRACE/$v"
-    krok "souhrn-$v" bash -c 'cd "$1" && "$2" run src/souhrn.cs -- "$3/nalezy.json" "$3/souhrn.html"' _ "$KOD" "$DOTNET" "$PRACE/$v"
+    krok "souhrn-$v" bash -c 'cd "$1" && "$2" run src/souhrn.cs -- "$3/nalezy.json" "$3/souhrn.html" "$3/pravo-souhrn.json"' _ "$KOD" "$DOTNET" "$PRACE/$v"
 done
+krok web publikuj_web "$PRACE/vystup-vse/pravo-souhrn.json"
 
 KROK="uklid"
 rm -rf "$BEH" && mv "$PRACE" "$BEH" || selhani "nepodařilo se přesunout výstupy do $BEH"
