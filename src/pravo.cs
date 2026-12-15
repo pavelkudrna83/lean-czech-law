@@ -20,6 +20,7 @@
 #:include Formalizace.cs
 #:include Prubeh.cs
 #:include Live.cs
+#:include Zakony.cs
 #:include ../tests/Testy.cs
 
 // Kontrola konzistence českého práva z otevřených dat e-Sbírky.
@@ -32,6 +33,7 @@
 //   dotnet run src/pravo.cs -- lean <nalezy.json> <osnovy.json> [složka lean]
 //   dotnet run src/pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
 //   dotnet run src/pravo.cs -- text <data> "500/2004 Sb." <YYYY-MM-DD> <vystup.tsv>
+//   dotnet run src/pravo.cs -- zakony <data> <zakony.json>
 using PravoLean;
 
 var prikaz = args.Length > 0 ? args[0] : "test";
@@ -54,6 +56,7 @@ return prikaz switch
     "formalizuj" => Formalizace.Spust(args[1..]),
     "flowbiz" => Flowbiz.Spust(args[1], args[2], args[3]),
     "lean" => Lean.Spust(args[1], args[2], args.Length > 3 ? args[3] : "lean"),
+    "zakony" => Zakony.Spust(args[1], args[2]),
     _ => Chyba(),
 };
 

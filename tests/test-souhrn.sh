@@ -123,6 +123,12 @@ if dotnet run src/souhrn.cs -- "$fx" "$tmp/nenalezeno/s.html" >/dev/null 2>&1; t
 golden=tests/fixtures/souhrn-golden.html
 if [ "${UPDATE_GOLDEN:-}" = "1" ]; then cp "$tmp/b.html" "$golden"; echo "SNÍMEK přepsán: $golden"; fi
 if [ -f "$golden" ] && cmp -s "$tmp/b.html" "$golden"; then ok "HTML odpovídá snímku"; else bad "HTML se liší od snímku $golden (diff: diff $golden <vygenerované>)"; [ -f "$golden" ] && diff "$golden" "$tmp/b.html" | head -20; fi
+# Seznam zákonů pro web (zakony.json vedle nalezy.json): každý zákon s oblastmi a počtem zveřejněných nálezů.
+jq -e '.zakony|length == 3' "$tmp/s.json" >/dev/null && ok "seznam zákonů je v JSON" || bad "seznam zákonů chybí"
+cekano=$(jq '[.oddily[].typy[].predpisy[]|select(.citace=="101/2001 Sb.")|.nalezy[]]|length' "$tmp/s.json")
+jq -e --argjson c "$cekano" '.zakony[]|select(.citace=="101/2001 Sb.")|.nalezu == $c and $c > 0' "$tmp/s.json" >/dev/null && ok "počet nálezů zákona sedí se stromem ($cekano)" || bad "počet nálezů zákona nesedí"
+jq -e '.zakony[]|select(.citace=="500/2004 Sb.")|.nalezu == 0 and (.oblasti|length) == 2' "$tmp/s.json" >/dev/null && ok "zákon bez nálezu má 0 a své oblasti" || bad "zákon bez nálezu nebo oblasti"
+
 # Kontrakt generátor -> web: web testuje načtení JSON vyrobeného z této fixture. Kopie ve webu musí odpovídat výstupu generátoru.
 # Cestu lze změnit proměnnou WEB_FIXTURE, UPDATE_GOLDEN=1 kopii přepíše.
 webfx="${WEB_FIXTURE:-/Users/pavelkudrna/RiderProjects/personix-web-failing-state/test/Web.Tests/Law/Data/pravo-souhrn-fixture.json}"

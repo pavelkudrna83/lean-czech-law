@@ -727,7 +727,7 @@ public static class Testy
             Rovno(null, Live.Prave("stránka přegenerována ručně", "Správní řád"), "ruční přegenerování nic neběží");
 
             var napric = System.Text.Json.Nodes.JsonNode.Parse("""[{"nazev": "Konflikty mezi zákony", "popis": "Další na řadě.", "stav": "ceka", "kroky": [{"text": "Vybrat dvojice", "stav": "ceka"}]}]""")!;
-            var vrstvy = System.Text.Json.Nodes.JsonNode.Parse("""{"popis": "x", "skupiny": [{"nazev": "Předpisy", "vrstvy": [{"nazev": "Zákony", "zavaznost": "Všichni.", "popis": "Sbírka.", "kontrola": "hotovo", "formalizace": "probiha", "konflikty": "ceka"}, {"nazev": "Vyhlášky", "zavaznost": "Všichni.", "popis": "v", "kontrola": "hotovo", "formalizace": "ceka", "konflikty": "ceka"}]}]}""")!;
+            var vrstvy = System.Text.Json.Nodes.JsonNode.Parse("""{"popis": "x", "skupiny": [{"nazev": "Předpisy", "vrstvy": [{"nazev": "Zákony", "zavaznost": "Všichni.", "popis": "Sbírka.", "zjisteni": "hotovo", "zjisteniDetail": "3 223 platných zákonů", "kontrola": "hotovo", "formalizace": "probiha", "konflikty": "ceka"}, {"nazev": "Vyhlášky", "zavaznost": "Všichni.", "popis": "v", "kontrola": "hotovo", "formalizace": "ceka", "konflikty": "ceka"}]}]}""")!;
             var cas = new DateTimeOffset(2026, 12, 15, 17, 0, 0, TimeSpan.FromHours(1));
             p["vrstva"] = "Zákony";
             var s = Live.Sestav(napric, vrstvy, [p], null, cas);
@@ -736,10 +736,45 @@ public static class Testy
             var zakony = s["skupiny"]![0]!["vrstvy"]![0]!;
             Rovno("Správní řád", zakony["predpisy"]![0]!["nazev"]!.GetValue<string>(), "předpis ve své vrstvě");
             Rovno(0, s["skupiny"]![0]!["vrstvy"]![1]!["predpisy"]!.AsArray().Count, "vrstva bez předpisu má prázdný seznam");
+            Rovno("hotovo|3 223 platných zákonů", zakony["zjisteni"]!.GetValue<string>() + "|" + zakony["zjisteniDetail"]!.GetValue<string>(), "zjištění stavu vrstvy jde na web");
             Rovno(1, s["cisla"]!["predpisu"]!.GetValue<int>(), "počet formalizovaných předpisů");
             Rovno(3, s["cisla"]!["potvrzeno"]!.GetValue<int>(), "potvrzené nálezy celkem");
             Rovno("Správní řád: Ruční revize nálezů", s["prave"]?.GetValue<string>(), "bez běhu se ukáže první probíhající nebo čekající krok");
             Rovno(false, s.ToJsonString().Contains("vrstva\""), "pomocné pole vrstvy nejde ven");
+        });
+        Bezpecne("Zakony", () =>
+        {
+            System.Text.Json.Nodes.JsonNode M(long id, string citace, string nazev, string podtyp = "ZAKON", string? zruseni = null, string? zkraceny = null, params string[] oblasti)
+                => System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object?>
+                {
+                    ["metadata-id"] = id, ["akt-iri"] = "esel-esb:eli/cz/sb/" + citace, ["metadata-citace"] = citace, ["metadata-název"] = nazev,
+                    ["metadata-název-zkrácený"] = zkraceny, ["metadata-datum-zrušení"] = zruseni, ["metadata-datum-platnosti-do"] = null,
+                    ["cis-esb-podtyp-právní-akt-položka"] = podtyp,
+                    ["metadata-oblast-úpravy"] = oblasti.Select(o => new Dictionary<string, string> { ["iri"] = "esel-esb:cvs-koncept/" + o }).ToArray(),
+                }))!;
+            var nazvy = new Dictionary<string, string> { ["esel-esb:cvs-koncept/1"] = "Správní právo", ["esel-esb:cvs-koncept/2"] = "Správní řízení", ["esel-esb:cvs-koncept/3"] = "Odvolání", ["esel-esb:cvs-koncept/9"] = "Trestní právo" };
+            var rodice = new Dictionary<string, IReadOnlyList<string>> { ["esel-esb:cvs-koncept/2"] = ["esel-esb:cvs-koncept/1"], ["esel-esb:cvs-koncept/3"] = ["esel-esb:cvs-koncept/2"] };
+            var z = Zakony.Sestav([
+                M(1, "500/2004 Sb.", "Zákon správní řád", oblasti: ["3", "9"]),
+                M(2, "500/2004 Sb.", "Zákon správní řád", oblasti: ["2"]),
+                M(3, "1/2020 Sb.", "Zákon, kterým se mění zákon č. 500/2004 Sb., správní řád", oblasti: ["2"]),
+                M(4, "2/2020 Sb.", "Zákon o odpadech", zruseni: "2021-01-01", oblasti: ["2"]),
+                M(5, "3/2020 Sb.", "Vyhláška o něčem", podtyp: "VYHLASKA", oblasti: ["2"]),
+                M(6, "89/2012 Sb.", "Zákon občanský zákoník", zkraceny: "občanský zákoník"),
+            ], nazvy, rodice);
+            Rovno("500/2004 Sb.|89/2012 Sb.", string.Join("|", z.Select(x => x.Citace)), "jen platné zákony bez novel, každý jednou");
+            var sr = z.Single(x => x.Citace == "500/2004 Sb.");
+            Rovno("Správní právo/Správní řízení", string.Join("|", sr.Oblasti.Select(o => o.Oblast + "/" + o.Podoblast)), "novější metadata vyhrají, podoblast je druhá úroveň rejstříku");
+            Rovno("Správní řád", sr.Nazev, "název bez slova Zákon");
+            Rovno("Občanský zákoník", z.Single(x => x.Citace == "89/2012 Sb.").Nazev, "zkrácený název s velkým písmenem");
+            Rovno(0, z.Single(x => x.Citace == "89/2012 Sb.").Oblasti.Count, "zákon bez zařazení");
+            var o = Zakony.Oblasti(["esel-esb:cvs-koncept/1"], nazvy, rodice);
+            Rovno("Správní právo/Správní právo", string.Join("|", o.Select(x => x.Oblast + "/" + x.Podoblast)), "kořen rejstříku je oblast i podoblast");
+            Rovno(true, Zakony.JeNovela("Zákon, kterým se mění zákon o daních z příjmů"), "novela");
+            Rovno(true, Zakony.JeNovela("Zákon o změně některých zákonů v souvislosti s přijetím zákona o odpadech"), "změnový zákon");
+            Rovno(false, Zakony.JeNovela("Zákon o odpadech"), "běžný zákon");
+            Rovno("Zákon o dani z příjmů", Zakony.Zobrazeny("Zákon o dani z příjmů, ve znění pozdějších předpisů", null), "bez ve znění");
+            Rovno("Zákon o ochraně svědka", Zakony.Zobrazeny("Zákon o ochraně svědka a o změně zákona č. 99/1963 Sb.", null), "bez připojené novely");
         });
 
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");

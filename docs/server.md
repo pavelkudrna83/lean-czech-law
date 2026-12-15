@@ -55,6 +55,8 @@ Zpráva odchází, až když se laptop probudí. Klíč odeslané zprávy si hl�
 
 Běh píše nejdřív do `behy/.rozpracovany` a do `behy/<datum>` ho přesune až po úspěchu. Selhání tak nepoškodí výsledek, se kterým se příště porovnává. Zámek `.zamek` brání dvěma souběžným během.
 
+Krok `zakony` sestaví `vystup-vse/zakony.json`: platné zákony bez novel s oblastmi práva podle věcného rejstříku e-Sbírky (soubory `030CzechVOCKoncept`, `032CzechVOCTermin` a `034CzechVOCVazbaHierarchie`). Oblast je kořen rejstříku, podoblast jeho první úroveň. Souhrn pro web k zákonům doplní počet zveřejněných nálezů a živá stránka `/failing-state/law/live` z nich staví seznam s filtrem.
+
 ## Výsledky v repu
 
 Po předání webu se `nalezy.json`, `pravo-souhrn.json` a `rozdil.json` z běhu nad všemi předpisy uloží do větve `vysledky` veřejného repa. Klon leží v `/Users/server/pravo-lean/vysledky-git` mimo kód, commit vznikne jen při změně, autor je „pravo-lean bot“ a push jde bez `--force`. Selhání běh neshodí, jen se zapíše do logu. Do větve `vysledky` se z laptopu nepushuje.

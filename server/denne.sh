@@ -29,7 +29,8 @@ DOTNET="${DOTNET:-/Users/server/dotnet11/dotnet}"
 LAKE="${LAKE:-$HOME/.elan/bin/lake}"
 LOG="${LOG:-$HOME/Library/Logs/pravo-lean.log}"
 DRUHY_SIRSI="ZAKON,ZAKONUST,VYHLASKA,NARIZVLA"
-DUMPY=(001PravniAktZneni 003PravniAktZneniFragment 004PravniAktFragment 006PravniAktMetadata 008PravniAktOdkaz)
+DUMPY=(001PravniAktZneni 003PravniAktZneniFragment 004PravniAktFragment 006PravniAktMetadata 008PravniAktOdkaz
+       030CzechVOCKoncept 032CzechVOCTermin 034CzechVOCVazbaHierarchie)
 ZDROJ_ESBIRKA="https://opendata.eselpoint.gov.cz/datove-sady-esbirka"
 ZDROJ_TISKY="https://www.psp.cz/eknih/cdrom/opendata/tisky.zip"
 DRZET_BEHU=14
@@ -214,6 +215,8 @@ krok doklady pravo doklady "$DATA" "$DEN" "$DATA/psp/texty" "$PRACE/vystup/nalez
 if [ -f "$ULOHA/rucni/rozbor.json" ]; then
     krok rozbor-prenos pravo rozbor "$ULOHA/rucni/rozbor.json" --bez-llm "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
 fi
+# Seznam platných zákonů s oblastmi práva podle věcného rejstříku e-Sbírky. Souhrn webu k němu doplní počty nálezů.
+krok zakony pravo zakony "$DATA" "$PRACE/vystup-vse/zakony.json"
 for v in vystup vystup-sirsi vystup-vse; do
     krok "rozdil-$v" pravo rozdil "${PREDCHOZI:-/neexistuje}/$v/nalezy.json" "$PRACE/$v/nalezy.json" "$PRACE/$v/rozdil.json"
     krok "prehled-$v" bash -c 'cd "$1" && "$2" run src/prehled.cs -- "$3/nalezy.json" "$3/prehled.html"' _ "$KOD" "$DOTNET" "$PRACE/$v"

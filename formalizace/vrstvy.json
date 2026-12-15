@@ -1,35 +1,260 @@
 {
-  "popis": "Vrstvy práva od nejvyšší síly po nejnižší. Kontrola je denní strojová kontrola dat, formalizace jsou pravidla a ověřené příběhy v Lean 4, konflikty jsou rozpory mezi vrstvami a předpisy.",
+  "popis": "Vrstvy práva od nejvyšší síly po nejnižší. Zjištění stavu říká, odkud data vzít, kolik jich je a v jakém formátu. Kontrola je denní strojová kontrola dat, formalizace jsou pravidla a ověřené příběhy v Lean 4, konflikty jsou rozpory mezi vrstvami a předpisy.",
   "skupiny": [
-    {"nazev": "Předpisy", "vrstvy": [
-      {"nazev": "Mezinárodní úmluvy o lidských právech", "zavaznost": "Stát. Mají přednost před zákonem.", "popis": "Evropská úmluva o lidských právech, pakty OSN. Ve Sbírce zákonů jsou jen ty vyhlášené do roku 1999.", "kontrola": "castecne", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Primární právo EU", "zavaznost": "Všichni. Má přednost před českým právem.", "popis": "Smlouvy o EU a Listina základních práv EU. Potřebuje data z EUR-Lexu.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Ústavní pořádek ČR", "zavaznost": "Všichni.", "popis": "Ústava, Listina základních práv a svobod, ústavní zákony.", "kontrola": "hotovo", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Ostatní mezinárodní smlouvy", "zavaznost": "Stát. Schválené Parlamentem mají přednost před zákonem.", "popis": "Sbírka mezinárodních smluv od roku 2000. Data máme, kontrola je zatím nebere.", "kontrola": "castecne", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Nařízení EU", "zavaznost": "Všichni, přímo bez převzetí.", "popis": "Potřebuje data z EUR-Lexu.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Směrnice EU", "zavaznost": "Stát, který je musí převzít do zákonů.", "popis": "Hledá se, co se nepřevzalo nebo převzalo jinak.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Zákony", "zavaznost": "Všichni.", "popis": "Včetně zákonných opatření Senátu. Formalizace začala správním řádem.", "kontrola": "hotovo", "formalizace": "probiha", "konflikty": "ceka"},
-      {"nazev": "Nařízení vlády", "zavaznost": "Všichni, v mezích zákona.", "popis": "Provádějí zákony.", "kontrola": "hotovo", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Vyhlášky ministerstev a úřadů", "zavaznost": "Všichni, v mezích zákona.", "popis": "Provádějí zákony a nesmí jít nad jejich rámec.", "kontrola": "hotovo", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Předpisy krajů a obcí", "zavaznost": "Všichni na území kraje nebo obce.", "popis": "Obecně závazné vyhlášky a nařízení. Jsou v jiné sbírce než Sbírka zákonů.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Technické normy", "zavaznost": "Jen tam, kde na ně předpis odkáže.", "popis": "ČSN a evropské normy. Většinou placené.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"}
-    ]},
-    {"nazev": "Soudní rozhodnutí", "vrstvy": [
-      {"nazev": "Nálezy Ústavního soudu", "zavaznost": "Všechny orgány i osoby.", "popis": "Rušící nálezy ve Sbírce zákonů kontrola sleduje. Ostatní nálezy vykládají ústavu.", "kontrola": "castecne", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Usnesení Ústavního soudu", "zavaznost": "Jen v dané věci.", "popis": "Většinou odmítnutí stížnosti, často s výkladem.", "kontrola": "ceka", "formalizace": "nelze", "konflikty": "ceka"},
-      {"nazev": "Soudní dvůr EU", "zavaznost": "Výklad práva EU je závazný pro soudy všech členských států.", "popis": "Rozhodnutí o předběžných otázkách.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Evropský soud pro lidská práva", "zavaznost": "Stát, který byl stranou sporu.", "popis": "Rozsudky proti Česku ukazují, kde zákon nebo praxe porušuje Úmluvu.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Nejvyšší správní soud", "zavaznost": "Rozšířený senát sjednocuje výklad pro senáty NSS. Jinak jen v dané věci.", "popis": "Hlavní zdroj pro správní řád a lemploviny ve správním právu.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Nejvyšší soud", "zavaznost": "Sjednocující stanoviska formálně nezávazná, nižší soudy se jimi řídí.", "popis": "Občanské a trestní právo.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Krajské a okresní soudy", "zavaznost": "Jen účastníci dané věci.", "popis": "Zveřejněná je jen část rozhodnutí. Ukazují, jak se zákon používá v praxi a jestli soudy rozhodují jednotně.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"}
-    ]},
-    {"nazev": "Stanoviska úřadů a institucí", "vrstvy": [
-      {"nazev": "Závazná stanoviska dotčených orgánů", "zavaznost": "Úřad, který ve věci rozhoduje.", "popis": "Podle § 149 správního řádu. Člověk je napadá až s rozhodnutím.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Metodiky a pokyny ministerstev", "zavaznost": "Podřízené úřady. Pro lidi nezávazné.", "popis": "V praxi určují, jak úřady zákon čtou.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Pokyny Generálního finančního ředitelství", "zavaznost": "Finanční úřady. Pro poplatníky nezávazné.", "popis": "Výklad daňových zákonů.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Dozorové úřady", "zavaznost": "Stanoviska nezávazná, závazná jsou až jejich rozhodnutí.", "popis": "Úřad pro ochranu osobních údajů, Česká národní banka, Úřad pro ochranu hospodářské soutěže a další.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Veřejný ochránce práv", "zavaznost": "Nezávazná doporučení.", "popis": "Zprávy ukazují opakované problémy úřadů.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"},
-      {"nazev": "Evropská komise a evropské úřady", "zavaznost": "Výkladová stanoviska nezávazná.", "popis": "Například pokyny evropských dozorových sborů.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"}
-    ]}
+    {
+      "nazev": "Předpisy",
+      "vrstvy": [
+        {
+          "nazev": "Mezinárodní úmluvy o lidských právech",
+          "zavaznost": "Stát. Mají přednost před zákonem.",
+          "popis": "Evropská úmluva o lidských právech, pakty OSN. Ve Sbírce zákonů jsou jen ty vyhlášené do roku 1999.",
+          "zjisteni": "castecne",
+          "zjisteniDetail": "ve Sbírce jen úmluvy vyhlášené do roku 1999, úplný seznam chybí",
+          "kontrola": "castecne",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Primární právo EU",
+          "zavaznost": "Všichni. Má přednost před českým právem.",
+          "popis": "Smlouvy o EU a Listina základních práv EU. Potřebuje data z EUR-Lexu.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zdroj je EUR-Lex, rozsah a formát dat zatím nezjištěn",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Ústavní pořádek ČR",
+          "zavaznost": "Všichni.",
+          "popis": "Ústava, Listina základních práv a svobod, ústavní zákony.",
+          "zjisteni": "hotovo",
+          "zjisteniDetail": "41 ústavních zákonů v e-Sbírce",
+          "kontrola": "hotovo",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Ostatní mezinárodní smlouvy",
+          "zavaznost": "Stát. Schválené Parlamentem mají přednost před zákonem.",
+          "popis": "Sbírka mezinárodních smluv od roku 2000. Data máme, kontrola je zatím nebere.",
+          "zjisteni": "hotovo",
+          "zjisteniDetail": "3 457 platných smluv v e-Sbírce",
+          "kontrola": "castecne",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Nařízení EU",
+          "zavaznost": "Všichni, přímo bez převzetí.",
+          "popis": "Potřebuje data z EUR-Lexu.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zdroj je EUR-Lex, rozsah a formát dat zatím nezjištěn",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Směrnice EU",
+          "zavaznost": "Stát, který je musí převzít do zákonů.",
+          "popis": "Hledá se, co se nepřevzalo nebo převzalo jinak.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zdroj je EUR-Lex, rozsah a formát dat zatím nezjištěn",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Zákony",
+          "zavaznost": "Všichni.",
+          "popis": "Včetně zákonných opatření Senátu. Formalizace začala správním řádem.",
+          "zjisteni": "hotovo",
+          "zjisteniDetail": "3 223 platných zákonů v e-Sbírce, z toho 1 018 bez novel",
+          "kontrola": "hotovo",
+          "formalizace": "probiha",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Nařízení vlády",
+          "zavaznost": "Všichni, v mezích zákona.",
+          "popis": "Provádějí zákony.",
+          "zjisteni": "hotovo",
+          "zjisteniDetail": "1 529 platných nařízení v e-Sbírce",
+          "kontrola": "hotovo",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Vyhlášky ministerstev a úřadů",
+          "zavaznost": "Všichni, v mezích zákona.",
+          "popis": "Provádějí zákony a nesmí jít nad jejich rámec.",
+          "zjisteni": "hotovo",
+          "zjisteniDetail": "4 392 platných vyhlášek v e-Sbírce",
+          "kontrola": "hotovo",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Předpisy krajů a obcí",
+          "zavaznost": "Všichni na území kraje nebo obce.",
+          "popis": "Obecně závazné vyhlášky a nařízení. Jsou v jiné sbírce než Sbírka zákonů.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Technické normy",
+          "zavaznost": "Jen tam, kde na ně předpis odkáže.",
+          "popis": "ČSN a evropské normy. Většinou placené.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        }
+      ]
+    },
+    {
+      "nazev": "Soudní rozhodnutí",
+      "vrstvy": [
+        {
+          "nazev": "Nálezy Ústavního soudu",
+          "zavaznost": "Všechny orgány i osoby.",
+          "popis": "Rušící nálezy ve Sbírce zákonů kontrola sleduje. Ostatní nálezy vykládají ústavu.",
+          "zjisteni": "castecne",
+          "zjisteniDetail": "620 nálezů vyhlášených ve Sbírce, zbytek v databázi NALUS zatím nezjištěn",
+          "kontrola": "castecne",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Usnesení Ústavního soudu",
+          "zavaznost": "Jen v dané věci.",
+          "popis": "Většinou odmítnutí stížnosti, často s výkladem.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "nelze",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Soudní dvůr EU",
+          "zavaznost": "Výklad práva EU je závazný pro soudy všech členských států.",
+          "popis": "Rozhodnutí o předběžných otázkách.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Evropský soud pro lidská práva",
+          "zavaznost": "Stát, který byl stranou sporu.",
+          "popis": "Rozsudky proti Česku ukazují, kde zákon nebo praxe porušuje Úmluvu.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Nejvyšší správní soud",
+          "zavaznost": "Rozšířený senát sjednocuje výklad pro senáty NSS. Jinak jen v dané věci.",
+          "popis": "Hlavní zdroj pro správní řád a lemploviny ve správním právu.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Nejvyšší soud",
+          "zavaznost": "Sjednocující stanoviska formálně nezávazná, nižší soudy se jimi řídí.",
+          "popis": "Občanské a trestní právo.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Krajské a okresní soudy",
+          "zavaznost": "Jen účastníci dané věci.",
+          "popis": "Zveřejněná je jen část rozhodnutí. Ukazují, jak se zákon používá v praxi a jestli soudy rozhodují jednotně.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        }
+      ]
+    },
+    {
+      "nazev": "Stanoviska úřadů a institucí",
+      "vrstvy": [
+        {
+          "nazev": "Závazná stanoviska dotčených orgánů",
+          "zavaznost": "Úřad, který ve věci rozhoduje.",
+          "popis": "Podle § 149 správního řádu. Člověk je napadá až s rozhodnutím.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Metodiky a pokyny ministerstev",
+          "zavaznost": "Podřízené úřady. Pro lidi nezávazné.",
+          "popis": "V praxi určují, jak úřady zákon čtou.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Pokyny Generálního finančního ředitelství",
+          "zavaznost": "Finanční úřady. Pro poplatníky nezávazné.",
+          "popis": "Výklad daňových zákonů.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Dozorové úřady",
+          "zavaznost": "Stanoviska nezávazná, závazná jsou až jejich rozhodnutí.",
+          "popis": "Úřad pro ochranu osobních údajů, Česká národní banka, Úřad pro ochranu hospodářské soutěže a další.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Veřejný ochránce práv",
+          "zavaznost": "Nezávazná doporučení.",
+          "popis": "Zprávy ukazují opakované problémy úřadů.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Evropská komise a evropské úřady",
+          "zavaznost": "Výkladová stanoviska nezávazná.",
+          "popis": "Například pokyny evropských dozorových sborů.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        }
+      ]
+    }
   ]
 }

@@ -683,6 +683,8 @@ public static class Zpracovani
         }
 
         public long? Long(string klic, int odsazeni = 2) => long.TryParse(Str(klic, odsazeni), out var v) ? v : null;
+
+        public System.Text.Json.Nodes.JsonNode Json() => System.Text.Json.Nodes.JsonNode.Parse(string.Join('\n', radky))!;
     }
 
     internal static IEnumerable<Polozka> Polozky(string soubor, string popis, Func<string, bool>? predfiltr = null)

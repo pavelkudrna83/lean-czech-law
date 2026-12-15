@@ -548,6 +548,8 @@ JsonObject SouhrnJson()
         ["oddily"] = oddilyJson,
         ["formalizace"] = FormalizaceProWeb(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace"),
         ["pokryti"] = Path.Combine(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace", "vrstvy.json") is var vrstvy && File.Exists(vrstvy) ? JsonNode.Parse(File.ReadAllText(vrstvy)) : null,
+        ["zakony"] = ZakonyProWeb(Environment.GetEnvironmentVariable("PRAVO_ZAKONY") ?? Path.Combine(Path.GetDirectoryName(Path.GetFullPath(vstup))!, "zakony.json"),
+            nalezy.GroupBy(n => S(n["zdroj"]?["citace"])).ToDictionary(g => g.Key, g => g.Count())),
     };
 }
 
@@ -571,4 +573,20 @@ static JsonArray FormalizaceProWeb(string slozka)
 }
 
 /// <summary>Úsek textu nálezu: prostý text, nebo odkaz (když je vyplněná adresa).</summary>
+
+/// <summary>Seznam platných zákonů s oblastmi práva (pravo.cs zakony) doplněný o počet zveřejněných nálezů každého zákona.</summary>
+static JsonArray ZakonyProWeb(string soubor, Dictionary<string, int> nalezuPodlePredpisu)
+{
+    if (!File.Exists(soubor)) return [];
+    var vysledek = new JsonArray();
+    foreach (var z in JsonNode.Parse(File.ReadAllText(soubor))!.AsArray())
+    {
+        var kopie = z!.DeepClone().AsObject();
+        kopie["nalezu"] = nalezuPodlePredpisu.GetValueOrDefault(z["citace"]?.GetValue<string>() ?? "");
+        vysledek.Add(kopie);
+    }
+    return vysledek;
+}
+
+
 record Usek(string Text, string? Url = null);
