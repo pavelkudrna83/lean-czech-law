@@ -570,6 +570,12 @@ public static class Testy
             Rovno(true, dvojce[0] != dvojce[1], "shodný klíč dostane rozlišené číslo");
         });
 
+        Bezpecne("KRozboru", () =>
+        {
+            Rovno(true, Rozbor.KRozboru(new System.Text.Json.Nodes.JsonObject { ["kategorie"] = "odkaz_na_zruseny_predpis" }), "zveřejňovaná kategorie jde k rozboru");
+            Rovno(false, Rozbor.KRozboru(new System.Text.Json.Nodes.JsonObject { ["kategorie"] = "odkaz_na_neexistujici_ustanoveni" }), "nezveřejňovaná kategorie se modelu neposílá");
+        });
+
         Bezpecne("Lean", () =>
         {
             Rovno("353", Lean.Kod("a").ToString(), "kód jednoho znaku");

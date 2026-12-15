@@ -17,6 +17,9 @@ public static class Rozbor
     static readonly HashSet<string> Zavaznosti = ["vysoka", "stredni", "nizka"];
     const int Davka = 8;
 
+    /// <summary>Jde nález k rozboru modelem? Kategorie, které se nezveřejňují (souhrn.cs), se modelu neposílají.</summary>
+    public static bool KRozboru(JsonNode n) => n["kategorie"]?.GetValue<string>() != "odkaz_na_neexistujici_ustanoveni";
+
     /// <summary>Otisk nálezu: klíč nálezu, stav řešení, doklady a popis dopadu. Změna kteréhokoli vyžádá nový rozbor.</summary>
     public static string Otisk(JsonNode n)
     {
@@ -100,7 +103,7 @@ public static class Rozbor
         var dokumenty = soubory.Select(f => (Soubor: f, Doc: JsonNode.Parse(File.ReadAllText(f))!)).ToList();
         var nalezy = dokumenty.SelectMany(d => d.Doc["nalezy"]!.AsArray()).Select(n => n!).ToList();
 
-        var chybi = nalezy.Where(n => cache[Otisk(n)] is null).DistinctBy(Otisk).Take(max).ToList();
+        var chybi = nalezy.Where(n => KRozboru(n) && cache[Otisk(n)] is null).DistinctBy(Otisk).Take(max).ToList();
         Console.WriteLine($"Nálezů: {nalezy.Count}, v cache: {nalezy.Count(n => cache[Otisk(n)] is not null)}, k rozboru: {(bezLlm ? 0 : chybi.Count)}");
 
         if (!bezLlm && chybi.Count > 0)

@@ -11,7 +11,7 @@
 #      (flow Pravo.Hlidac v lokálním n8n), protože server zprávy posílat neumí.
 #
 # Rozložení adresáře úlohy ($ULOHA, výchozí /Users/server/pravo-lean):
-#   kod/                kopie repa pravo-lean (rsync z laptopu)
+#   kod/                kopie repa lean-czech-law (rsync z laptopu)
 #   data/               dumpy e-Sbírky, data/psp/tisky.zip a rozbalené data/psp/tisky/, texty tisků v data/psp/texty/
 #   rucni/              overeni.json a nalezy-beh4.json pro přenesení ručního ověření, rozbor.json z laptopového rozboru
 #   behy/<datum>/       výstupy běhu: vystup/, vystup-sirsi/ a vystup-vse/ (nalezy.json, rozdil.json, prehled.html, souhrn.html)
@@ -108,7 +108,7 @@ krok() {
 # Potřebuje deploy klíč s právem zápisu (VYSLEDKY_KLIC), dokud chybí, krok se přeskočí.
 uloz_vysledky() {
     local zdroj="$1" klon="${VYSLEDKY_KLON:-$ULOHA/vysledky-git}" klic="${VYSLEDKY_KLIC:-$HOME/.ssh/pravo_vysledky}"
-    local repo="${VYSLEDKY_REPO:-git@github.com:pavelkudrna83/pravo-lean.git}"
+    local repo="${VYSLEDKY_REPO:-git@github.com:pavelkudrna83/lean-czech-law.git}"
     [ -f "$klic" ] || { echo "bez klíče $klic, výsledky se do repa neukládají"; return 0; }
     export GIT_SSH_COMMAND="ssh -i $klic -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20"
     if [ ! -d "$klon/.git" ]; then
