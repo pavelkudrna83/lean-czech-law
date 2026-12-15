@@ -586,6 +586,37 @@ public static class Testy
             Rovno("\"§ 5 \\\"x\\\"\"", Lean.Retezec("§ 5 \"x\""), "řetězec v Lean");
         });
 
+        Bezpecne("Flowbiz", () =>
+        {
+            Seznam(["konecDny", "vcasOdvolani"], Flowbiz.LeanKroky("def pomoc := 1\nnamespace Kroky\n\n/-- x -/\ndef konecDny (u d : Nat) : Nat := u\ndef vcasOdvolani : Bool := true\nend Kroky\ndef jiny := 2"), "kroky jen z jmenného prostoru Kroky");
+            Seznam(["step=lhuta", "ustanoveni=par40-odst1-pismc"], Flowbiz.Tagy("Lhůta začíná dnem následujícím. step..lhuta ustanoveni..par40-odst1-pismc").Select(t => t.Klic + "=" + t.Hodnota), "značky z řádku");
+            Seznam([], Flowbiz.Tagy("Pátek.. sobota a § 40 odst. 1").Select(t => t.Klic), "dvě tečky v textu nejsou značka");
+            Rovno("par40-odst1-pismc", Flowbiz.Ustanoveni("par_40-odst_1-pism_c"), "kotva na hodnotu značky");
+
+            var kotvy = new HashSet<string> { "par_40-odst_1", "par_40-odst_1-pism_c", "par_83-odst_1" };
+            string[] defs = ["konecLhuty", "vcasOdvolani"];
+            var dobre = """
+                FLOW Odvolání flow..odvolani actor..ucastnik ustanoveni..par83-odst1
+                  STARTS WHEN je účastníkovi oznámeno rozhodnutí.
+                  WAIT UNTIL účastník podá odvolání AT MOST 15 days step..vcasOdvolani
+                  ON TIMEOUT
+                    Lhůta končí podle pravidel počítání. step..konecLhuty ustanoveni..par40-odst1-pismc
+                    FAIL rozhodnutí nabývá právní moci.
+                  FINISH
+                """;
+            Seznam([], Flowbiz.Kontrola(dobre, kotvy, defs), "správný popis projde");
+
+            Seznam(["3: odsazení tabulátorem"], Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  STARTS WHEN x.\n\tFINISH", kotvy, []), "tabulátor");
+            Seznam(["2: odsazení není násobek dvou mezer"], Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n   FINISH", kotvy, []), "liché odsazení");
+            Seznam(["2: ELSE bez IF"], Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  ELSE\n    FINISH", kotvy, []), "ELSE bez IF");
+            Seznam(["2: ON TIMEOUT bez WAIT UNTIL"], Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  ON TIMEOUT\n    FINISH", kotvy, []), "ON TIMEOUT bez čekání");
+            Seznam(["2: neznámé klíčové slovo UNLESS"], Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  UNLESS x\n    FINISH", kotvy, []), "neznámé klíčové slovo");
+            Seznam(["2: ustanoveni..par99 v předpisu není"], Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  Krok. ustanoveni..par99\n  FINISH", kotvy, []), "odkaz na neexistující paragraf");
+            Seznam(["1: řádek bez ustanoveni.. (ani zděděného)", "2: řádek bez ustanoveni.. (ani zděděného)"], Flowbiz.Kontrola("FLOW A\n  Krok.\n  FINISH", kotvy, []), "chybějící ustanovení");
+            Seznam(["2: step..nic není definováno v Lean", "v Lean chybí popis kroku vcasOdvolani"],
+                Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  Krok. step..nic\n  FINISH", kotvy, ["vcasOdvolani"]), "nesoulad kroků s Lean");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

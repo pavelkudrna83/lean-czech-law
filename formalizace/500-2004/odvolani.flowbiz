@@ -1,0 +1,46 @@
+// Správní řád, 500/2004 Sb.: doručení rozhodnutí a odvolací lhůta.
+// Každý krok odkazuje na ustanovení (ustanoveni..) a na pravidlo v lean/Pravo/Spravni/Kroky.lean (step..).
+
+FLOW Doručení písemnosti flow..doruceni actor..spravni-organ ustanoveni..par24
+  STARTS WHEN správní orgán odešle písemnost adresátovi.
+  IF adresát písemnost převezme
+    Písemnost je doručena dnem převzetí. step..denDoruceni actor..adresat
+  ELSE IF adresát po poučení převzetí odmítne nebo neposkytne součinnost ustanoveni..par24-odst4
+    Písemnost je doručena dnem neúspěšného pokusu. actor..adresat
+  ELSE
+    Písemnost se uloží a připraví k vyzvednutí. actor..dorucovatel
+    WAIT UNTIL si ji adresát vyzvedne AT MOST 10 days ustanoveni..par24-odst1
+    ON TIMEOUT
+      Písemnost je doručena posledním dnem desetidenní lhůty. step..fikce
+      // Zda se tato lhůta posouvá na pracovní den podle § 40 odst. 1 písm. c), text neříká.
+    IF adresát nemohl bez svého zavinění písemnost vyzvednout ustanoveni..par24-odst2
+      Adresát může požádat o prominutí zmeškání úkonu. actor..adresat
+  FINISH
+
+FLOW Počítání lhůty flow..lhuta ustanoveni..par40-odst1
+  STARTS WHEN nastane skutečnost, od které se lhůta počítá.
+  Den této skutečnosti se do lhůty nezapočítává. ustanoveni..par40-odst1-pisma
+  IF je lhůta určena ve dnech
+    Lhůta končí uplynutím posledního dne. step..konecDny
+  ELSE
+    Lhůta končí dnem stejného označení, a není-li v měsíci, posledním dnem měsíce. step..konecMesice ustanoveni..par40-odst1-pismb
+  IF konec lhůty připadne na sobotu, neděli nebo svátek ustanoveni..par40-odst1-pismc
+    Posledním dnem lhůty je nejbližší příští pracovní den.
+  Lhůta je zachována, je-li poslední den podání učiněno u správního orgánu nebo předáno poště. ustanoveni..par40-odst1-pismd
+  FINISH
+
+FLOW Odvolání flow..odvolani actor..ucastnik ustanoveni..par83-odst1
+  STARTS WHEN správní orgán vydá rozhodnutí.
+  IF bylo poučení o odvolání chybějící, neúplné nebo nesprávné ustanoveni..par83-odst2
+    WAIT UNTIL účastník podá odvolání AT MOST 90 days step..vcasOdvolaniVadnePouceni
+    ON TIMEOUT
+      FAIL odvolání je opožděné.
+  ELSE IF rozhodnutí nebylo účastníkovi oznámeno ustanoveni..par84-odst1
+    WAIT UNTIL účastník podá odvolání AT MOST 30 days step..vcasOdvolaniNeoznamene
+    ON TIMEOUT
+      FAIL odvolání je opožděné a zmeškání nelze prominout.
+  ELSE
+    WAIT UNTIL účastník podá odvolání AT MOST 15 days step..vcasOdvolani
+    ON TIMEOUT
+      FAIL rozhodnutí nabývá právní moci.
+  FINISH
