@@ -123,3 +123,10 @@ předpisy v práci, jejich kroky a kusy. Data jsou v `formalizace/pravo-live.jso
 - Lokální n8n flow `Pravo.Live` každé dvě minuty spustí `server/live.sh`. Ten soubor pošle do dat webu na stagingu
   i produkci, jen když se změnil. Selhání hlásí na telefon nejvýš jednou za den. Log `~/Library/Logs/pravo-lean-live.log`.
 - Po ruční změně `predpisy.json` nebo `napric.json` stačí spustit `prubeh` a za dvě minuty je změna na webu.
+- Kroky s počtem nesou `hotovo` a `celkem` a web u běžících ukáže procenta. Počítá je přepis kusů, kontrola nálezů
+  a ruční revize (`revize_hotovo` v `predpisy.json` z potvrzených nálezů). Krok akce v `napric.json` je dostane, když
+  se mu čísla zapíšou ručně.
+- Odhad dokončení (`odhad`) je konzervativní. Tempo je přírůstek za posledních sedm dní dělený celou dobou okna
+  i s přestávkami a zbývající čas se násobí 1,5. Ukáže se až po aspoň dvou změnách a šesti hodinách měření. Když se
+  den nic nezměnilo, krok má `stoji` a odhad chybí. Měření při změně počtu se drží 30 dní v `live-historie.json`
+  (ve složce předpisu a pro akce ve `formalizace/`), git je ignoruje.

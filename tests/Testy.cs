@@ -718,6 +718,38 @@ public static class Testy
             Rovno("1 z 3 kusů", rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Přepis po kusech"))!["detail"]!.GetValue<string>(), "počet hotových kusů");
             Rovno("ceka", rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Kontrola nálezů"))!["stav"]!.GetValue<string>(), "nic nezkontrolováno = kontrola čeká");
             Rovno(false, rk.Any(k => k!["text"]!.GetValue<string>().StartsWith("Pilot")), "bez pilotu žádný krok pilotu");
+            Rovno("1|3", $"{rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Přepis po kusech"))!["hotovo"]}|{rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Přepis po kusech"))!["celkem"]}", "přepis nese hotovo z celkem pro procenta");
+            Rovno(null, rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Ruční revize"))!["celkem"], "ruční krok bez počtu nemá procenta");
+            Rovno("6|6", $"{kroky.First(k => k!["text"]!.GetValue<string>().StartsWith("Kontrola nálezů"))!["hotovo"]}|{kroky.First(k => k!["text"]!.GetValue<string>().StartsWith("Kontrola nálezů"))!["celkem"]}", "kontrola nese zkontrolováno z nálezů");
+
+            var t0 = new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.FromHours(1));
+            List<(DateTimeOffset, int)> rovnomerne = [(t0, 0), (t0.AddHours(12), 10), (t0.AddHours(24), 20)];
+            Rovno((t0.AddHours(24 + 36), false), Live.Odhad(rovnomerne, 20, 40, t0.AddHours(24)), "tempo z celého okna, zbytek krát 1,5");
+            Rovno(((DateTimeOffset?)null, false), Live.Odhad([(t0, 0), (t0.AddHours(12), 10)], 10, 40, t0.AddHours(12)), "málo měření, žádný odhad");
+            Rovno(((DateTimeOffset?)null, false), Live.Odhad([(t0, 0), (t0.AddHours(1), 5), (t0.AddHours(2), 10)], 10, 40, t0.AddHours(2)), "krátké okno, žádný odhad");
+            Rovno(((DateTimeOffset?)null, true), Live.Odhad(rovnomerne, 20, 40, t0.AddHours(24 + 25)), "den bez změny = stojí");
+            Rovno(((DateTimeOffset?)null, false), Live.Odhad(rovnomerne, 40, 40, t0.AddHours(24)), "hotové nemá odhad");
+            Rovno((t0.AddHours(24 + 252), false), Live.Odhad([(t0.AddDays(-20), 0), .. rovnomerne], 20, 40, t0.AddHours(24)), "tempo z posledních sedmi dní včetně klidu, starší měření je jen základ okna");
+            var nerovne = Live.Odhad([(t0, 0), (t0.AddHours(12), 10), (t0.AddHours(13), 11)], 11, 40, t0.AddHours(13).AddMinutes(20));
+            Rovno(0, nerovne.Item1!.Value.Minute + nerovne.Item1!.Value.Second, "odhad zaokrouhlený nahoru na celou hodinu");
+
+            var historie = new System.Text.Json.Nodes.JsonObject();
+            Live.Zaznamenej(historie, "Přepis", 1, 3, t0);
+            Live.Zaznamenej(historie, "Přepis", 1, 3, t0.AddHours(1));
+            Live.Zaznamenej(historie, "Přepis", 2, 3, t0.AddHours(2));
+            Rovno(2, historie["Přepis"]!.AsArray().Count, "měření se zapíše jen při změně");
+            Rovno(2, Live.Mereni(historie, "Přepis")[1].Item2, "měření jde přečíst zpět");
+            Live.Zaznamenej(historie, "Přepis", 3, 3, t0.AddDays(40));
+            Rovno(2, historie["Přepis"]!.AsArray().Count, "starší než 30 dní se maže, poslední starší zůstává jako základ");
+            var metaRevize = meta.DeepClone(); metaRevize["revize"] = "probiha"; metaRevize["revize_hotovo"] = 2;
+            var rv = Live.Predpis(metaRevize, hotove, pilot, 1176, 6)["kroky"]!.AsArray().First(k => k!["text"]!.GetValue<string>().StartsWith("Ruční revize"))!;
+            Rovno("2|3", $"{rv["hotovo"]}|{rv["celkem"]}", "ruční revize nese zrevidováno z potvrzených");
+
+            var akce = System.Text.Json.Nodes.JsonNode.Parse("""[{"nazev": "Úmluvy", "stav": "probiha", "kroky": [{"text": "Seznam", "stav": "probiha", "hotovo": 1, "celkem": 4}, {"text": "Bez počtu", "stav": "probiha"}]}]""")!.AsArray();
+            var hAkci = new System.Text.Json.Nodes.JsonObject();
+            Live.DoplnOdhadyAkci(akce, hAkci, t0);
+            Rovno(1, Live.Mereni(hAkci, "Úmluvy: Seznam").Count, "krok akce s počtem se měří pod jménem akce");
+            Rovno(false, hAkci.ContainsKey("Úmluvy: Bez počtu"), "krok bez počtu se neměří");
 
             Rovno("ceka", Live.StavKusu("chyby"), "kus s chybami se zkusí znovu, veřejně čeká");
             Rovno("hotovo", Live.StavKusu("prijato"), "přijatý kus je hotový");

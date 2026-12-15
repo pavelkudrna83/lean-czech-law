@@ -17,10 +17,11 @@ public static class Live
         _ => "ceka",
     };
 
-    static JsonObject Krok(string text, string stav, string? detail = null)
+    static JsonObject Krok(string text, string stav, string? detail = null, int? hotovo = null, int? celkem = null)
     {
         var k = new JsonObject { ["text"] = text, ["stav"] = stav };
         if (detail is not null) k["detail"] = detail;
+        if (hotovo is not null && celkem is > 0) { k["hotovo"] = Math.Min(hotovo.Value, celkem.Value); k["celkem"] = celkem; }
         return k;
     }
 
@@ -48,10 +49,10 @@ public static class Live
         var kroky = new JsonArray { Krok("Text předpisu z e-Sbírky", "hotovo", $"{ustanoveni} ustanovení, znění k {Datum(M("zneni_k", ""))}") };
         if (pilot is not null)
             kroky.Add(Krok($"Pilot ručně a s revizí: {pilot.Paragrafy}", "hotovo", $"{pilot.Pravidel} pravidel, {pilot.Scenaru} příběhů"));
-        kroky.Add(Krok("Přepis po kusech do FlowBizSpec a Lean 4", prepis, $"{hotovych} z {kusy.Count} kusů"));
+        kroky.Add(Krok("Přepis po kusech do FlowBizSpec a Lean 4", prepis, $"{hotovych} z {kusy.Count} kusů", hotovych, kusy.Count));
         kroky.Add(Krok("Brána: popis sedí na zákon, Lean se postaví, žádné sorry ani axiomy", prepis));
-        kroky.Add(Krok("Kontrola nálezů druhým modelem", kontrola, kontrola == "ceka" ? null : $"potvrzeno {potvrzeno} z {zkontrolovano}"));
-        kroky.Add(Krok("Ruční revize nálezů", M("revize", "ceka"), meta["revize_detail"]?.GetValue<string>()));
+        kroky.Add(Krok("Kontrola nálezů druhým modelem", kontrola, kontrola == "ceka" ? null : $"potvrzeno {potvrzeno} z {zkontrolovano}", zkontrolovano, nalezu));
+        kroky.Add(Krok("Ruční revize nálezů", M("revize", "ceka"), meta["revize_detail"]?.GetValue<string>(), meta["revize_hotovo"]?.GetValue<int>() ?? 0, potvrzeno));
         kroky.Add(Krok("Zveřejnění na webu", M("zverejneni", "ceka"), meta["zverejneni_detail"]?.GetValue<string>()));
 
         var predpis = M("predpis", "");
@@ -74,6 +75,81 @@ public static class Live
         };
     }
 
+
+    /// <summary>Okno, ze kterého se počítá tempo. Delší okno zahrne i dny bez práce, takže odhad vychází opatrněji.</summary>
+    static readonly TimeSpan OknoTempa = TimeSpan.FromDays(7);
+    /// <summary>Nejkratší doba měření, od které se odhad ukazuje.</summary>
+    static readonly TimeSpan NejmeneMereni = TimeSpan.FromHours(6);
+    /// <summary>Po takové době beze změny krok stojí a odhad se neukazuje.</summary>
+    static readonly TimeSpan Stoji = TimeSpan.FromHours(24);
+    /// <summary>Jak dlouho se drží historie měření.</summary>
+    static readonly TimeSpan DrzetHistorii = TimeSpan.FromDays(30);
+    /// <summary>Rezerva odhadu: zbývající čas se násobí 1,5.</summary>
+    const double Rezerva = 1.5;
+
+    /// <summary>
+    /// Konzervativní odhad dokončení kroku z historie měření (čas, hotovo). Tempo je přírůstek za posledních sedm dní
+    /// dělený celou dobou okna včetně přestávek, zbytek se násobí rezervou a zaokrouhlí nahoru na celou hodinu.
+    /// Odhad chybí, když je měření málo nebo je krátké. Když se den nic nezměnilo, krok stojí.
+    /// </summary>
+    public static (DateTimeOffset? Odhad, bool Stoji) Odhad(IReadOnlyList<(DateTimeOffset Cas, int Hotovo)> mereni, int hotovo, int celkem, DateTimeOffset ted)
+    {
+        if (hotovo >= celkem || mereni.Count == 0) return (null, false);
+        var serazena = mereni.OrderBy(m => m.Cas).ToList();
+        if (serazena.Count >= 2 && ted - serazena[^1].Cas > Stoji) return (null, true);
+        var zacatekOkna = ted - OknoTempa;
+        var zaklad = serazena.LastOrDefault(m => m.Cas <= zacatekOkna);
+        if (zaklad == default) zaklad = serazena[0];
+        var vOkne = serazena.Count(m => m.Cas > zaklad.Cas);
+        var doba = ted - (zaklad.Cas < zacatekOkna ? zacatekOkna : zaklad.Cas);
+        var pribytek = hotovo - zaklad.Hotovo;
+        if (vOkne < 2 || doba < NejmeneMereni || pribytek <= 0) return (null, false);
+        var zbyva = TimeSpan.FromTicks((long)(doba.Ticks / (double)pribytek * (celkem - hotovo) * Rezerva));
+        var odhad = ted + zbyva;
+        var celaHodina = new DateTimeOffset(odhad.Year, odhad.Month, odhad.Day, odhad.Hour, 0, 0, odhad.Offset);
+        return (celaHodina < odhad ? celaHodina.AddHours(1) : celaHodina, false);
+    }
+
+    /// <summary>Zapíše měření kroku do historie, jen když se změnil počet. Starší než 30 dní maže, poslední starší nechá jako základ.</summary>
+    public static void Zaznamenej(JsonObject historie, string klic, int hotovo, int celkem, DateTimeOffset ted)
+    {
+        var seznam = historie[klic] as JsonArray ?? [];
+        historie[klic] = seznam;
+        var posledni = seznam.Count > 0 ? seznam[^1] : null;
+        if (posledni is null || posledni["hotovo"]!.GetValue<int>() != hotovo || posledni["celkem"]!.GetValue<int>() != celkem)
+            seznam.Add(new JsonObject { ["cas"] = ted.ToString("yyyy-MM-dd'T'HH:mm:sszzz"), ["hotovo"] = hotovo, ["celkem"] = celkem });
+        var stare = seznam.Select((m, i) => (i, cas: DateTimeOffset.Parse(m!["cas"]!.GetValue<string>()))).Where(x => x.cas < ted - DrzetHistorii).ToList();
+        for (var i = stare.Count - 2; i >= 0; i--) seznam.RemoveAt(stare[i].i);
+    }
+
+    /// <summary>Měření kroku z historie jako dvojice (čas, hotovo).</summary>
+    public static List<(DateTimeOffset, int)> Mereni(JsonObject historie, string klic) =>
+        [.. (historie[klic] as JsonArray ?? []).Select(m => (DateTimeOffset.Parse(m!["cas"]!.GetValue<string>()), m["hotovo"]!.GetValue<int>()))];
+
+    /// <summary>Ke krokům předpisu s počtem zapíše měření do historie a doplní odhad dokončení nebo značku, že krok stojí.</summary>
+    public static void DoplnOdhady(JsonObject predpis, JsonObject historie, DateTimeOffset ted) => DoplnOdhadyKroku(predpis["kroky"]!.AsArray(), historie, ted, "");
+
+    /// <summary>Totéž pro akce napříč právem. Klíč měření je jméno akce a text kroku.</summary>
+    public static void DoplnOdhadyAkci(JsonArray akce, JsonObject historie, DateTimeOffset ted)
+    {
+        foreach (var a in akce.OfType<JsonObject>())
+            if (a["kroky"] is JsonArray kroky) DoplnOdhadyKroku(kroky, historie, ted, a["nazev"]!.GetValue<string>() + ": ");
+    }
+
+    static void DoplnOdhadyKroku(JsonArray kroky, JsonObject historie, DateTimeOffset ted, string predpona)
+    {
+        foreach (var k in kroky.OfType<JsonObject>())
+        {
+            if (k["celkem"] is null || k["hotovo"] is null) continue;
+            var klic = predpona + k["text"]!.GetValue<string>();
+            int hotovo = k["hotovo"]!.GetValue<int>(), celkem = k["celkem"]!.GetValue<int>();
+            Zaznamenej(historie, klic, hotovo, celkem, ted);
+            if (k["stav"]!.GetValue<string>() != "probiha") continue;
+            var (odhad, stoji) = Odhad(Mereni(historie, klic), hotovo, celkem, ted);
+            if (odhad is { } o) k["odhad"] = o.ToString("yyyy-MM-dd'T'HH:mm:sszzz");
+            if (stoji) k["stoji"] = true;
+        }
+    }
     static string Datum(string iso) => DateOnly.TryParse(iso, out var d) ? $"{d.Day}. {d.Month}. {d.Year}" : iso;
 
     /// <summary>Co právě běží, čitelně. Ruční přegenerování stránky není práce, vrací null.</summary>
@@ -186,6 +262,10 @@ public static class Live
         var ustanoveni = File.Exists(Path.Combine(slozkaPredpisu, "text.tsv")) ? File.ReadLines(Path.Combine(slozkaPredpisu, "text.tsv")).Count() : 0;
         var predpis = Predpis(meta, KusyZeSouboru(slozkaPredpisu, radky, kontrola), pilot, ustanoveni, kontrola?.AsObject().Count ?? 0);
         predpis["vrstva"] = meta["vrstva"]?.DeepClone();
+        var historieSoubor = Path.Combine(slozkaPredpisu, "live-historie.json");
+        var historie = Nacti(historieSoubor) as JsonObject ?? [];
+        DoplnOdhady(predpis, historie, DateTimeOffset.Now);
+        File.WriteAllText(historieSoubor, historie.ToJsonString());
         predpis["prave"] = Prave(prave, predpis["nazev"]!.GetValue<string>());
         File.WriteAllText(Path.Combine(slozkaPredpisu, "live-predpis.json"), predpis.ToJsonString());
 
@@ -194,7 +274,11 @@ public static class Live
             .Select(f => JsonNode.Parse(File.ReadAllText(f))!.AsObject()).ToList();
         var bezi = predpisy.Select(p => p["prave"]?.GetValue<string>()).FirstOrDefault(p => p is not null);
         foreach (var p in predpisy) p.Remove("prave");
-        var live = Sestav(Nacti(Path.Combine(koren, "napric.json")), Nacti(Path.Combine(koren, "vrstvy.json")), predpisy, bezi, DateTimeOffset.Now);
+        var napric = Nacti(Path.Combine(koren, "napric.json")) as JsonArray;
+        var historieAkci = Nacti(Path.Combine(koren, "live-historie.json")) as JsonObject ?? [];
+        if (napric is not null) DoplnOdhadyAkci(napric, historieAkci, DateTimeOffset.Now);
+        File.WriteAllText(Path.Combine(koren, "live-historie.json"), historieAkci.ToJsonString());
+        var live = Sestav(napric, Nacti(Path.Combine(koren, "vrstvy.json")), predpisy, bezi, DateTimeOffset.Now);
         var cil = Path.Combine(koren, "pravo-live.json");
         File.WriteAllText(cil + ".tmp", live.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
         File.Move(cil + ".tmp", cil, overwrite: true);
