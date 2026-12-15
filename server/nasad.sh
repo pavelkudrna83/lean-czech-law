@@ -17,7 +17,7 @@ SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$SERVER")
 
 echo "== kód na server"
 "${SSH[@]}" "mkdir -p $ULOHA/kod $ULOHA/rucni $ULOHA/data/psp ~/Library/Logs"
-rsync -a --delete --exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ \
+rsync -a --delete --exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ --exclude 'lean/Pravo/Gen/' \
     "$REPO/" "$SERVER:$ULOHA/kod/"
 for f in overeni.json nalezy-beh4.json; do
     [ -f "$REPO/vystup/$f" ] && rsync -a "$REPO/vystup/$f" "$SERVER:$ULOHA/rucni/$f"
@@ -31,6 +31,12 @@ echo "== prostředí na serveru"
     for n in jq unzip curl gzip; do [ -x /usr/bin/$n ] || { echo "chybí /usr/bin/$n"; exit 1; }; done
     volno=$(df -g /Users/server | awk "NR==2 {print \$4}")
     echo "volno na disku: ${volno} GB"; [ "$volno" -ge 10 ] || { echo "málo místa, dumpy potřebují asi 2,5 GB a druhou kopii při stahování"; exit 1; }
+    # Lean 4 pro důkazy: elan v domově uživatele server, toolchain podle lean/lean-toolchain. Denní běh pak na síti nezávisí.
+    if [ ! -x ~/.elan/bin/elan ]; then
+        curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+        sh /tmp/elan-init.sh -y --no-modify-path --default-toolchain none && rm -f /tmp/elan-init.sh
+    fi
+    cd '"$ULOHA"'/kod/lean && ~/.elan/bin/elan toolchain install "$(cat lean-toolchain)" && ~/.elan/bin/lake build Pravo.Zaklad Pravo.Audit | tail -1
     cd '"$ULOHA"'/kod && DOTNET_ROOT=/Users/server/dotnet11 /Users/server/dotnet11/dotnet run src/pravo.cs -- test | tail -1'
 
 echo "== flow Pravo.DenniKontrola na serveru"

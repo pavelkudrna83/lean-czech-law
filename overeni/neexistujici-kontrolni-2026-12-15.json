@@ -1,0 +1,152 @@
+[
+ {
+  "id": "N0256",
+  "verdikt": "skutecna_chyba",
+  "zduvodneni": "§ 3 odst. 1 končí písmenem s) (zásobování obyvatelstva), písmeno t) neexistuje. Odkaz měl mířit na písm. s)."
+ },
+ {
+  "id": "N0259",
+  "verdikt": "skutecna_chyba",
+  "zduvodneni": "§ 79a odst. 2 nemá písmena, odkaz na písm. b) je pozůstatek dřívějšího členění."
+ },
+ {
+  "id": "N0269",
+  "verdikt": "nejiste",
+  "zduvodneni": "Z podkladů nelze poznat, zda § 101h existuje a jen chybí v datech, nebo byl zrušen. Cílový paragraf v datech chybí."
+ },
+ {
+  "id": "N0273",
+  "verdikt": "nejiste",
+  "zduvodneni": "Celý § 42 chybí v datech a z podkladů nejde určit, zda byl zrušen novelou 468/2011, nebo jde o mezeru v datech."
+ },
+ {
+  "id": "N0302",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "Citace „§ 38 odst. 1, § 47 a podle bodu 1 přílohy č. 3“ patří k vyhlášce č. 146/2024 Sb., kterou věta jmenuje, ne k zákonu 151/2025 Sb."
+ },
+ {
+  "id": "N0314",
+  "verdikt": "skutecna_chyba",
+  "zduvodneni": "§ 13 zákona 162/2003 je jediný nečleněný odstavec, odkaz na „§ 13 odst. 1“ míří na neexistující odstavec."
+ },
+ {
+  "id": "N0337",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "„§ 35 odst. 1 písm. a) nebo c) tohoto zákona“ se vztahuje k zákonu o doplňkovém penzijním spoření, jmenovanému ve větě, ne k předpisu 199/2020 Sb."
+ },
+ {
+  "id": "N0343",
+  "verdikt": "skutecna_chyba",
+  "zduvodneni": "§ 62 předpisu 206/2015 je „Informační povinnost“ bez přestupků a odst. 2 nemá písmena. Odkaz je zjevně pozůstatek přečíslování."
+ },
+ {
+  "id": "N0357",
+  "verdikt": "nejiste",
+  "zduvodneni": "Celý § 40 chybí v datech a z podkladů nelze rozhodnout, zda jde o zrušený paragraf, nebo o mezeru v datech."
+ },
+ {
+  "id": "N0364",
+  "verdikt": "nejiste",
+  "zduvodneni": "Celý § 2 chybí v datech, podklady nestačí na rozlišení mezi zrušením novelou 320/2008 a mezerou v datech."
+ },
+ {
+  "id": "N0381",
+  "verdikt": "nejiste",
+  "zduvodneni": "Celý § 23c chybí v datech a z podkladů nelze určit, zda byl zrušen, nebo jen chybí v osnově."
+ },
+ {
+  "id": "N0395",
+  "verdikt": "chyba_dat",
+  "zduvodneni": "§ 3 odst. 1 je základní ustanovení o ceně, na které § 4 odst. 1 výslovně navazuje, takže existuje. V datech chybí celý § 3."
+ },
+ {
+  "id": "N0410",
+  "verdikt": "nejiste",
+  "zduvodneni": "Celý § 21 chybí v datech a bez dalších podkladů nelze určit, zda byl zrušen novelou 70/2011."
+ },
+ {
+  "id": "N0415",
+  "verdikt": "nejiste",
+  "zduvodneni": "Chybí § 21 jako konec rozsahu „§ 13 až 21“. Z podkladů nejde poznat, zda byl zrušen, nebo chybí v datech."
+ },
+ {
+  "id": "N0430",
+  "verdikt": "chyba_dat",
+  "zduvodneni": "Písmeno i) existuje v textu § 11 odst. 1, jen je celý výčet písmen slit do jednoho fragmentu bez samostatných uzlů."
+ },
+ {
+  "id": "N0456",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "Písmena c), e), g), j), k) až n) se vztahují k § 26 odst. 5, na který věta odkazuje, ne k § 28 odst. 3."
+ },
+ {
+  "id": "N0469",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "Poznámka „(K § 7 odst. 6)“ je záhlaví přílohy odkazující na zmocňující ustanovení, ne na vlastní § 7 vyhlášky, který má jen dva odstavce."
+ },
+ {
+  "id": "N0470",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "Označení „[K § 4h písm. a) až e)]“ je poznámka u přílohy odkazující na zmocňující předpis, ne na vlastní paragrafy vyhlášky 418/2008 Sb."
+ },
+ {
+  "id": "N0480",
+  "verdikt": "zamerne",
+  "zduvodneni": "Jde o přechodné ustanovení odkazující na § 3 odst. 3 až 5 zákona 236/1995 Sb. ve znění zákona č. 309/2002 Sb. Odkaz míří na dřívější znění."
+ },
+ {
+  "id": "N0489",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "„§ 48 odst. 6 rozpočtových pravidel“ je odkaz na zákon o rozpočtových pravidlech, ne na předpis 433/2024 Sb."
+ },
+ {
+  "id": "N0490",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "„§ 54 odst. 1 rozpočtových pravidel“ je odkaz na zákon o rozpočtových pravidlech, ne na předpis 433/2024 Sb."
+ },
+ {
+  "id": "N0516",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "Odkaz v hranatých závorkách „[§ 21 odst. 10 písm. b), c), d)]“ míří pravděpodobně na zákon, který vyhláška provádí, ne na vlastní § 21."
+ },
+ {
+  "id": "N0535",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "„s výjimkou písmen a), b) a f)“ se vztahuje k § 3 odst. 1, na který věta odkazuje, ne k § 12 odst. 3."
+ },
+ {
+  "id": "N0536",
+  "verdikt": "skutecna_chyba",
+  "zduvodneni": "§ 99 zákona 49/1997 je jediný nečleněný odstavec, odkaz na „§ 99 odst. 2“ míří na neexistující odstavec."
+ },
+ {
+  "id": "N0571",
+  "verdikt": "nejiste",
+  "zduvodneni": "Chybí § 111 zákona 582/1991 Sb., ostatní z výčtu se našly. Z podkladů nelze určit, zda byl zrušen, nebo chybí v datech."
+ },
+ {
+  "id": "N0583",
+  "verdikt": "nejiste",
+  "zduvodneni": "Chybí § 19 jako konec rozsahu „§ 14 až 19“. Z podkladů nejde poznat, zda byl zrušen, nebo chybí v datech."
+ },
+ {
+  "id": "N0596",
+  "verdikt": "chyba_cteni",
+  "zduvodneni": "„s výjimkou § 5 odst. 1 písm. c)“ se vztahuje ke „zvláštnímu zákonu“ (poznámka 2a), ne k § 5 zákona 89/1995 Sb."
+ },
+ {
+  "id": "N0597",
+  "verdikt": "skutecna_chyba",
+  "zduvodneni": "§ 45 zákona 92/1991 má v datech jen odstavce 1 až 4, odst. 7 neexistuje. Odkaz je pozůstatek zrušených odstavců."
+ },
+ {
+  "id": "N0606",
+  "verdikt": "chyba_dat",
+  "zduvodneni": "Písmena odst. 2 jsou vyjmenována souvisle od a) do u) i v sousedním § 11 a nelze je všechna postrádat. Celý § 2 chybí v datech."
+ },
+ {
+  "id": "N0620",
+  "verdikt": "chyba_dat",
+  "zduvodneni": "Písmena odst. 2 jsou vyjmenována souvisle od a) do u) i v sousedním § 10 a nelze je všechna postrádat. Celý § 2 chybí v datech."
+ }
+]

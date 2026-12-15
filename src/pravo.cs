@@ -5,6 +5,10 @@
 #:property PublishAot=false
 #:property RollForward=Major
 #:include Pravidla.cs
+#:include Citace.cs
+#:include Puvod.cs
+#:include Lean.cs
+#:include Dosie.cs
 #:include Zpracovani.cs
 #:include Overeni.cs
 #:include Snemovna.cs
@@ -20,6 +24,7 @@
 //   dotnet run src/pravo.cs -- snemovna <složka tisků psp.cz> <nalezy.json>
 //   dotnet run src/pravo.cs -- rozdil <předchozí nalezy.json> <nový nalezy.json> <rozdil.json>
 //   dotnet run src/pravo.cs -- doklady <data> <YYYY-MM-DD> <složka textů tisků> <nalezy.json>…
+//   dotnet run src/pravo.cs -- lean <nalezy.json> <osnovy.json> [složka lean]
 //   dotnet run src/pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
 using PravoLean;
 
@@ -36,6 +41,8 @@ return prikaz switch
     "rozdil" => Rozdil.Spust(args[1], args[2], args[3]),
     "doklady" => Doklady.Spust(args[1], DateOnly.Parse(args[2]), args[3], args[4..]),
     "rozbor" => Rozbor.Spust(args[1..]),
+    "dosie" => Dosie.Spust(args[1], args[2], args[3], args[4..]),
+    "lean" => Lean.Spust(args[1], args[2], args.Length > 3 ? args[3] : "lean"),
     _ => Chyba(),
 };
 

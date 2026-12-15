@@ -48,8 +48,24 @@ Odkazové kategorie se počítají jen v předpisech, které se novelizují a ma
 | Nemožné datum | Datum, které v kalendáři neexistuje |
 | Odkaz na zrušený předpis | Odkaz míří na předpis, který už neplatí. Spolehlivé hlavně u vyhlášek a nařízení, viz Měření spolehlivosti |
 | Prováděcí předpis bez zákona | Úvodní věta předpisu („Ministerstvo stanoví podle § … zákona č. …:“) se opírá o zákon, který je zrušený nebo se brzy zruší, a předpis sám zrušený není |
+| Dvě ustanovení se stejným číslem | Předpis obsahuje dva paragrafy se stejným označením (e-Sbírka je značí `par_21:2`). Vyřazuje se dvojí znění téhož paragrafu, které nechala v datech konsolidace |
 
-Kategorie „odkaz na neexistující ustanovení“ se počítá, ale nezveřejňuje se. Při ručním ověření byla skutečnou chybou jen 1 z 30, zbytek byly chyby převodu dat (přílohy, mezinárodní smlouvy, číslování bodů).
+Kategorie „odkaz na neexistující ustanovení“ se počítá, ale nezveřejňuje se. Kontrola čte citace přímo z textu („§ 34 odst. 5“, „podle písmene c)“, „§ 5 zákona č. 1/2000 Sb.“) a hledá citované ustanovení v osnově účinného znění cílového předpisu. Stav měření je v oddílu Měření spolehlivosti.
+
+## Kdo chybu způsobil
+
+U odkazu na ustanovení, které v cíli chybí, se v konsolidačních vazbách e-Sbírky dohledá novela, která ho zrušila nebo přečíslovala. Nejvíc váží zrušení nebo přečíslování samotného ustanovení či jeho nadřazeného uzlu, pak vložení nebo zrušení sousedního ustanovení (posunuté číslování) a nakonec změna nadřazeného uzlu. Ze stejné úrovně platí nejhlubší a nejpozdější změna účinná nejpozději v den kontroly.
+
+## Důkaz v Lean 4
+
+Ke každému nálezu, který stojí na osnově předpisu nebo na seznamu zrušených předpisů, vznikne věta v Lean 4 a jádro Lean ji ověří. Osnova předpisu je vyvážený vyhledávací strom kódů kotev, seznam zrušených předpisů také. Obecné věty v `lean/Pravo/Zaklad.lean` dokazují, že hledání v seřazeném stromu je správné. Věta o nálezu pak tvrdí například „§ 5 odst. 4 v osnově účinného znění předpisu 1/2000 Sb. není“ nebo „předpis 1/1990 Sb. je v seznamu zrušených předpisů“. Důkazy používají jen `decide +kernel`, žádné `sorry` ani `native_decide`, a příkaz `#jen_standardni_axiomy` v `lean/Pravo/Audit.lean` odmítne každou větu, která by se opírala o jiný axiom než standardní tři.
+
+Lean dokazuje, že tvrzení plyne z dat e-Sbírky, jak je kontrola přečetla. Nedokazuje, že data jsou správná, že kontrola přečetla citaci v textu dobře, ani že jde o chybu, a ne o záměr. To zůstává na pravidlech a na měření spolehlivosti.
+
+```bash
+dotnet run src/pravo.cs -- lean vystup/nalezy.json vystup/osnovy.json lean
+cd lean && lake build
+```
 
 ## Jak se odlišuje chyba od záměru
 
@@ -112,6 +128,14 @@ Dva záměrné nálezy kontrolního vzorku (nadpisy „Změna a doplnění záko
 |---|---|---|---|
 | Prováděcí předpis bez zákona, po úpravě pravidel | 13 | 8 | 5 |
 | Odkaz se brzy rozbije, mimo zákony | 4 | 4 | 0 |
+
+Stav k 15. 12. 2026 pro odkaz na neexistující ustanovení (všechny předpisy). Návrhový vzorek 30 nálezů posoudil nezávislý hodnotitel: 8 skutečných chyb, 16 chyb čtení citace, 4 chyby dat a 2 nejisté. Podle něj se upravilo čtení citací (zkratky zákonů, zákon jmenovaný dál ve větě, písmena psaná slovem, odkazy na body přílohy, slepené tabulky, ustanovení slité v textu nadřazeného odstavce) a nálezů ubylo z 976 na 395. Kontrolní vzorek 30 dosud neviděných nálezů po úpravě:
+
+| Kategorie | Kontrolní vzorek | Skutečná chyba | Chyba čtení | Chyba dat | Záměrné | Nejisté |
+|---|---|---|---|---|---|---|
+| Odkaz na neexistující ustanovení | 30 | 6 | 10 | 4 | 1 | 9 |
+
+Verdikty kontrolního vzorku jsou v `overeni/neexistujici-kontrolni-2026-12-15.json` k nálezům v `overeni/nalezy-vse-2026-12-15.json`. Všech 9 nejistých má v datech prázdný celý cílový paragraf, takže nejde poznat, jestli byl zrušený, nebo jen chybí v datech. Kategorie proto zůstává mimo web. Duplicitní paragrafy jsou v běhu nad všemi předpisy tři a všechny jsou skutečné (dva § 2 ve vyhlášce 10/2012 Sb., dva § 5 ve vyhlášce 49/2011 Sb. a dva § 165 ve vyhlášce 55/2011 Sb.).
 
 ## Omezení
 

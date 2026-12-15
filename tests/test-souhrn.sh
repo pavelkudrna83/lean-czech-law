@@ -44,6 +44,7 @@ druhy=$(jq '[.statistiky.druhy[].problemu]|add' "$tmp/s.json")
 [ "$problemu" = "$druhy" ] && ok "problémů = součet podle druhu předpisu" || bad "druhy $druhy problémů $problemu"
 jq -e '[.statistiky.typy[].typ]|index("nova_kategorie_z_budoucnosti") != null' "$tmp/s.json" >/dev/null && ok "neznámý typ nálezu se nezahodí" || bad "neznámý typ chybí ve statistikách"
 jq -e '[.statistiky.typy[].typ]|(index("odkaz_na_zruseny_paragraf") != null)' "$tmp/s.json" >/dev/null && ok "typ odkaz_na_zruseny_paragraf je ve statistikách" || bad "odkaz_na_zruseny_paragraf chybí"
+jq -e '[.statistiky.typy[].typ, .oddily[].typy[].typ]|index("odkaz_na_neexistujici_ustanoveni") == null' "$tmp/s.json" >/dev/null && ok "odkaz na neexistující ustanovení se nezveřejňuje" || bad "odkaz na neexistující ustanovení je v souhrnu pro web"
 
 # Texty nálezů pro web jsou strukturované úseky, ne HTML.
 jq -e '[.oddily[].typy[].predpisy[].nalezy[] | (.co,.stav) | type] | all(. == "array")' "$tmp/s.json" >/dev/null && ok "co a stav jsou pole úseků" || bad "co/stav nejsou pole"
@@ -61,6 +62,11 @@ for spec in "30:2020-03-01:true" "31:2020-03-01:false" "35:null:false" "32:null:
   got=$(jq -r --arg id "$id" '[.oddily[].typy[].predpisy[].nalezy[] | select(.id==$id)][0] | "\(.od // "null"):\(.nikdoNeresi)"' "$tmp/s.json")
   [ "$got" = "$od:$nn" ] && ok "nález $id: od a nikdoNeresi ($got)" || bad "nález $id má $got, čekáno $od:$nn"
 done
+
+# Původ chyby a důkaz v Lean se dostanou do JSON pro web i do HTML.
+jq -e '[.oddily[].typy[].predpisy[].nalezy[] | select(.id=="N0002")][0] | (.puvod | test("zrušil předpis 3/2020")) and (.lean.veta == "Pravo.Gen.n0002")' "$tmp/s.json" >/dev/null && ok "původ a důkaz v JSON" || bad "původ nebo důkaz v JSON chybí"
+grep -q 'Kdo chybu způsobil</dt><dd>Ustanovení zrušil předpis 3/2020 Sb.' "$tmp/b.html" && ok "původ v HTML" || bad "původ v HTML chybí"
+grep -q 'ověřeno v Lean 4, věta Pravo.Gen.n0002' "$tmp/b.html" && ok "důkaz v HTML" || bad "důkaz v HTML chybí"
 
 # Shoda s číslovkou.
 if grep -q 'v 1 předpisech' "$tmp/b.html"; then bad "v HTML zůstalo 'v 1 předpisech'"; else ok "HTML bez 'v 1 předpisech'"; fi
@@ -86,7 +92,7 @@ done
 # Nadpis nálezu nese cíl odkazu a ustanovení jsou čitelná (pril -> příloha, cast -> část).
 jq '.nalezy[0].zdroj.ustanoveni="pril 1 bod 1:2 bod 1 bod 2" | .nalezy[0].cil.ustanoveni="pril 3 bod 1"
   | .nalezy[1].zdroj.ustanoveni="§ 22 odst. 4 písm. c)" | .nalezy[1].cil.ustanoveni="§ 20 odst. 6"
-  | .nalezy[2].zdroj.ustanoveni="§ 5" | .nalezy[2].cil.ustanoveni="celý předpis"
+  | .nalezy[2].zdroj.ustanoveni="§ 5" | .nalezy[2].cil.ustanoveni="celý předpis" | .nalezy[2].kategorie="odkaz_na_zruseny_predpis"
   | .nalezy[3].zdroj.ustanoveni="cast 3" | .nalezy[3].cil=null' "$fx" > "$tmp/nad.json"
 dotnet run src/souhrn.cs -- "$tmp/nad.json" "$tmp/nad.html" "$tmp/nad-s.json" >/dev/null || bad "generátor pro nadpisy selhal"
 nadpis() { jq -r --arg id "$1" '[.oddily[].typy[].predpisy[].nalezy[] | select(.id==$id)][0].nadpis' "$tmp/nad-s.json"; }

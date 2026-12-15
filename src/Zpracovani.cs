@@ -165,15 +165,37 @@ public static class Zpracovani
         var iriVzorku = new Dictionary<string, long>();
         var uvodniFragmenty = new Dictionary<string, List<long>>(); // uzel → jeho textové frag_ potomky (úvodní věty jako „Zrušují se:")
         int Kod(string? k) { k ??= ""; if (!kotvaIndex.TryGetValue(k, out var i)) { i = kotvyTabulka.Count; kotvyTabulka.Add(k); kotvaIndex[k] = i; } return i; }
+        // Osnova účinných znění všech platných předpisů: kotvy ustanovení (i přípony od vnořeného § nebo čl.) a které z nich jsou zrušené.
+        var docOsnovy = akty.Values.Where(a => a.Iri.Contains("/sb/") && !Zrusen(a) && aktualni.ContainsKey(a.Iri)).Select(a => aktualni[a.Iri]).ToHashSet();
+        var osnova = new HashSet<(long, int)>();
+        var osnovaZrusene = new HashSet<(long, int)>();
+        var docSOsnovou = new HashSet<long>();
+        var iriPodleFragmentu = new Dictionary<long, string>();
+        var duplicity = new List<(long Doc, string Kotva, string Uplna)>();
         foreach (var p in Polozky(Path.Combine(data, "003PravniAktZneniFragment.json.gz"), "struktura znění"))
         {
             if (p.Long("znění-dokument-id") is not { } doc) continue;
             var veVzorku = docVzorku.ContainsKey(doc);
             var cil = docCilu.Contains(doc);
             var budouciDoc = docBudouci.TryGetValue(doc, out var budouciAkt);
-            if (!veVzorku && !cil && !budouciDoc) continue;
+            var proOsnovu = docOsnovy.Contains(doc);
+            if (!veVzorku && !cil && !budouciDoc && !proOsnovu) continue;
             var iri = p.Str("iri")!;
             var fid = p.Long("fragment-id", odsazeni: 4);
+            if (proOsnovu && iri.Contains("/dokument/norma/"))
+            {
+                var zrus = fid is { } fz && zruseniFragmenty.Contains(fz);
+                foreach (var k in Pravidla.PriponyKotvy(iri))
+                {
+                    var kod = Kod(Pravidla.BezPoradi(k));
+                    osnova.Add((doc, kod));
+                    if (zrus) osnovaZrusene.Add((doc, kod));
+                    docSOsnovou.Add(doc);
+                }
+            }
+            if (veVzorku && Pravidla.DuplicitniUzel(iri) is { } dup && Pravidla.Kotva(iri) is { } uplna && !uplna.Contains('-'))
+                duplicity.Add((doc, dup, uplna));
+            if (!veVzorku && !cil && !budouciDoc) continue;
             if (budouciDoc && fid is { } fb)
                 (fragmentBudouci.TryGetValue(fb, out var lb) ? lb : fragmentBudouci[fb] = []).Add((budouciAkt!, Pravidla.Kotva(iri) ?? ""));
             if (cil)
@@ -188,6 +210,7 @@ public static class Zpracovani
             if (veVzorku && fid is { } fv)
             {
                 fragmentVzorku.TryAdd(fv, (doc, Kod(Pravidla.Kotva(iri))));
+                iriPodleFragmentu.TryAdd(fv, iri);
                 iriVzorku[iri] = fv;
                 var posledni = iri.LastIndexOf('/');
                 if (iri.AsSpan(posledni + 1).StartsWith("frag_"))
@@ -203,6 +226,10 @@ public static class Zpracovani
         // 8. Texty vzorku: textové kontroly, úryvky pro odkazy a kontext nadřazených bodů
         var texty = new Dictionary<long, (string Text, string Typ)>();
         var textoveNalezy = new List<(long Doc, string? Kotva, string Kategorie, string Co, string Text)>();
+        var citaceVTextu = new List<(long Fragment, long Doc, string? Kotva, CitaceUst Citace)>();
+        var budouciCitace = new HashSet<(string Akt, string Kotva, string Zapis)>();
+        var fragmentyParagrafu = new Dictionary<(long Doc, string Par), List<long>>();
+        static bool MuzeCitovat(string t) => t.Contains('§') || t.Contains("čl.") || t.Contains("odstav") || t.Contains("písmen");
         foreach (var p in Polozky(Path.Combine(data, "004PravniAktFragment.json.gz"), "texty vzorku"))
         {
             if (p.Long("fragment-id") is not { } id) continue;
@@ -215,15 +242,23 @@ public static class Zpracovani
             if (vBudoucim)
                 foreach (var d in Pravidla.ZdvojenaSlova(text).Concat(Pravidla.NemoznaData(text)))
                     foreach (var (ba, bk) in budMista!) budouciTexty.Add((ba, bk, d));
+            if (vBudoucim && MuzeCitovat(text))
+                foreach (var c in Pravidla.CitaceUstanoveni(text))
+                    foreach (var (ba, bk) in budMista!) budouciCitace.Add((ba, bk, c.Zapis));
             if (!veVzorku) continue;
             texty[id] = (text, typ);
+            if (kotvyTabulka[misto.Kotva] is { } fk && Pravidla.BezPoradi(fk).Split('-').FirstOrDefault(s => s.StartsWith("par_") || s.StartsWith("cl_")) is { } fp)
+                (fragmentyParagrafu.TryGetValue((misto.Doc, fp), out var fl) ? fl : fragmentyParagrafu[(misto.Doc, fp)] = []).Add(id);
             if (NovelizacniTypy.Contains(typ)) continue;
+            if (MuzeCitovat(text) && Pravidla.MeniSeNovelami(akty[docVzorku[misto.Doc]].Druh))
+                foreach (var c in Pravidla.CitaceUstanoveni(text)) citaceVTextu.Add((id, misto.Doc, kotvyTabulka[misto.Kotva], c));
             if (!Pravidla.TextoveKontroly(akty[docVzorku[misto.Doc]].Druh)) continue;
             var stary = RokPredpisu(akty[docVzorku[misto.Doc]]) is < 1990;
             if (!stary) foreach (var d in Pravidla.NemoznaData(text)) textoveNalezy.Add((misto.Doc, kotvyTabulka[misto.Kotva], "nemozne_datum", d, text));
             if (!Pravidla.SlepenaTabulka(text)) foreach (var d in Pravidla.ZdvojenaSlova(text)) textoveNalezy.Add((misto.Doc, kotvyTabulka[misto.Kotva], "zdvojene_slovo", d, text));
         }
         Log($"Textových nálezů: {textoveNalezy.Count:N0}");
+        Log($"Citací ustanovení v textu vzorku: {citaceVTextu.Count:N0}");
 
         // 9. Sestavení nálezů
         var nalezy = new List<JsonObject>();
@@ -260,6 +295,23 @@ public static class Zpracovani
                 cesta = cesta[..cesta.LastIndexOf('/')];
             }
             return (false, false);
+        }
+
+        // Úvodní věty nadřazených uzlů („Ustanovení … nabývají účinnosti dnem …:").
+        string TextPredku(string iri)
+        {
+            var sb = new StringBuilder();
+            var hranice = iri.IndexOf("/dokument", StringComparison.Ordinal) + "/dokument".Length;
+            var cesta = iri.LastIndexOf('/') is var p0 && p0 > hranice ? iri[..p0] : iri;
+            for (var uroven = 0; uroven < 5 && cesta.Length > hranice; uroven++)
+            {
+                if (iriVzorku.TryGetValue(cesta, out var f) && texty.TryGetValue(f, out var t1)) sb.Append(t1.Text).Append(' ');
+                if (uvodniFragmenty.TryGetValue(cesta, out var uv)) foreach (var u in uv) if (texty.TryGetValue(u, out var t2)) sb.Append(t2.Text).Append(' ');
+                var p = cesta.LastIndexOf('/');
+                if (p <= hranice) break;
+                cesta = cesta[..p];
+            }
+            return sb.ToString();
         }
 
         foreach (var o in odkazy)
@@ -348,11 +400,102 @@ public static class Zpracovani
                 ["zruseno"] = cil.Zruseni is { } zd ? new JsonObject { ["kdy"] = zd.ToString("yyyy-MM-dd"), ["cim"] = cil.ZruseniTextem } : null,
                 ["roky_rozbito"] = roky,
                 ["popis"] = popis,
+                ["_cil_iri"] = kategorie == "odkaz_na_zruseny_paragraf" ? cil.Iri : null,
                 ["typ_odkazu"] = o.Typ,
                 ["citace_v_textu"] = o.CitaceCil,
                 ["oprava_ve_sbirce"] = Oprava(zdrojAkt, () => budouciOdkazy.Contains((zdrojAkt.Iri, zdrojKotva ?? "", cil.Iri, o.Kotva))),
             });
         }
+        // Citace ustanovení přečtené z textu: existuje cílové ustanovení v účinném znění?
+        var podleCitace = akty.Values.Where(a => a.Iri.Contains("/sb/")).GroupBy(a => a.Citace).ToDictionary(g => g.Key, g => g.First());
+        var videne = new HashSet<(long, string?, long, string)>();
+        long citaciOvereno = 0;
+        foreach (var (fragment, doc, zdrojKotva, c) in citaceVTextu)
+        {
+            var zdrojAkt = akty[docVzorku[doc]];
+            Akt cilAkt; long cilDoc; string? kotva;
+            if (c.Relativni) { cilAkt = zdrojAkt; cilDoc = doc; kotva = Pravidla.RelativniKotva(zdrojKotva, c.Kotva); }
+            else if (c.Predpis is null) { cilAkt = zdrojAkt; cilDoc = doc; kotva = c.Kotva; }
+            else
+            {
+                if (!podleCitace.TryGetValue(c.Predpis, out var ca)) { Vyluc("citace z textu: číslo předpisu není v metadatech"); continue; }
+                if (Zrusen(ca) || !aktualni.TryGetValue(ca.Iri, out var cd)) { Vyluc("citace z textu: cílový předpis je zrušený nebo bez účinného znění (řeší jiné kategorie)"); continue; }
+                cilAkt = ca; cilDoc = cd; kotva = c.Kotva;
+            }
+            if (kotva is null) { Vyluc("citace z textu: relativní odkaz nejde vztáhnout k místu"); continue; }
+            if (!docSOsnovou.Contains(cilDoc)) { Vyluc("citace z textu: cílový předpis nemá v datech osnovu"); continue; }
+            if (!videne.Add((doc, zdrojKotva, cilDoc, kotva))) continue;
+            citaciOvereno++;
+            var predpony = Predpony(kotva).ToList();
+            var existuje = kotvaIndex.TryGetValue(kotva, out var kk) && osnova.Contains((cilDoc, kk));
+            bool Zrusena(string k) => kotvaIndex.TryGetValue(k, out var x) && osnovaZrusene.Contains((cilDoc, x));
+            string kategorie, popis;
+            var kde = cilAkt == zdrojAkt ? "tohoto předpisu" : $"předpisu {cilAkt.Citace}";
+            if (existuje && !predpony.Any(Zrusena)) continue;
+            if (predpony.Any(Zrusena))
+            {
+                kategorie = "odkaz_na_zruseny_paragraf";
+                popis = $"{Pravidla.Ustanoveni(kotva)} {kde} je v účinném znění zrušeno.";
+            }
+            else
+            {
+                var prvni = predpony[0];
+                var maParagraf = kotvaIndex.TryGetValue(prvni, out var pk) && osnova.Contains((cilDoc, pk));
+                kategorie = "odkaz_na_neexistujici_ustanoveni";
+                popis = maParagraf
+                    ? $"{Pravidla.Ustanoveni(prvni)} {kde} existuje, ale {Pravidla.Ustanoveni(kotva)} v něm v účinném znění není."
+                    : $"{Pravidla.Ustanoveni(kotva)} {kde} v účinném znění není.";
+            }
+            if (kategorie == "odkaz_na_neexistujici_ustanoveni" && fragmentyParagrafu.TryGetValue((cilDoc, predpony[0]), out var fp)
+                && Pravidla.VTextuParagrafu(kotva, fp.Select(f => texty[f].Text)))
+            { Vyluc("citace z textu: ustanovení je v textu paragrafu, v osnově dat chybí jako uzel"); continue; }
+            var iri = iriPodleFragmentu.GetValueOrDefault(fragment);
+            var (nov, zam) = iri is null ? (false, false) : Kontext(iri);
+            if (nov) { Vyluc("citace z textu: novelizační, přechodné nebo zrušovací místo"); continue; }
+            var text = texty.TryGetValue(fragment, out var tt) ? tt.Text : "";
+            if (zam || Pravidla.ZamernyOdkazNaZruseny(text) || Pravidla.CasovyKontext(text) || (iri is not null && Pravidla.CasovyKontext(TextPredku(iri))))
+            { Vyluc("citace z textu: záměrný odkaz na dřívější znění"); continue; }
+            if (iri is not null && !iri.Contains("/dokument/norma/")) { Vyluc("citace z textu: mimo normativní část (přílohy, úvod)"); continue; }
+            if (RokPredpisu(zdrojAkt) is < 1990) { Vyluc("citace z textu: předpis z doby před rokem 1990"); continue; }
+            var uryvekCitace = text.Length > c.Pozice ? text.Substring(c.Pozice, Math.Min(60, text.Length - c.Pozice)) : "";
+            nalezy.Add(new JsonObject
+            {
+                ["kategorie"] = kategorie,
+                ["stupen"] = "pravdepodobny",
+                ["zdroj"] = Misto(zdrojAkt, eliZneni.GetValueOrDefault(doc), string.IsNullOrEmpty(zdrojKotva) ? null : zdrojKotva, Uryvek(text, uryvekCitace.Length > 12 ? uryvekCitace[..12] : uryvekCitace)),
+                ["cil"] = Misto(cilAkt, eliZneni.GetValueOrDefault(cilDoc), kotva, null),
+                ["zruseno"] = null, ["roky_rozbito"] = null,
+                ["popis"] = popis,
+                ["_cil_iri"] = cilAkt.Iri,
+                ["typ_odkazu"] = c.Relativni ? "TEXT_RELATIVNI" : c.Predpis is null ? "TEXT_VNITRNI" : "TEXT_VNEJSI",
+                ["citace_v_textu"] = uryvekCitace,
+                ["oprava_ve_sbirce"] = Oprava(zdrojAkt, () => budouciCitace.Contains((zdrojAkt.Iri, zdrojKotva ?? "", c.Zapis))),
+            });
+        }
+        Log($"Citací z textu ověřeno proti osnově: {citaciOvereno:N0}");
+
+        // Dvě ustanovení se stejným označením v jednom předpisu.
+        foreach (var d in duplicity.DistinctBy(d => (d.Doc, d.Uplna)))
+        {
+            var a = akty[docVzorku[d.Doc]];
+            if (!Pravidla.MeniSeNovelami(a.Druh)) continue;
+            if (fragmentyParagrafu.TryGetValue((d.Doc, d.Kotva), out var df))
+            {
+                // Dvojí znění téhož paragrafu (konsolidace nechala starou i novou verzi) není chyba předpisu, ale dat.
+                var druhy = df.ToLookup(f => iriPodleFragmentu.GetValueOrDefault(f)?.Contains($"/{d.Kotva}:") == true, f => texty[f].Text);
+                if (Pravidla.TemerStejnyText(druhy[false], druhy[true])) { Vyluc("duplicitní paragraf: dvojí znění téhož textu v datech"); continue; }
+            }
+            nalezy.Add(new JsonObject
+            {
+                ["kategorie"] = "duplicitni_ustanoveni",
+                ["stupen"] = "pravdepodobny",
+                ["zdroj"] = Misto(a, eliZneni.GetValueOrDefault(d.Doc), d.Uplna, null),
+                ["cil"] = null, ["zruseno"] = null, ["roky_rozbito"] = null,
+                ["popis"] = $"Předpis obsahuje víc ustanovení označených {Pravidla.Ustanoveni(d.Kotva)}.",
+                ["oprava_ve_sbirce"] = Oprava(a, () => true),
+            });
+        }
+
         foreach (var n in textoveNalezy.DistinctBy(n => (n.Doc, n.Kotva, n.Co)))
         {
             var a = akty[aktPodleDoc[n.Doc]];
@@ -370,12 +513,60 @@ public static class Zpracovani
         var opraveno = nalezy.Count(n => n["oprava_ve_sbirce"]?["stav"]?.GetValue<string>() == "opraveno");
         Log($"Nálezů, které už opravuje vyhlášená novela: {opraveno:N0}, s budoucím zněním, které chybu ponechává: {nalezy.Count(n => n["oprava_ve_sbirce"]?["stav"]?.GetValue<string>() == "trva"):N0}");
 
+        // Původ chyby: která novela cílové ustanovení zrušila, přečíslovala nebo naposledy změnila.
+        var chtenePuvody = nalezy.Where(n => S(n, "_cil_iri") is not null).Select(n => S(n, "_cil_iri")!).ToHashSet();
+        var zasahy = new Dictionary<string, List<Zasah>>();
+        if (chtenePuvody.Count > 0 && File.Exists(Path.Combine(data, "007PravniAktKonsolidacniVazba.json.gz")))
+        {
+            foreach (var radky in PolozkyRadky(Path.Combine(data, "007PravniAktKonsolidacniVazba.json.gz"), "konsolidační vazby",
+                         r => r.Contains("\"ZRUSCAST\"") || r.Contains("\"PRECISLUJE\"") || r.Contains("\"VKLADA\"") || r.Contains("\"UPRAVUJE\"") || r.Contains("\"ZAMENUJE\"")))
+            {
+                var v = JsonNode.Parse(radky)!;
+                var cilIri = v["znění-fragment-cíl"]?["iri"]?.GetValue<string>();
+                var novIri = v["znění-fragment-novela"]?["iri"]?.GetValue<string>();
+                if (cilIri is null || novIri is null || Pravidla.AktIri(cilIri) is not { } ca || !chtenePuvody.Contains(ca)) continue;
+                if (Pravidla.Kotva(cilIri) is not { } k || Datum(v["vazba-konsolidační-účinnost-od"]?.GetValue<string>()) is not { } od) continue;
+                if (Pravidla.AktIri(novIri) is not { } na || !akty.TryGetValue(na, out var nAkt)) continue;
+                (zasahy.TryGetValue(ca, out var l) ? l : zasahy[ca] = []).Add(new Zasah(Pravidla.BezPoradi(k), v["cis-esb-typ-novelizační-instrukce-položka"]!.GetValue<string>(), od, nAkt.Citace));
+            }
+        }
+        var sPuvodem = 0;
+        foreach (var n in nalezy)
+        {
+            var ci = S(n, "_cil_iri");
+            n.Remove("_cil_iri");
+            if (ci is null) continue;
+            if (S(n["cil"], "kotva") is not { } ck || !zasahy.TryGetValue(ci, out var zl)) continue;
+            if (Pravidla.PuvodChyby(zl, ck, den) is not { } pv) continue;
+            n["puvod"] = new JsonObject
+            {
+                ["predpis"] = pv.Zasah.Novela, ["ucinnost_od"] = pv.Zasah.Od.ToString("yyyy-MM-dd"), ["typ"] = pv.Zasah.Typ,
+                ["ustanoveni"] = Pravidla.Ustanoveni(pv.Zasah.Kotva), ["stupen"] = pv.Stupen,
+                ["popis"] = Pravidla.PopisPuvodu(pv.Zasah, pv.Stupen, pv.Zasah.Novela),
+            };
+            sPuvodem++;
+        }
+        Log($"Nálezů s dohledanou novelou, která chybu způsobila: {sPuvodem:N0}");
+
+        nalezy = nalezy.DistinctBy(n => (S(n, "kategorie"), S(n["zdroj"], "citace"), S(n["zdroj"], "kotva"), S(n["cil"], "citace"), S(n["cil"], "kotva"), S(n, "citace_v_textu"))).ToList();
         nalezy = nalezy.OrderBy(n => Poradi(n["kategorie"]!.GetValue<string>()))
             .ThenBy(n => n["zdroj"]!["citace"]!.GetValue<string>()).ToList();
-        for (var i = 0; i < nalezy.Count; i++)
+        var cisla = StalaCisla(nalezy);
+        for (var i = 0; i < nalezy.Count; i++) nalezy[i].Insert(0, "id", cisla[i]);
+
+        // Osnovy cílových předpisů a seznam zrušených předpisů pro důkazy v Lean (src/Lean.cs).
         {
-            nalezy[i].Insert(0, "id", $"N{i + 1:0000}");
-            nalezy[i]["lean_teorem"] = $"n{i + 1:0000}";
+            var potrebne = new Dictionary<long, string>();
+            foreach (var n in nalezy.Where(n => S(n, "kategorie") == "odkaz_na_neexistujici_ustanoveni"))
+                if (S(n["cil"], "citace") is { } cc && podleCitace.TryGetValue(cc, out var ca) && aktualni.TryGetValue(ca.Iri, out var cd)) potrebne[cd] = cc;
+            var kotvyDoc = potrebne.Keys.ToDictionary(d => d, _ => new List<string>());
+            foreach (var (d, k) in osnova) if (kotvyDoc.TryGetValue(d, out var l)) l.Add(kotvyTabulka[k]!);
+            var predpisy = new JsonObject();
+            foreach (var (d, cc) in potrebne.OrderBy(x => x.Value)) predpisy[cc] = new JsonArray(kotvyDoc[d].Distinct().Order(StringComparer.Ordinal).Select(k => (JsonNode)k!).ToArray());
+            var zruseneSb = akty.Values.Where(a => a.Iri.Contains("/sb/") && Zrusen(a)).Select(a => a.Citace).Distinct().Order(StringComparer.Ordinal);
+            var osnovyJson = new JsonObject { ["datum_stavu"] = den.ToString("yyyy-MM-dd"), ["predpisy"] = predpisy, ["zrusene"] = new JsonArray(zruseneSb.Select(c => (JsonNode)c!).ToArray()) };
+            File.WriteAllText(Path.Combine(vystup, "osnovy.json"), osnovyJson.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+            Log($"Osnovy pro Lean: {potrebne.Count:N0} předpisů, zrušených předpisů: {zruseneSb.Count():N0}");
         }
 
         var souhrn = new JsonObject();
@@ -414,13 +605,31 @@ public static class Zpracovani
         return 0;
     }
 
+    static string? S(JsonNode? n, string k) => n?[k] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
+
     static int Poradi(string k) => k switch
     {
         "odkaz_na_zruseny_predpis" => 0, "odkaz_na_zruseny_paragraf" => 1, "odkaz_na_neexistujici_ustanoveni" => 2,
-        "rozbije_se_brzy" => 3, "zmocneni_ze_zruseneho_predpisu" => 4, "nemozne_datum" => 5, _ => 6,
+        "rozbije_se_brzy" => 3, "zmocneni_ze_zruseneho_predpisu" => 4, "nemozne_datum" => 5, "duplicitni_ustanoveni" => 6, _ => 7,
     };
 
     static int? RokPredpisu(Akt a) => a.Citace.Split(' ')[0].Split('/') is [_, var r] && int.TryParse(r, out var rok) ? rok : null;
+
+    /// <summary>Stálé číslo nálezu: otisk klíče nálezu (Rozdil.Klic), takže zůstane stejné, dokud chyba trvá, i když jiné nálezy přibudou nebo zmizí.
+    /// Shodný klíč (vzácné) dostane příponu podle pořadí.</summary>
+    public static List<string> StalaCisla(IReadOnlyList<JsonNode> nalezy)
+    {
+        var pouzita = new HashSet<string>();
+        var vysledek = new List<string>();
+        foreach (var n in nalezy)
+        {
+            var zaklad = "N" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Rozdil.Klic(n))))[..8];
+            var id = zaklad;
+            for (var k = 2; !pouzita.Add(id); k++) id = $"{zaklad}-{k}";
+            vysledek.Add(id);
+        }
+        return vysledek;
+    }
 
     static IEnumerable<string> Predpony(string kotva)
     {

@@ -55,6 +55,14 @@ Zpráva odchází, až když se laptop probudí. Klíč odeslané zprávy si hl�
 
 Běh píše nejdřív do `behy/.rozpracovany` a do `behy/<datum>` ho přesune až po úspěchu. Selhání tak nepoškodí výsledek, se kterým se příště porovnává. Zámek `.zamek` brání dvěma souběžným během.
 
+## Výsledky v repu
+
+Po předání webu se `nalezy.json`, `pravo-souhrn.json` a `rozdil.json` z běhu nad všemi předpisy uloží do větve `vysledky` veřejného repa. Klon leží v `/Users/server/pravo-lean/vysledky-git` mimo kód, commit vznikne jen při změně, autor je „pravo-lean bot“ a push jde bez `--force`. Selhání běh neshodí, jen se zapíše do logu. Do větve `vysledky` se z laptopu nepushuje.
+
+Krok potřebuje deploy klíč s právem zápisu jen pro tohle repo v `~server/.ssh/pravo_vysledky` (proměnná `VYSLEDKY_KLIC`). Dokud chybí, krok se přeskočí. Čísla nálezů jsou otisk obsahu nálezu (`N` a osm šestnáctkových číslic), takže v historii zůstává stejné číslo, dokud chyba trvá.
+
+Důkazy v Lean 4 se ověřují v kroku `lean-overeni` přes `~server/.elan/bin/lake`. Elan a toolchain podle `lean/lean-toolchain` instaluje `nasad.sh`, denní běh na síti nezávisí.
+
 ## .NET
 
 Na serveru se používá jen `/Users/server/dotnet11`. Skripty cílí na `net10.0` s `RollForward=Major`, takže na laptopu běží s .NET 10 a na serveru s runtime 11.

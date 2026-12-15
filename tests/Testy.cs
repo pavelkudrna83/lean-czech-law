@@ -442,6 +442,144 @@ public static class Testy
             Rovno(false, Rozbor.Otisk(a) == Rozbor.Otisk(b), "změna řešení vyžádá nový rozbor");
         });
 
+        Bezpecne("CitaceUstanoveni", () =>
+        {
+            IEnumerable<string> C(string t) => Pravidla.CitaceUstanoveni(t).Select(c => c.Zapis);
+            Seznam(["par_12-odst_3-pism_b@"], C("postupuje se podle § 12 odst. 3 písm. b) tohoto zákona."), "vnitřní s „tohoto zákona“");
+            Seznam(["par_5-odst_2@"], C("Ustanovení § 5 odst. 2 se použije obdobně."), "vnitřní bez určení předpisu");
+            Seznam(["par_5-odst_2@40/2009 Sb."], C("trestný čin podle § 5 odst. 2 zákona č. 40/2009 Sb., trestní zákoník, ve znění"), "vnější s číslem předpisu");
+            Seznam([], C("podle § 7 občanského zákoníku"), "vnější jen názvem se přeskočí");
+            Seznam([], C("podle § 2 odst. 1 zákona o daních z příjmů"), "vnější jen názvem zákona");
+            Seznam([], C("podle § 4 zvláštního právního předpisu1)"), "zvláštní předpis");
+            Seznam([], C("podle § 4 téhož zákona"), "téhož zákona nevíme kterého");
+            Seznam(["par_5@586/1992 Sb.", "par_7@586/1992 Sb."], C("podle § 5 a § 7 zákona č. 586/1992 Sb."), "řetěz paragrafů dědí cíl posledního");
+            Seznam(["par_5@", "par_8@"], C("ustanovení § 5 až 8 se nepoužijí"), "rozsah paragrafů, kontrolují se konce");
+            Seznam(["par_5@", "par_6@", "par_8@"], C("v § 5, 6 a 8 se"), "výčet paragrafů");
+            Seznam(["par_3-odst_1@", "par_3-odst_2@"], C("podle § 3 odst. 1 a 2 se"), "výčet odstavců");
+            Seznam(["par_3-odst_1-pism_a@", "par_3-odst_1-pism_c@"], C("podle § 3 odst. 1 písm. a) až c) se"), "rozsah písmen");
+            Seznam(["~odst_3"], C("Ve lhůtě podle odstavce 3 může"), "relativní odstavec");
+            Seznam(["~pism_b"], C("v případě podle písmene b) se"), "relativní písmeno");
+            Seznam(["~odst_1-pism_a"], C("osoba uvedená v odstavci 1 písm. a) je povinna"), "relativní odstavec s písmenem");
+            Seznam([], C("§ 5 odst. 2 zní: „(2) Podle § 9 odst. 4 se postupuje.“"), "citace v uvozovkách se přeskočí");
+            Seznam(["cl_2-odst_3@2/1993 Sb."], C("právo podle čl. 2 odst. 3 Listiny základních práv a svobod"), "Listina");
+            Seznam(["cl_10@1/1993 Sb."], C("smlouvy podle čl. 10 Ústavy jsou"), "Ústava");
+            Seznam([], C("čl. 3 nařízení Evropského parlamentu a Rady (EU)"), "článek předpisu EU se přeskočí");
+            Seznam(["par_5@"], C("podle § 5 a 100 Kč za den"), "číslo s jednotkou není paragraf");
+            Seznam(["par_5-odst_1@1/2000 Sb."], C("podle § 5 odst. 1 věty druhé zákona č. 1/2000 Sb."), "věta mezi citací a předpisem");
+            Seznam(["par_5@123/2001 Sb."], C("podle § 5 vyhlášky č. 123/2001 Sb."), "vyhláška s číslem");
+            Seznam(["par_9a@"], C("podle § 9a tohoto nařízení"), "paragraf s písmenem");
+            Seznam([], C("povinnost podle § 101 odst. 3 a 4 písm. a) zákoníku práce prostřednictvím"), "výčet odstavců s písmenem a názvem zákona");
+            Seznam([], C("předpisy vydanými podle § 210, odst. 1 zákona ze dne 24. června 1926, č. 103 Sb."), "zákon datem");
+            Seznam([], C("a) § 1 odst. 3, § 2 odst. 1 písm. b), § 16 v části udělení, § 21 odst. 2, § 24 až 26 zákona o dočasné ochraně cizinců a"), "dlouhý výčet zakončený názvem zákona");
+            Seznam(["par_21-odst_2-pism_a@", "par_21-odst_2-pism_c@", "par_21-odst_3@"], C("úkoly vyplývající z § 21 odst. 2 písm. a) až c) a odstavce 3."), "odstavec za paragrafem patří k němu");
+            Seznam([], C("doklady uvedené v § 46 odst. 1 písm. a) a v odstavci 2 písm. a) zákona o živnostenském podnikání"), "odstavec za paragrafem cizího zákona");
+            Seznam([], C("(§ 341 odst. 4 o. s. ř.),"), "zkratka občanského soudního řádu");
+            Seznam([], C("vyjde-li to podle § 142 odst. 1 z. z. ř. najevo"), "zkratka zákona o zvláštních řízeních");
+            Seznam([], C("podle § 38 odst. 6 část věty první za středníkem správního řádu"), "část věty před názvem zákona");
+            Seznam([], C("podle § 104 odst. 1 písm. a) a písm. b) bodů 2 a 3 atomového zákona"), "další písmeno a body před názvem zákona");
+            Seznam(["~odst_1-pism_a", "~odst_1-pism_c"], C("žádost podle odstavce 1 písmen a) a c) musí být podána"), "relativní odstavec s písmeny slovem");
+            Seznam([], C("uvedené v odstavci 1 písm. a) bodu 11, 12 a 25 a v odstavci 2"), "relativní odkaz na body se přeskočí");
+            Seznam([], C("uvedených v odstavcích 2 až 4 a kapitole IV odstavci 5, pokud"), "kapitoly v textu, relativní odkazy nejisté");
+            Seznam(["par_5@1/2000 Sb."], C("podle § 2 písm. g) v příslušném kalendářním roce nesplní podmínky podle § 5 zákona č. 1/2000 Sb."), "dlouhá mezera přeruší řetěz, zákon dál ve větě");
+            Seznam([], C("§ 174 Požární nádrž§ 183 Dopravníky§ 186 Přípravné"), "slepená tabulka");
+            Seznam([], C("podle § 21 odst. 3 a uvedené v bodě 12 v příloze č. 4 k zákonu o odpadech"), "zákon jmenovaný dál ve větě");
+            Seznam(["par_7@"], C("Ustanovení § 7 se použije obdobně. Podle zákona o správním řízení se nepostupuje."), "zákon až v další větě nevadí");
+        });
+
+        Bezpecne("PriponyKotvy", () =>
+        {
+            Seznam(["cl_1-par_5-odst_2", "par_5-odst_2"], Pravidla.PriponyKotvy("esel-esb:eli/cz/sb/2000/1/2020-01-01/dokument/norma/cl_1/par_5/odst_2"), "paragraf v článku");
+            Seznam(["par_5"], Pravidla.PriponyKotvy("esel-esb:eli/cz/sb/2000/1/2020-01-01/dokument/norma/cast_1/par_5/frag_3"), "obyčejný paragraf");
+        });
+
+        Bezpecne("PuvodChyby", () =>
+        {
+            var den = new DateOnly(2026, 12, 15);
+            var z = new List<Zasah>
+            {
+                new("par_5", "UPRAVUJE", new(2015, 1, 1), "1/2015 Sb."),
+                new("par_5-odst_2", "ZRUSCAST", new(2018, 1, 1), "2/2018 Sb."),
+                new("par_5-odst_4", "ZRUSCAST", new(2020, 1, 1), "3/2020 Sb."),
+                new("par_5-odst_4", "ZRUSCAST", new(2027, 1, 1), "4/2027 Sb."),
+            };
+            Rovno("3/2020 Sb.", Pravidla.PuvodChyby(z, "par_5-odst_4", den)?.Zasah.Novela, "přímé zrušení, budoucí se nepočítá");
+            Rovno("3/2020 Sb.", Pravidla.PuvodChyby(z, "par_5-odst_4-pism_b", den)?.Zasah.Novela, "zrušení nadřazeného odstavce");
+            Rovno(2, Pravidla.PuvodChyby(z, "par_5-odst_5", den)?.Stupen, "posun číslování po zrušení souseda");
+            Rovno("3/2020 Sb.", Pravidla.PuvodChyby(z, "par_5-odst_5", den)?.Zasah.Novela, "nejpozdější soused");
+            Rovno(3, Pravidla.PuvodChyby([z[0]], "par_5-odst_7", den)?.Stupen, "jen změna paragrafu");
+            Rovno<int?>(null, Pravidla.PuvodChyby(z, "par_6", den)?.Stupen, "jiný paragraf nic");
+            Rovno("Ustanovení zrušil předpis 3/2020 Sb. s účinností od 1. 1. 2020.", Pravidla.PopisPuvodu(z[2], 1, "3/2020 Sb."), "popis");
+        });
+
+        Bezpecne("CasovyKontext", () =>
+        {
+            Rovno(true, Pravidla.CasovyKontext("Tento zákon nabývá účinnosti dnem 1. října 1995, s výjimkou § 17 až 29"), "účinnost");
+            Rovno(true, Pravidla.CasovyKontext("Ustanovení § 5 se použije ve znění účinném do 31. prosince 2012."), "dřívější znění");
+            Rovno(false, Pravidla.CasovyKontext("Ve lhůtě podle § 5 odst. 2 může žadatel"), "běžný text");
+        });
+
+        Bezpecne("RelativniKotva", () =>
+        {
+            Rovno("par_5-odst_3", Pravidla.RelativniKotva("par_5-odst_1-pism_a", "odst_3"), "odstavec ve stejném paragrafu");
+            Rovno("par_5-odst_1-pism_c", Pravidla.RelativniKotva("par_5-odst_1", "pism_c"), "písmeno ve stejném odstavci");
+            Rovno<string?>(null, Pravidla.RelativniKotva("par_5-pism_a", "pism_c"), "písmeno z písmene v paragrafu bez odstavců nejde určit");
+            Rovno("cl_4-odst_2", Pravidla.RelativniKotva("cl_4-odst_1", "odst_2"), "článek");
+            Rovno<string?>(null, Pravidla.RelativniKotva(null, "odst_2"), "bez zdroje nic");
+            Rovno<string?>(null, Pravidla.RelativniKotva("par_5", "pism_a"), "písmeno bez odstavce ve zdroji nejde určit");
+            Rovno("par_3-odst_1", Pravidla.RelativniKotva("cl_1-par_3-odst_2", "odst_1"), "paragraf uvnitř článku");
+            Rovno("par_42a-odst_5", Pravidla.RelativniKotva("par_41b-par_42a-odst_8-pism_c", "odst_5"), "vnořený paragraf");
+            Rovno<string?>(null, Pravidla.RelativniKotva("par_16-odst_3-pism_a", "pism_d"), "písmeno z písmene výčtu nejde určit");
+            Rovno("par_8-odst_1", Pravidla.RelativniKotva("par_8:2-odst_3", "odst_1"), "duplicitní paragraf bez pořadí");
+        });
+
+        Bezpecne("DuplicitniUzel", () =>
+        {
+            Rovno("par_21", Pravidla.DuplicitniUzel("esel-esb:eli/cz/sb/1976/161/2020-01-01/dokument/norma/cast_2/par_21:2"), "druhý § 21");
+            Rovno("par_21", Pravidla.DuplicitniUzel("esel-esb:eli/cz/sb/1976/161/2020-01-01/dokument/norma/cast_2/par_21:2/odst_1/frag_5"), "uvnitř druhého § 21");
+            Rovno<string?>(null, Pravidla.DuplicitniUzel("esel-esb:eli/cz/sb/1976/161/2020-01-01/dokument/norma/par_21/odst_1"), "obyčejný paragraf");
+            Rovno<string?>(null, Pravidla.DuplicitniUzel("esel-esb:eli/cz/sb/2000/1/2020-01-01/dokument/novela/cl_1:2"), "článek novely se nepočítá");
+        });
+
+        Bezpecne("VTextuParagrafu", () =>
+        {
+            Rovno(true, Pravidla.VTextuParagrafu("par_15-odst_4-pism_i", ["(4) Žádost obsahuje", "h) údaj o místě, i) podpis žadatele."]), "písmeno uvnitř textu odstavce");
+            Rovno(true, Pravidla.VTextuParagrafu("par_97-odst_1", ["§ 97", "(1) Kdo se dopustí … (2) Za přestupek"]), "odstavec uvnitř textu");
+            Rovno(false, Pravidla.VTextuParagrafu("par_15-odst_4-pism_i", ["(4) Žádost obsahuje", "a) jméno, b) příjmení."]), "písmeno v textu není");
+            Rovno(false, Pravidla.VTextuParagrafu("par_5-odst_3", ["(1) Lhůta je 3 dny.", "(2) Platí to i pro 3) poznámku."]), "jiné číslo v závorce není odstavec");
+            Rovno(false, Pravidla.VTextuParagrafu("par_5", ["§ 5"]), "celý paragraf se v textu nehledá");
+        });
+
+        Bezpecne("TemerStejnyText", () =>
+        {
+            Rovno(true, Pravidla.TemerStejnyText(["§ 9", "(1) Památku, která je vybavená signalizací, lze připojit."], ["§ 9", "(1) Památku, která je vybavena signalizací, lze připojit."]), "dvojí znění téhož");
+            Rovno(false, Pravidla.TemerStejnyText(["§ 5", "Seznam útvarů je v příloze č. 2."], ["§ 5", "Účinnost", "Tato vyhláška nabývá účinnosti dnem 15. března 2011."]), "dva různé paragrafy");
+            Rovno(false, Pravidla.TemerStejnyText([], ["§ 5"]), "chybí text");
+        });
+
+        Bezpecne("StalaCisla", () =>
+        {
+            System.Text.Json.Nodes.JsonObject N(string kat, string zdroj, string kotva) => new() { ["kategorie"] = kat, ["zdroj"] = new System.Text.Json.Nodes.JsonObject { ["citace"] = zdroj, ["kotva"] = kotva, ["text"] = "t" }, ["cil"] = null };
+            var a = N("zdvojene_slovo", "1/2000 Sb.", "par_1");
+            var b = N("zdvojene_slovo", "2/2000 Sb.", "par_2");
+            var prvni = Zpracovani.StalaCisla([a, b]);
+            var druhy = Zpracovani.StalaCisla([N("nemozne_datum", "9/2000 Sb.", "par_9"), N("zdvojene_slovo", "2/2000 Sb.", "par_2"), N("zdvojene_slovo", "1/2000 Sb.", "par_1")]);
+            Rovno(prvni[0], druhy[2], "stejný nález má stejné číslo i v jiném pořadí");
+            Rovno(prvni[1], druhy[1], "číslo nezávisí na ostatních nálezech");
+            Rovno(true, System.Text.RegularExpressions.Regex.IsMatch(prvni[0], "^N[0-9A-F]{8}$"), "tvar N a osm šestnáctkových číslic");
+            var dvojce = Zpracovani.StalaCisla([a, (System.Text.Json.Nodes.JsonObject)a.DeepClone()]);
+            Rovno(true, dvojce[0] != dvojce[1], "shodný klíč dostane rozlišené číslo");
+        });
+
+        Bezpecne("Lean", () =>
+        {
+            Rovno("353", Lean.Kod("a").ToString(), "kód jednoho znaku");
+            Rovno("90465", Lean.Kod("aa").ToString(), "kód dvou znaků");
+            Rovno("O_2004_100", Lean.Jmeno("100/2004 Sb."), "jméno modulu předpisu");
+            Rovno("(.uzel (.uzel .prazdny 1 .prazdny) 2 (.uzel .prazdny 3 .prazdny))", Lean.Strom([3, 1, 2, 2]), "vyvážený seřazený strom bez opakování");
+            Rovno(".prazdny", Lean.Strom([]), "prázdný strom");
+            Rovno("\"§ 5 \\\"x\\\"\"", Lean.Retezec("§ 5 \"x\""), "řetězec v Lean");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

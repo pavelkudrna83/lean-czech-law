@@ -95,7 +95,19 @@
       "roky_rozbito": 0.74,
       "popis": "Smyšlený popis nálezu 2.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 5"
+      "citace_v_textu": "§ 5",
+      "puvod": {
+        "predpis": "3/2020 Sb.",
+        "ucinnost_od": "2020-01-01",
+        "typ": "ZRUSCAST",
+        "ustanoveni": "§ 5 odst. 4",
+        "stupen": 1,
+        "popis": "Ustanovení zrušil předpis 3/2020 Sb. s účinností od 1. 1. 2020."
+      },
+      "lean": {
+        "veta": "Pravo.Gen.n0002",
+        "tvrzeni": "§ 5 odst. 4 v osnově účinného znění předpisu 1/2000 Sb. není."
+      }
     },
     {
       "id": "N0003",

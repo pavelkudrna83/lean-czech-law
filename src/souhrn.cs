@@ -28,7 +28,9 @@ string S(JsonNode? n) => n?.GetValue<string>() ?? "";
 string Dt(string? iso) => DateOnly.TryParse(iso, out var x) ? x.ToString("d. M. yyyy", cz) : "";
 string Proc(long a, long z) => z == 0 ? "–" : (100.0 * a / z).ToString("0", cz) + " %";
 
-var vsechny = d["nalezy"]!.AsArray().Select(n => n!).ToList();
+// Odkaz na neexistující ustanovení se počítá, ale nezveřejňuje: v kontrolním vzorku byla skutečnou chybou jen 6 z 30 (docs/metoda.md).
+string[] nezverejnovane = ["odkaz_na_neexistujici_ustanoveni"];
+var vsechny = d["nalezy"]!.AsArray().Select(n => n!).Where(n => !nezverejnovane.Contains(S(n["kategorie"]))).ToList();
 string Kat(JsonNode n) => S(n["kategorie"]);
 string Verdikt(JsonNode n) => S(n["overeni"]?["verdikt"]);
 // Nálezy, které ruční ověření označilo za záměrný odkaz, nejsou problém a do seznamů nepatří.
@@ -62,6 +64,7 @@ var kategorie = new List<(string Klic, string Nazev, string Vysvetleni)>
     ("odkaz_na_zruseny_predpis", "Odkaz na zrušený předpis", "Předpis odkazuje na předpis, který už neplatí."),
     ("odkaz_na_zruseny_paragraf", "Odkaz na zrušený paragraf", "Předpis odkazuje na paragraf, který už neplatí."),
     ("odkaz_na_neexistujici_ustanoveni", "Odkaz na neexistující ustanovení", "Předpis odkazuje na ustanovení, které v odkazovaném předpisu není."),
+    ("duplicitni_ustanoveni", "Dvě ustanovení se stejným číslem", "Předpis obsahuje dva paragrafy se stejným označením."),
     ("zdvojene_slovo", "Překlep v účinném předpisu", "Zdvojené slovo jako „podle podle“."),
     ("nemozne_datum", "Nemožné datum", "Datum, které v kalendáři neexistuje."),
 };
@@ -245,6 +248,14 @@ JsonArray UsekyJson(IEnumerable<Usek> useky) => new(useky.Select(u => (JsonNode)
             Slozit("Předpis je vydaný k provedení ", CilOdkaz(n), $", který je zrušený od {kdy}. Sám zrušený není."),
             "Prováděcí předpis bez zákona nemá zákonnou oporu. Není jasné, jestli ještě platí a v jakém rozsahu, a adresáti nevědí, jestli se jím mají řídit.",
             "Předpis zrušit, nebo ho vydat znovu podle zákona, který zrušený zákon nahradil. Posoudit by to měl právník."),
+        "odkaz_na_neexistujici_ustanoveni" => (
+            Slozit(S(n["popis"]).Replace("tohoto předpisu", "téhož předpisu"), " ", CilOdkaz(n)),
+            "Odkaz nikam nevede. Kdo se ustanovením řídí, musí hádat, co zákonodárce myslel, a obvykle jde o pozůstatek novely, která ustanovení zrušila nebo přečíslovala.",
+            "Při nejbližší novele opravit odkaz na ustanovení, které platí, nebo odkaz vypustit."),
+        "duplicitni_ustanoveni" => (
+            Slozit(S(n["popis"])),
+            "Odkaz na takový paragraf je dvojznačný. Nejde poznat, které z obou ustanovení se myslí.",
+            "Přečíslovat jedno z ustanovení novelou, nebo opravit sdělením, pokud jde o chybu při vyhlášení."),
         "zdvojene_slovo" => (
             Slozit($"V textu je {S(n["popis"]).TrimEnd('.').ToLower(cz)}."),
             "Smysl ustanovení to nemění, ale v závazném textu státu jde o chybu, která snižuje jeho důvěryhodnost.",
@@ -353,6 +364,8 @@ void Nalez(JsonNode n)
     else if (S(dk?["zruseni_stav"]) == "nedohledano") sb.Append("<dt>Doklad zrušení</dt><dd>Zrušující ustanovení se v textu Sbírky nepodařilo dohledat, datum je jen z metadat.</dd>");
     if (dk?["nastupce"] is JsonArray na && na.Count > 0)
         sb.Append("<dt>Možný nástupce</dt><dd>" + string.Join("<br>", na.Select(x => $"<a href=\"{H(S(x!["url"]))}\">{H(S(x["predpis"]))} {H(S(x["nazev"]))}</a>")) + "</dd>");
+    if (n["puvod"]?["popis"] is { } pu) sb.Append($"<dt>Kdo chybu způsobil</dt><dd>{H(S(pu))}</dd>");
+    if (n["lean"]?["tvrzeni"] is { } lt) sb.Append($"<dt>Důkaz</dt><dd>{H(S(lt))} <span class=\"drobne\">(ověřeno v Lean 4, věta {H(S(n["lean"]?["veta"]))})</span></dd>");
     if (n["overeni"]?["duvod"] is { } du) sb.Append($"<dt>Ruční ověření</dt><dd>{H(S(du))}</dd>");
     sb.Append("</dl>");
     if (text.Length > 0) sb.Append($"<blockquote>{H(text)}</blockquote>");
@@ -448,6 +461,8 @@ JsonObject SouhrnJson()
         Dopln(o, "komuVadi", r?["komu_vadi"] is { } kv ? S(kv) : null);
         Dopln(o, "priklad", r?["modelovy_priklad"] is { } mp ? S(mp) : null);
         Dopln(o, "posouzeni", r?["zduvodneni"] is { } zd ? S(zd) : null);
+        Dopln(o, "puvod", n["puvod"]?["popis"] is { } pu ? S(pu) : null);
+        if (n["lean"] is { } ln) o["lean"] = new JsonObject { ["veta"] = S(ln["veta"]), ["tvrzeni"] = S(ln["tvrzeni"]) };
         if (dk?["zruseni"] is JsonArray zr && zr.Count > 0)
             o["zruseni"] = new JsonArray(zr.Select(x =>
             {

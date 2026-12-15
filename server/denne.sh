@@ -4,7 +4,7 @@
 #
 # Co udělá:
 #   1. stáhne otevřené dumpy e-Sbírky a tisky.zip ze psp.cz (jen ty, které se od minula změnily),
-#   2. spustí testy, kontrolu výchozího a rozšířeného vzorku a všech druhů předpisů, ruční ověření, krok Sněmovna,
+#   2. spustí testy, kontrolu výchozího a rozšířeného vzorku a všech druhů předpisů, důkazy v Lean 4 nad všemi druhy, ruční ověření, krok Sněmovna,
 #      doklady ze Sbírky a textů tisků, přenos rozboru z laptopu (rucni/rozbor.json), přehled a souhrn,
 #   3. porovná nálezy s předchozím úspěšným během (podpříkaz rozdil),
 #   4. zapíše stav.json (health check) a řádek do udalosti.jsonl. iMessage posílá laptopový hlídač
@@ -26,6 +26,7 @@ set -uo pipefail
 
 ULOHA="${ULOHA:-/Users/server/pravo-lean}"
 DOTNET="${DOTNET:-/Users/server/dotnet11/dotnet}"
+LAKE="${LAKE:-$HOME/.elan/bin/lake}"
 LOG="${LOG:-$HOME/Library/Logs/pravo-lean.log}"
 DRUHY_SIRSI="ZAKON,ZAKONUST,VYHLASKA,NARIZVLA"
 DUMPY=(001PravniAktZneni 003PravniAktZneniFragment 004PravniAktFragment 006PravniAktMetadata 008PravniAktOdkaz)
@@ -36,7 +37,7 @@ DRZET_BEHU=14
 export DOTNET_ROOT="$(dirname "$DOTNET")"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
-export PATH="$DOTNET_ROOT:/usr/bin:/bin:/usr/sbin:/sbin"
+export PATH="$DOTNET_ROOT:$(dirname "$LAKE"):/usr/bin:/bin:/usr/sbin:/sbin"
 
 KOD="$ULOHA/kod"
 DATA="$ULOHA/data"
@@ -100,6 +101,29 @@ krok() {
     local kod=$?
     printf '%s\n' "$vystup" | sed 's/^/    /' >> "$LOG"
     [ $kod -eq 0 ] || selhani "$(printf '%s' "$vystup" | tail -3 | tr '\n' ' ' | cut -c1-400) (kód $kod)"
+}
+
+# Uloží denní výsledek do větve `vysledky` veřejného repa, aby byla vidět historie nálezů. Klon leží mimo kód
+# (rsync v nasad.sh by ho smazal), commit jen při změně, push bez --force. Selhání neshodí běh, jen se zaloguje.
+# Potřebuje deploy klíč s právem zápisu (VYSLEDKY_KLIC), dokud chybí, krok se přeskočí.
+uloz_vysledky() {
+    local zdroj="$1" klon="${VYSLEDKY_KLON:-$ULOHA/vysledky-git}" klic="${VYSLEDKY_KLIC:-$HOME/.ssh/pravo_vysledky}"
+    local repo="${VYSLEDKY_REPO:-git@github.com:pavelkudrna83/pravo-lean.git}"
+    [ -f "$klic" ] || { echo "bez klíče $klic, výsledky se do repa neukládají"; return 0; }
+    export GIT_SSH_COMMAND="ssh -i $klic -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20"
+    if [ ! -d "$klon/.git" ]; then
+        git clone --quiet --single-branch --branch vysledky "$repo" "$klon" 2>/dev/null || {
+            rm -rf "$klon"; git init --quiet -b vysledky "$klon" && git -C "$klon" remote add origin "$repo"; } || return 1
+    fi
+    git -C "$klon" fetch --quiet origin vysledky 2>/dev/null && git -C "$klon" reset --quiet --hard origin/vysledky
+    mkdir -p "$klon/vysledky"
+    cp "$zdroj/nalezy.json" "$zdroj/pravo-souhrn.json" "$klon/vysledky/" || return 1
+    [ -f "$zdroj/rozdil.json" ] && cp "$zdroj/rozdil.json" "$klon/vysledky/"
+    git -C "$klon" add -A vysledky
+    if git -C "$klon" diff --cached --quiet; then echo "výsledky beze změny"; return 0; fi
+    git -C "$klon" -c user.name="pravo-lean bot" -c user.email="pravo-lean-bot@users.noreply.github.com" \
+        commit --quiet -m "výsledky kontroly $DEN" || return 1
+    git -C "$klon" push --quiet origin HEAD:refs/heads/vysledky && echo "výsledky uloženy do větve vysledky"
 }
 
 # Stáhne soubor, jen když je na serveru novější než místní kopie. Stažený gzip ověří, než přepíše starý.
@@ -171,6 +195,10 @@ krok testy pravo test
 krok kontrola pravo kontrola "$DATA" "$PRACE/vystup" "$DEN"
 krok kontrola-sirsi env PRAVO_DRUHY="$DRUHY_SIRSI" bash -c 'cd "$1" && "$2" run src/pravo.cs -- kontrola "$3" "$4" "$5"' _ "$KOD" "$DOTNET" "$DATA" "$PRACE/vystup-sirsi" "$DEN"
 krok kontrola-vse env PRAVO_DRUHY=VSE bash -c 'cd "$1" && "$2" run src/pravo.cs -- kontrola "$3" "$4" "$5"' _ "$KOD" "$DOTNET" "$DATA" "$PRACE/vystup-vse" "$DEN"
+# Důkazy v Lean 4 pro nálezy všech druhů: generátor zapíše moduly do lean/Pravo/Gen a k nálezům pole "lean",
+# lake build je ověří a kontrola axiomů odmítne sorry i native_decide. Selhání důkazu zastaví běh jako každý jiný krok.
+krok lean-generovani pravo lean "$PRACE/vystup-vse/nalezy.json" "$PRACE/vystup-vse/osnovy.json" "$KOD/lean"
+krok lean-overeni bash -c 'cd "$1/lean" && "$2" build 2>&1 | grep -vE "^(✔|⣿)" | tail -20; exit "${PIPESTATUS[0]}"' _ "$KOD" "$LAKE"
 if [ -f "$ULOHA/rucni/overeni.json" ] && [ -f "$ULOHA/rucni/nalezy-beh4.json" ]; then
     # Ukázky: id nálezů staršího běhu, které ruční ověření vybralo jako nejsrozumitelnější skutečné chyby (stejně jako beh.sh).
     krok overeni pravo overeni "$ULOHA/rucni/nalezy-beh4.json" "$ULOHA/rucni/overeni.json" "$PRACE/vystup/nalezy.json" N0933 N0828 N0918
@@ -192,6 +220,7 @@ for v in vystup vystup-sirsi vystup-vse; do
     krok "souhrn-$v" bash -c 'cd "$1" && "$2" run src/souhrn.cs -- "$3/nalezy.json" "$3/souhrn.html" "$3/pravo-souhrn.json"' _ "$KOD" "$DOTNET" "$PRACE/$v"
 done
 krok web publikuj_web "$PRACE/vystup-vse/pravo-souhrn.json"
+uloz_vysledky "$PRACE/vystup-vse" >> "$LOG" 2>&1 || log "uložení výsledků do repa selhalo (běh pokračuje)"
 
 KROK="uklid"
 rm -rf "$BEH" && mv "$PRACE" "$BEH" || selhani "nepodařilo se přesunout výstupy do $BEH"

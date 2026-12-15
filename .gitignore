@@ -4,3 +4,5 @@ vystup/
 bin/
 obj/
 vystup-*/
+lean/Pravo/Gen/
+lean/.lake/
