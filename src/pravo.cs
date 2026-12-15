@@ -57,6 +57,7 @@ return prikaz switch
     "flowbiz" => Flowbiz.Spust(args[1], args[2], args[3]),
     "lean" => Lean.Spust(args[1], args[2], args.Length > 3 ? args[3] : "lean"),
     "zakony" => Zakony.Spust(args[1], args[2]),
+    "velikosti" => Zakony.Velikosti(args[1], args[2]),
     _ => Chyba(),
 };
 

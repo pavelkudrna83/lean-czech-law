@@ -199,6 +199,7 @@ public static partial class Formalizace
         var verdikty = cache.Where(p => p.Value is JsonObject).ToDictionary(p => p.Key, p => (JsonObject)p.Value!);
         var z = Zverejnit(kusy, verdikty, "500/2004 Sb.", "správní řád", zneniK);
         File.WriteAllText(Path.Combine(slozka, "zverejnit.json"), z.ToJsonString(Zapis));
+        Live.ZapisCasDoSouboru(slozka, "formalizace_do", prepsat: true);
         Console.WriteLine($"Zkontrolováno {z["kontrola"]!["celkem"]}, potvrzeno {z["kontrola"]!["potvrzeno"]}");
         return 0;
     }
@@ -326,6 +327,7 @@ public static partial class Formalizace
         var model = Environment.GetEnvironmentVariable("FORMALIZACE_MODEL") ?? "opus";
         const int pokusu = 4;
         Directory.CreateDirectory(Path.Combine(slozka, "kusy"));
+        Live.ZapisCasDoSouboru(slozka, "formalizace_od", prepsat: false);
         string[] hotoveRucne = ["par_24", "par_40", "par_83", "par_84"];
         var kusy = Kusy(File.ReadLines(text), 7000, hotoveRucne.ToHashSet());
         var lean = Path.Combine(koren, "lean", "Pravo", "Spravni");

@@ -51,6 +51,80 @@ public static partial class Zakony
         return 0;
     }
 
+
+    /// <summary>Délka textu ustanovení bez zdvojených mezer a zalomení, stejně jako ji píše text.tsv.</summary>
+    public static int Delka(string text) => string.Join(' ', text.Split((char[])[' ', '\n', '\r', '\t'], StringSplitOptions.RemoveEmptyEntries)).Length;
+
+    /// <summary>Velikost zákona: počet ustanovení s textem a jejich znaky.</summary>
+    public static (int Ustanoveni, long Znaku) Velikost(IEnumerable<long> fragmenty, IReadOnlyDictionary<long, string> texty)
+    {
+        int ustanoveni = 0;
+        long znaku = 0;
+        foreach (var f in fragmenty)
+        {
+            if (!texty.TryGetValue(f, out var t)) continue;
+            var d = Delka(t);
+            if (d == 0) continue;
+            ustanoveni++;
+            znaku += d;
+        }
+        return (ustanoveni, znaku);
+    }
+
+    /// <summary>Dokument znění účinného k danému dni. Budoucí ani zrušená znění se nepočítají.</summary>
+    public static long? UcinneZneni(IEnumerable<(long Dokument, DateOnly Od, DateOnly? Do)> zneni, DateOnly den) =>
+        zneni.Where(z => z.Od <= den && (z.Do is null || z.Do >= den)).OrderByDescending(z => z.Od).Select(z => (long?)z.Dokument).FirstOrDefault();
+
+    /// <summary>Hodnota pole nejvyšší úrovně položky dumpu z jednoho řádku, bez uvozovek. Jiné pole nebo vnořené pole vrací null.</summary>
+    public static string? HodnotaRadku(string radek, string klic)
+    {
+        var zacatek = "  \"" + klic + "\" : ";
+        if (!radek.StartsWith(zacatek, StringComparison.Ordinal)) return null;
+        return radek[zacatek.Length..].TrimEnd(',').Trim('"');
+    }
+
+    /// <summary>
+    /// velikosti &lt;data&gt; &lt;zakony.json&gt;: ke každému zákonu doplní počet ustanovení a znaků účinného znění.
+    /// Podle velikosti se odhaduje, kolik času zabere převést zbylé zákony do logiky.
+    /// </summary>
+    public static int Velikosti(string data, string zakonySoubor)
+    {
+        var zakony = JsonNode.Parse(File.ReadAllText(zakonySoubor))!.AsArray();
+        var citace = zakony.Select(z => z!["citace"]!.GetValue<string>()).ToHashSet();
+        var den = DateOnly.FromDateTime(DateTime.Today);
+
+        var zneni = new Dictionary<string, List<(long, DateOnly, DateOnly?)>>();
+        foreach (var p in Zpracovani.Polozky(Path.Combine(data, "001PravniAktZneni.json.gz"), "znění zákonů",
+                     r => HodnotaRadku(r, "akt-citace") is { } c && citace.Contains(c)))
+            if (p.Str("akt-citace") is { } c && p.Long("znění-dokument-id") is { } d && Zpracovani.Datum(p.Str("znění-datum-účinnosti-od")) is { } od)
+                (zneni.TryGetValue(c, out var l) ? l : zneni[c] = []).Add((d, od, Zpracovani.Datum(p.Str("znění-datum-účinnosti-do"))));
+        var dokumenty = zneni.Select(z => (citace: z.Key, dokument: UcinneZneni(z.Value, den)))
+            .Where(x => x.dokument is not null).ToDictionary(x => x.dokument!.Value, x => x.citace);
+
+        var fragmenty = new Dictionary<long, List<long>>();
+        foreach (var p in Zpracovani.Polozky(Path.Combine(data, "003PravniAktZneniFragment.json.gz"), "struktura zákonů",
+                     r => HodnotaRadku(r, "znění-dokument-id") is { } d && long.TryParse(d, out var id) && dokumenty.ContainsKey(id)))
+        {
+            if (p.Long("znění-dokument-id") is not { } d || !(p.Str("iri") ?? "").Contains("/dokument/norma/")) continue;
+            if (p.Long("fragment-id", odsazeni: 4) is { } f) (fragmenty.TryGetValue(d, out var l) ? l : fragmenty[d] = []).Add(f);
+        }
+        var potrebne = fragmenty.Values.SelectMany(f => f).ToHashSet();
+        var texty = new Dictionary<long, string>();
+        foreach (var p in Zpracovani.Polozky(Path.Combine(data, "004PravniAktFragment.json.gz"), "texty zákonů",
+                     r => HodnotaRadku(r, "fragment-id") is { } f && long.TryParse(f, out var id) && potrebne.Contains(id)))
+            if (p.Long("fragment-id") is { } f) texty[f] = Zpracovani.BezZnacek(p.Str("fragment-text"));
+
+        var velikosti = fragmenty.ToDictionary(f => dokumenty[f.Key], f => Velikost(f.Value, texty));
+        foreach (var z in zakony.OfType<JsonObject>())
+            if (velikosti.TryGetValue(z["citace"]!.GetValue<string>(), out var v))
+            {
+                z["ustanoveni"] = v.Ustanoveni;
+                z["znaku"] = v.Znaku;
+            }
+        File.WriteAllText(zakonySoubor, zakony.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+        Console.WriteLine($"Velikost zjištěna u {velikosti.Count} z {zakony.Count} zákonů, celkem {velikosti.Values.Sum(v => v.Znaku):N0} znaků → {zakonySoubor}");
+        return 0;
+    }
     /// <summary>Platné zákony bez novel. Ze záznamů metadat jednoho aktu platí ten s nejvyšším metadata-id.</summary>
     public static List<Zakon> Sestav(IEnumerable<JsonNode> metadata, IReadOnlyDictionary<string, string> nazvy, IReadOnlyDictionary<string, IReadOnlyList<string>> rodice)
     {

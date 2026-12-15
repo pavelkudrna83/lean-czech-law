@@ -217,6 +217,8 @@ if [ -f "$ULOHA/rucni/rozbor.json" ]; then
 fi
 # Seznam platných zákonů s oblastmi práva podle věcného rejstříku e-Sbírky. Souhrn webu k němu doplní počty nálezů.
 krok zakony pravo zakony "$DATA" "$PRACE/vystup-vse/zakony.json"
+# Velikost účinného znění každého zákona, podle ní web odhaduje, kolik času zabere převést zbytek do logiky.
+krok velikosti pravo velikosti "$DATA" "$PRACE/vystup-vse/zakony.json"
 for v in vystup vystup-sirsi vystup-vse; do
     krok "rozdil-$v" pravo rozdil "${PREDCHOZI:-/neexistuje}/$v/nalezy.json" "$PRACE/$v/nalezy.json" "$PRACE/$v/rozdil.json"
     krok "prehled-$v" bash -c 'cd "$1" && "$2" run src/prehled.cs -- "$3/nalezy.json" "$3/prehled.html"' _ "$KOD" "$DOTNET" "$PRACE/$v"

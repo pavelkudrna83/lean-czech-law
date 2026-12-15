@@ -202,6 +202,39 @@ public static class Live
         live["postup"] = postup;
         Mer(postup, "celkem", vseHotovo, vseCelkem, vseHotovo < vseCelkem);
     }
+
+    /// <summary>Znaky textu předpisu z řádků text.tsv (text za tabulátorem), stejná míra jako velikost zákonů z e-Sbírky.</summary>
+    public static long ZnakuTextu(IEnumerable<string> radky) =>
+        radky.Select(r => r.Split('\t', 2)).Where(p => p.Length == 2).Sum(p => (long)Zakony.Delka(p[1]));
+
+    /// <summary>
+    /// Změřené tempo formalizace předpisu: jeho znaky a doba od začátku přepisu po konec kontroly nálezů
+    /// (formalizace_od a formalizace_do ve formalizace/predpisy.json). Bez obou časů null.
+    /// </summary>
+    public static JsonObject? MereniFormalizace(JsonNode meta, long znaku)
+    {
+        if (meta["formalizace_od"]?.GetValue<string>() is not { } od || meta["formalizace_do"]?.GetValue<string>() is not { } doKdy) return null;
+        var sekund = (long)(DateTimeOffset.Parse(doKdy) - DateTimeOffset.Parse(od)).TotalSeconds;
+        return sekund > 0 && znaku > 0 ? new JsonObject { ["znaku"] = znaku, ["sekund"] = sekund } : null;
+    }
+
+    /// <summary>Zapíše čas do záznamu předpisu ve formalizace/predpisy.json. Bez přepsání jen tehdy, když tam ještě není.</summary>
+    public static void ZapisCas(JsonArray predpisy, string slozka, string pole, DateTimeOffset cas, bool prepsat)
+    {
+        if (predpisy.OfType<JsonObject>().FirstOrDefault(p => p["slozka"]?.GetValue<string>() == slozka) is not { } p) return;
+        if (!prepsat && p[pole] is not null) return;
+        p[pole] = cas.ToString("yyyy-MM-dd'T'HH:mm:sszzz");
+    }
+
+    /// <summary>Totéž přímo v souboru formalizace/predpisy.json.</summary>
+    public static void ZapisCasDoSouboru(string slozkaPredpisu, string pole, bool prepsat)
+    {
+        var koren = Path.GetDirectoryName(Path.GetFullPath(slozkaPredpisu).TrimEnd('/'))!;
+        var soubor = Path.Combine(koren, "predpisy.json");
+        if (!File.Exists(soubor) || JsonNode.Parse(File.ReadAllText(soubor)) is not JsonArray predpisy) return;
+        ZapisCas(predpisy, Path.GetFileName(Path.GetFullPath(slozkaPredpisu).TrimEnd('/')), pole, DateTimeOffset.Now, prepsat);
+        File.WriteAllText(soubor, predpisy.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
+    }
     static string Datum(string iso) => DateOnly.TryParse(iso, out var d) ? $"{d.Day}. {d.Month}. {d.Year}" : iso;
 
     /// <summary>Co právě běží, čitelně. Ruční přegenerování stránky není práce, vrací null.</summary>
@@ -313,6 +346,8 @@ public static class Live
         }
         var ustanoveni = File.Exists(Path.Combine(slozkaPredpisu, "text.tsv")) ? File.ReadLines(Path.Combine(slozkaPredpisu, "text.tsv")).Count() : 0;
         var predpis = Predpis(meta, KusyZeSouboru(slozkaPredpisu, radky, kontrola), pilot, ustanoveni, kontrola?.AsObject().Count ?? 0);
+        var textSoubor = Path.Combine(slozkaPredpisu, "text.tsv");
+        if (File.Exists(textSoubor) && MereniFormalizace(meta, ZnakuTextu(File.ReadLines(textSoubor))) is { } mereni) predpis["mereni"] = mereni;
         predpis["vrstva"] = meta["vrstva"]?.DeepClone();
         var historieSoubor = Path.Combine(slozkaPredpisu, "live-historie.json");
         var historie = Nacti(historieSoubor) as JsonObject ?? [];

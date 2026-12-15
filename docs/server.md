@@ -57,6 +57,8 @@ Běh píše nejdřív do `behy/.rozpracovany` a do `behy/<datum>` ho přesune a�
 
 Krok `zakony` sestaví `vystup-vse/zakony.json`: platné zákony bez novel s oblastmi práva podle věcného rejstříku e-Sbírky (soubory `030CzechVOCKoncept`, `032CzechVOCTermin` a `034CzechVOCVazbaHierarchie`). Oblast je kořen rejstříku, podoblast jeho první úroveň. Souhrn pro web k zákonům doplní počet zveřejněných nálezů a živá stránka `/failing-state/law/live` z nich staví seznam s filtrem.
 
+Krok `velikosti` doplní ke každému zákonu počet ustanovení a znaků účinného znění (soubory `001`, `003` a `004`). Znaky se počítají stejně jako v `text.tsv` formalizace. Živá stránka z nich a ze změřeného tempa převodu (`mereni` předpisu v `pravo-live.json` z `formalizace_od` a `formalizace_do` v `formalizace/predpisy.json`, zapisuje je `formalizuj` a `zverejni`) odhaduje, kolik strojového času zbývá. Zákon bez zjištěné velikosti se počítá průměrem.
+
 ## Výsledky v repu
 
 Po předání webu se `nalezy.json`, `pravo-souhrn.json` a `rozdil.json` z běhu nad všemi předpisy uloží do větve `vysledky` veřejného repa. Klon leží v `/Users/server/pravo-lean/vysledky-git` mimo kód, commit vznikne jen při změně, autor je „pravo-lean bot“ a push jde bez `--force`. Selhání běh neshodí, jen se zapíše do logu. Do větve `vysledky` se z laptopu nepushuje.

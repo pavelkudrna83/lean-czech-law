@@ -785,6 +785,21 @@ public static class Testy
             Rovno("5|7", $"{predpisVeVrstve["hotovo"]}|{predpisVeVrstve["celkem"]}", "postup předpisu z jeho kroků");
             Rovno(true, hPostup.ContainsKey("akce: Konflikty mezi zákony") && hPostup.ContainsKey("predpis: 500/2004 Sb."), "postup akcí a předpisů se měří");
             Rovno(null, s["napric"]![0]!["odhad"], "čekající akce nemá odhad");
+
+            Rovno(13L, Live.ZnakuTextu(["par_1\t§ 1", "par_1-odst_1\t(1) Text x", "bez tabulatoru"]), "znaky textu předpisu z text.tsv");
+            var tsv = Path.Combine(Path.GetTempPath(), $"pravo-test-{Guid.NewGuid():N}.tsv");
+            File.WriteAllLines(tsv, ["par_1\t§ 1", "par_1-odst_1\t(1) Text  x", "par_2\t§ 2"]);
+            Rovno(16L, Live.ZnakuTextu(File.ReadLines(tsv)), "znaky ze souboru čteného po řádcích, mezery se počítají jako v e-Sbírce");
+            File.Delete(tsv);
+            var metaMereni = System.Text.Json.Nodes.JsonNode.Parse("""{"formalizace_od": "2026-12-15T12:00:00+01:00", "formalizace_do": "2026-12-15T15:00:00+01:00"}""")!;
+            Rovno("{\"znaku\":30000,\"sekund\":10800}", Live.MereniFormalizace(metaMereni, 30000)?.ToJsonString(), "měření tempa formalizace: znaky a doba od začátku do konce");
+            Rovno(null, Live.MereniFormalizace(System.Text.Json.Nodes.JsonNode.Parse("""{"formalizace_od": "2026-12-15T12:00:00+01:00"}""")!, 30000), "bez konce se tempo neměří");
+            var seznam = System.Text.Json.Nodes.JsonNode.Parse("""[{"slozka": "500-2004"}]""")!.AsArray();
+            Live.ZapisCas(seznam, "500-2004", "formalizace_od", t0, prepsat: false);
+            Live.ZapisCas(seznam, "500-2004", "formalizace_od", t0.AddHours(1), prepsat: false);
+            Live.ZapisCas(seznam, "500-2004", "formalizace_do", t0.AddHours(2), prepsat: true);
+            Live.ZapisCas(seznam, "500-2004", "formalizace_do", t0.AddHours(3), prepsat: true);
+            Rovno("2026-12-01T08:00:00+01:00|2026-12-01T11:00:00+01:00", $"{seznam[0]!["formalizace_od"]}|{seznam[0]!["formalizace_do"]}", "začátek se zapíše jednou, konec při každém dokončení");
         });
         Bezpecne("Zakony", () =>
         {
@@ -819,6 +834,14 @@ public static class Testy
             Rovno(false, Zakony.JeNovela("Zákon o odpadech"), "běžný zákon");
             Rovno("Zákon o dani z příjmů", Zakony.Zobrazeny("Zákon o dani z příjmů, ve znění pozdějších předpisů", null), "bez ve znění");
             Rovno("Zákon o ochraně svědka", Zakony.Zobrazeny("Zákon o ochraně svědka a o změně zákona č. 99/1963 Sb.", null), "bez připojené novely");
+
+            Rovno(5, Zakony.Delka("a  b\n c "), "délka textu bez zdvojených mezer a zalomení, stejně jako text.tsv");
+            Rovno((2, 13L), Zakony.Velikost([1, 2, 3], new Dictionary<long, string> { [1] = "§ 1", [2] = "", [3] = "(1) Text  x" }), "velikost zákona: ustanovení s textem a znaky");
+            Rovno(11L, Zakony.UcinneZneni([(10L, new DateOnly(2020, 1, 1), (DateOnly?)new DateOnly(2024, 12, 31)), (11L, new DateOnly(2025, 1, 1), null)], new DateOnly(2026, 12, 15)), "znění účinné k danému dni");
+            Rovno(null, Zakony.UcinneZneni([(10L, new DateOnly(2027, 1, 1), (DateOnly?)null)], new DateOnly(2026, 12, 15)), "budoucí znění se nepočítá");
+            Rovno("500/2004 Sb.", Zakony.HodnotaRadku("  \"akt-citace\" : \"500/2004 Sb.\",", "akt-citace"), "hodnota řádku dumpu, text");
+            Rovno("123", Zakony.HodnotaRadku("  \"znění-dokument-id\" : 123,", "znění-dokument-id"), "hodnota řádku dumpu, číslo");
+            Rovno(null, Zakony.HodnotaRadku("    \"znění-dokument-id\" : 123,", "znění-dokument-id"), "vnořená hodnota se nebere");
         });
 
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");

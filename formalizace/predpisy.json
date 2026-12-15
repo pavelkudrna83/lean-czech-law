@@ -8,6 +8,9 @@
     "revize": "ceka",
     "revize_detail": "potvrzené nálezy projde člověk",
     "zverejneni": "probiha",
-    "zverejneni_detail": "potvrzené nálezy jsou na stránce o právu, revize je doplní"
+    "zverejneni_detail": "potvrzené nálezy jsou na stránce o právu, revize je doplní",
+    "formalizace_od": "2026-12-15T12:41:56+01:00",
+    "formalizace_do": "2026-12-15T16:10:20+01:00",
+    "formalizace_poznamka": "kus 01 nemá v logu čas, začátek je odhadnutý průměrnou délkou ostatních kusů"
   }
 ]
