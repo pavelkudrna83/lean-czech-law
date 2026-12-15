@@ -1,0 +1,529 @@
+{
+  "predpis": "500/2004 Sb.",
+  "nazev": "správní řád",
+  "zneni_k": "2026-12-15",
+  "kusu": 13,
+  "paragrafu": 69,
+  "pravidel": 155,
+  "scenaru": 249,
+  "kontrola": {
+    "celkem": 50,
+    "potvrzeno": 27
+  },
+  "nalezy": [
+    {
+      "id": "F867BBD09",
+      "typ": "lemplovina",
+      "nazev": "Fikce doručení připadne na sobotu",
+      "popis": "Nevyzvednutá písemnost se považuje za doručenou desátý den. Zákon neříká, jestli se tento den posouvá ze soboty na pondělí jako jiné lhůty. Od dne doručení přitom běží lhůta na odvolání, takže podle jednoho čtení odvolání stihnete a podle druhého ne.",
+      "ustanoveni": [
+        {
+          "kotva": "par_24-odst_1",
+          "text": "§ 24 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_24-odst_1"
+        },
+        {
+          "kotva": "par_40-odst_1-pism_c",
+          "text": "§ 40 odst. 1 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_40-odst_1-pism_c"
+        }
+      ],
+      "overeni": "§ 24 odst. 1 říká jen „posledním dnem této lhůty“ a § 40 odst. 1 písm. c) posouvá konec lhůty ze soboty na pracovní den. Z textu tedy plyne obojí čtení. Scénář sedí: fikce 19. 12. dává odvolání 5. 1. pozdě, fikce 21. 12. ho dává včas.",
+      "lean": {
+        "veta": "Pravo.Spravni.Scenare.vyklad_fikce_v_sobotu",
+        "tvrzeni": "Písemnost připravená 9. 12. 2026 by fikcí byla doručena v sobotu 19. 12. Podle toho, zda se desetidenní lhůta posouvá na pracovní den, je odvolání podané 5. 1. 2027 včas, nebo pozdě."
+      }
+    },
+    {
+      "id": "F8F8ED455",
+      "typ": "svinarna",
+      "nazev": "Pozdní oprava poučení zkrátí lhůtu na odvolání",
+      "popis": "Když úřad v rozhodnutí chybně poučí o odvolání, má člověk 15 dní od opravy, ale nejpozději 90 dní od doručení. Když úřad chybu opraví až 85. den, zbude člověku 5 dní místo 15. Úřad tak vlastní chybou a pozdní opravou zkracuje lhůtu člověka.",
+      "ustanoveni": [
+        {
+          "kotva": "par_83-odst_2",
+          "text": "§ 83 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_83-odst_2"
+        }
+      ],
+      "overeni": "§ 83 odst. 2 výslovně omezuje lhůtu od opravného usnesení stropem 90 dnů od oznámení rozhodnutí. Při opravě 85. den tak zbývá jen 5 dnů, a to kvůli chybě úřadu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Scenare.failing_opravne_usneseni_pozde",
+        "tvrzeni": "Opravné usnesení oznámené osmdesátý pátý den neprodlouží lhůtu přes devadesát dnů."
+      }
+    },
+    {
+      "id": "FFAFE7D0D",
+      "typ": "svinarna",
+      "nazev": "Roční strop u neoznámeného rozhodnutí",
+      "popis": "Komu úřad rozhodnutí neoznámil, má 30 dní od chvíle, kdy se o něm dozvěděl, ale nejpozději rok od oznámení ostatním. Kdo se dozví těsně před koncem roku, má jen pár dní a zmeškání nelze prominout, přestože chybu udělal úřad.",
+      "ustanoveni": [
+        {
+          "kotva": "par_84-odst_1",
+          "text": "§ 84 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_84-odst_1"
+        }
+      ],
+      "overeni": "§ 84 odst. 1 má roční strop od oznámení poslednímu účastníkovi a výslovně vylučuje prominutí zmeškání. Scénář s datem 29. 2. 2028 a odvoláním 1. 3. 2029 odpovídá textu, a újma vzniká z chyby úřadu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Scenare.failing_neoznamene_rok_od_prestupneho_dne",
+        "tvrzeni": "Rozhodnutí oznámené poslednímu účastníkovi 29. 2. 2028. Neoznámený účastník se dozvěděl 20. 2. 2029 a jeho třicet dnů je useknuto rokem, takže odvolání 1. 3. 2029 je pozdě."
+      }
+    },
+    {
+      "id": "F2C59012C",
+      "typ": "lemplovina",
+      "nazev": "Souhlas nadřízeného jen u vrácení, nebo i u dalšího postoupení?",
+      "popis": "Věta „může je postoupit dalšímu správnímu orgánu nebo vrátit jen se souhlasem svého nadřízeného“ se dá číst tak, že souhlas je potřeba k obojímu, nebo jen k vrácení. Podle druhého čtení může úřad, který podání dostal omylem, poslat je dál komukoli bez kontroly. Podání pak může putovat mezi úřady a člověk čeká, aniž by kdokoli nad tím musel dohlédnout.",
+      "ustanoveni": [
+        {
+          "kotva": "par_12",
+          "text": "§ 12",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_12"
+        }
+      ],
+      "overeni": "Věta „postoupit dalšímu orgánu nebo vrátit jen se souhlasem“ se opravdu dá číst tak, že „jen se souhlasem“ platí pro obě slovesa, nebo jen pro „vrátit“. Obě čtení vedou v téže situaci k opačnému výsledku, takže jde o lemplovinu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus01.vyklad_dalsi_postoupeni_bez_souhlasu",
+        "tvrzeni": "Výklad (lemplovina): druhý úřad chce podání bez souhlasu nadřízeného poslat třetímu. Podle jednoho čtení nesmí, podle druhého smí."
+      }
+    },
+    {
+      "id": "F7806FB5D",
+      "typ": "lemplovina",
+      "nazev": "Souhlas nadřízeného k odmítnutí protiprávního dožádání",
+      "popis": "První věta říká, že protiprávní dožádání úřad odmítne, poslední věta ale říká, že odmítnout lze jen s předchozím souhlasem nadřízeného. Nejde poznat, jestli souhlas platí i pro protiprávní dožádání, nebo jen pro odmítnutí kvůli nákladům a vlastní práci. Podle prvního čtení musí úřad bez souhlasu provést úkon, o kterém ví, že je protiprávní, podle druhého ho odmítne hned. Nejasné je i to, čí nadřízený má souhlas dát.",
+      "ustanoveni": [
+        {
+          "kotva": "par_13-odst_4",
+          "text": "§ 13 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_13-odst_4"
+        }
+      ],
+      "overeni": "Věta „lze odmítnout jen s předchozím souhlasem nadřízeného“ stojí vedle povinnosti protiprávní dožádání odmítnout a text nerozlišuje, zda se vztahuje na všechny důvody, nebo jen na ty v druhé větě. Není ani jasné, čí nadřízený má souhlas dát.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus02.vyklad_odmitnuti_rozdil",
+        "tvrzeni": "Výklad: obě čtení téhož textu dávají v téže situaci opačný výsledek."
+      }
+    },
+    {
+      "id": "F3A85195C",
+      "typ": "svinarna",
+      "nazev": "Ministra nelze vyloučit pro podjatost",
+      "popis": "Na vedoucí ústředních úřadů a státní tajemníky se nepoužije nic z pravidel o podjatosti. I když má takový člověk na výsledku osobní zájem nebo věc už řešil na jiném stupni, vyloučen není a účastník proti němu nemůže ani podat námitku. Poškozený je člověk, o jehož věci rozhoduje někdo zaujatý, a zákon mu nedává žádnou obranu.",
+      "ustanoveni": [
+        {
+          "kotva": "par_14-odst_6",
+          "text": "§ 14 odst. 6",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_14-odst_6"
+        }
+      ],
+      "overeni": "§ 14 odst. 6 výslovně vyjímá vedoucí ústředních správních úřadů a státní tajemníky z odstavců 1 až 5. Zaujatý rozhodující tak není vyloučen a účastník nemá obranu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus02.failing_ministr_se_zajmem_nevyloucen",
+        "tvrzeni": "Failing: vedoucí ústředního úřadu se zájmem na výsledku vyloučen není."
+      }
+    },
+    {
+      "id": "FD2478D70",
+      "typ": "svinarna",
+      "nazev": "Tlumočníka si platí i ten, koho úřad do řízení zatáhl",
+      "popis": "Kdo neumí česky, má právo na tlumočníka, ale musí si ho obstarat a zaplatit sám, a to i v řízení, které proti němu úřad zahájil z vlastní iniciativy. Výjimku mají jen občané z tradičních národnostních menšin. Druhá věta navíc zvlášť ukládá placení cizincům v řízení o žádosti, což je zbytečné, když platí všichni, a vyvolává dojem, že jinde by to mělo být jinak. Doplatí na to cizinec, který řízení nevyvolal a bez tlumočníka se nemůže bránit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_16-odst_3",
+          "text": "§ 16 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_16-odst_3"
+        },
+        {
+          "kotva": "par_16-odst_4",
+          "text": "§ 16 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_16-odst_4"
+        }
+      ],
+      "overeni": "§ 16 odst. 3 věta první dává tlumočníka každému, kdo prohlásí, že jazyk neovládá, ale na jeho vlastní náklady. Výjimku má jen odstavec 4 pro menšiny a odstavec 5 pro neslyšící, takže cizinec v řízení zahájeném úřadem platí sám.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus02.failing_cizinec_z_moci_uredni_plati",
+        "tvrzeni": "Failing: cizinec v řízení, které proti němu zahájil úřad, si tlumočníka platí sám."
+      }
+    },
+    {
+      "id": "FB29B2079",
+      "typ": "svinarna",
+      "nazev": "Věcná oprava protokolu bez vyrozumění",
+      "popis": "Když úřad v protokolu opraví překlep, který může mít právní význam, musí o tom účastníky vyrozumět. Když ale protokol opraví věcně, tedy závažněji, rozhodne usnesením, které se jen poznamená do spisu, a povinnost dát vědět účastníkům v textu není. Člověk se tak o změně zápisu svého výslechu nebo jednání nemusí vůbec dozvědět a nemůže se proti ní ozvat.",
+      "ustanoveni": [
+        {
+          "kotva": "par_18-odst_5",
+          "text": "§ 18 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_18-odst_5"
+        },
+        {
+          "kotva": "par_18-odst_6",
+          "text": "§ 18 odst. 6",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_18-odst_6"
+        }
+      ],
+      "overeni": "§ 18 odst. 5 ukládá vyrozumět účastníky o opravě s právním významem, ale odstavec 6 u jiných (věcných) oprav jen usnesení poznamenané do spisu bez vyrozumění. Závažnější změna tak má slabší informační ochranu než překlep.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus03.svinarna_jina_oprava_bez_vyrozumeni",
+        "tvrzeni": "Sviňárna: § 18 odst. 5 a 6, o opravě překlepu s právním významem se účastník dozví, o věcné opravě protokolu s právním významem ne, usnesení se jen poznamená do spisu."
+      }
+    },
+    {
+      "id": "F2955DF32",
+      "typ": "svinarna",
+      "nazev": "Pomalá pošta zkrátí lhůtu k odvolání",
+      "popis": "Písemnost doručovaná na žádost jiným způsobem se považuje za doručenou třetím dnem po odeslání, i když ji pošta fyzicky donese mnohem později. Zákon nedává člověku možnost doložit, že dopis přišel až později. Lhůta k odvolání mu tak běží dřív, než písemnost vůbec drží v ruce, a zpoždění pošty, které nemohl ovlivnit, jde celé na jeho účet.",
+      "ustanoveni": [
+        {
+          "kotva": "par_19-odst_8",
+          "text": "§ 19 odst. 8",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_19-odst_8"
+        }
+      ],
+      "overeni": "§ 19 odst. 8 stanoví fikci doručení třetím dnem po odeslání a text nedává možnost doložit pozdější doručení. Scénář s daty sedí a zpoždění pošty jde na účet adresáta.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus03.svinarna_pomala_posta_zkrati_lhutu",
+        "tvrzeni": "Sviňárna: § 19 odst. 8, odesláno v pondělí 7. 12. 2026, pošta dopis doručí až v pátek 18. 12. Doručeno je ale už 10. 12., odvolání 4. 1. 2027 je pozdě, přestože od skutečného převzetí by bylo včas."
+      }
+    },
+    {
+      "id": "F34731EDB",
+      "typ": "lemplovina",
+      "nazev": "Opožděné potvrzení elektronického doručení",
+      "popis": "Při doručení na elektronickou adresu je písemnost doručena ve chvíli, kdy ji adresát potvrdí podepsanou zprávou, a má na to čas do následujícího pracovního dne. Když potvrdí o den později, zákon jen říká, že úřad má doručit znovu jinou cestou, ale neříká, jestli opožděné potvrzení přesto neplatí jako doručení. Podle jednoho čtení začne lhůta k odvolání běžet už dnem potvrzení, podle druhého až náhradním doručením, a rozdíl může dělat i dva týdny.",
+      "ustanoveni": [
+        {
+          "kotva": "par_19-odst_8",
+          "text": "§ 19 odst. 8",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_19-odst_8"
+        }
+      ],
+      "overeni": "První věta spojuje doručení s okamžikem potvrzení bez časového omezení. Druhá věta po uplynutí následujícího pracovního dne ukládá doručit jinak, ale neříká, co se stane s opožděným potvrzením. Obě čtení vedou k jiné lhůtě k odvolání.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus03.vyklad_pozdni_potvrzeni_el",
+        "tvrzeni": "Výklad: § 19 odst. 8, adresát potvrdí až v úterý 8. 12., úřad pak doručí náhradně 21. 12. Podle jednoho čtení je doručeno 8. 12. a odvolání 5. 1. 2027 je pozdě, podle druhého 21. 12. a stejné odvolání je včas."
+      }
+    },
+    {
+      "id": "FD93416E5",
+      "typ": "lemplovina",
+      "nazev": "Do schránky i písemnost s potvrzením převzetí",
+      "popis": "U fyzické osoby zákon dovoluje vhodit do schránky písemnost, která nejde do vlastních rukou, nebo jejíž doručení se nemá potvrzovat. U firem stejné pravidlo říká „a“, tedy jen písemnost, která splňuje obojí. Podle doslovného čtení tak může člověku skončit ve schránce i písemnost, u které měl převzetí potvrdit podpisem, a za doručenou se pak považuje, aniž by o ní věděl. Firmě by se to stát nemohlo.",
+      "ustanoveni": [
+        {
+          "kotva": "par_20-odst_4",
+          "text": "§ 20 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_20-odst_4"
+        },
+        {
+          "kotva": "par_21-odst_5",
+          "text": "§ 21 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_21-odst_5"
+        }
+      ],
+      "overeni": "Odstavec 20/4 doslova říká „nebo“ a odstavec 21/5 „a“. Při doslovném čtení tak může skončit ve schránce i písemnost s potvrzením převzetí, která nejde do vlastních rukou. Systematický výklad vedle odstavce 20/3 vede k opačnému výsledku, takže jde o skutečnou nejednoznačnost.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus04.vyklad_schranka_nebo_a",
+        "tvrzeni": "Výklad: § 20 odst. 4 říká „nebo“, § 21 odst. 5 „a“. Písemnost s potvrzením převzetí, která nejde do vlastních rukou, smí podle doslovného čtení skončit ve schránce, podle čtení s „a“ ne. Právnické osobě ji do schránky vložit nelze."
+      }
+    },
+    {
+      "id": "F2F2880AB",
+      "typ": "svinarna",
+      "nazev": "Soused převezme, lhůta běží bez adresáta",
+      "popis": "Písemnost s potvrzením převzetí smí doručovatel dát sousedovi nebo kolegovi, který slíbí, že ji předá. Doručeno je dnem, kdy ji převezme on, a zákon nijak neřeší, kdy a jestli ji adresát skutečně dostane. Když soused dopis předá o jedenáct dní později, lhůta osm dní k reakci už propadla a člověk nese následky zdržení, které nemohl ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_20-odst_3",
+          "text": "§ 20 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_20-odst_3"
+        }
+      ],
+      "overeni": "§ 20 odst. 3 dovoluje doručit předáním sousedovi, který slíbí předat dál, a o tom, kdy to udělá, nic nestanoví. Osmidenní lhůta od 7. 12. skončila 15. 12., takže adresát přijde o úkon kvůli zdržení, které nemohl ovlivnit. Scénář sedí a v citovaném textu nic jiného věc neřeší.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus04.svinarna_soused_preda_pozde",
+        "tvrzeni": "Sviňárna: § 20 odst. 3, soused převezme výzvu s osmidenní lhůtou v pondělí 7. 12. 2026 a adresátovi ji dá až 18. 12. Lhůta skončila 15. 12., úkon 21. 12. je pozdě, i když adresát jednal tři dny po tom, co výzvu dostal do ruky."
+      }
+    },
+    {
+      "id": "F9A844786",
+      "typ": "lemplovina",
+      "nazev": "Patnáctý den vyvěšení o víkendu",
+      "popis": "Zákon říká, že vyhláškou doručená písemnost se považuje za doručenou patnáctým dnem po vyvěšení, ale neříká, zda se ten den posouvá z víkendu nebo svátku na pracovní den jako běžné lhůty. Podle jednoho čtení je doručeno v sobotu, podle druhého až v pondělí. Na tom závisí konec lhůty k odvolání, takže stejné odvolání je podle jednoho výkladu včas a podle druhého pozdě.",
+      "ustanoveni": [
+        {
+          "kotva": "par_25-odst_2",
+          "text": "§ 25 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_25-odst_2"
+        }
+      ],
+      "overeni": "Text označuje patnáctidenní období jako „lhůtu“, ale den doručení stanoví jako fikci, takže jde číst s posunem o víkend i bez něj. Na tom reálně závisí včasnost odvolání.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus05.vyklad_vyhlaska_patnacty_den_sobota",
+        "tvrzeni": "Výklad: vyvěšeno v pátek 4. 12. 2026, patnáctý den je sobota 19. 12. Bez posunu je doručeno v sobotu a odvolání podané v úterý 5. 1. 2027 je pozdě, s posunem na pondělí 21. 12. je včas."
+      }
+    },
+    {
+      "id": "F7255EFC2",
+      "typ": "netahlovina",
+      "nazev": "Chybí doba, po kterou musí vyhláška viset",
+      "popis": "U vyvěšení na deskách obcí zákon žádá nejméně patnáct dnů, u desky úřadu, který doručuje, žádnou minimální dobu neuvádí. Není tak řečeno, zda je písemnost doručená, když ji úřad po pár dnech sejme. Kdo se na desku podívá později, nemusí ji najít, a přesto se může tvrdit, že mu byla doručena.",
+      "ustanoveni": [
+        {
+          "kotva": "par_25-odst_2",
+          "text": "§ 25 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_25-odst_2"
+        }
+      ],
+      "overeni": "Odst. 3 stanoví minimální dobu vyvěšení 15 dnů jen pro obce. U desky doručujícího orgánu v odst. 2 taková povinnost chybí, takže není řečeno, zda musí písemnost viset celou dobu do doručení. To je skutečná mezera."
+    },
+    {
+      "id": "F518A854B",
+      "typ": "netahlovina",
+      "nazev": "Dálkové zveřejnění po lhůtě",
+      "popis": "Písemnost je doručená patnáctý den, jen když byla v té době zveřejněna i na internetu. Co platí, když ji úřad na internet dá až po patnácti dnech, zákon neříká. Není jasné, zda je doručeno později, zda lhůta běží znovu, nebo zda se doručení vůbec nezdařilo, a člověk neví, odkdy mu běží lhůty.",
+      "ustanoveni": [
+        {
+          "kotva": "par_25-odst_2",
+          "text": "§ 25 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_25-odst_2"
+        }
+      ],
+      "overeni": "Věta třetí stanoví fikci doručení jen při splnění povinnosti v patnáctidenní lhůtě. Co platí při pozdějším zveřejnění na internetu, tedy zda nastane doručení později, nebo vůbec, text neřeší.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus05.failing_vyhlaska_dalkove_pozde",
+        "tvrzeni": "Failing: dálkové zveřejnění až po patnáctém dni nestačí, den doručení text neurčuje."
+      }
+    },
+    {
+      "id": "F38B7BB99",
+      "typ": "lemplovina",
+      "nazev": "Běží lhůta k osobnímu úkonu od doručení zastoupenému?",
+      "popis": "Když má zastoupený něco v řízení udělat osobně, doručuje úřad přímo jemu. Hned následující věta ale říká, že doručení zastoupenému nemá účinky pro běh lhůt. Jde to číst tak, že lhůta k osobnímu úkonu běží, i tak, že vůbec nezačne. Člověk nebo úřad pak mohou spočítat konec lhůty každý jinak.",
+      "ustanoveni": [
+        {
+          "kotva": "par_34-odst_2",
+          "text": "§ 34 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_34-odst_2"
+        }
+      ],
+      "overeni": "Druhá věta § 34 odst. 2 žádnou výjimku neobsahuje, i když první věta vyjímá osobní úkony. Doslovně tak doručení zastoupenému nemá účinky na lhůty ani v případě, kdy se mu má doručovat. Vzniká tím reálný dvojí výklad s různým koncem lhůty.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus06b.vyklad_osobni_ukon_lhuta",
+        "tvrzeni": "Výklad: předvolání k osobnímu úkonu se podle zákona doručuje zastoupenému. Podle jednoho čtení osmidenní lhůta od 1. 12. 2026 skončí 9. 12., podle druhého vůbec nezačne běžet."
+      }
+    },
+    {
+      "id": "F914773BE",
+      "typ": "lemplovina",
+      "nazev": "Generální plná moc uložená v den zahájení řízení",
+      "popis": "Plná moc pro budoucí řízení musí být u úřadu uložena do zahájení řízení. Text neříká, zda stačí uložení ve stejný den, kdy řízení začne. Podle jednoho čtení zmocněnec člověka zastupuje, podle druhého ne a písemnosti jdou jinam, než člověk čeká.",
+      "ustanoveni": [
+        {
+          "kotva": "par_33-odst_2-pism_c",
+          "text": "§ 33 odst. 2 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_33-odst_2-pism_c"
+        }
+      ],
+      "overeni": "Text „do zahájení řízení“ nerozlišuje, zda se uložení stihne ve stejný den, v němž řízení začalo. Dá se číst jako před zahájením i jako nejpozději v den zahájení a výsledek je jiný. Dopad je menší, ale dvojí výklad je skutečný.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus06b.vyklad_generalni_plna_moc_stejny_den",
+        "tvrzeni": "Výklad: plná moc uložená v týž den, kdy řízení začalo (15. 12. 2026), podle jednoho čtení platí a podle druhého ne."
+      }
+    },
+    {
+      "id": "F6D1E7DE1",
+      "typ": "netahlovina",
+      "nazev": "Co když účastník udělí druhou plnou moc",
+      "popis": "Zákon říká, že účastník smí mít v téže věci jen jednoho zmocněnce. Neříká ale, co se stane, když přesto udělí plnou moc někomu dalšímu. Není jasné, jestli tím první plná moc zaniká, nebo druhá neplatí, a komu má úřad doručovat. Účastník se tak může ocitnout bez zástupce, o kterém si myslí, že ho má.",
+      "ustanoveni": [
+        {
+          "kotva": "par_33-odst_1",
+          "text": "§ 33 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_33-odst_1"
+        }
+      ],
+      "overeni": "§ 33 odst. 1 omezuje účastníka na jednoho zmocněnce, ale vůbec neřeší následek druhé plné moci. Neříká, zda zaniká první, zda je neplatná druhá, ani komu se doručuje. V citovaném textu žádné jiné ustanovení tuto situaci neupravuje."
+    },
+    {
+      "id": "F9D0AFBFC",
+      "typ": "lemplovina",
+      "nazev": "Roční hranice se měří k žádosti, nebo k rozhodnutí?",
+      "popis": "Zákon říká, že zmeškání nelze prominout, když od zmeškaného dne uplynul rok. Neříká ale, jestli v tom roce musí člověk jen požádat, nebo jestli v něm musí úřad i rozhodnout. Když člověk požádá včas a úřad rozhoduje pomalu, podle jednoho čtení prominutí dostane a podle druhého ne. Výsledek tak závisí na rychlosti úřadu, kterou člověk nijak neovlivní.",
+      "ustanoveni": [
+        {
+          "kotva": "par_41-odst_2",
+          "text": "§ 41 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_41-odst_2"
+        }
+      ],
+      "overeni": "§ 41 odst. 2 říká, že zmeškání „nelze prominout“, jakmile uplyne rok. Dá se to číst jako omezení na podání žádosti, nebo jako omezení na rozhodnutí, a ta čtení vedou k různému výsledku. Při druhém čtení závisí výsledek na rychlosti úřadu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus08.vyklad_rok_ke_dni_rozhodnuti",
+        "tvrzeni": "Výklad B: roční hranici hlídá den rozhodnutí. Stejná včasná žádost, ale úřad rozhodne až 20. 4. 2027 a zmeškání prominout nesmí. Výsledek závisí na tom, jak rychle úřad pracuje."
+      }
+    },
+    {
+      "id": "F4A825579",
+      "typ": "svinarna",
+      "nazev": "Překážka delší než rok bere právo na prominutí",
+      "popis": "Kdo byl bez své viny déle než rok mimo hru, třeba v bezvědomí nebo v nemocnici, nemůže dostat prominutí nikdy. Patnáctidenní lhůtu po skončení překážky stihne, ale roční strop už uplynul. Zákon tak trestá právě ty, jejichž překážka byla nejzávažnější a nejdelší.",
+      "ustanoveni": [
+        {
+          "kotva": "par_41-odst_2",
+          "text": "§ 41 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_41-odst_2"
+        }
+      ],
+      "overeni": "§ 41 odst. 2 věta třetí stanoví absolutní roční strop od dne, kdy měl být úkon učiněn, bez ohledu na délku překážky. Člověk bez viny nezpůsobilý jednat přes rok žádost podá v patnáctidenní lhůtě, a přesto přijde o právo. Scénář sedí na text.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus08.failing_prekazka_delsi_nez_rok",
+        "tvrzeni": "Sviňárna: úkon měl být učiněn 2. 3. 2026, člověk byl bez své viny nezpůsobilý jednat až do 1. 4. 2027 a požádal hned 6. 4. 2027. Žádost je v patnáctidenní lhůtě, ale rok už uplynul, takže prominout nelze."
+      }
+    },
+    {
+      "id": "FAAB800E0",
+      "typ": "lemplovina",
+      "nazev": "Do kdy lze žádat o povolení zpětvzetí",
+      "popis": "Odstavec mluví o zpětvzetí i o změně podání, ale časovou hranici do vydání rozhodnutí dává výslovně jen změně. U zpětvzetí jde číst, že hranice neplatí vůbec, nebo že platí stejně. Podle čtení člověk po vydání rozhodnutí buď o povolení zpětvzetí požádat může, nebo nemůže.",
+      "ustanoveni": [
+        {
+          "kotva": "par_41-odst_8",
+          "text": "§ 41 odst. 8",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_41-odst_8"
+        }
+      ],
+      "overeni": "První věta odst. 8 omezuje „do vydání rozhodnutí“ jen žádost o změnu obsahu podání. Druhá věta zmiňuje zpětvzetí i změnu a text nerozhoduje, jestli hranice platí i pro zpětvzetí. Obě čtení vedou k různému výsledku.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus08.vyklad_zpetvzeti_s_hranici",
+        "tvrzeni": "Výklad B: hranice platí i pro zpětvzetí, stejná žádost po vydání nejde."
+      }
+    },
+    {
+      "id": "F3DF9FB8B",
+      "typ": "netahlovina",
+      "nazev": "Kdo rozhoduje, když už žádné řízení neběží",
+      "popis": "O prominutí rozhoduje úřad, který v době žádosti vede řízení. Typicky ale člověk zmešká lhůtu k odvolání a řízení je tím skončené, takže ho nevede nikdo. Text pro tuto nejčastější situaci neříká, který úřad o žádosti rozhodne.",
+      "ustanoveni": [
+        {
+          "kotva": "par_41-odst_6",
+          "text": "§ 41 odst. 6",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_41-odst_6"
+        }
+      ],
+      "overeni": "Odst. 6 určuje rozhodující orgán jen podle toho, kdo „vede řízení“. Po zmeškání odvolací lhůty je řízení skončené a text neříká, kdo o prominutí rozhodne. Citovaný § 41 tuto situaci neřeší."
+    },
+    {
+      "id": "F1514FC1A",
+      "typ": "lemplovina",
+      "nazev": "Pět dní od odeslání, nebo od doručení?",
+      "popis": "Zákon říká, že úřad účastníka uvědomí o jednání nejméně pět dní předem, ale neříká, jestli se počítá od odeslání pozvánky, nebo od jejího doručení. Když pozvánka leží na poště, doručenou ji zákon bere až po deseti dnech, takže jednání se může konat dřív, než je pozvánka vůbec doručena. Podle jednoho výkladu je vše v pořádku, podle druhého účastník přišel o možnost se připravit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_49-odst_1",
+          "text": "§ 49 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_49-odst_1"
+        }
+      ],
+      "overeni": "§ 49 odst. 1 požaduje „pětidenní předstih“, ale neříká, od odeslání nebo od doručení. S fikcí desátého dne podle § 24 se výsledek liší, takže jde o skutečnou lemplovinu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus09.vyklad_predstih_odeslani_nebo_doruceni",
+        "tvrzeni": "Výklad: pozvánka odeslána a uložena na poště 1. 12. 2026, jednání 8. 12. Počítáno od odeslání je předstih splněn, počítáno od doručení ne, protože fikce doručení nastane až 11. 12., tedy po jednání."
+      }
+    },
+    {
+      "id": "FC36FB600",
+      "typ": "lemplovina",
+      "nazev": "Bez omluvy, nebo bez náležité omluvy",
+      "popis": "Pro předvedení zákon mluví o nedostavení bez náležité omluvy, pro pokutu jen o nedostavení bez omluvy. Není jasné, jestli pokutě zabrání jakákoli omluva, nebo jen taková, kterou úřad uzná. Člověk, který se omluvil a úřad jeho důvod neuznal, tak podle jednoho čtení pokutu dostat nemůže a podle druhého až 50 000 Kč.",
+      "ustanoveni": [
+        {
+          "kotva": "par_62-odst_1-pism_a",
+          "text": "§ 62 odst. 1 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_62-odst_1-pism_a"
+        },
+        {
+          "kotva": "par_60-odst_1",
+          "text": "§ 60 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_60-odst_1"
+        }
+      ],
+      "overeni": "§ 60 odst. 1 mluví o nedostavení „bez náležité omluvy“, § 62 odst. 1 písm. a) jen „bez omluvy“. Rozdíl ve znění vede ke dvěma čteními s opačným výsledkem u pokuty, tedy podle jednoho čtení ji nelze uložit a podle druhého ano.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus10.vyklad_pokuta_omluva",
+        "tvrzeni": "Výklad: svědek se nedostavil a poslal omluvu, kterou úřad nepovažuje za náležitou. Podle jednoho čtení pokutu dostat nemůže, podle druhého ano."
+      }
+    },
+    {
+      "id": "F7102A8C6",
+      "typ": "svinarna",
+      "nazev": "Kdo musí poslechnout, nesmí se odvolat",
+      "popis": "Předběžné opatření může něco přikázat i člověku, který není účastníkem řízení, a rozhodnutí se mu i oznamuje. Odvolat se ale smí jen účastník. Ten, komu úřad nařídil něco strpět nebo vydat, se tak proti tomu v tomto zákoně nemá jak bránit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_61-odst_2",
+          "text": "§ 61 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_61-odst_2"
+        },
+        {
+          "kotva": "par_61-odst_1",
+          "text": "§ 61 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_61-odst_1"
+        }
+      ],
+      "overeni": "§ 61 odst. 1 dovoluje přikázat povinnost i „jiné osobě“ a odst. 4 jí ukládá věc vydat, jinak se jí odejme. Odst. 2 ale dovoluje odvolání jen účastníkovi, kterému se rozhodnutí oznamuje. Neúčastník, kterému se povinnost ukládá, se tedy podle citovaného textu odvolat nemůže.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus10.failing_odvolani_po_jina_osoba",
+        "tvrzeni": "Failing (sviňárna): jiná osoba, které opatření něco přikazuje a které je oznámeno, ale není účastníkem, se odvolat nesmí."
+      }
+    },
+    {
+      "id": "F3AC163FB",
+      "typ": "svinarna",
+      "nazev": "Úřad zapomene zrušit předběžné opatření",
+      "popis": "Úřad má předběžné opatření zrušit hned, jak pomine jeho důvod. Když to neudělá, opatření dál platí, dokud není vykonatelné konečné rozhodnutí, což mohou být měsíce. Za chybu úřadu tak platí člověk, který je opatřením dál vázán, a zákon za to nedává žádnou nápravu ani následek.",
+      "ustanoveni": [
+        {
+          "kotva": "par_61-odst_3",
+          "text": "§ 61 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_61-odst_3"
+        }
+      ],
+      "overeni": "§ 61 odst. 3 ukládá opatření zrušit bezodkladně, ale při nečinnosti úřadu opatření trvá až do vykonatelnosti rozhodnutí ve věci. Dotčená osoba je tak vázána déle, a to bez vlastního zavinění. Text neukazuje žádný následek ani nápravu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus10.failing_po_nezruseno",
+        "tvrzeni": "Failing (sviňárna): důvod pominul 1. 2. 2027, úřad opatření nezrušil, člověk je jím vázán až do vykonatelnosti rozhodnutí 1. 6., tedy přes sto dní navíc."
+      }
+    },
+    {
+      "id": "F19661F90",
+      "typ": "lemplovina",
+      "nazev": "Běží lhůta k zaplacení poplatku během přerušení?",
+      "popis": "Úřad žadatele vyzve k zaplacení poplatku, určí mu lhůtu a zároveň řízení přeruší. Zákon ale říká, že během přerušení lhůty k úkonům neběží, a přerušení trvá až do zaplacení. Podle jednoho čtení tedy lhůta nikdy neuplyne a řízení zastavit nelze, podle druhého se po jejím uplynutí zastaví. Stejný problém má výzva k odstranění vad žádosti a žadatel neví, kdy o řízení přijde.",
+      "ustanoveni": [
+        {
+          "kotva": "par_64-odst_1-pism_b",
+          "text": "§ 64 odst. 1 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_64-odst_1-pism_b"
+        },
+        {
+          "kotva": "par_65-odst_1",
+          "text": "§ 65 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_65-odst_1"
+        },
+        {
+          "kotva": "par_66-odst_1-pism_d",
+          "text": "§ 66 odst. 1 písm. d)",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_66-odst_1-pism_d"
+        }
+      ],
+      "overeni": "§ 64 odst. 1 písm. b) přeruší řízení s určením lhůty k zaplacení, § 65 odst. 1 ale říká, že lhůty k úkonům během přerušení neběží. § 65 odst. 2 zmiňuje uplynutí lhůty jen u § 64 odst. 2 a 3. Podle § 66 odst. 1 písm. d) se řízení zastaví při nezaplacení „ve stanovené lhůtě“, takže je skutečně sporné, zda lhůta běží.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus11.vyklad_lhuta_k_zaplaceni",
+        "tvrzeni": "Výklad: úřad 6. 1. 2027 vyzve k zaplacení poplatku do 21. 1. a řízení přeruší. Žadatel nezaplatí. Když lhůta během přerušení běží, 1. 2. se řízení zastaví. Když podle § 65 odst. 1 neběží, nikdy neuplyne, protože přerušení trvá až do zaplacení, a řízení zastavit nelze."
+      }
+    }
+  ]
+}

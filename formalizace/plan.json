@@ -1,6 +1,6 @@
 {
   "nazev": "Formalizace správního řádu a zveřejnění",
-  "ted": "Web: přidávám nálezy formalizace do souhrnu pro stránku /failing-state/law",
+  "ted": "Pouštím celou sadu testů webu, pak commit webu a staging",
   "kroky": [
     {
       "text": "Pilot: § 24, 40, 83, 84",
@@ -102,15 +102,19 @@
       "faze": [
         {
           "text": "Souhrn pro web v pravo-lean",
-          "stav": "probiha"
+          "stav": "hotovo"
         },
         {
-          "text": "Sekce na stránce /failing-state/law: lemplovina, sviňárna, netáhlovina",
-          "stav": "ceka"
+          "text": "Sekce na stránce: lemplovina, sviňárna, netáhlovina",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Tabulka vrstev práva na webu včetně soudů a stanovisek",
+          "stav": "hotovo"
         },
         {
           "text": "Testy webu",
-          "stav": "ceka"
+          "stav": "probiha"
         },
         {
           "text": "Staging a kontrola v Brave",
@@ -119,7 +123,7 @@
       ]
     },
     {
-      "text": "Zveřejnění na produkci po tvém souhlasu",
+      "text": "Produkce až po tvém souhlasu",
       "stav": "ceka"
     },
     {

@@ -17,7 +17,14 @@ SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$SERVER")
 
 echo "== kód na server"
 "${SSH[@]}" "mkdir -p $ULOHA/kod $ULOHA/rucni $ULOHA/data/psp ~/Library/Logs"
-rsync -a --delete --exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ --exclude 'lean/Pravo/Gen/' \
+# Moduly KusNN.lean bez záznamu kusNN.json jsou rozpracované formalizací a na server nejdou.
+rozprac=()
+for f in "$REPO"/lean/Pravo/Spravni/Kus*.lean; do
+    [ -e "$f" ] || continue
+    c="$(basename "$f" .lean)"; c="${c#Kus}"
+    [ -f "$REPO/formalizace/500-2004/kusy/kus$c.json" ] || rozprac+=(--exclude "lean/Pravo/Spravni/Kus$c.lean")
+done
+rsync -a --delete ${rozprac[@]+"${rozprac[@]}"} --exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ --exclude 'lean/Pravo/Gen/' \
     "$REPO/" "$SERVER:$ULOHA/kod/"
 for f in overeni.json nalezy-beh4.json; do
     [ -f "$REPO/vystup/$f" ] && rsync -a "$REPO/vystup/$f" "$SERVER:$ULOHA/rucni/$f"

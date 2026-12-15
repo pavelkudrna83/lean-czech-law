@@ -1,0 +1,72 @@
+{
+  "kus": "10",
+  "modul": "Pravo.Spravni.Kus10",
+  "paragrafy": [
+    "par_56",
+    "par_57",
+    "par_58",
+    "par_59",
+    "par_60",
+    "par_61",
+    "par_62"
+  ],
+  "pravidel": 11,
+  "scenaru": 18,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_59"
+      ],
+      "nazev": "Pětidenní předstih předvolání od čeho",
+      "popis": "Zákon chce, aby předvolání přišlo zpravidla aspoň pět dní předem, ale neříká, jestli se to počítá od odeslání, nebo od doručení. Když si člověk dopis na poště nevyzvedne, platí za doručený až po deseti dnech, takže předvolání může být podle jednoho čtení včas a podle druhého doručené až po samotném jednání. Odnese to ten, kdo pak dostane pokutu nebo je předveden za nedostavení.",
+      "scenar": "vyklad_predstih_predvolani",
+      "scenar_popis": "Výklad: předvolání odeslané 29. 1. 2027 a uložené 1. 2. na jednání 8. 2. Adresát si ho nevyzvedl. Měřeno od odeslání je předstih dost, měřeno od doručení fikcí 11. 2. bylo předvolání doručeno až po jednání."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_62-odst_1-pism_a",
+        "par_60-odst_1"
+      ],
+      "nazev": "Bez omluvy, nebo bez náležité omluvy",
+      "popis": "Pro předvedení zákon mluví o nedostavení bez náležité omluvy, pro pokutu jen o nedostavení bez omluvy. Není jasné, jestli pokutě zabrání jakákoli omluva, nebo jen taková, kterou úřad uzná. Člověk, který se omluvil a úřad jeho důvod neuznal, tak podle jednoho čtení pokutu dostat nemůže a podle druhého až 50 000 Kč.",
+      "scenar": "vyklad_pokuta_omluva",
+      "scenar_popis": "Výklad: svědek se nedostavil a poslal omluvu, kterou úřad nepovažuje za náležitou. Podle jednoho čtení pokutu dostat nemůže, podle druhého ano."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_61-odst_2",
+        "par_61-odst_1"
+      ],
+      "nazev": "Kdo musí poslechnout, nesmí se odvolat",
+      "popis": "Předběžné opatření může něco přikázat i člověku, který není účastníkem řízení, a rozhodnutí se mu i oznamuje. Odvolat se ale smí jen účastník. Ten, komu úřad nařídil něco strpět nebo vydat, se tak proti tomu v tomto zákoně nemá jak bránit.",
+      "scenar": "failing_odvolani_po_jina_osoba",
+      "scenar_popis": "Failing (sviňárna): jiná osoba, které opatření něco přikazuje a které je oznámeno, ale není účastníkem, se odvolat nesmí."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_61-odst_3"
+      ],
+      "nazev": "Úřad zapomene zrušit předběžné opatření",
+      "popis": "Úřad má předběžné opatření zrušit hned, jak pomine jeho důvod. Když to neudělá, opatření dál platí, dokud není vykonatelné konečné rozhodnutí, což mohou být měsíce. Za chybu úřadu tak platí člověk, který je opatřením dál vázán, a zákon za to nedává žádnou nápravu ani následek.",
+      "scenar": "failing_po_nezruseno",
+      "scenar_popis": "Failing (sviňárna): důvod pominul 1. 2. 2027, úřad opatření nezrušil, člověk je jím vázán až do vykonatelnosti rozhodnutí 1. 6., tedy přes sto dní navíc."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_57-odst_2",
+        "par_57-odst_1-pism_a"
+      ],
+      "nazev": "Podnět bez lhůty drží řízení u ledu",
+      "popis": "Když úřad vyzve člověka, aby podal žádost jinde, určí mu lhůtu a po ní se pokračuje. Když ale úřad sám dá podnět jinému orgánu, žádná lhůta není a pokračovat lze až poté, co řízení nebylo zahájeno, aniž zákon říká, kdy to nastane. Řízení tak může stát neomezeně dlouho a čeká na to účastník.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

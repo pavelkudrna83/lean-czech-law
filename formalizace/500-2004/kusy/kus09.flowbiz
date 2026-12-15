@@ -1,0 +1,92 @@
+// Ústní jednání, podklady pro rozhodnutí a dokazování podle § 49 až 55 správního řádu.
+FLOW Ústní jednání ustanoveni..par49
+  STARTS WHEN úřad zvažuje, zda nařídí ústní jednání. actor..urad ustanoveni..par49-odst1
+  IF zákon jednání stanoví nebo je nezbytné pro účel řízení a práva účastníků. ustanoveni..par49-odst1 step..naridit
+    úřad ústní jednání nařídí. actor..urad
+  ELSE ustanoveni..par49-odst1
+    FINISH jednání se nekoná.
+  FOR EACH účastník řízení ustanoveni..par49-odst1
+    IF hrozí nebezpečí z prodlení nebo se účastník práva účasti vzdal. step..vcasUvedomen
+      úřad ho uvědomovat nemusí. actor..urad
+    ELSE
+      úřad ho o jednání uvědomí nejméně pět dní předem. actor..urad
+      // Text neříká, zda se pět dní počítá od odeslání pozvánky, nebo od jejího doručení.
+  IF zákon nebo úřad určí, že jednání je veřejné. ustanoveni..par49-odst2 step..verejne
+    úřad přitom chrání utajované skutečnosti, osobnost účastníků a mravnost. actor..urad
+    z důvodu mravnosti může vyloučit nezletilé. actor..urad
+  ELSE ustanoveni..par49-odst2
+    jednání je neveřejné.
+  IF účastník podle § 27 odst. 1 navrhne veřejné jednání. ustanoveni..par49-odst3 actor..ucastnik
+    IF ostatním účastníkům tím nemůže vzniknout újma a nebrání tomu ochrana podle odstavce 2. step..vyhovetNavrhuNaVerejnost
+      úřad návrhu vyhoví. actor..urad
+    ELSE
+      úřad návrh zamítne. actor..urad
+    úřad o návrhu rozhodne usnesením, které jen poznamená do spisu. ustanoveni..par49-odst4 step..navrhovatelSeDozvi actor..urad
+    // Navrhovatel se výsledek dozví, jen když sám nahlédne do spisu.
+  FINISH jednání proběhne. ustanoveni..par49-odst1
+
+FLOW Opatření podkladů ustanoveni..par50
+  STARTS WHEN úřad potřebuje podklady pro rozhodnutí. actor..urad ustanoveni..par50-odst1
+  podklady opatřuje úřad. ustanoveni..par50-odst2 actor..urad
+  IF účastník požádá, že podklady opatří sám, a účel řízení tím nemůže být ohrožen. ustanoveni..par50-odst2 step..opatriUcastnik actor..ucastnik
+    úřad mu to může dovolit. actor..urad
+  účastníci úřadu poskytují potřebnou součinnost. ustanoveni..par50-odst2 actor..ucastnik
+  úřad zjistí všechny okolnosti důležité pro veřejný zájem. ustanoveni..par50-odst3 actor..urad
+  IF úřad z moci úřední ukládá povinnost. ustanoveni..par50-odst3 step..zjistovatIVProspech
+    úřad i bez návrhu zjistí okolnosti ve prospěch i v neprospěch dotčeného. actor..urad
+  úřad hodnotí podklady podle své úvahy, pokud některý není ze zákona závazný. ustanoveni..par50-odst4 actor..urad
+  FINISH podklady jsou shromážděny. ustanoveni..par50-odst4
+
+FLOW Dokazování ustanoveni..par51
+  STARTS WHEN je třeba zjistit stav věci. ustanoveni..par51-odst1
+  účastníci označí důkazy na podporu svých tvrzení. ustanoveni..par52 actor..ucastnik
+  FOR EACH důkaz potřebný ke zjištění stavu věci ustanoveni..par52
+    úřad důkaz provede, i když ho nikdo nenavrhl. step..provestDukaz actor..urad
+    IF důkazní prostředek není vhodný nebo byl získán protiprávně. ustanoveni..par51-odst1 step..pripustnyDukaz
+      úřad ho nepoužije. actor..urad
+    IF důkaz se provádí mimo ústní jednání. ustanoveni..par51-odst2 step..vcasVyrozumen
+      úřad účastníky včas vyrozumí, ledaže hrozí nebezpečí z prodlení nebo se práva účasti vzdali. actor..urad
+      // Text neuvádí, kolik dní předem je včas.
+    IF se zjistí skutečnost, která znemožňuje žádosti vyhovět. ustanoveni..par51-odst3 step..dalsiDokazovani
+      úřad dál nedokazuje. actor..urad
+      FINISH úřad žádost zamítne.
+  FINISH stav věci je zjištěn. ustanoveni..par51-odst1
+
+FLOW Důkaz listinou ustanoveni..par53
+  STARTS WHEN úřad potřebuje listinu, kterou má někdo jiný. ustanoveni..par53-odst1 actor..urad
+  úřad usnesením uloží listinu předložit a oznámí je jen tomu, kdo ji má. ustanoveni..par53-odst1 actor..urad
+  IF předložení brání důvody, pro které nesmí nebo nemusí vypovídat svědek. ustanoveni..par53-odst2 step..musiPredlozitListinu
+    FINISH listinu nelze žádat nebo ji lze odepřít.
+  IF jde o veřejnou listinu a nikdo neprokáže opak. ustanoveni..par53-odst3 step..listinaPlatiZaPravdivou
+    listina potvrzuje pravdivost svého obsahu.
+  IF jde o veřejnou listinu cizího státu. ustanoveni..par53-odst4 step..ciziListinaPouzitelna
+    razítka a podpisy musí být ověřeny, ledaže mezinárodní smlouva stanoví jinak.
+  zvláštní zákon může dovolit nahradit listinu čestným prohlášením nebo svědeckou výpovědí. ustanoveni..par53-odst5
+  úřad učiní o důkazu záznam do spisu. ustanoveni..par53-odst6 actor..urad
+  IF jsou přítomni účastníci, zúčastněné osoby nebo veřejnost. ustanoveni..par53-odst6 step..precistListinu
+    úřad listinu přečte nebo sdělí její obsah. actor..urad
+  FINISH důkaz listinou je proveden. ustanoveni..par53-odst6
+
+FLOW Důkaz ohledáním ustanoveni..par54
+  STARTS WHEN úřad potřebuje ohledat věc. ustanoveni..par54-odst1 actor..urad
+  úřad usnesením uloží vlastníku, uživateli nebo držiteli věc předložit nebo strpět ohledání na místě. ustanoveni..par54-odst1 actor..urad
+  IF hrozí nebezpečí z prodlení. ustanoveni..par54-odst1
+    úřad postupuje podle § 138. actor..urad
+  IF ohledání brání důvody, pro které nesmí nebo nemusí vypovídat svědek. ustanoveni..par54-odst2 step..musiStrpetOhledani
+    FINISH ohledání nelze provést nebo je lze odepřít.
+  IF s věcí smí nakládat někdo jiný než adresát usnesení. ustanoveni..par54-odst3 step..vyrozumetOpravneneho
+    úřad ho o ohledání na místě vyrozumí. actor..urad
+  úřad může přizvat nestranné osoby, které nemají práva účastníků. ustanoveni..par54-odst4 actor..urad
+  FINISH ohledání je provedeno. ustanoveni..par54-odst1
+
+FLOW Svědecká výpověď ustanoveni..par55
+  STARTS WHEN úřad chce vyslechnout svědka. ustanoveni..par55-odst1 actor..urad
+  úřad svědka předem poučí o zákazech výslechu, o právu odepřít výpověď a o následcích nepravdivé výpovědi. ustanoveni..par55-odst5 actor..urad
+  IF výpověď se týká utajovaných skutečností nebo mlčenlivosti a svědek nebyl zproštěn. ustanoveni..par55-odst2 step..smiVyslechnout
+    // Totéž platí pro státem uloženou nebo uznanou mlčenlivost podle odstavce 3.
+    FINISH svědek se o tom nevyslýchá.
+  IF výpověď by přivodila stíhání svědkovi nebo osobě blízké. ustanoveni..par55-odst4 step..smiOdeprit actor..svedek
+    svědek smí výpověď odepřít.
+  IF svědek není účastníkem a výpověď neodepřel. ustanoveni..par55-odst1 step..musiVypovidat actor..svedek
+    svědek vypovídá pravdivě a nic nezamlčí.
+  FINISH výslech je skončen. ustanoveni..par55-odst1

@@ -1,0 +1,60 @@
+{
+  "kus": "08",
+  "modul": "Pravo.Spravni.Kus08",
+  "paragrafy": [
+    "par_41",
+    "par_42",
+    "par_43",
+    "par_44",
+    "par_45",
+    "par_46",
+    "par_47",
+    "par_48"
+  ],
+  "pravidel": 17,
+  "scenaru": 31,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_41-odst_2"
+      ],
+      "nazev": "Roční hranice se měří k žádosti, nebo k rozhodnutí?",
+      "popis": "Zákon říká, že zmeškání nelze prominout, když od zmeškaného dne uplynul rok. Neříká ale, jestli v tom roce musí člověk jen požádat, nebo jestli v něm musí úřad i rozhodnout. Když člověk požádá včas a úřad rozhoduje pomalu, podle jednoho čtení prominutí dostane a podle druhého ne. Výsledek tak závisí na rychlosti úřadu, kterou člověk nijak neovlivní.",
+      "scenar": "vyklad_rok_ke_dni_rozhodnuti",
+      "scenar_popis": "Výklad B: roční hranici hlídá den rozhodnutí. Stejná včasná žádost, ale úřad rozhodne až 20. 4. 2027 a zmeškání prominout nesmí. Výsledek závisí na tom, jak rychle úřad pracuje."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_41-odst_2"
+      ],
+      "nazev": "Překážka delší než rok bere právo na prominutí",
+      "popis": "Kdo byl bez své viny déle než rok mimo hru, třeba v bezvědomí nebo v nemocnici, nemůže dostat prominutí nikdy. Patnáctidenní lhůtu po skončení překážky stihne, ale roční strop už uplynul. Zákon tak trestá právě ty, jejichž překážka byla nejzávažnější a nejdelší.",
+      "scenar": "failing_prekazka_delsi_nez_rok",
+      "scenar_popis": "Sviňárna: úkon měl být učiněn 2. 3. 2026, člověk byl bez své viny nezpůsobilý jednat až do 1. 4. 2027 a požádal hned 6. 4. 2027. Žádost je v patnáctidenní lhůtě, ale rok už uplynul, takže prominout nelze."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_41-odst_8"
+      ],
+      "nazev": "Do kdy lze žádat o povolení zpětvzetí",
+      "popis": "Odstavec mluví o zpětvzetí i o změně podání, ale časovou hranici do vydání rozhodnutí dává výslovně jen změně. U zpětvzetí jde číst, že hranice neplatí vůbec, nebo že platí stejně. Podle čtení člověk po vydání rozhodnutí buď o povolení zpětvzetí požádat může, nebo nemůže.",
+      "scenar": "vyklad_zpetvzeti_s_hranici",
+      "scenar_popis": "Výklad B: hranice platí i pro zpětvzetí, stejná žádost po vydání nejde."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_41-odst_6"
+      ],
+      "nazev": "Kdo rozhoduje, když už žádné řízení neběží",
+      "popis": "O prominutí rozhoduje úřad, který v době žádosti vede řízení. Typicky ale člověk zmešká lhůtu k odvolání a řízení je tím skončené, takže ho nevede nikdo. Text pro tuto nejčastější situaci neříká, který úřad o žádosti rozhodne.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

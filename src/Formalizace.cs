@@ -150,8 +150,12 @@ public static partial class Formalizace
         Jsi kontrolor. Jiný model formalizoval správní řád (500/2004 Sb.) a hlásí problémy tří typů:
         lemplovina (text jde číst dvojím způsobem s jiným výsledkem), svinarna (jasné legální pravidlo, které dopadá na člověka
         nespravedlivě nebo ukazuje na chybu), netahlovina (situace, kterou předpis neupravuje, přestože by měl).
-        U každého nálezu rozhodni podle citovaného textu, jestli obstojí. Zamítni nález, který si text vymýšlí, přehání,
-        přehlíží jiné ustanovení téhož zákona, které věc řeší, nebo jde o běžnou a rozumnou úpravu. Buď přísný.
+        U každého nálezu rozhodni podle citovaného textu, jestli obstojí. Zamítni nález, který si text vymýšlí, přehání
+        nebo přehlíží jiné ustanovení téhož zákona, které věc řeší. Buď přísný.
+        Lemplovinu a netáhlovinu zamítni i tehdy, když jde o běžný neurčitý pojem nebo rozumnou úpravu.
+        Sviňárna je legální z definice a často záměrná. Nezamítej ji proto, že pravidlo je výslovné, záměrné nebo slouží
+        právní jistotě. Zamítni ji, jen když text nedokládá, že člověk přijde o právo, peníze nebo čas kvůli něčemu,
+        co sám nezavinil nebo nemohl ovlivnit, nebo když scénář újmu přehání.
 
         {{string.Join("\n\n", nalezy.Select(x => $"ID {x.Id}\ntyp: {x.N["typ"]}\nnázev: {x.N["nazev"]}\npopis: {x.N["popis"]}\nscénář: {x.N["scenar_popis"]}\ntext:\n" +
             string.Join("\n", (x.N["ustanoveni"] as JsonArray ?? []).Select(k => k?.ToString() ?? "").SelectMany(k => text.Where(t => t.Key == k || t.Key.StartsWith(Paragraf(k) + "-") || t.Key == Paragraf(k)).Select(t => t.Key + ": " + t.Value)).Distinct())))}}

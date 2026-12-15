@@ -1,0 +1,89 @@
+// Navrácení v předešlý stav, podněty a zahájení řízení podle § 41 až 48 správního řádu.
+FLOW Prominutí zmeškání úkonu ustanoveni..par41
+  STARTS WHEN účastník zmešká úkon, který měl udělat při ústním jednání nebo v určité lhůtě. ustanoveni..par41-odst1 actor..ucastnik
+  WAIT UNTIL pomine překážka, která účastníkovi bránila úkon udělat. ustanoveni..par41-odst2 actor..ucastnik
+  WAIT UNTIL účastník požádá o prominutí AT MOST 15 days ustanoveni..par41-odst2 step..vcasZadostOProminuti actor..ucastnik
+  ON TIMEOUT ustanoveni..par41-odst2
+    FAIL zmeškání už prominout nelze.
+  IF k žádosti není připojen zmeškaný úkon. ustanoveni..par41-odst2 step..zabyvaSeZadosti
+    FINISH úřad se žádostí nezabývá.
+  IF ode dne, kdy měl být úkon učiněn, uplynul rok. ustanoveni..par41-odst2 step..vRamciRoku
+    // Text neříká, zda rok hlídá den žádosti, nebo den rozhodnutí úřadu.
+    FAIL zmeškání nelze prominout.
+  IF podateli hrozí vážná újma. ustanoveni..par41-odst3 step..odkladnyUcinek actor..urad
+    úřad může žádosti přiznat odkladný účinek.
+    úřad ho nepřizná, když by újma jiných nebo veřejného zájmu byla větší.
+  úřad, který v době žádosti vede řízení, rozhodne usnesením. ustanoveni..par41-odst6 actor..urad
+  IF podatel prokáže závažné důvody, které nastaly bez jeho viny. ustanoveni..par41-odst4 step..prominuti actor..podatel
+    IF je zjevné, že újma jiných nebo veřejného zájmu by převážila. ustanoveni..par41-odst5
+      úřad zmeškání nepromine.
+      úřad usnesení oznámí jen podateli. ustanoveni..par41-odst7 actor..urad
+      FAIL zmeškání zůstává.
+    úřad zmeškání promine. actor..urad
+    úřad doplní řízení o prominutý úkon. ustanoveni..par41-odst6 actor..urad
+    FINISH úkon platí, jako by byl učiněn včas.
+  ELSE ustanoveni..par41-odst4
+    úřad zmeškání nepromine. actor..urad
+    úřad usnesení oznámí jen podateli. ustanoveni..par41-odst7 actor..urad
+    FAIL zmeškání zůstává.
+
+FLOW Povolení zpětvzetí nebo změny podání ustanoveni..par41-odst8
+  STARTS WHEN účastník chce vzít podání zpět nebo změnit jeho obsah. actor..ucastnik
+  IF účastník žádá o změnu obsahu až po vydání rozhodnutí. step..lzeZadatOZmenu
+    // U zpětvzetí text časovou hranici výslovně neuvádí.
+    FAIL o povolení už požádat nelze.
+  IF podateli hrozí vážná újma. step..povoleniZmeny actor..urad
+    úřad může zpětvzetí nebo změnu povolit.
+    o žádosti se postupuje obdobně jako u prominutí zmeškání úkonu.
+  ELSE
+    FAIL úřad povolení nedá.
+
+FLOW Vyřízení podnětu ustanoveni..par42
+  STARTS WHEN někdo podá podnět, aby úřad zahájil řízení z moci úřední. actor..podatel
+  úřad podnět přijme. actor..urad
+  IF podatel požádal o sdělení a úřad vůči němu nepostupuje podle § 46 nebo § 47. step..zasilaSdeleni
+    úřad mu do 30 dnů od obdržení podnětu sdělí, jak s ním naložil. step..sdeleniVcas actor..urad
+  FINISH podnět je vyřízen.
+
+FLOW Řízení o žádosti ustanoveni..par44
+  STARTS WHEN někdo učiní úkon vůči úřadu. actor..zadatel
+  IF úkon zjevně není žádostí, nebo nejde zjistit, kdo ho učinil. ustanoveni..par43-odst1-pisma step..odlozit
+    úřad věc usnesením odloží. ustanoveni..par43-odst1 actor..urad
+    úřad usnesení oznámí dotčené osobě, je-li známa, a podateli. ustanoveni..par43-odst2 actor..urad
+    FINISH řízení nebylo zahájeno. ustanoveni..par43-odst1
+  IF k vyřízení podání není věcně příslušný žádný úřad. ustanoveni..par43-odst1-pismb step..odlozit
+    úřad věc usnesením odloží. ustanoveni..par43-odst1 actor..urad
+    úřad usnesení oznámí dotčené osobě, je-li známa, a podateli. ustanoveni..par43-odst2 actor..urad
+    FINISH řízení nebylo zahájeno. ustanoveni..par43-odst1
+  řízení je zahájeno dnem, kdy žádost dojde věcně a místně příslušnému úřadu. ustanoveni..par44-odst1 step..zahajenoZadosti
+  IF žádost mohou podat jen více žadatelů společně. ustanoveni..par44-odst2 step..zahajeniSpolecne
+    řízení je zahájeno dnem podání posledního z nich.
+    úřad o zahájení vyrozumí ostatní žadatele. actor..urad
+  žadatel v žádosti označí další jemu známé účastníky. ustanoveni..par45-odst1 actor..zadatel
+  IF žádost nemá předepsané náležitosti nebo má jiné vady. ustanoveni..par45-odst2 actor..urad
+    úřad pomůže vady odstranit na místě, nebo vyzve k jejich odstranění v přiměřené lhůtě.
+    úřad poučí žadatele, co se stane, když vady neodstraní.
+    úřad může řízení přerušit.
+  IF žádost je zjevně právně nepřípustná. ustanoveni..par45-odst3 step..zastavitNepripustnou
+    úřad usnesení oznámí účastníkům, kteří o zahájení věděli. actor..urad
+    FINISH úřad řízení zastaví.
+  IF žadatel chce žádost zúžit nebo vzít zpět. ustanoveni..par45-odst4 step..lzeVzitZpet actor..zadatel
+    žadatel to nemůže udělat od vydání rozhodnutí prvního stupně do zahájení odvolacího řízení.
+
+FLOW Řízení z moci úřední ustanoveni..par46
+  STARTS WHEN úřad chce zahájit řízení z moci úřední. ustanoveni..par46-odst1 actor..urad
+  IF o téže věci z téhož důvodu už běží řízení u jiného úřadu. ustanoveni..par48-odst1 step..prekazkaRizeni
+    FAIL řízení zahájit nelze.
+  IF totéž právo nebo tutéž povinnost už úřad téže osobě z téhož důvodu přiznal nebo uložil. ustanoveni..par48-odst2 step..lzePriznatZnovu
+    FAIL znovu to nelze.
+  úřad oznámí zahájení hlavnímu účastníkovi, a když žádného nezná, jinému účastníkovi. ustanoveni..par46-odst1 step..zahajeniZMoci actor..urad
+  řízení je zahájeno dnem prvního takového oznámení. ustanoveni..par46-odst2 step..zahajeniZMoci
+  oznámení může úřad spojit s jiným úkonem. ustanoveni..par46-odst3 actor..urad
+  FOR EACH hlavní účastník, kterému se zahájení oznámit nepodařilo. ustanoveni..par46-odst2
+    úřad mu ustanoví opatrovníka. actor..urad
+    usnesení o opatrovníkovi úřad doručí veřejnou vyhláškou. actor..urad
+  FOR EACH známý účastník. ustanoveni..par47-odst1
+    úřad ho bez zbytečného odkladu uvědomí o zahájení. actor..urad
+  FOR EACH kdo se stal účastníkem až později a sám se nepřihlásil. ustanoveni..par47-odst2
+    úřad ho bezodkladně uvědomí, že řízení probíhá. actor..urad
+  úřad může oznámení zveřejnit i na úřední desce. ustanoveni..par47-odst3 actor..urad

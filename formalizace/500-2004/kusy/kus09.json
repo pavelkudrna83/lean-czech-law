@@ -1,0 +1,52 @@
+{
+  "kus": "09",
+  "modul": "Pravo.Spravni.Kus09",
+  "paragrafy": [
+    "par_49",
+    "par_50",
+    "par_51",
+    "par_52",
+    "par_53",
+    "par_54",
+    "par_55"
+  ],
+  "pravidel": 20,
+  "scenaru": 13,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_49-odst_1"
+      ],
+      "nazev": "Pět dní od odeslání, nebo od doručení?",
+      "popis": "Zákon říká, že úřad účastníka uvědomí o jednání nejméně pět dní předem, ale neříká, jestli se počítá od odeslání pozvánky, nebo od jejího doručení. Když pozvánka leží na poště, doručenou ji zákon bere až po deseti dnech, takže jednání se může konat dřív, než je pozvánka vůbec doručena. Podle jednoho výkladu je vše v pořádku, podle druhého účastník přišel o možnost se připravit.",
+      "scenar": "vyklad_predstih_odeslani_nebo_doruceni",
+      "scenar_popis": "Výklad: pozvánka odeslána a uložena na poště 1. 12. 2026, jednání 8. 12. Počítáno od odeslání je předstih splněn, počítáno od doručení ne, protože fikce doručení nastane až 11. 12., tedy po jednání."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_51-odst_2"
+      ],
+      "nazev": "Včas bez počtu dní",
+      "popis": "O výslechu svědka nebo jiném důkazu mimo jednání musí úřad účastníky vyrozumět včas, ale zákon neříká, kolik dní to je. U ústního jednání přitom výslovně žádá pět dní. Úřad tak může poslat vyrozumění den předem a tvrdit, že je včas, zatímco účastník nestihne přijet ani si vzít volno.",
+      "scenar": "vyklad_vcas_bez_poctu_dni",
+      "scenar_popis": "Výklad: vyrozumění o výslechu svědka mimo jednání den předem. Kdo čte „včas“ jako jakékoli předchozí vyrozumění, má je za včasné, kdo bere pětidenní předstih z § 49 odst. 1, nemá."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_49-odst_4"
+      ],
+      "nazev": "Zamítnutý návrh na veřejné jednání se nikomu neoznámí",
+      "popis": "Když účastník navrhne, aby jednání bylo veřejné, úřad o tom rozhodne usnesením, které jen poznamená do spisu a nikomu ho neposílá. Navrhovatel se o zamítnutí dozví, jen když si sám nahlédne do spisu, jinak to zjistí až na místě. Může tak zbytečně pozvat veřejnost nebo novináře a nemá čas na zamítnutí reagovat.",
+      "scenar": "failing_navrh_na_verejnost_bez_oznameni",
+      "scenar_popis": "Failing: navrhovatel veřejného jednání se o zamítnutí návrhu nedozví, dokud nenahlédne do spisu, a přijde na jednání s tím, že bude veřejné."
+    }
+  ],
+  "odkazy_eu": [
+    "par_53-odst_4: obecný odkaz na mezinárodní smlouvy, které jsou součástí právního řádu a upravují ověřování cizích veřejných listin (konkrétní smlouvu text nejmenuje)"
+  ]
+}

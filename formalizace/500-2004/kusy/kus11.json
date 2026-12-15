@@ -1,0 +1,59 @@
+{
+  "kus": "11",
+  "modul": "Pravo.Spravni.Kus11",
+  "paragrafy": [
+    "par_63",
+    "par_64",
+    "par_65",
+    "par_66",
+    "par_67"
+  ],
+  "pravidel": 9,
+  "scenaru": 16,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_64-odst_1-pism_b",
+        "par_65-odst_1",
+        "par_66-odst_1-pism_d"
+      ],
+      "nazev": "Běží lhůta k zaplacení poplatku během přerušení?",
+      "popis": "Úřad žadatele vyzve k zaplacení poplatku, určí mu lhůtu a zároveň řízení přeruší. Zákon ale říká, že během přerušení lhůty k úkonům neběží, a přerušení trvá až do zaplacení. Podle jednoho čtení tedy lhůta nikdy neuplyne a řízení zastavit nelze, podle druhého se po jejím uplynutí zastaví. Stejný problém má výzva k odstranění vad žádosti a žadatel neví, kdy o řízení přijde.",
+      "scenar": "vyklad_lhuta_k_zaplaceni",
+      "scenar_popis": "Výklad: úřad 6. 1. 2027 vyzve k zaplacení poplatku do 21. 1. a řízení přeruší. Žadatel nezaplatí. Když lhůta během přerušení běží, 1. 2. se řízení zastaví. Když podle § 65 odst. 1 neběží, nikdy neuplyne, protože přerušení trvá až do zaplacení, a řízení zastavit nelze."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_65-odst_1"
+      ],
+      "nazev": "Zpětné zastavení lhůty pro rozhodnutí",
+      "popis": "Lhůta, ve které má úřad rozhodnout, se zastaví už dnem, kdy nastal důvod přerušení, ne dnem, kdy úřad řízení skutečně přerušil. Když úřad týdny nic nedělá a přeruší až později, celá ta doba se mu zpětně nezapočítá. Člověk čeká na rozhodnutí déle a proti této nečinnosti se nemá jak bránit, protože lhůta formálně neuplynula.",
+      "scenar": "failing_lhuta_rozhodnuti_zpetne",
+      "scenar_popis": "Sviňárna: důvod přerušení nastal už 6. 1. 2027, úřad ale čtyři týdny nic nedělal a řízení přerušil až 1. 2. Po skončení přerušení 1. 3. se lhůta pro rozhodnutí počítá od 6. 1. a končí až 30. 3. (29. 3. je Velikonoční pondělí). Kdyby se počítala od usnesení, končila by 16. 3. Dva týdny nečinnosti se úřadu zpětně nezapočítají."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_66-odst_2"
+      ],
+      "nazev": "Zastavení řízení z moci úřední se nikomu neoznamuje",
+      "popis": "Když úřad zastaví řízení, které sám zahájil, usnesení se jen poznamená do spisu. Člověk, proti kterému řízení běželo, se o jeho konci nedozví a dál žije v nejistotě, jestli ho nečeká rozhodnutí. Dozví se to jen tehdy, když se sám zeptá nebo nahlédne do spisu.",
+      "scenar": "failing_zastaveni_bez_oznameni",
+      "scenar_popis": "Sviňárna: řízení z moci úřední se zastaví usnesením, které se jen poznamená do spisu, takže ten, proti komu řízení běželo, se o konci řízení nedozví."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_67-odst_3"
+      ],
+      "nazev": "Žádná lhůta pro písemné potvrzení ústního rozhodnutí",
+      "popis": "Účastník může chtít písemné potvrzení rozhodnutí, které bylo vyhlášeno jen ústně. Zákon ale neříká, do kdy o ně může požádat ani do kdy ho úřad musí vydat. Potvrzení navíc obsahuje jen výrok bez odůvodnění, takže člověk může čekat na papír, který potřebuje třeba k odvolání, bez jakékoli záruky.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

@@ -1,0 +1,100 @@
+// Vykázání z místa úkonu, přerušení a zastavení řízení a forma rozhodnutí podle § 63 až 67 správního řádu.
+FLOW Vykázání z místa úkonu ustanoveni..par63
+  STARTS WHEN někdo nepřístojným chováním ruší pořádek při ústním jednání, ohledání nebo jiném úkonu. ustanoveni..par63-odst1 actor..ucastnik
+  úřad rušitele nejprve upozorní. ustanoveni..par63-odst1 actor..urad
+  IF úkon se nekoná v úředních místnostech a rušitel má k prostoru vlastnické nebo užívací právo. ustanoveni..par63-odst2 step..vykazatLze
+    FAIL vlastníka ani uživatele prostoru vykázat nelze.
+  ELSE IF rušitel po upozornění v rušení pokračuje. ustanoveni..par63-odst1 step..vykazatLze
+    úřad vykázání vyhlásí ústně usnesením. actor..urad
+    úřad vykazovanou osobu poučí o následcích neuposlechnutí. actor..urad
+    IF vykázaný neuposlechne.
+      vykázání vynutí policie nebo jiný orgán, který provádí předvedení podle § 60. actor..policie
+    FINISH úkon pokračuje bez vykázané osoby.
+  ELSE ustanoveni..par63-odst1
+    FINISH úkon pokračuje.
+
+FLOW Přerušení řízení ustanoveni..par64
+  STARTS WHEN nastane důvod, pro který nelze v řízení pokračovat. ustanoveni..par64-odst1 actor..urad
+  IF úřad vyzývá k odstranění nedostatků žádosti. ustanoveni..par64-odst1-pisma
+    úřad může řízení přerušit současně s výzvou. actor..urad
+  ELSE IF úřad vyzývá k zaplacení správního poplatku a určí lhůtu. ustanoveni..par64-odst1-pismb
+    úřad může řízení přerušit současně s výzvou. actor..urad
+    úřad pokračuje, jakmile dostane doklad o zaplacení. actor..urad
+  ELSE IF probíhá řízení o předběžné otázce nebo úřad k ní učinil podnět, výzvu či úkon podle § 57. ustanoveni..par64-odst1-pismc
+    za úkon úřadu se počítá i předání písemnosti k doručení a vyvěšení na úřední desce. ustanoveni..par64-odst1-pismc-bod3
+    úřad může řízení přerušit. actor..urad
+  ELSE IF procesně nezpůsobilý účastník nemá opatrovníka. ustanoveni..par64-odst1-pismd
+    úřad může řízení přerušit do ustanovení opatrovníka. actor..urad
+  ELSE IF jiný zákon stanoví další důvod. ustanoveni..par64-odst1-pisme
+    úřad může řízení přerušit. actor..urad
+  ELSE IF v řízení o žádosti požádá o přerušení žadatel. ustanoveni..par64-odst2 actor..ucastnik
+    IF žadatel je jediný nebo s přerušením souhlasí všichni žadatelé. step..prerusitNaZadost
+      úřad řízení přeruší. actor..urad
+    ELSE
+      FAIL přerušit nelze.
+  ELSE IF v řízení z moci úřední požádá o přerušení účastník. ustanoveni..par64-odst3 actor..ucastnik
+    IF jsou důležité důvody, nejde to proti veřejnému zájmu a souhlasí všichni účastníci podle § 27 odst. 1 písm. b). step..prerusitZMociUredni
+      úřad může řízení přerušit. actor..urad
+    ELSE
+      FAIL přerušit nelze.
+  řízení lze přerušit jen na dobu nezbytně nutnou. ustanoveni..par64-odst4
+  u přerušení na žádost úřad při určení doby přihlíží k návrhu účastníka. ustanoveni..par64-odst4 actor..urad
+  RUN FLOW Běh přerušení ustanoveni..par65
+
+FLOW Běh přerušení ustanoveni..par65
+  STARTS WHEN řízení bylo přerušeno. ustanoveni..par65-odst1
+  úřad i účastníci činí úkony potřebné k odstranění důvodu přerušení. ustanoveni..par65-odst1 actor..urad
+  úřad smí činit i úkony podle § 137 odst. 1 a § 138. ustanoveni..par65-odst1 actor..urad
+  lhůty pro provádění úkonů v řízení neběží. ustanoveni..par65-odst1
+  // Text neříká, zda neběží ani lhůta, kterou úřad určil spolu s přerušením právě k odstranění jeho důvodu.
+  lhůta pro vydání rozhodnutí přestává běžet už dnem, kdy nastal důvod podle § 64 odst. 1. ustanoveni..par65-odst1 step..konecLhutyRozhodnuti
+  // Lhůta tak stojí i za dny před usnesením o přerušení, kdy úřad nic nedělal.
+  WHILE řízení je přerušeno ustanoveni..par65-odst2
+    IF překážka odpadla, uplynula doba přerušení nebo o pokračování požádal ten, kdo o přerušení žádal. step..pokracovat
+      úřad v řízení pokračuje. actor..urad
+      úřad o tom vyrozumí účastníky a zapíše záznam do spisu. actor..urad
+  lhůta pro vydání rozhodnutí neskončí dříve než patnáct dnů po skončení přerušení. ustanoveni..par65-odst1 step..konecLhutyRozhodnuti
+  FINISH řízení pokračuje. ustanoveni..par65-odst2
+
+FLOW Zastavení řízení ustanoveni..par66
+  STARTS WHEN v řízení nastane důvod, pro který nelze ve věci rozhodnout. ustanoveni..par66
+  IF řízení bylo zahájeno na žádost. ustanoveni..par66-odst1
+    IF žadatel vzal žádost zpět. ustanoveni..par66-odst1-pisma actor..ucastnik
+      IF souhlasí všichni žadatelé a ve sporném řízení odpůrce nemá vážné důvody k nesouhlasu. step..zastavitPoZpetvzeti
+        úřad řízení usnesením zastaví. actor..urad
+      ELSE
+        FAIL řízení se nezastaví.
+    ELSE IF žádost je zjevně právně nepřípustná. ustanoveni..par66-odst1-pismb
+      úřad řízení usnesením zastaví. actor..urad
+    ELSE IF žadatel v určené lhůtě neodstranil podstatné vady žádosti. ustanoveni..par66-odst1-pismc
+      úřad řízení usnesením zastaví. actor..urad
+    ELSE IF žadatel ve stanovené lhůtě nezaplatil správní poplatek. ustanoveni..par66-odst1-pismd step..zastavitProNezaplaceni
+      // Když lhůta během přerušení podle § 65 odst. 1 neběží, nemůže nikdy uplynout.
+      úřad řízení usnesením zastaví. actor..urad
+    ELSE IF úřad zjistí překážku řízení podle § 48 odst. 1. ustanoveni..par66-odst1-pisme
+      úřad řízení usnesením zastaví. actor..urad
+    ELSE IF žadatel zemřel nebo zanikl a nepokračují nástupci ani další žadatelé, nebo zanikla věc či právo. ustanoveni..par66-odst1-pismf
+      řízení je zastaveno dnem, kdy se o tom úřad dozvěděl. actor..urad
+    ELSE IF žádost se stala zjevně bezpředmětnou. ustanoveni..par66-odst1-pismg
+      úřad řízení usnesením zastaví. actor..urad
+    ELSE IF jiný zákon stanoví další důvod. ustanoveni..par66-odst1-pismh
+      úřad řízení usnesením zastaví. actor..urad
+  ELSE ustanoveni..par66-odst2
+    IF v téže věci už dříve zahájil řízení jiný úřad, nebo odpadl důvod řízení a nástupci pokračovat nemohou.
+      úřad řízení usnesením zastaví. actor..urad
+      usnesení se pouze poznamená do spisu. step..zastaveniSeOznamuje
+      // Účastník se o zastavení nedozví.
+  FINISH řízení je zastaveno. ustanoveni..par66
+
+FLOW Rozhodnutí ustanoveni..par67
+  STARTS WHEN úřad rozhoduje o právech nebo povinnostech jmenovitě určené osoby nebo o procesní otázce. ustanoveni..par67-odst1 actor..urad
+  IF zákon nestanoví, že se rozhodnutí písemně nevyhotovuje. ustanoveni..par67-odst2 step..pisemnyDokument
+    úřad vyhotoví rozhodnutí písemně. actor..urad
+  ELSE ustanoveni..par67-odst2
+    úřad vyhlásí výrok, podstatné části odůvodnění a poučení o opravném prostředku. actor..urad
+    úřad do spisu zapíše záznam s výrokem, odůvodněním, daty, číslem jednacím, razítkem a podpisem. actor..urad
+    IF účastník požaduje písemné potvrzení. ustanoveni..par67-odst3 actor..ucastnik step..pisemnyDokument
+      úřad rozhodnutí písemně potvrdí. actor..urad
+      potvrzení obsahuje jen výrok a náležitosti podle § 69.
+      // Text neurčuje, do kdy lze potvrzení požadovat ani do kdy je úřad musí vydat.
+  FINISH rozhodnutí je vydáno. ustanoveni..par67
