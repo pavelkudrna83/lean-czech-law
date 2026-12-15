@@ -130,3 +130,6 @@ předpisy v práci, jejich kroky a kusy. Data jsou v `formalizace/pravo-live.jso
   i s přestávkami a zbývající čas se násobí 1,5. Ukáže se až po aspoň dvou změnách a šesti hodinách měření. Když se
   den nic nezměnilo, krok má `stoji` a odhad chybí. Měření při změně počtu se drží 30 dní v `live-historie.json`
   (ve složce předpisu a pro akce ve `formalizace/`), git je ignoruje.
+- Každá akce a každý předpis nese `hotovo` a `celkem` ze svých kroků a celý stav má `postup` ze všech kroků akcí,
+  buněk vrstev a kroků předpisů (bez těch, které se netýkají). Běžící akce, předpis i nehotový celek dostanou odhad
+  stejně opatrně jako kroky. Web u vrstvy Zákony doplní, kolik zákonů je převedeno do logiky z počtu platných.

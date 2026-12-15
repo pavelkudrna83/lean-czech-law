@@ -150,6 +150,58 @@ public static class Live
             if (stoji) k["stoji"] = true;
         }
     }
+
+    static readonly string[] BunkyVrstvy = ["zjisteni", "kontrola", "formalizace", "konflikty"];
+
+    /// <summary>
+    /// Postup na všech úrovních živého stavu: každá akce napříč právem a každý předpis dostane hotovo z celkem svých
+    /// kroků, celý stav pole <c>postup</c> ze všech kroků akcí, buněk vrstev a kroků předpisů. Kroky, které se netýkají,
+    /// se nepočítají. Běžící akce, předpis i nehotový celek dostanou opatrný odhad dokončení z historie měření.
+    /// </summary>
+    public static void DoplnPostup(JsonObject live, JsonObject historie, DateTimeOffset ted)
+    {
+        static (int, int) Pocty(IEnumerable<string> stavy)
+        {
+            var s = stavy.Where(x => x != "nelze").ToList();
+            return (s.Count(x => x == "hotovo"), s.Count);
+        }
+        static IEnumerable<string> StavyKroku(JsonNode? uzel) =>
+            (uzel?["kroky"] as JsonArray ?? []).Select(k => k?["stav"]?.GetValue<string>() ?? "ceka");
+
+        void Mer(JsonObject uzel, string klic, int hotovo, int celkem, bool odhadovat)
+        {
+            uzel["hotovo"] = hotovo;
+            uzel["celkem"] = celkem;
+            if (celkem == 0) return;
+            Zaznamenej(historie, klic, hotovo, celkem, ted);
+            if (!odhadovat) return;
+            var (odhad, stoji) = Odhad(Mereni(historie, klic), hotovo, celkem, ted);
+            if (odhad is { } o) uzel["odhad"] = o.ToString("yyyy-MM-dd'T'HH:mm:sszzz");
+            if (stoji) uzel["stoji"] = true;
+        }
+
+        int vseHotovo = 0, vseCelkem = 0;
+        foreach (var a in (live["napric"] as JsonArray ?? []).OfType<JsonObject>())
+        {
+            var (h, c) = Pocty(StavyKroku(a));
+            Mer(a, "akce: " + a["nazev"]!.GetValue<string>(), h, c, a["stav"]?.GetValue<string>() == "probiha");
+            vseHotovo += h; vseCelkem += c;
+        }
+        foreach (var v in (live["skupiny"] as JsonArray ?? []).SelectMany(g => g!["vrstvy"]!.AsArray()).OfType<JsonObject>())
+        {
+            var (hv, cv) = Pocty(BunkyVrstvy.Select(b => v[b]?.GetValue<string>() ?? "ceka"));
+            vseHotovo += hv; vseCelkem += cv;
+            foreach (var p in (v["predpisy"] as JsonArray ?? []).OfType<JsonObject>())
+            {
+                var (h, c) = Pocty(StavyKroku(p));
+                Mer(p, "predpis: " + p["predpis"]!.GetValue<string>(), h, c, p["stav"]?.GetValue<string>() == "probiha");
+                vseHotovo += h; vseCelkem += c;
+            }
+        }
+        var postup = new JsonObject();
+        live["postup"] = postup;
+        Mer(postup, "celkem", vseHotovo, vseCelkem, vseHotovo < vseCelkem);
+    }
     static string Datum(string iso) => DateOnly.TryParse(iso, out var d) ? $"{d.Day}. {d.Month}. {d.Year}" : iso;
 
     /// <summary>Co právě běží, čitelně. Ruční přegenerování stránky není práce, vrací null.</summary>
@@ -277,8 +329,9 @@ public static class Live
         var napric = Nacti(Path.Combine(koren, "napric.json")) as JsonArray;
         var historieAkci = Nacti(Path.Combine(koren, "live-historie.json")) as JsonObject ?? [];
         if (napric is not null) DoplnOdhadyAkci(napric, historieAkci, DateTimeOffset.Now);
-        File.WriteAllText(Path.Combine(koren, "live-historie.json"), historieAkci.ToJsonString());
         var live = Sestav(napric, Nacti(Path.Combine(koren, "vrstvy.json")), predpisy, bezi, DateTimeOffset.Now);
+        DoplnPostup(live, historieAkci, DateTimeOffset.Now);
+        File.WriteAllText(Path.Combine(koren, "live-historie.json"), historieAkci.ToJsonString());
         var cil = Path.Combine(koren, "pravo-live.json");
         File.WriteAllText(cil + ".tmp", live.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
         File.Move(cil + ".tmp", cil, overwrite: true);

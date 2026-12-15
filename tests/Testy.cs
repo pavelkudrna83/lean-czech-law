@@ -773,6 +773,18 @@ public static class Testy
             Rovno(3, s["cisla"]!["potvrzeno"]!.GetValue<int>(), "potvrzené nálezy celkem");
             Rovno("Správní řád: Ruční revize nálezů", s["prave"]?.GetValue<string>(), "bez běhu se ukáže první probíhající nebo čekající krok");
             Rovno(false, s.ToJsonString().Contains("vrstva\""), "pomocné pole vrstvy nejde ven");
+
+            var hPostup = new System.Text.Json.Nodes.JsonObject();
+            Live.Zaznamenej(hPostup, "celkem", 0, 16, t0);
+            Live.Zaznamenej(hPostup, "celkem", 4, 16, t0.AddHours(12));
+            Live.DoplnPostup(s, hPostup, t0.AddHours(24));
+            Rovno("8|16", $"{s["postup"]!["hotovo"]}|{s["postup"]!["celkem"]}", "celkový postup ze všech kroků akcí, buněk vrstev a kroků předpisů");
+            Rovno("2026-12-03T20:00:00+01:00", s["postup"]!["odhad"]?.GetValue<string>(), "celkový postup má opatrný odhad");
+            Rovno("0|1", $"{s["napric"]![0]!["hotovo"]}|{s["napric"]![0]!["celkem"]}", "postup akce z jejích kroků");
+            var predpisVeVrstve = s["skupiny"]![0]!["vrstvy"]![0]!["predpisy"]![0]!;
+            Rovno("5|7", $"{predpisVeVrstve["hotovo"]}|{predpisVeVrstve["celkem"]}", "postup předpisu z jeho kroků");
+            Rovno(true, hPostup.ContainsKey("akce: Konflikty mezi zákony") && hPostup.ContainsKey("predpis: 500/2004 Sb."), "postup akcí a předpisů se měří");
+            Rovno(null, s["napric"]![0]!["odhad"], "čekající akce nemá odhad");
         });
         Bezpecne("Zakony", () =>
         {
