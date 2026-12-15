@@ -630,6 +630,16 @@ public static class Testy
             Rovno("par_24", Formalizace.Paragraf("par_24-odst_1-pism_a"), "paragraf z kotvy");
             Rovno("par_24a", Formalizace.Paragraf("par_24a-odst_1"), "paragraf s písmenem");
 
+            var nDavka = Formalizace.Nastaveni(System.Text.Json.Nodes.JsonNode.Parse("""{"slozka": "151-2025", "predpis": "151/2025 Sb.", "nazev": "Zákon o dávce státní sociální pomoci", "modul": "DavkaPomoci"}""")!);
+            Rovno("151/2025 Sb.|Zákon o dávce státní sociální pomoci|DavkaPomoci|0", $"{nDavka.Citace}|{nDavka.Nazev}|{nDavka.Modul}|{nDavka.RucneHotove.Count}", "nastavení formalizace z predpisy.json");
+            var nSpravni = Formalizace.Nastaveni(System.Text.Json.Nodes.JsonNode.Parse("""{"slozka": "500-2004", "predpis": "500/2004 Sb.", "nazev": "Správní řád", "modul": "Spravni", "rucne_hotove": ["par_24", "par_40"]}""")!);
+            Rovno(true, nSpravni.RucneHotove.SetEquals(["par_24", "par_40"]), "ručně hotové paragrafy z predpisy.json");
+            var prompt = Formalizace.Prompt(nDavka, "Pravo.DavkaPomoci.Kus01", kusy[0], "kalendář", "vzor", "scénáře");
+            Rovno(true, prompt.Contains("Formalizuješ český předpis 151/2025 Sb. (Zákon o dávce státní sociální pomoci)"), "zadání pro model nese předpis a název");
+            Rovno(true, prompt.Contains("namespace Pravo.DavkaPomoci.Kus01") && prompt.Contains("lean/Pravo/DavkaPomoci/Kus01.lean"), "modul Lean podle předpisu");
+            Rovno(false, prompt.Contains("správní řád)"), "zadání jiného zákona nemluví o správním řádu");
+            Rovno(true, Formalizace.PromptKontroly(nDavka, [], new Dictionary<string, string>()).Contains("formalizoval Zákon o dávce státní sociální pomoci (151/2025 Sb.)"), "kontrola nálezů nese předpis");
+
             var odp = "Tady je výsledek:\n```json\n{\"flowbiz\": \"FLOW A\", \"lean\": \"x\", \"nalezy\": [{\"typ\": \"svinarna\", \"ustanoveni\": [\"par_3-odst_1\"], \"nazev\": \"N\", \"popis\": \"P\", \"scenar\": \"failing_x\"}, {\"typ\": \"spatny\", \"nazev\": \"X\"}]}\n```";
             var v = Formalizace.ParseOdpoved(odp);
             Rovno("FLOW A", v?.Flowbiz, "popis z odpovědi");

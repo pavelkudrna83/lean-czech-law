@@ -16,6 +16,24 @@ public static partial class Formalizace
     public sealed record Kus(List<string> Paragrafy, List<string> Radky);
     public sealed record Vystup(string Flowbiz, string Lean, List<JsonObject> Nalezy, List<string> OdkazyEu);
 
+    /// <summary>Předpis k formalizaci podle záznamu ve formalizace/predpisy.json: citace, název, jméno modulu Lean a ručně hotové paragrafy.</summary>
+    public sealed record PredpisFormalizace(string Slozka, string Citace, string Nazev, string Modul, IReadOnlySet<string> RucneHotove);
+
+    public static PredpisFormalizace Nastaveni(JsonNode meta) => new(
+        meta["slozka"]!.GetValue<string>(), meta["predpis"]!.GetValue<string>(), meta["nazev"]!.GetValue<string>(),
+        meta["modul"]?.GetValue<string>() ?? "Spravni",
+        (meta["rucne_hotove"] as JsonArray ?? []).Select(x => x!.GetValue<string>()).ToHashSet());
+
+    /// <summary>Nastavení předpisu ze složky formalizace/&lt;složka&gt; a jejího záznamu ve formalizace/predpisy.json.</summary>
+    public static PredpisFormalizace NastaveniSlozky(string slozka)
+    {
+        var jmeno = Path.GetFileName(Path.GetFullPath(slozka).TrimEnd('/'));
+        var soubor = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(slozka).TrimEnd('/'))!, "predpisy.json");
+        var meta = (JsonNode.Parse(File.ReadAllText(soubor)) as JsonArray)?.FirstOrDefault(m => m?["slozka"]?.GetValue<string>() == jmeno)
+            ?? throw new InvalidOperationException($"Předpis {jmeno} není ve {soubor}.");
+        return Nastaveni(meta);
+    }
+
     public static readonly HashSet<string> Typy = ["lemplovina", "svinarna", "netahlovina"];
 
     [GeneratedRegex(@"^(par_[0-9]+[a-z]*)")]
@@ -24,7 +42,7 @@ public static partial class Formalizace
     public static string Paragraf(string kotva) => ParagrafRe().Match(kotva) is { Success: true } m ? m.Groups[1].Value : kotva.Split('-')[0];
 
     /// <summary>Rozdělí řádky textu (kotva, tabulátor, text) na kusy celých paragrafů do zhruba daného počtu znaků.</summary>
-    public static List<Kus> Kusy(IEnumerable<string> radky, int maxZnaku, ISet<string> hotove)
+    public static List<Kus> Kusy(IEnumerable<string> radky, int maxZnaku, IReadOnlySet<string> hotove)
     {
         var podleParagrafu = new List<(string Par, List<string> Radky)>();
         foreach (var r in radky)
@@ -146,8 +164,8 @@ public static partial class Formalizace
         };
     }
 
-    static string PromptKontroly(IEnumerable<(string Id, JsonNode N)> nalezy, IReadOnlyDictionary<string, string> text) => $$"""
-        Jsi kontrolor. Jiný model formalizoval správní řád (500/2004 Sb.) a hlásí problémy tří typů:
+    public static string PromptKontroly(PredpisFormalizace predpis, IEnumerable<(string Id, JsonNode N)> nalezy, IReadOnlyDictionary<string, string> text) => $$"""
+        Jsi kontrolor. Jiný model formalizoval {{predpis.Nazev}} ({{predpis.Citace}}) a hlásí problémy tří typů:
         lemplovina (text jde číst dvojím způsobem s jiným výsledkem), svinarna (jasné legální pravidlo, které dopadá na člověka
         nespravedlivě nebo ukazuje na chybu), netahlovina (situace, kterou předpis neupravuje, přestože by měl).
         U každého nálezu rozhodni podle citovaného textu, jestli obstojí. Zamítni nález, který si text vymýšlí, přehání
@@ -166,6 +184,7 @@ public static partial class Formalizace
     /// <summary>zverejni &lt;text.tsv&gt; &lt;složka&gt; &lt;znění k&gt;: kontrola nálezů druhým modelem a zápis zverejnit.json.</summary>
     public static int Zverejni(string textSoubor, string slozka, string zneniK)
     {
+        var predpis = NastaveniSlozky(slozka);
         var url = Environment.GetEnvironmentVariable("CLAUDEPOOL") ?? "http://127.0.0.1:8765";
         var model = Environment.GetEnvironmentVariable("KONTROLA_MODEL") ?? "sonnet";
         var text = File.ReadLines(textSoubor).Select(r => r.Split('\t', 2)).Where(p => p.Length == 2)
@@ -183,7 +202,7 @@ public static partial class Formalizace
             const string jmeno = "pravo-formalizace-kontrola";
             try
             {
-                var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = PromptKontroly(davka, text), ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
+                var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = PromptKontroly(predpis, davka, text), ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
                 var vysledek = JsonNode.Parse(odp.Content.ReadAsStringAsync().Result)?["result"]?.GetValue<string>() ?? "";
                 var a = vysledek.IndexOf('[');
                 var b = vysledek.LastIndexOf(']');
@@ -197,7 +216,7 @@ public static partial class Formalizace
             File.WriteAllText(cacheSoubor, cache.ToJsonString(Zapis));
         }
         var verdikty = cache.Where(p => p.Value is JsonObject).ToDictionary(p => p.Key, p => (JsonObject)p.Value!);
-        var z = Zverejnit(kusy, verdikty, "500/2004 Sb.", "správní řád", zneniK);
+        var z = Zverejnit(kusy, verdikty, predpis.Citace, predpis.Nazev, zneniK);
         File.WriteAllText(Path.Combine(slozka, "zverejnit.json"), z.ToJsonString(Zapis));
         Live.ZapisCasDoSouboru(slozka, "formalizace_do", prepsat: true);
         Console.WriteLine($"Zkontrolováno {z["kontrola"]!["celkem"]}, potvrzeno {z["kontrola"]!["potvrzeno"]}");
@@ -206,8 +225,8 @@ public static partial class Formalizace
 
     static readonly JsonSerializerOptions Zapis =new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
-    static string Prompt(string predpis, string modul, Kus kus, string vzorKalendar, string vzorKroky, string vzorScenare) => $$"""
-        Formalizuješ český předpis {{predpis}} (správní řád) do Lean 4 a do popisu ve FlowBizSpec.
+    public static string Prompt(PredpisFormalizace predpis, string modul, Kus kus, string vzorKalendar, string vzorKroky, string vzorScenare) => $$"""
+        Formalizuješ český předpis {{predpis.Citace}} ({{predpis.Nazev}}) do Lean 4 a do popisu ve FlowBizSpec.
         Cílem je najít v textu tři typy problémů:
         - "lemplovina": text jde číst dvojím způsobem a výsledek se liší (nejasnost).
         - "svinarna": pravidlo je jasné a legální, ale dopadá na člověka nespravedlivě nebo ukazuje na chybu či nekonzistenci
@@ -246,7 +265,7 @@ public static partial class Formalizace
         KALENDÁŘ (Pravo.Spravni, už existuje):
         {{vzorKalendar}}
 
-        VZOR, už hotový kus pro § 24, 40, 83, 84 (Pravo.Spravni.Kroky, můžeš jeho funkce volat):
+        VZOR ze správního řádu, už hotový kus pro § 24, 40, 83, 84 (Pravo.Spravni.Kroky, můžeš jeho funkce volat):
         {{vzorKroky}}
 
         VZOR SCÉNÁŘŮ:
@@ -311,7 +330,7 @@ public static partial class Formalizace
     /// <summary>prubeh &lt;text.tsv&gt; &lt;složka&gt;: jen přegeneruje stránku průběhu.</summary>
     public static int JenPrubeh(string text, string slozka)
     {
-        Prubeh.Zapis(slozka, Kusy(File.ReadLines(text), 7000, new HashSet<string> { "par_24", "par_40", "par_83", "par_84" }), "stránka přegenerována ručně");
+        Prubeh.Zapis(slozka, Kusy(File.ReadLines(text), 7000, NastaveniSlozky(slozka).RucneHotove), "stránka přegenerována ručně");
         return 0;
     }
 
@@ -328,12 +347,13 @@ public static partial class Formalizace
         const int pokusu = 4;
         Directory.CreateDirectory(Path.Combine(slozka, "kusy"));
         Live.ZapisCasDoSouboru(slozka, "formalizace_od", prepsat: false);
-        string[] hotoveRucne = ["par_24", "par_40", "par_83", "par_84"];
-        var kusy = Kusy(File.ReadLines(text), 7000, hotoveRucne.ToHashSet());
-        var lean = Path.Combine(koren, "lean", "Pravo", "Spravni");
-        var vzorKalendar = File.ReadAllText(Path.Combine(lean, "Kalendar.lean"));
-        var vzorKroky = File.ReadAllText(Path.Combine(lean, "Kroky.lean"));
-        var vzorScenare = string.Join("\n", File.ReadAllLines(Path.Combine(lean, "Scenare.lean")).Take(30));
+        var predpis = NastaveniSlozky(slozka);
+        var kusy = Kusy(File.ReadLines(text), 7000, predpis.RucneHotove);
+        var lean = Path.Combine(koren, "lean", "Pravo", predpis.Modul);
+        var vzory = Path.Combine(koren, "lean", "Pravo", "Spravni");
+        var vzorKalendar = File.ReadAllText(Path.Combine(vzory, "Kalendar.lean"));
+        var vzorKroky = File.ReadAllText(Path.Combine(vzory, "Kroky.lean"));
+        var vzorScenare = string.Join("\n", File.ReadAllLines(Path.Combine(vzory, "Scenare.lean")).Take(30));
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
         Console.WriteLine($"Kusů: {kusy.Count}, model {model}");
         Prubeh.Zapis(slozka, kusy, "spuštěno, čeká na první kus");
@@ -345,12 +365,12 @@ public static partial class Formalizace
         bool Zpracuj(Kus kus, string cislo, string popisPoradi)
         {
             if (File.Exists(Zaznam(cislo))) { Doplnit(Zaznam(cislo), Path.Combine(lean, $"Kus{cislo}.lean")); return true; }
-            var modul = $"Pravo.Spravni.Kus{cislo}";
+            var modul = $"Pravo.{predpis.Modul}.Kus{cislo}";
             var jmeno = $"pravo-formalizace-{cislo}";
             var paragrafy = string.Join(", ", kus.Paragrafy.Select(p => "§ " + p[4..]));
             Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] kus {popisPoradi}: {paragrafy}");
             Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
-            var dotaz = Prompt("500/2004 Sb.", modul, kus, vzorKalendar, vzorKroky, vzorScenare);
+            var dotaz = Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare);
             Vystup? prijaty = null;
             List<string> posledniChyby = [];
             var timeout = false;

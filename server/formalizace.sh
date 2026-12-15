@@ -5,16 +5,18 @@
 # Průběh je ve formalizace/prubeh.html (obnovuje se každou minutu) a formalizace/prubeh.json.
 #
 # Vypíše jeden JSON objekt {notify, text, duvod}. Hotovou formalizaci hlásí jednou, selhání nejvýš jednou za den.
-# Log: ~/Library/Logs/pravo-lean-formalizace.log. Proměnné: PREDPIS (složka ve formalizace/), DOTNET.
+# Log: ~/Library/Logs/pravo-lean-formalizace.log. Proměnné: PREDPIS (složka ve formalizace/, výchozí je první
+# předpis s formalizovat: true ve formalizace/predpisy.json), DOTNET.
 set -uo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-PREDPIS="${PREDPIS:-500-2004}"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+PREDPIS="${PREDPIS:-$(jq -r '[.[] | select(.formalizovat == true)][0].slozka // "500-2004"' "$REPO/formalizace/predpisy.json")}"
+NAZEV="$(jq -r --arg s "$PREDPIS" '.[] | select(.slozka == $s) | .nazev' "$REPO/formalizace/predpisy.json")"
 SLOZKA="formalizace/$PREDPIS"
 STAV="$HOME/.local/state/pravo-lean/formalizace-$PREDPIS.json"
 PID="$HOME/.local/state/pravo-lean/formalizace-$PREDPIS.pid"
 LOG="$HOME/Library/Logs/pravo-lean-formalizace.log"
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 DOTNET="${DOTNET:-$(command -v dotnet || echo /usr/local/share/dotnet/dotnet)}"
 DNES="$(date +%F)"
 
@@ -27,7 +29,7 @@ selhani() {
     log "SELHÁNÍ: $1"
     if [ "$(jq -r .hlaseno "$STAV")" = "$DNES" ]; then vysledek false "" "selhani_uz_hlaseno"; exit 0; fi
     jq --arg d "$DNES" '.hlaseno = $d' "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"
-    vysledek true "Formalizace správního řádu: $1. Průběh je ve formalizace/prubeh.html, log v ~/Library/Logs/pravo-lean-formalizace.log." "selhani"
+    vysledek true "Formalizace ($NAZEV): $1. Průběh je ve formalizace/prubeh.html, log v ~/Library/Logs/pravo-lean-formalizace.log." "selhani"
     exit 0
 }
 
@@ -46,7 +48,7 @@ if [ "$prijato" = "$celkem" ]; then
     potvrzeno="$(jq -r .kontrola.potvrzeno "$REPO/$SLOZKA/zverejnit.json")"
     jq --arg d "$DNES" '.hotovo = $d' "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"
     log "hotovo: $prijato kusů, $nalezu nálezů, potvrzeno $potvrzeno"
-    vysledek true "Formalizace správního řádu je hotová: $prijato kusů, $nalezu nálezů, kontrolou prošlo $potvrzeno. Na web je zítra ráno předá denní běh." "hotovo"
+    vysledek true "Formalizace ($NAZEV) je hotová: $prijato kusů, $nalezu nálezů, kontrolou prošlo $potvrzeno. Na web je zítra ráno předá denní běh." "hotovo"
     exit 0
 fi
 

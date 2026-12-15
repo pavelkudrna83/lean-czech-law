@@ -11,6 +11,26 @@
     "zverejneni_detail": "potvrzené nálezy jsou na stránce o právu, revize je doplní",
     "formalizace_od": "2026-12-15T12:41:56+01:00",
     "formalizace_do": "2026-12-15T16:10:20+01:00",
-    "formalizace_poznamka": "kus 01 nemá v logu čas, začátek je odhadnutý průměrnou délkou ostatních kusů"
+    "formalizace_poznamka": "kus 01 nemá v logu čas, začátek je odhadnutý průměrnou délkou ostatních kusů",
+    "modul": "Spravni",
+    "rucne_hotove": [
+      "par_24",
+      "par_40",
+      "par_83",
+      "par_84"
+    ]
+  },
+  {
+    "slozka": "151-2025",
+    "predpis": "151/2025 Sb.",
+    "nazev": "Zákon o dávce státní sociální pomoci",
+    "vrstva": "Zákony",
+    "zneni_k": "2026-12-15",
+    "modul": "DavkaPomoci",
+    "formalizovat": true,
+    "revize": "ceka",
+    "revize_detail": "potvrzené nálezy projde člověk",
+    "zverejneni": "ceka",
+    "zverejneni_detail": "po kontrole nálezů druhým modelem"
   }
 ]
