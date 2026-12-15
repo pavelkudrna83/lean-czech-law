@@ -1,0 +1,33 @@
+[
+  { "nazev": "Konflikty mezi zákony", "popis": "Další na řadě. Kde dva předpisy pro stejnou situaci dávají různý výsledek.", "stav": "ceka", "kroky": [
+    { "text": "Vybrat dvojice předpisů, které na sebe odkazují, z odkazů denní kontroly", "stav": "ceka" },
+    { "text": "Sjednotit společné pojmy a lhůty v Lean 4", "stav": "ceka" },
+    { "text": "Hledat příběhy, kde dva předpisy dávají různý výsledek", "stav": "ceka" },
+    { "text": "Kontrola druhým modelem", "stav": "ceka" },
+    { "text": "Ruční revize", "stav": "ceka" },
+    { "text": "Zveřejnění", "stav": "ceka" } ] },
+  { "nazev": "Soulad s právem EU", "popis": "Nařízení a směrnice EU proti českým předpisům.", "stav": "ceka", "kroky": [
+    { "text": "Stáhnout data z EUR-Lexu", "stav": "ceka" },
+    { "text": "Spárovat směrnice s českými předpisy, které je převádějí", "stav": "ceka" },
+    { "text": "Najít, co se nepřevzalo nebo převzalo jinak", "stav": "ceka" },
+    { "text": "Kontrola druhým modelem a ruční revize", "stav": "ceka" },
+    { "text": "Zveřejnění", "stav": "ceka" } ] },
+  { "nazev": "Mezinárodní úmluvy a lidská práva", "popis": "Úmluvy mají přednost před zákonem.", "stav": "probiha", "kroky": [
+    { "text": "Seznam vyhlášených úmluv", "stav": "probiha", "detail": "jen ty vyhlášené ve Sbírce zákonů do roku 1999" },
+    { "text": "Práva z úmluv jako podmínky v Lean 4", "stav": "ceka" },
+    { "text": "Hledat předpisy, které je porušují", "stav": "ceka" },
+    { "text": "Zveřejnění", "stav": "ceka" } ] },
+  { "nazev": "Rozsudky jako skutečné příběhy", "popis": "Rozhodnutí soudů různých instancí, závazná i nezávazná.", "stav": "ceka", "kroky": [
+    { "text": "Stáhnout rozhodnutí Nejvyššího správního soudu, Nejvyššího soudu a Ústavního soudu", "stav": "ceka" },
+    { "text": "Převést skutkový stav na příběh", "stav": "ceka" },
+    { "text": "Pustit příběh proti pravidlům v Lean 4", "stav": "ceka" },
+    { "text": "Najít, kde soudy rozhodují různě a kde rozsudek vyjasňuje lemplovinu", "stav": "ceka" } ] },
+  { "nazev": "Stav soudnictví ve statistikách", "popis": "Délka řízení a rozdíly mezi soudy.", "stav": "ceka", "kroky": [
+    { "text": "Data o řízeních", "stav": "ceka" },
+    { "text": "Analýza", "stav": "ceka" },
+    { "text": "Zveřejnění", "stav": "ceka" } ] },
+  { "nazev": "Jak by to fungovalo v Personixu", "popis": "Ke každé sviňárně, lemplovině a netáhlovině alternativa.", "stav": "ceka", "kroky": [
+    { "text": "Vybrat potvrzené nálezy", "stav": "ceka" },
+    { "text": "Popsat řešení v Personixu", "stav": "ceka" },
+    { "text": "Zveřejnění", "stav": "ceka" } ] }
+]

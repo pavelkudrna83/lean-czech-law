@@ -693,6 +693,55 @@ public static class Testy
             Rovno(true, html3.Contains("Vrstvy práva") && html3.Contains("Soudní rozhodnutí") && html3.Contains("Nejvyšší správní soud") && html3.Contains("Jen v dané věci."), "tabulka vrstev práva se skupinou a závazností");
         });
 
+        Bezpecne("Live", () =>
+        {
+            var meta = System.Text.Json.Nodes.JsonNode.Parse("""{"slozka": "500-2004", "predpis": "500/2004 Sb.", "nazev": "Správní řád", "vrstva": "Zákony", "zneni_k": "2026-12-15", "revize": "ceka", "zverejneni": "castecne", "zverejneni_detail": "staging hotový"}""")!;
+            List<Live.KusLive> hotove = [new("01", "§ 1, § 2", "hotovo", 10, 20, 2, 1), new("02", "§ 3", "hotovo", 5, 6, 1, 1)];
+            var pilot = new Live.KusLive("00", "§ 24", "hotovo", 7, 11, 3, 1);
+            var p = Live.Predpis(meta, hotove, pilot, 1176, 6);
+            var kroky = p["kroky"]!.AsArray();
+            Rovno("hotovo", kroky.First(k => k!["text"]!.GetValue<string>().StartsWith("Přepis po kusech"))!["stav"]!.GetValue<string>(), "všechny kusy přijaté = přepis hotový");
+            Rovno("2 z 2 kusů", kroky.First(k => k!["text"]!.GetValue<string>().StartsWith("Přepis po kusech"))!["detail"]!.GetValue<string>(), "počet kusů v kroku");
+            Rovno("hotovo", kroky.First(k => k!["text"]!.GetValue<string>().StartsWith("Kontrola nálezů"))!["stav"]!.GetValue<string>(), "zkontrolováno vše = kontrola hotová");
+            Rovno("potvrzeno 3 z 6", kroky.First(k => k!["text"]!.GetValue<string>().StartsWith("Kontrola nálezů"))!["detail"]!.GetValue<string>(), "potvrzené včetně pilotu");
+            Rovno(true, kroky.Any(k => k!["text"]!.GetValue<string>().StartsWith("Pilot")), "pilot jako krok");
+            Rovno("probiha", p["stav"]!.GetValue<string>(), "předpis s nehotovou revizí běží");
+            Rovno(6, p["nalezu"]!.GetValue<int>(), "nálezy předpisu včetně pilotu");
+            Rovno(22, p["pravidel"]!.GetValue<int>(), "pravidla předpisu včetně pilotu");
+            Rovno(2, p["kusy"]!.AsArray().Count, "pilot není mezi kusy");
+            Rovno("https://e-sbirka.gov.cz/sb/2004/500", p["url"]!.GetValue<string>(), "odkaz na předpis");
+
+            List<Live.KusLive> rozdelane = [new("01", "§ 1", "hotovo", 1, 1, 1, 0), new("02", "§ 2", "probiha", 0, 0, 0, 0), new("03", "§ 3", "ceka", 0, 0, 0, 0)];
+            var r = Live.Predpis(meta, rozdelane, null, 10, 0);
+            var rk = r["kroky"]!.AsArray();
+            Rovno("probiha", rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Přepis po kusech"))!["stav"]!.GetValue<string>(), "rozdělaný přepis běží");
+            Rovno("1 z 3 kusů", rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Přepis po kusech"))!["detail"]!.GetValue<string>(), "počet hotových kusů");
+            Rovno("ceka", rk.First(k => k!["text"]!.GetValue<string>().StartsWith("Kontrola nálezů"))!["stav"]!.GetValue<string>(), "nic nezkontrolováno = kontrola čeká");
+            Rovno(false, rk.Any(k => k!["text"]!.GetValue<string>().StartsWith("Pilot")), "bez pilotu žádný krok pilotu");
+
+            Rovno("ceka", Live.StavKusu("chyby"), "kus s chybami se zkusí znovu, veřejně čeká");
+            Rovno("hotovo", Live.StavKusu("prijato"), "přijatý kus je hotový");
+            Rovno("probiha", Live.StavKusu("bezi"), "běžící kus");
+
+            Rovno("Správní řád, přepis do Lean 4: kus 08/31 (§ 41, § 42)", Live.Prave("formalizuje se kus 08/31: § 41, § 42", "Správní řád"), "co právě běží, čitelně");
+            Rovno(null, Live.Prave("stránka přegenerována ručně", "Správní řád"), "ruční přegenerování nic neběží");
+
+            var napric = System.Text.Json.Nodes.JsonNode.Parse("""[{"nazev": "Konflikty mezi zákony", "popis": "Další na řadě.", "stav": "ceka", "kroky": [{"text": "Vybrat dvojice", "stav": "ceka"}]}]""")!;
+            var vrstvy = System.Text.Json.Nodes.JsonNode.Parse("""{"popis": "x", "skupiny": [{"nazev": "Předpisy", "vrstvy": [{"nazev": "Zákony", "zavaznost": "Všichni.", "popis": "Sbírka.", "kontrola": "hotovo", "formalizace": "probiha", "konflikty": "ceka"}, {"nazev": "Vyhlášky", "zavaznost": "Všichni.", "popis": "v", "kontrola": "hotovo", "formalizace": "ceka", "konflikty": "ceka"}]}]}""")!;
+            var cas = new DateTimeOffset(2026, 12, 15, 17, 0, 0, TimeSpan.FromHours(1));
+            p["vrstva"] = "Zákony";
+            var s = Live.Sestav(napric, vrstvy, [p], null, cas);
+            Rovno("2026-12-15T17:00:00+01:00", s["cas"]!.GetValue<string>(), "čas s časovou zónou");
+            Rovno("Konflikty mezi zákony", s["napric"]![0]!["nazev"]!.GetValue<string>(), "akce napříč právem");
+            var zakony = s["skupiny"]![0]!["vrstvy"]![0]!;
+            Rovno("Správní řád", zakony["predpisy"]![0]!["nazev"]!.GetValue<string>(), "předpis ve své vrstvě");
+            Rovno(0, s["skupiny"]![0]!["vrstvy"]![1]!["predpisy"]!.AsArray().Count, "vrstva bez předpisu má prázdný seznam");
+            Rovno(1, s["cisla"]!["predpisu"]!.GetValue<int>(), "počet formalizovaných předpisů");
+            Rovno(3, s["cisla"]!["potvrzeno"]!.GetValue<int>(), "potvrzené nálezy celkem");
+            Rovno("Správní řád: Ruční revize nálezů", s["prave"]?.GetValue<string>(), "bez běhu se ukáže první probíhající nebo čekající krok");
+            Rovno(false, s.ToJsonString().Contains("vrstva\""), "pomocné pole vrstvy nejde ven");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

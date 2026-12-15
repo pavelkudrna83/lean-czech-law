@@ -120,5 +120,6 @@ public static class Prubeh
             ["prave"] = prave,
             ["cas"] = DateTime.Now.ToString("s"),
         }.ToJsonString());
+        Live.Zapis(koren, slozkaPredpisu, radky, prave);
     }
 }

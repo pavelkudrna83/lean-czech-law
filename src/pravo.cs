@@ -19,6 +19,7 @@
 #:include Flowbiz.cs
 #:include Formalizace.cs
 #:include Prubeh.cs
+#:include Live.cs
 #:include ../tests/Testy.cs
 
 // Kontrola konzistence českého práva z otevřených dat e-Sbírky.

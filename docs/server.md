@@ -108,3 +108,16 @@ Běží na laptopu, protože jazykové modely volá přes ClaudePool.
 - Průběh: `formalizace/prubeh.html` (obnovuje se každou minutu), log `~/Library/Logs/pravo-lean-formalizace.log`,
   stav `~/.local/state/pravo-lean/formalizace-500-2004.json`. Plán prací je v `formalizace/plan.json`,
   vrstvy práva a jejich pokrytí ve `formalizace/vrstvy.json`.
+
+## Živý stav pro web (laptop)
+
+Stránka `/failing-state/law/live` ukazuje, na čem se právě pracuje: akce napříč právem, typy právních norem,
+předpisy v práci, jejich kroky a kusy. Data jsou v `formalizace/pravo-live.json` a obsahují jen stavy a čísla,
+žádné texty nálezů, chyby z běhu ani cesty.
+
+- Soubor píše `src/Live.cs` při každé změně průběhu formalizace (i příkaz `prubeh`). Skládá se z `live-predpis.json`
+  každé složky předpisu, z ručních souborů `formalizace/predpisy.json` (vrstva, ruční revize, zveřejnění)
+  a `formalizace/napric.json` (akce napříč právem a jejich kroky) a z `formalizace/vrstvy.json`.
+- Lokální n8n flow `Pravo.Live` každé dvě minuty spustí `server/live.sh`. Ten soubor pošle do dat webu na stagingu
+  i produkci, jen když se změnil. Selhání hlásí na telefon nejvýš jednou za den. Log `~/Library/Logs/pravo-lean-live.log`.
+- Po ruční změně `predpisy.json` nebo `napric.json` stačí spustit `prubeh` a za dvě minuty je změna na webu.

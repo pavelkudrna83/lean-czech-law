@@ -8,3 +8,5 @@ lean/Pravo/Gen/
 lean/.lake/
 formalizace/prubeh.html
 formalizace/prubeh.json
+formalizace/pravo-live.json
+formalizace/*/live-predpis.json
