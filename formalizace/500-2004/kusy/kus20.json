@@ -1,0 +1,70 @@
+{
+  "kus": "20",
+  "modul": "Pravo.Spravni.Kus20",
+  "paragrafy": [
+    "par_121",
+    "par_122",
+    "par_123",
+    "par_124",
+    "par_125"
+  ],
+  "pravidel": 10,
+  "scenaru": 21,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_121-odst_1"
+      ],
+      "nazev": "Pět dnů předem od odeslání, nebo od doručení",
+      "popis": "Úřad musí člověka vyrozumět o vyklizení nejméně pět dnů předem, ale zákon neříká, jestli se ty dny počítají od odeslání, nebo od chvíle, kdy vyrozumění člověk dostane. Když dopis leží na poště a doručí se až po deseti dnech, úřad podle jednoho čtení lhůtu splnil, i když se člověk o vyklizení dozví až po něm. Poškozený je ten, koho vyklidí bez reálného varování.",
+      "scenar": "vyklad_vyrozumeni_odeslani_nebo_doruceni",
+      "scenar_popis": "Výklad: vyrozumění uložené na poště 1. 12. 2026 a nevyzvednuté. Počítá-li se od odeslání, úřad lhůtu splnil. Počítá-li se od doručení, je doručeno až fikcí 11. 12., tedy po vyklizení."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_122-odst_1",
+        "par_122-odst_3"
+      ],
+      "nazev": "Ohrožený dům proti ohroženému zdraví",
+      "popis": "Jedno pravidlo říká, že vyklízet se nesmí, když by to vážně ohrozilo zdraví vyklízeného člověka. Druhé říká, že dům, který bezprostředně ohrožuje život, se vyklidí vždy. Když nastane obojí najednou, zákon neříká, které pravidlo má přednost, a úřad se může rozhodnout oběma směry.",
+      "scenar": "vyklad_zdravi_proti_ohrozenemu_objektu",
+      "scenar_popis": "Výklad: ve zříceném domě bydlí člověk, kterého by vyklizení vážně ohrozilo. Podle jednoho čtení § 122 odst. 3 přebije odst. 1 a vyklízí se, podle druhého se vyklízet nesmí."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_124-odst_4"
+      ],
+      "nazev": "Neprodané věci obci, nebo státu",
+      "popis": "Když věci odmítne převzít schovatel, zákon výslovně říká, že při exekuci obcí nebo krajem připadnou jim. U věcí, které se nepodařilo prodat, stejná výjimka chybí, takže doslova připadnou státu, i když exekuci vedla obec. Není jasné, jestli jde o záměr, nebo o opomenutí, a kdo je tedy novým vlastníkem.",
+      "scenar": "vyklad_neprodane_veci_obce_nebo_statu",
+      "scenar_popis": "Výklad: obec vyklízela a věci se nepodařilo prodat. Podle jednoho čtení připadnou obci jako v druhé větě § 124 odst. 4, podle doslovného čtení první věty státu."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_124-odst_1",
+        "par_124-odst_2"
+      ],
+      "nazev": "Půlroční lhůta běží dřív, než se člověk dozví",
+      "popis": "Šest měsíců na vyzvednutí věcí z úschovy běží ode dne uschování, ne ode dne, kdy úřad člověku řekne, kde věci jsou. Úřad přitom pro své vyrozumění žádnou lhůtu nemá. Když se s ním opozdí, člověku zbude třeba jen devět dní a pak mu věci prodají, ačkoli zpoždění nezavinil.",
+      "scenar": "failing_pozde_vyrozumeny_ma_devet_dni",
+      "scenar_popis": "Failing: úřad vyrozuměl povinného o úschově až 28. 6. 2027, na vyzvednutí mu zbývá devět dní místo šesti měsíců."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_124-odst_4"
+      ],
+      "nazev": "Schovatel odmítne a věci propadnou",
+      "popis": "Když schovatel odmítne věci převzít, připadnou rovnou státu nebo obci. Člověk tak přijde o veškerý majetek z bytu kvůli rozhodnutí někoho cizího, bez šestiměsíční lhůty a bez prodeje, z něhož by dostal aspoň zbytek peněz. Úřad přitom mohl hledat jiného schovatele.",
+      "scenar": "failing_schovatel_odmitl_veci_propadnou",
+      "scenar_popis": "Failing: schovatel odmítl věci převzít a povinný o ně okamžitě přijde ve prospěch státu."
+    }
+  ],
+  "odkazy_eu": []
+}

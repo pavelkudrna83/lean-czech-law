@@ -1,0 +1,83 @@
+// Exekuce vyklizením (§ 121 až 124) a odebráním movité věci (§ 125).
+FLOW Vyklizení objektu ustanoveni..par121 actor..exekucni-organ
+  STARTS WHEN exekuční titul ukládá povinnému vyklidit objekt. ustanoveni..par121-odst1
+  exekuční orgán vydá exekuční příkaz. ustanoveni..par121-odst1
+  IF objekt bezprostředně ohrožuje život nebo zdraví a jinak to z časové tísně nejde. ustanoveni..par121-odst2 step..prikazPriProvedeni
+    oprávněná úřední osoba doručí příkaz povinnému až při vyklizení. actor..uredni-osoba
+    IF povinný není vyklizení přítomen.
+      příkaz se mu doručí spolu s protokolem o vyklizení.
+  ELSE
+    exekuční orgán vyrozumí povinného nejméně pět dnů předem, kdy se bude vyklízet. ustanoveni..par121-odst1 step..vcasVyrozumeniVyklizeni
+    // Zda se pět dnů počítá od odeslání, nebo od doručení vyrozumění, text neříká.
+    exekuční orgán vyrozumí o dni vyklizení i obec, kde objekt leží.
+  IF jde o byt a podle zvláštního zákona je třeba bytová náhrada. ustanoveni..par122-odst2
+    exekuční orgán vyrozumí obec o úmyslu nařídit vyklizení.
+  IF při vyklizení chybí potvrzení lékaře o zdravotním stavu vyklízené osoby nebo je pochybné. ustanoveni..par122-odst1 actor..uredni-osoba
+    oprávněná úřední osoba vyžádá vyjádření odborného lékaře.
+  IF vyklizení není přípustné kvůli zdraví osob nebo chybějící bytové náhradě. ustanoveni..par122 step..pripustneVyklizeni
+    // Objekt, který bezprostředně ohrožuje život nebo zdraví, se vyklidí vždy podle § 122 odst. 3.
+    // Zda to přebije i ochranu zdraví podle § 122 odst. 1, text neříká.
+    exekuční orgán exekuci odloží nebo přeruší. ustanoveni..par122-odst2
+    FINISH
+  vyklizení probíhá za přítomnosti přizvané osoby. ustanoveni..par121-odst1 actor..uredni-osoba
+  oprávněná úřední osoba odstraní movité věci povinného a jeho domácnosti. ustanoveni..par123-odst1-pisma actor..uredni-osoba
+  oprávněná úřední osoba odstraní i cizí věci umístěné v objektu se souhlasem povinného. ustanoveni..par123-odst1-pisma actor..uredni-osoba
+  oprávněná úřední osoba vykáže povinného a všechny, kdo tam pobývají z jeho práva. ustanoveni..par123-odst1-pismb actor..uredni-osoba
+  IF je přítomen povinný nebo zletilý člen jeho domácnosti a věci převezme. ustanoveni..par123-odst2
+    věci se mu odevzdají.
+    FINISH
+  ELSE
+    RUN FLOW Úschova a prodej věcí. ustanoveni..par124-odst1
+  FINISH
+
+FLOW Úschova a prodej věcí ustanoveni..par124 actor..exekucni-organ
+  STARTS WHEN věci nemá kdo převzít nebo převzetí někdo odmítl. ustanoveni..par124-odst1
+  oprávněná úřední osoba věci sepíše. ustanoveni..par124-odst1 actor..uredni-osoba
+  IF schovatel odmítne věci převzít. ustanoveni..par124-odst4 step..vlastnikVeci
+    věci připadnou státu, nebo územnímu celku, který exekuci provádí.
+    FINISH
+  věci se na náklady povinného dají do úschovy obci nebo jinému schovateli s jeho souhlasem. ustanoveni..par124-odst1
+  exekuční orgán vyrozumí povinného, komu byly věci dány do úschovy a jak je převzít. ustanoveni..par124-odst1 step..dnyNaVyzvednuti
+  // Lhůta pro toto vyrozumění v textu není, šest měsíců přitom běží od uschování.
+  IF povinný si věci vyzvedne do šesti měsíců od uschování. ustanoveni..par124-odst2 step..muzeProdat
+    FINISH
+  exekuční orgán věci prodá podle zvláštního zákona. ustanoveni..par124-odst2
+  IF věci se nepodaří prodat. ustanoveni..par124-odst4 step..vlastnikVeci
+    věci připadnou státu.
+    // Zda připadnou územnímu celku, když exekuci provádí on, text u neprodaných věcí neříká.
+    likvidace věcí jde na náklady povinného.
+    FINISH
+  exekuční orgán srazí z výtěžku náklady úschovy, výdaje prodeje a paušál 2 000 Kč. ustanoveni..par124-odst3 step..zbytekVytezku
+  IF povinný písemně odmítne zbytek výtěžku převzít. ustanoveni..par124-odst3
+    zbytek se stane příjmem státu, nebo rozpočtu územního celku, který exekuci provádí.
+  ELSE IF zbytek výtěžku nelze povinnému doručit. ustanoveni..par124-odst3
+    IF povinný se o zbytek nepřihlásí do tří let od prodeje. step..vytezekPropadl
+      zbytek se stane příjmem státu, nebo rozpočtu územního celku, který exekuci provádí.
+  ELSE
+    exekuční orgán vyplatí zbytek výtěžku povinnému. ustanoveni..par124-odst3
+  FINISH
+
+FLOW Odebrání movité věci ustanoveni..par125 actor..exekucni-organ
+  STARTS WHEN exekuční titul ukládá povinnému vydat nebo dodat movitou věc. ustanoveni..par125-odst1
+  exekuční orgán vydá příkaz, v němž výslovně určí odebírané věci. ustanoveni..par125-odst1
+  // Povinného o exekuci nevyrozumí dřív, než úřední osoba přijde na místo. ustanoveni..par125-odst2
+  IF věc je vedena v zákonné evidenci. ustanoveni..par125-odst2 step..adresatiPrikazuOdebrani
+    exekuční orgán doručí příkaz i tomu, kdo evidenci vede.
+  IF povinný je odebrání přítomen. ustanoveni..par125-odst2 step..doruceniPrikazuOdebrani actor..uredni-osoba
+    oprávněná úřední osoba mu doručí příkaz na místě.
+  ELSE
+    příkaz se mu doručí spolu s protokolem o odebrání.
+  IF oprávněná úřední osoba věc u povinného nenajde. ustanoveni..par125-odst4 actor..uredni-osoba
+    zjistí dotazem, kde věc je nebo co se s ní stalo.
+  IF povinný nebo držitel odmítne věc vydat. ustanoveni..par125-odst4 actor..uredni-osoba
+    oprávněná úřední osoba ho vyzve, aby sdělil důvody.
+  oprávněná úřední osoba odebere věc povinnému nebo tomu, kdo ji má u sebe. ustanoveni..par125-odst1 actor..uredni-osoba
+  oprávněná úřední osoba odebere i listinu, které je třeba k užívání věci. ustanoveni..par125-odst3 actor..uredni-osoba
+  IF je komu věc odevzdat. ustanoveni..par125-odst1
+    oprávněná úřední osoba ji odevzdá tomu, komu má být odevzdána. actor..uredni-osoba
+  ELSE
+    exekuční orgán zajistí úschovu věci na náklady povinného obdobně podle § 124.
+  oprávněná úřední osoba sepíše protokol s označením odebraných věcí. ustanoveni..par125-odst5-pisma actor..uredni-osoba
+  protokol zachytí vyjádření povinného, kde věc je, nebo že vysvětlení odepřel. ustanoveni..par125-odst5-pismb
+  protokol zachytí odmítnutí věc vydat a jeho důvody, nebo odepření důvody sdělit. ustanoveni..par125-odst5-pismc
+  FINISH

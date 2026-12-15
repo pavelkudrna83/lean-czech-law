@@ -1,0 +1,47 @@
+{
+  "kus": "22b",
+  "modul": "Pravo.Spravni.Kus22b",
+  "paragrafy": [
+    "par_133",
+    "par_134"
+  ],
+  "pravidel": 11,
+  "scenaru": 15,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_134-odst_2",
+        "par_134-odst_4"
+      ],
+      "nazev": "Počítá se podjatý člen mezi přítomné?",
+      "popis": "Když účastník namítne podjatost člena kolegiálního orgánu, tento člen nesmí hlasovat. Zákon ale neříká, jestli se pořád počítá mezi přítomné, a na tom závisí výsledek. V pětičlenném orgánu se čtyřmi přítomnými a dvěma hlasy pro námitku jednou námitka projde a podruhé ne. V sedmičlenném orgánu se čtyřmi přítomnými je orgán podle jednoho čtení usnášeníschopný a podle druhého vůbec ne.",
+      "scenar": "vyklad_namitka_dva_vyklady",
+      "scenar_popis": "Výklad: pětičlenný orgán, přítomni čtyři včetně napadeného člena, pro námitku hlasují dva ze tří hlasujících. Když se napadený počítá mezi přítomné, námitka neprojde, když ne, projde."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_133-odst_2",
+        "par_133-odst_6"
+      ],
+      "nazev": "Spor úřadů zastaví lhůty bez konce",
+      "popis": "Když se dva úřady přou, kdo věc vyřídí, lhůty v řízení neběží. Nadřízený úřad, který spor rozhoduje, ale nemá žádnou lhůtu, dokdy to udělat. Člověk tak čeká neomezeně dlouho kvůli sporu, který vyvolaly úřady a který nemůže nijak ovlivnit. Třicetidenní lhůta se při sporu dlouhém přes rok protáhne o víc než rok.",
+      "scenar": "failing_spor_lhuty_bez_konce",
+      "scenar_popis": "Failing: spor u nadřízeného orgánu nemá žádnou lhůtu, a když ho nikdo nerozhodne, lhůta stojí ještě 1. 1. 2028 a třicetidenní lhůta od 1. 12. 2026 při čtyřsetdenním sporu skončí až v roce 2028."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_133-odst_4",
+        "par_133-odst_6"
+      ],
+      "nazev": "Kdy začíná a končí spor, kde nikdo nechce věc řešit",
+      "popis": "Když se žádný úřad necítí příslušný, zákon dovolí jen podat žalobu k soudu. Neříká ale, od kdy takový spor trvá a kdy končí, ani že se o něm člověk dozví. Přitom podle toho, jestli spor trvá, buď běží, nebo neběží lhůty v jeho řízení. Člověk tak neví, jestli mu nějaká lhůta zrovna utíká.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

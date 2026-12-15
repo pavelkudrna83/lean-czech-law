@@ -1,0 +1,55 @@
+// Změny příslušnosti podle § 131 a § 132 správního řádu.
+FLOW změna příslušnosti ustanoveni..par131
+  STARTS WHEN vznikne důvod ke změně příslušnosti nebo o ni někdo požádá.
+  IF jde o převzetí věci nadřízeným orgánem. ustanoveni..par131-odst1
+    IF věc patří orgánu územního samosprávného celku v samostatné působnosti. ustanoveni..par131-odst3 step..muzePrevzit
+      FINISH nadřízený věc nepřevezme.
+    ELSE IF otázky vyžadují mimořádné odborné znalosti. ustanoveni..par131-odst1-pisma step..muzePrevzit
+      nadřízený usnesením věc převezme a rozhodne jako orgán nižšího stupně. actor..nadrizeny
+    ELSE IF jde o řízení s velkým počtem účastníků. ustanoveni..par131-odst1-pismb step..muzePrevzit
+      nadřízený usnesením věc převezme a rozhodne jako orgán nižšího stupně. actor..nadrizeny
+    ELSE IF věc výrazně ovlivní poměry účastníků v obvodech více podřízených orgánů. ustanoveni..par131-odst1-pismc step..muzePrevzit
+      nadřízený usnesením věc převezme a rozhodne jako orgán nižšího stupně. actor..nadrizeny
+    ELSE
+      nadřízený vyrozumí toho, kdo o převzetí požádal, že ke změně nedošlo. ustanoveni..par131-odst7 step..vyrozumeniOOdmitnuti
+      FINISH řízení vede dál původní orgán.
+    nadřízený oznámí převzetí veřejnou vyhláškou. ustanoveni..par131-odst7 step..vyhlaskaPovinna
+    nadřízený vhodným způsobem vyrozumí účastníky. ustanoveni..par131-odst7 step..vyrozumeniUcastnikuPovinne
+  ELSE IF jde o pověření jiného podřízeného orgánu. ustanoveni..par131-odst2
+    IF věc patří orgánu územního samosprávného celku v samostatné působnosti. ustanoveni..par131-odst3 step..muzePoverit
+      FINISH nadřízený nikoho nepověří.
+    ELSE IF věc výrazně více ovlivní poměry v obvodu pověřovaného orgánu. ustanoveni..par131-odst2-pisma step..muzePoverit
+      nadřízený usnesením pověří jiný věcně příslušný podřízený orgán ve svém obvodu. actor..nadrizeny
+      nadřízený oznámí pověření veřejnou vyhláškou. ustanoveni..par131-odst7 step..vyhlaskaPovinna
+      nadřízený vhodným způsobem vyrozumí účastníky. ustanoveni..par131-odst7 step..vyrozumeniUcastnikuPovinne
+    ELSE IF pověření umožní spojit řízení ve společné řízení. ustanoveni..par131-odst2-pismb step..muzePoverit
+      nadřízený usnesením pověří jiný věcně příslušný podřízený orgán ve svém obvodu. actor..nadrizeny
+      // Vyhláška ani vyrozumění účastníků tu povinné nejsou.
+      nadřízený oznámí pověření veřejnou vyhláškou, jen když to považuje za účelné. ustanoveni..par131-odst7 step..vyhlaskaPovinna
+    ELSE
+      nadřízený vyrozumí toho, kdo o pověření požádal, že ke změně nedošlo. ustanoveni..par131-odst7 step..vyrozumeniOOdmitnuti
+  ELSE IF všechny úřední osoby nebo členové kolegiálního orgánu jsou vyloučeni. ustanoveni..par131-odst4 step..povereniPriVylouceni
+    nadřízený usnesením pověří věcně příslušný podřízený orgán ve svém obvodu. actor..nadrizeny
+    pověřený orgán musí mít obvod sousedící s obvodem nezpůsobilého orgánu. step..povereniPriVylouceni
+    // Když takový orgán v obvodu nadřízeného není, text neříká, co dál.
+  ELSE IF jde o postoupení z důvodu vhodnosti. ustanoveni..par131-odst5
+    IF jde o řízení o žádosti a žadatel o postoupení nepožádal ani s ním nesouhlasí. step..postoupeniPripustne
+      FINISH věc nelze postoupit.
+    IF žadatel nemá v obvodu cílového orgánu pobyt, sídlo ani se tam nezdržuje. step..postoupeniPripustne
+      příslušný orgán si vyžádá předchozí souhlas cílového orgánu. actor..prislusnyOrgan
+      IF cílový orgán nesouhlasí. step..postoupeniPripustne
+        FINISH věc nelze postoupit.
+    příslušný orgán usnesením věc postoupí. actor..prislusnyOrgan
+    // Vyhláška ani vyrozumění účastníků tu povinné nejsou.
+    příslušný orgán oznámí postoupení veřejnou vyhláškou, jen když to považuje za účelné. ustanoveni..par131-odst7 step..vyhlaskaPovinna
+  // Obecná zásada pro všechny změny příslušnosti.
+  orgány mění příslušnost jen v důvodných případech a co nejméně zatěžují účastníky. ustanoveni..par131-odst6
+
+FLOW změna okolností v průběhu řízení ustanoveni..par132
+  STARTS WHEN se změní okolnosti rozhodné pro místní příslušnost nebo věcnou příslušnost co do stupně.
+  IF zákon stanoví jinak. step..kdoDokonci
+    FINISH řízení přejde podle zvláštního zákona.
+  ELSE
+    původní orgán řízení dokončí. step..kdoDokonci actor..prislusnyOrgan
+    původní orgán informuje orgán, na který by příslušnost jinak přešla.
+    FINISH řízení dokončil původní orgán.

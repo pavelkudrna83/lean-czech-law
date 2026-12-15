@@ -1,0 +1,67 @@
+{
+  "kus": "24",
+  "modul": "Pravo.Spravni.Kus24",
+  "paragrafy": [
+    "par_140",
+    "par_141",
+    "par_142"
+  ],
+  "pravidel": 18,
+  "scenaru": 24,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_140-odst_7"
+      ],
+      "nazev": "Navazující rozhodnutí platí, i když padl jeho základ",
+      "popis": "Když se ve společném řízení někdo odvolá jen proti rozhodnutí, na kterém závisí druhé rozhodnutí, nabude to druhé právní moci ve stejný den, kdy odvolací úřad rozhodne. Platí to i tehdy, když odvolací úřad základní rozhodnutí právě zrušil nebo změnil. Navazující rozhodnutí tak zůstane v platnosti bez opory a dotčený člověk musí sám rozjíždět obnovu řízení, i když úřad ví o zrušení už v den, kdy rozhodnutí nabývá právní moci.",
+      "scenar": "failing_navazujici_pravni_moc_po_zruseni",
+      "scenar_popis": "Sviňárna: odvolací orgán 10. 3. 2027 podmiňující rozhodnutí zruší, navazující rozhodnutí přesto téhož dne nabude právní moci a člověk se musí domáhat obnovy řízení."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_140-odst_7"
+      ],
+      "nazev": "Právní moc navazujícího rozhodnutí po zpětvzetí odvolání",
+      "popis": "Zákon říká, že navazující rozhodnutí nabývá právní moci dnem právní moci rozhodnutí o odvolání proti základnímu rozhodnutí. Když ale odvolatel odvolání vezme zpět, žádné rozhodnutí o odvolání nevznikne. Jde to číst tak, že navazující rozhodnutí právní moci podle tohoto pravidla nenabude vůbec, nebo tak, že ji nabude s jiným okamžikem, a účastníci nevědí, odkdy rozhodnutí platí.",
+      "scenar": "vyklad_navazujici_po_zpetvzeti",
+      "scenar_popis": "Lemplovina: odvolání proti podmiňujícímu rozhodnutí bylo 10. 3. 2027 vzato zpět, rozhodnutí o odvolání nevzniklo a text den právní moci navazujícího rozhodnutí neurčí."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_140-odst_1",
+        "par_140-odst_4"
+      ],
+      "nazev": "Spojení řízení bez vědomí účastníka",
+      "popis": "Spojit řízení v jeho průběhu lze jen tehdy, když tím žádnému účastníkovi nehrozí újma. Usnesení o spojení se ale jen poznamená do spisu, účastník ho nedostane a nemá jak včas upozornit, že mu újma hrozí. Ochrana, kterou zákon slibuje, tak závisí jen na úsudku úřadu.",
+      "scenar": "failing_spojeni_bez_vedomi_ucastnika",
+      "scenar_popis": "Sviňárna: spojení v průběhu řízení je podmíněno tím, že účastníkovi nehrozí újma, ale usnesení o něm účastník nedostane a nemá jak se ozvat."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_141-odst_3"
+      ],
+      "nazev": "Vedlejší účastník se nemůže odvolat sám",
+      "popis": "Vedlejší účastník sporného řízení se může odvolat jen tehdy, když se odvolal navrhovatel nebo odpůrce. Když se hlavní strany s rozhodnutím smíří, odvolání vedlejšího účastníka je nepřípustné, i když ho podal včas a rozhodnutí se ho týká. O jeho obraně tak rozhoduje cizí krok, který nemůže ovlivnit a o kterém se v běžící lhůtě ani nemusí dozvědět.",
+      "scenar": "failing_vedlejsi_odvolani_bez_hlavniho",
+      "scenar_popis": "Sviňárna: vedlejší účastník podá odvolání včas, ale navrhovatel ani odpůrce se neodvolali, takže je nepřípustné."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_142-odst_2"
+      ],
+      "nazev": "Co znamená, že otázku lze řešit v jiném řízení",
+      "popis": "Úřad nemá rozhodovat o určení právního vztahu, pokud může otázku řešit v jiném správním řízení. Jde to číst tak, že stačí, aby takové řízení v úvahu teoreticky přicházelo, nebo tak, že musí skutečně probíhat. Při prvním čtení člověk odejde s prázdnou, i když jiné řízení nikdo nezahájil a on sám ho zahájit nemůže.",
+      "scenar": "vyklad_urceni_jine_rizeni",
+      "scenar_popis": "Lemplovina: jiné řízení by o vztahu rozhodnout mohlo, ale neběží. Podle jednoho výkladu žadatel neuspěje, podle druhého ano."
+    }
+  ],
+  "odkazy_eu": []
+}

@@ -1,0 +1,97 @@
+{
+  "kus": "19",
+  "modul": "Pravo.Spravni.Kus19",
+  "paragrafy": [
+    "par_113",
+    "par_114",
+    "par_115",
+    "par_116",
+    "par_117",
+    "par_118",
+    "par_119",
+    "par_120"
+  ],
+  "pravidel": 20,
+  "scenaru": 24,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_116-odst_1",
+        "par_116-odst_4"
+      ],
+      "nazev": "Náklady za exekuci, která neměla vůbec být",
+      "popis": "Odstavec 1 říká, že když se ukáže, že povinnost vůbec neexistovala nebo exekuce byla od začátku nepřípustná, člověk náklady neplatí. Odstavec 4 ale říká, že po vydání exekučního příkazu platí náklady vždy. Příkaz se přitom vydává skoro v každé exekuci. Podle toho, které pravidlo úřad upřednostní, zaplatí člověk buď 2 000 Kč a výdaje za exekuci, kterou nikdy neměl dostat, nebo nic.",
+      "scenar": "vyklad_naklady_neexistujici_povinnost",
+      "scenar_popis": "Výklad: exekuce nařízená k vymožení neexistující povinnosti, exekuční příkaz vydán. Podle odst. 1 povinný nehradí nic, podle doslovného odst. 4 hradí vždy."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_116-odst_2",
+        "par_116-odst_3",
+        "par_116-odst_4"
+      ],
+      "nazev": "Kdo platí, když exekuci zastaví ten, kdo ji chtěl",
+      "popis": "Když exekuci zastaví na svou žádost ten, kdo ji navrhl, má podle odstavce 2 náklady platit on. Odstavec 3 ale dovoluje uložit náhradu rozhodnutím jen povinnému a odstavec 4 říká, že po vydání příkazu platí povinný vždy. Odstavec 2 navíc odkazuje na odstavec 1 paragrafu 115, který žádné odstavce nemá. Povinný tak může zaplatit za exekuci, kterou druhá strana sama vzala zpět.",
+      "scenar": "vyklad_naklady_zastaveni_na_zadost",
+      "scenar_popis": "Výklad: exekuci nařízenou na žádost zastavil žadatel, exekuční příkaz vydán. Podle odst. 2 platí žadatel, podle odst. 4 povinný."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_119-odst_3"
+      ],
+      "nazev": "Ústní vzdání se věcí",
+      "popis": "Podle první věty musí úřad věci uskladnit vždy, když povinný písemně neprohlásí, že je opouští. Podle čtvrté věty připadnou věci státu, jakmile to povinný prohlásí, a písemnou formu už tato věta nežádá. Když to povinný řekne jen ústně, má úřad věci pro povinného skladovat, a přitom už patří státu. Povinný neví, jestli si je za půl roku může vyzvednout.",
+      "scenar": "vyklad_ustni_opusteni",
+      "scenar_popis": "Výklad: povinný ústně prohlásí, že věci opustil. Podle věty první je úřad musí uskladnit, podle věty čtvrté už připadly státu."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_119-odst_3",
+        "par_118-odst_3"
+      ],
+      "nazev": "Pozdní informace o uskladnění zkrátí lhůtu",
+      "popis": "Šest měsíců na vyzvednutí věcí běží od uskladnění, ne od chvíle, kdy se to povinný dozví. Zákon přitom úřadu nedává žádný termín, kdy ho má informovat. Když úřad informuje pozdě, zbude povinnému pár dní nebo vůbec nic a věci připadnou státu. Zmeškání v exekuci nelze prominout, takže povinný nese následek zpoždění úřadu.",
+      "scenar": "failing_pozde_informovan",
+      "scenar_popis": "Sviňárna: věci uskladněné 4. 1. 2027, úřad povinného informuje až 28. 6. 2027. Lhůta končí ve středu 7. 7. 2027 a na vyzvednutí zbude devět dnů. Zmeškání nelze prominout."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_117-odst_2"
+      ],
+      "nazev": "Rychlý výkon vezme právo na námitky",
+      "popis": "Námitky jsou jediná obrana proti úkonům, proti kterým se nelze odvolat, ale podat je lze jen do chvíle, kdy je úkon vykonán. Když úřad příkaz doručí a týž den vykoná, člověk se bránit vůbec nestihne. O tom, jestli má člověk nějakou obranu, tak rozhoduje rychlost úřadu, ne on sám.",
+      "scenar": "failing_namitky_vykonano_v_den_doruceni",
+      "scenar_popis": "Failing: příkaz byl doručen 1. 2. 2027 a týž den vykonán, námitky z 2. 2. už podat nelze."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_119-odst_3"
+      ],
+      "nazev": "Stejné věci, různý vlastník",
+      "popis": "Když exekuci vede obec nebo kraj, nevyzvednuté věci připadnou jim. Věci, které povinný výslovně opustil, ale připadnou státu, i když je obec skladuje a nakládá s nimi sama. Kdo bude vlastníkem, záleží jen na tom, co povinný řekl, a to ukazuje na nedotaženou úpravu.",
+      "scenar": "vyklad_obec_nebo_stat",
+      "scenar_popis": "Výklad: exekuci vede obec. Nevyzvednuté věci připadnou obci, opuštěné věci státu."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_117-odst_1",
+        "par_117-odst_3-pism_a",
+        "par_117-odst_3-pism_c"
+      ],
+      "nazev": "Oprávněný se nemůže bránit zastavení",
+      "popis": "Zákon dává odkladný účinek námitkám proti odložení a zastavení exekuce, ale námitky smí podat jen povinný nebo ten, komu z úkonu plyne povinnost. Odložení ani zastavení povinnému neškodí. Škodí tomu, kdo exekuci navrhl, a ten námitky podat nesmí. Kdo vymáhá svou pohledávku, nemá proti zastavení žádnou obranu.",
+      "scenar": "vyklad_opravneny_bez_namitek",
+      "scenar_popis": "Výklad: odkladný účinek námitek proti zastavení existuje, ale oprávněný, kterému zastavení škodí, námitky podat nesmí."
+    }
+  ],
+  "odkazy_eu": []
+}

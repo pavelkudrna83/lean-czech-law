@@ -1,0 +1,35 @@
+{
+  "kus": "18",
+  "modul": "Pravo.Spravni.Kus18",
+  "paragrafy": [
+    "par_103",
+    "par_104",
+    "par_105",
+    "par_106",
+    "par_107",
+    "par_108",
+    "par_109",
+    "par_110",
+    "par_111",
+    "par_112"
+  ],
+  "pravidel": 11,
+  "scenaru": 15,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_108-odst_4",
+        "par_109-odst_1",
+        "par_109-odst_2-pism_b"
+      ],
+      "nazev": "Od kdy běží pět let po exekuční výzvě",
+      "popis": "Úřad smí exekuci nařídit jen do pěti let ode dne, kdy měla být povinnost splněna dobrovolně. Když ale úřad nejdřív pošle exekuční výzvu s novou náhradní lhůtou, text neříká, jestli se pět let počítá od původní lhůty, nebo od té náhradní. Podle prvního čtení je exekuce nařízená po pěti letech od původní lhůty pozdní a nezákonná, podle druhého je včasná, a úřad si tak výzvou může lhůtu sám prodloužit na úkor povinného.",
+      "scenar": "vyklad_pet_let_od_puvodni_lhuty",
+      "scenar_popis": "Výklad: původní lhůta 15. 1. 2020, výzva určila náhradní lhůtu do 1. 3. 2021, příkaz vydán 3. 2. 2025. Počítáno od původní lhůty je pozdě, od náhradní lhůty včas."
+    }
+  ],
+  "odkazy_eu": []
+}

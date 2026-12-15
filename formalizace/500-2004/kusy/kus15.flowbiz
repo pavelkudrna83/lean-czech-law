@@ -1,0 +1,77 @@
+// Kus 15 správního řádu: § 88 až § 93. Pravidla počítá modul Pravo.Spravni.Kus15.
+FLOW Odvolací řízení od předání spisu do právní moci ustanoveni..par88
+  STARTS WHEN úřad prvního stupně neshledá podmínky pro postup podle § 87. ustanoveni..par88-odst1 actor..urad-prvniho-stupne
+  IF před předáním spisu nastal důvod zastavení řízení podle § 66. ustanoveni..par88-odst2 step..zastavitPredPredanim actor..urad-prvniho-stupne
+    IF rozhodnutí o odvolání nemůže mít význam pro náhradu škody.
+      Úřad prvního stupně řízení zastaví.
+      FINISH
+    // Výjimku pro právní nástupce účastníků, kterou zná § 90 odst. 4, tento odstavec nemá.
+  IF odvolání je opožděné nebo nepřípustné. ustanoveni..par88-odst1 step..lhutaPredani actor..urad-prvniho-stupne
+    Úřad předá spis odvolacímu orgánu do deseti dnů. step..vcasPredani
+    Ve stanovisku uvede jen důvody opožděnosti nebo nepřípustnosti.
+  ELSE ustanoveni..par88-odst1 step..lhutaPredani actor..urad-prvniho-stupne
+    Úřad předá spis se stanoviskem do třiceti dnů ode dne doručení odvolání. step..vcasPredani
+    IF odvolání napadá jen některý výrok podle § 82 odst. 3 a část spisu jde oddělit.
+      Úřad předá jen tu část spisu, která se týká napadeného výroku.
+    // Text neříká, co nastane, když úřad lhůtu pro předání nedodrží.
+  Odvolacím orgánem je nejblíže nadřízený úřad, pokud zákon nestanoví jinak. ustanoveni..par89-odst1 actor..odvolaci-organ
+  Odvolací orgán rozhodne v lhůtě podle § 71, která běží ode dne předání spisu. ustanoveni..par90-odst6 step..vcasOdvolaciRozhodnuti actor..odvolaci-organ
+  IF odvolatel vezme odvolání zpět nejpozději do vydání rozhodnutí odvolacího orgánu. ustanoveni..par91-odst3 step..zpetvzetiVcas actor..odvolatel
+    IF odvolání vzali zpět všichni odvolatelé. step..zastaveniOdvolacihoRizeni
+      Odvolací řízení je zastaveno dnem zpětvzetí posledního z odvolatelů.
+      Napadené rozhodnutí nabývá právní moci následující den. step..pravniMocPoZpetvzeti
+      Úřad vydá usnesení o zastavení a jen ho poznamená do spisu.
+      Úřad o něm vyrozumí odvolatele a účastníky uvědomené podle § 86 odst. 2.
+      FINISH
+    // Zda zpětvzetí jednoho z více odvolatelů samo zastaví řízení, věta první a druhá říkají různě.
+  IF odvolací orgán shledá odvolání opožděným nebo nepřípustným. ustanoveni..par92-odst1 step..postup92 actor..odvolaci-organ
+    Odvolací orgán odvolání zamítne.
+    IF napadené rozhodnutí už nabylo právní moci.
+      Odvolací orgán zkoumá předpoklady pro přezkumné řízení, obnovu řízení nebo nové rozhodnutí.
+      IF předpoklady shledá.
+        Odvolání se posoudí jako podnět k přezkumu nebo žádost o obnovu či o nové rozhodnutí.
+    FINISH
+  ELSE IF odvolání předané jako opožděné nebo nepřípustné bylo podle odvolacího orgánu včas a přípustné. ustanoveni..par92-odst2 step..postup92 actor..odvolaci-organ
+    Odvolací orgán vrátí věc úřadu prvního stupně.
+    // Text neurčuje, v jaké lhůtě úřad prvního stupně spis znovu předá.
+    FINISH
+  Odvolací orgán přezkoumá soulad rozhodnutí a předchozího řízení s právními předpisy. ustanoveni..par89-odst2 actor..odvolaci-organ
+  Správnost přezkoumá jen v rozsahu námitek, jinak jen když to vyžaduje veřejný zájem.
+  K vadám řízení, které nemohly mít vliv na soulad nebo správnost rozhodnutí, nepřihlíží.
+  IF nastala skutečnost, která odůvodňuje zastavení řízení. ustanoveni..par90-odst4 step..zastavitOdvolacim actor..odvolaci-organ
+    IF jiné rozhodnutí nemůže mít význam pro náhradu škody ani pro právní nástupce účastníků.
+      Odvolací orgán bez dalšího zruší napadené rozhodnutí a řízení zastaví.
+      FINISH
+  IF jde o odvolání proti předběžnému opatření a rozhodnutí ve věci už je v právní moci. ustanoveni..par90-odst2 actor..odvolaci-organ
+    IF rozhodnutí o odvolání nemůže mít význam pro náhradu škody.
+      Odvolací orgán zruší napadené rozhodnutí a řízení zastaví.
+      FINISH
+  IF napadené rozhodnutí je v rozporu s právními předpisy nebo nesprávné. ustanoveni..par90-odst1 actor..odvolaci-organ
+    IF odvolací orgán rozhodnutí ruší a řízení zastavuje. ustanoveni..par90-odst1-pisma
+      Zruší rozhodnutí nebo jeho část a řízení zastaví.
+    ELSE IF odvolací orgán rozhodnutí ruší a věc vrací. ustanoveni..par90-odst1-pismb
+      Zruší rozhodnutí nebo jeho část a věc vrátí úřadu prvního stupně.
+      V odůvodnění vysloví právní názor, kterým je úřad prvního stupně vázán.
+      Proti novému rozhodnutí lze podat odvolání.
+    ELSE ustanoveni..par90-odst1-pismc step..lzeZmenit
+      Odvolací orgán rozhodnutí nebo jeho část změní.
+      Změnu neprovede, když by účastníkovi s ukládanou povinností hrozila ztráta možnosti odvolat se.
+      Při vadách odůvodnění změní i odůvodnění.
+      Rozhodnutí samosprávy vydané v samostatné působnosti změnit nemůže.
+    Změnu v neprospěch odvolatele provede jen při odvolání jiného účastníka s neshodnými zájmy. ustanoveni..par90-odst3 step..lzeZhorsit
+    Bez toho ji provede jen při rozporu s předpisy nebo s jiným veřejným zájmem.
+    Ve zbytku napadené rozhodnutí potvrdí. ustanoveni..par90-odst5
+  ELSE ustanoveni..par90-odst5 actor..odvolaci-organ
+    Odvolací orgán odvolání zamítne a napadené rozhodnutí potvrdí.
+  Proti rozhodnutí odvolacího orgánu se nelze dále odvolat. ustanoveni..par91-odst1
+  Rozhodnutí je v právní moci, když bylo oznámeno všem odvolatelům a účastníkům podle § 27 odst. 1. step..pravniMocOdvolaci
+  IF napadené rozhodnutí bylo předběžně vykonatelné a bylo zrušeno. ustanoveni..par91-odst2
+    Pro účinky zrušení se použije § 99 obdobně.
+  // Jinak se na odvolací řízení použijí obdobně hlavy I až IV, VI a VII této části. ustanoveni..par93-odst1
+  // Nadřízeným orgánem je tu orgán nejblíže nadřízený odvolacímu orgánu. ustanoveni..par93-odst2
+  FINISH
+
+FLOW Vzdání se odvolání všemi účastníky ustanoveni..par91-odst4
+  STARTS WHEN poslední z více účastníků se vzdá práva podat odvolání. actor..ucastnik
+  Rozhodnutí nabývá právní moci dnem následujícím po posledním vzdání. step..pravniMocVzdani
+  FINISH

@@ -1,0 +1,73 @@
+// Prohlídky při odebrání movité věci (§ 126), předvedení (§ 127), přizvané osoby (§ 128),
+// donucovací pokuty (§ 129) a příslušnost orgánu korporace (§ 130).
+FLOW Prohlídky při odebrání movité věci ustanoveni..par126 actor..uredni-osoba
+  STARTS WHEN oprávněná úřední osoba odebírá povinnému movitou věc. ustanoveni..par126-odst1
+  povinný jí umožní přístup na všechna místa, kde by věc mohla být. ustanoveni..par126-odst1 actor..povinny
+  IF účel exekuce vyžaduje prohlídku bytu nebo místností povinného a věc tam podle důvodného předpokladu je. ustanoveni..par126-odst2 step..prohlidkaMistnosti
+    oprávněná úřední osoba prohledá byt, místnosti, skříně a schránky povinného.
+    IF přístup je zavřený.
+      oprávněná úřední osoba si přístup zjedná a skříně či schránky otevře.
+  IF povinný má byt nebo místnosti v objektu jiné osoby. ustanoveni..par126-odst3 step..prohlidkaMistnosti
+    // Tady stačí, že tam má povinný své věci, důvodný předpoklad hledané věci text nežádá.
+    vlastník objektu umožní prohlídku prostor, kde má povinný své věci. actor..jina-osoba
+    IF vlastník objektu prohlídku neumožní.
+      oprávněná úřední osoba si na tato místa přístup zjedná.
+  IF věc má u sebe jiná osoba. ustanoveni..par126-odst4 actor..exekucni-organ
+    exekuční orgán ji vyzve k vydání věci.
+    jiná osoba věc vydá. actor..jina-osoba
+  IF povinný nebo jiná osoba podle důvodného podezření věc ukrývá a výzva k vydání nic nezmění. ustanoveni..par126-odst5 step..osobniProhlidka
+    oprávněná úřední osoba provede osobní prohlídku.
+    // U povinného odst. 2 žádá jen účel exekuce, zda platí i výzva podle odst. 5, text neříká.
+  prohlídky probíhají zvlášť šetrně. ustanoveni..par126-odst6
+  osobní prohlídku provádí osoba stejného pohlaví. ustanoveni..par126-odst6 step..osobniProhlidkaRadna
+  IF prohledávaný požádá o přizvanou osobu. ustanoveni..par126-odst6 step..osobniProhlidkaRadna
+    // Zda žádost úřad zavazuje, nebo může podle § 128 přizvat jen podle uvážení, text neříká.
+    osobní prohlídka proběhne za přítomnosti přizvané osoby.
+  oprávněná úřední osoba učiní opatření potřebná k dosažení účelu exekuce. ustanoveni..par126-odst7
+  IF někdo hrubě ruší úkon i přes výzvu k zachování pořádku. ustanoveni..par126-odst7 step..vykazat
+    oprávněná úřední osoba ho z místa vykáže.
+  FINISH
+
+FLOW Přizvání nestranných osob ustanoveni..par128 actor..exekucni-organ
+  STARTS WHEN exekuce se provádí přímým vynucením.
+  správní orgán může přizvat nestranné osoby k účasti na určitém úkonu.
+  přizvané osoby nemají práva ani povinnosti účastníků.
+  FINISH
+
+FLOW Exekuce předvedením ustanoveni..par127 actor..exekucni-organ
+  STARTS WHEN exekuce se provádí předvedením.
+  exekuční orgán doručí exekuční příkaz orgánům, které mají předvedení provést.
+  // Obdobně se použije § 60 odst. 1 věta poslední a odst. 2, ty nejsou součástí tohoto kusu.
+  FINISH
+
+FLOW Donucovací pokuty ustanoveni..par129 actor..exekucni-organ
+  STARTS WHEN náhradní výkon ani přímé vynucení nejde nebo není účelné. ustanoveni..par129-odst1
+  exekuční orgán určí strop pokuty podle nákladů náhradního výkonu. ustanoveni..par129-odst1 step..stropPokuty
+  IF náhradní výkon nelze provést.
+    strop pokuty je 100 000 Kč.
+  WHILE povinný povinnost neplní. ustanoveni..par129-odst1
+    exekuční orgán určí výši pokuty podle povahy nesplněné povinnosti. ustanoveni..par129-odst2
+    exekuční orgán uloží povinnému další pokutu rozhodnutím. ustanoveni..par129-odst1 step..pokutyVLimitu
+    // Zda strop platí pro každou pokutu zvlášť, nebo pro jejich součet, text neříká.
+    rozhodnutí určí lhůtu k zaplacení nejméně 15 dnů od právní moci. ustanoveni..par129-odst1 step..splatnostPokuty
+    // Kolik času má povinný na splnění povinnosti před další pokutou, text neříká.
+  exekuční orgán, který pokuty uložil, je vybírá a vymáhá podle zvláštního zákona. ustanoveni..par129-odst2
+  // Co se stane s nezaplacenými pokutami, když povinný povinnost splní, text neříká.
+  příjem z pokut jde do rozpočtu, ze kterého je hrazen tento exekuční orgán. ustanoveni..par129-odst2
+  zaplacením pokut se povinný nezbaví odpovědnosti za škodu. ustanoveni..par129-odst2
+  FINISH
+
+FLOW Příslušný orgán korporace ustanoveni..par130 actor..spravni-organ
+  STARTS WHEN zákon svěří řízení korporaci nebo právnické osobě a neurčí její orgán.
+  IF řízení provádí kraj. ustanoveni..par130-odst1 step..prislusnyOrgan
+    řízení vede krajský úřad.
+  ELSE IF řízení provádí obec. ustanoveni..par130-odst1 step..prislusnyOrgan
+    řízení vede obecní úřad.
+  ELSE IF řízení provádí jiná veřejnoprávní korporace. ustanoveni..par130-odst2 step..prislusnyOrgan
+    řízení vede její výkonný orgán s všeobecnou působností.
+  ELSE ustanoveni..par130-odst3 step..prislusnyOrgan
+    řízení vede statutární orgán právnické osoby.
+    IF statutární orgán pověří jiný orgán nebo zaměstnance. step..povereniPlatne
+      pověření musí být písemné a oznámené správnímu orgánu.
+    // Pro podnikající fyzické osoby to platí přiměřeně.
+  FINISH

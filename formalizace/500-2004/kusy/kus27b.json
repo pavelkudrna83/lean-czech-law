@@ -1,0 +1,61 @@
+{
+  "kus": "27b",
+  "modul": "Pravo.Spravni.Kus27b",
+  "paragrafy": [
+    "par_155",
+    "par_156",
+    "par_157",
+    "par_158",
+    "par_159"
+  ],
+  "pravidel": 10,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_156-odst_2"
+      ],
+      "nazev": "Zpětné zrušení osvědčení bez časového omezení",
+      "popis": "Když úřad vydá chybné osvědčení, může ho zrušit tak, jako by nikdy neplatilo, a to po celou dobu, kdy osvědčení působí. U osvědčení s trvalými účinky tak může přijít i po dvaceti letech. Člověk, který na papír od úřadu spoléhal, přijde zpětně o všechno, co na něm stavěl, přestože chybu udělal úřad. Text odkazuje na přezkumné řízení jen „přiměřeně“, takže ochrana takového člověka z něj jasně nevyplývá.",
+      "scenar": "failing_zpetne_zruseni_po_dvaceti_letech",
+      "scenar_popis": "Failing: osvědčení z 1. 12. 2026 s trvalými účinky lze zrušit i 1. 12. 2046 a zrušení působí zpětně až k 1. 12. 2026."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_155-odst_3"
+      ],
+      "nazev": "Důvody odmítnutí jen na požádání",
+      "popis": "Když úřad osvědčení, ověření nebo sdělení nevydá, musí to člověku oznámit a vysvětlit jen tehdy, když o to sám požádá. Kdo neví, že se má zeptat, nedozví se ani to, že úřad nic neudělá, natož proč. Poškozený je hlavně člověk bez znalosti předpisů, který jen čeká.",
+      "scenar": "failing_odmitnuti_bez_duvodu",
+      "scenar_popis": "Failing: osoba o důvody nepožádala, úřad nemusí sdělit nic, ani že úkon neprovede."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_155-odst_2"
+      ],
+      "nazev": "Co znamená „bez dalšího“",
+      "popis": "Zákon říká, že úřad osvědčení nebo ověření „bez dalšího“ provede. Dá se to číst jako „hned“, nebo jen jako „bez dalšího řízení“, a pak text žádný termín neurčuje. Podle prvního čtení je úřad, který vyřídí žádost za dva týdny, v prodlení, podle druhého je vše v pořádku. Člověk tak neví, kdy se může ozvat, že úřad otálí.",
+      "scenar": "vyklad_bez_dalsiho_dva_vyklady",
+      "scenar_popis": "Výklad: osvědčení vydané až 15. 12. 2026 na žádost z 1. 12. je podle jednoho čtení „bez dalšího“ opožděné a podle druhého v pořádku."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_155-odst_2",
+        "par_156-odst_1",
+        "par_156-odst_2",
+        "par_158-odst_2"
+      ],
+      "nazev": "Chybné ověření nejde opravit ani zrušit",
+      "popis": "Paragraf 155 počítá s ověřením vedle osvědčení a sdělení, ale pravidla o opravě a zrušení v § 156 ověření vůbec nezmiňují. Paragraf 158 odst. 2 tuto mezeru nezacelí, protože míří jen na úkony z jiných částí zákona. Když úřad ověří něco chybně, text kusu neříká, jak chybu napravit, a s vadným ověřením pak zůstane jak člověk, tak ten, kdo na ověření spoléhá.",
+      "scenar": "failing_overeni_nelze_opravit_ani_zrusit",
+      "scenar_popis": "Failing: vadné ověření nejde podle tohoto kusu opravit ani zrušit. Paragraf 156 ho nezmiňuje a § 158 odst. 2 se na úkony části čtvrté nevztahuje."
+    }
+  ],
+  "odkazy_eu": []
+}

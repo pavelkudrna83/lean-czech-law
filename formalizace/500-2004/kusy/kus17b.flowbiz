@@ -1,0 +1,26 @@
+// Nové řízení a nové rozhodnutí podle § 101 a § 102 správního řádu.
+FLOW nove-rozhodnuti ustanoveni..par101
+  STARTS WHEN účastník podá žádost o nové řízení, nebo správní orgán zahájí nové řízení z moci úřední. ustanoveni..par102-odst3
+  správní orgán určí, kdo je k novému řízení příslušný. step..prislusnyOrgan actor..spravni-organ ustanoveni..par102-odst1
+  IF řízení zahájil někdo žádostí. ustanoveni..par102-odst3
+    správní orgán ověří, že žádost podal účastník původního řízení nebo jeho právní nástupce. step..muzePodatZadost actor..spravni-organ
+    IF žádost neodůvodňuje zahájení nového řízení. step..vyrizeniZadosti ustanoveni..par102-odst4
+      správní orgán vydá usnesení o zastavení řízení. actor..spravni-organ
+      usnesení oznámí jen žadateli a osobám, vůči nimž už učinil úkon. actor..spravni-organ
+      FINISH
+  správní orgán posoudí, zda je dán některý z důvodů nového řízení. step..lzeNoveRizeni actor..spravni-organ ustanoveni..par101
+  IF žádný z důvodů dán není. ustanoveni..par101
+    FAIL
+  IF nové rozhodnutí má změnit dobu platnosti, účinnosti nebo lhůtu ke splnění. ustanoveni..par101-pismc
+    správní orgán ověří, že pro změnu jsou vážné důvody. actor..spravni-organ
+    zkrácení připustí jen tehdy, když ho dovoluje zákon. step..lzeZmenitLhutu actor..spravni-organ
+  správní orgán posoudí, kdo je účastníkem podle stavu v době nového řízení. step..jeUcastnikem actor..spravni-organ ustanoveni..par102-odst2
+  IF účastník požádá o pozastavení vykonatelnosti původního rozhodnutí. ustanoveni..par102-odst5
+    správní orgán pozastaví vykonatelnost nejdříve ode dne zahájení nového řízení. step..ucinekPozastaveni actor..spravni-organ
+  správní orgán smí využít podklady původního rozhodnutí, pokud to nevylučuje důvod nového řízení. actor..spravni-organ ustanoveni..par102-odst6
+  správní orgán se řídí právním názorem odvolacího orgánu, pokud se nestal bezpředmětným. step..nazorZavazny actor..spravni-organ ustanoveni..par102-odst6
+  správní orgán šetří práva nabytá v dobré víře. actor..spravni-organ ustanoveni..par102-odst7
+  v ostatním postupuje podle pravidel pro řízení v prvním stupni. actor..spravni-organ ustanoveni..par102-odst8
+  správní orgán vydá nové rozhodnutí. actor..spravni-organ ustanoveni..par101
+  správní orgán určí, zda nové rozhodnutí původní ruší, nebo jen brání jeho účinkům. step..nasledek actor..spravni-organ ustanoveni..par102-odst9
+  FINISH

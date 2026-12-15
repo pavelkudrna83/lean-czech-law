@@ -1,0 +1,48 @@
+{
+  "kus": "29a",
+  "modul": "Pravo.Spravni.Kus29a",
+  "paragrafy": [
+    "par_165",
+    "par_166",
+    "par_167"
+  ],
+  "pravidel": 11,
+  "scenaru": 16,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_165-odst_1",
+        "par_165-odst_7"
+      ],
+      "nazev": "Lhůta platí jen pro člověka, ne pro úřad",
+      "popis": "Soukromá strana smlouvy smí dát podnět k přezkumu jen do třiceti dnů od chvíle, kdy se o problému dozvěděla. Úřad naproti tomu není vázán žádnou lhůtou a smlouvu může přezkoumat a zrušit třeba po deseti letech. Člověk, který o vadě ví, tak rychle ztratí slovo, zatímco druhá strana, často sám úřad, má neomezený čas a člověk nikdy neví, kdy smlouva přestane platit.",
+      "scenar": "svinarna_lhuta_jen_pro_cloveka",
+      "scenar_popis": "Sviňárna: soukromá strana s podnětem po třiceti dnech neuspěje, úřad smí smlouvu z moci úřední přezkoumat i deset let po uzavření."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_167-odst_2"
+      ],
+      "nazev": "Kdy zanikne smlouva, když úřad souhlasí později",
+      "popis": "Zákon říká, že smlouva zaniká dnem, kdy navrhovateli došel souhlas poslední ze smluvních stran, a zároveň že je ke zrušení třeba i souhlasu správního orgánu. Neříká ale, co platí, když úřad souhlasí až později než strany. Podle jednoho čtení smlouva zanikla už dnem souhlasu stran, tedy zpětně, podle druhého až dnem souhlasu úřadu. Strany pak nevědí, do kdy musely smlouvu plnit.",
+      "scenar": "vyklad_den_zaniku_se_souhlasem_organu",
+      "scenar_popis": "Výklad: strana souhlasí 10. 12. 2026, správní orgán až 20. 1. 2027. Podle doslovného znění smlouva zanikla už 10. 12., podle druhého čtení až 20. 1."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_167-odst_2",
+        "par_167-odst_3"
+      ],
+      "nazev": "Druhá strana na návrh na zrušení mlčí",
+      "popis": "Zákon počítá jen se dvěma reakcemi na návrh na zrušení smlouvy, se souhlasem a s nesouhlasem. Nestanoví lhůtu k vyjádření a neříká, co znamená mlčení. Když druhá strana prostě neodpoví, smlouva nezanikne a navrhovatel podle doslovného znění nemá jak se obrátit na správní orgán, protože nikdo výslovně nesouhlasil.",
+      "scenar": "vyklad_mlceni_bez_vychodiska",
+      "scenar_popis": "Netahlovina: druhá strana mlčí, smlouva nezanikla a cesta ke správnímu orgánu podle doslovného znění otevřená není."
+    }
+  ],
+  "odkazy_eu": []
+}

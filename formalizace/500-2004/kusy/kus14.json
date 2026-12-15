@@ -1,0 +1,59 @@
+{
+  "kus": "14",
+  "modul": "Pravo.Spravni.Kus14",
+  "paragrafy": [
+    "par_80",
+    "par_81",
+    "par_82",
+    "par_85",
+    "par_86",
+    "par_87"
+  ],
+  "pravidel": 15,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_87"
+      ],
+      "nazev": "Na co se vztahuje souhlas všech u samonápravy",
+      "popis": "Úřad smí své rozhodnutí po odvolání sám opravit, když odvolání plně vyhoví a nikomu tím neuškodí, ledaže všichni souhlasí. Z věty nejde poznat, jestli souhlas všech nahrazuje jen podmínku, že nikdo neutrpí újmu, nebo i podmínku plného vyhovění. Když úřad vyhoví jen zčásti a všichni souhlasí, podle jednoho čtení věc vyřeší hned sám, podle druhého ji musí poslat výš a účastníci čekají déle.",
+      "scenar": "vyklad_autoremedura_castecne_se_souhlasem",
+      "scenar_popis": "Výklad: úřad odvolání vyhoví jen zčásti a všichni dotčení souhlasí. Podle jednoho čtení smí rozhodnutí sám změnit, podle druhého musí věc poslat odvolacímu orgánu."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_82-odst_4"
+      ],
+      "nazev": "Co znamená úkon spolu s odvoláním",
+      "popis": "Když úřad účastníkovi v prvním řízení nedovolil něco udělat, třeba navrhnout důkaz, musí to účastník udělat spolu s odvoláním. Není jasné, jestli to musí být ve stejném podání, nebo stačí doplnit do konce lhůty k odvolání. Kdo podá odvolání brzy a důkaz pošle o týden později, ještě před koncem lhůty, podle jednoho čtení o důkaz přijde, ačkoli původní chybu udělal úřad.",
+      "scenar": "vyklad_ukon_po_odvolani",
+      "scenar_popis": "Výklad: úřad účastníkovi v prvním stupni nedovolil navrhnout důkaz. Oznámeno 1. 12. 2026, odvolání podal 3. 12., důkaz navrhl 10. 12., lhůta k odvolání běží do 16. 12. Podle jednoho čtení je to pozdě, podle druhého včas."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_80-odst_4-pism_d"
+      ],
+      "nazev": "Výhodnější pro koho z účastníků",
+      "popis": "Nadřízený úřad smí lhůtu nečinnému úřadu prodloužit, když je to pro účastníky výhodnější. Text neříká, co platí, když jednomu účastníkovi prodloužení pomůže a druhému uškodí. Podle jednoho čtení stačí výhoda pro jednoho, podle druhého musí být výhodné pro všechny, a podle toho druhý účastník buď čeká dál, nebo ne.",
+      "scenar": "vyklad_prodlouzeni_dva_ucastnici",
+      "scenar_popis": "Výklad: žadateli prodloužení lhůty prospívá, sousedovi škodí. Podle jednoho čtení lhůtu prodloužit lze, podle druhého ne."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_80-odst_2",
+        "par_80-odst_3"
+      ],
+      "nazev": "Žádost proti nečinnosti jen po lhůtě k rozhodnutí",
+      "popis": "Požádat nadřízený úřad o zásah proti nečinnosti smí jen účastník, a to až po uplynutí lhůty pro vydání rozhodnutí. Když úřad řízení vůbec nezahájí nebo v něm přestane pokračovat, tahle lhůta nemusí vůbec běžet a člověk, který na řízení čeká, nemá podle tohoto textu jak o zásah požádat. Spoléhá jen na to, že se nadřízený o nečinnosti dozví sám.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

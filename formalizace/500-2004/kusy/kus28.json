@@ -1,0 +1,71 @@
+{
+  "kus": "28",
+  "modul": "Pravo.Spravni.Kus28",
+  "paragrafy": [
+    "par_160",
+    "par_161",
+    "par_162",
+    "par_163",
+    "par_164"
+  ],
+  "pravidel": 11,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_161-odst_1",
+        "par_161-odst_2"
+      ],
+      "nazev": "Řízení zastavené dřív, než smlouva začne platit",
+      "popis": "Když úřad místo rozhodnutí uzavře s člověkem smlouvu, musí běžící řízení zastavit hned po uzavření. Smlouva ale začne platit až se souhlasem ostatních dotčených, třeba sousedů. Když soused souhlas odmítne, člověk nemá ani platnou smlouvu, ani rozhodnutí, a řízení musí začít znovu, i když odmítnutí nemohl nijak ovlivnit.",
+      "scenar": "failing_rizeni_zastaveno_smlouva_neucinna",
+      "scenar_popis": "Failing: § 161 odst. 1 a 2. Smlouva je uzavřena, řízení se zastaví, soused jako účastník podle § 27 odst. 2 souhlas odmítne. Smlouva neplatí a řízení, které by skončilo rozhodnutím, už neběží."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_162-odst_2",
+        "par_164-odst_3"
+      ],
+      "nazev": "Souhlas přistoupením nemá právní moc",
+      "popis": "Když úřad ke smlouvě účastníků sám přistoupí, zákon říká, že tím souhlas udělil. Jenže smlouva se souhlasem úřadu je uzavřena až dnem, kdy souhlas nabude právní moci, a souhlas daný podpisem žádnou právní moc nenabývá. Dá se tedy číst, že smlouva vznikla podpisem, nebo že den jejího vzniku vůbec nenastal, a strany nevědí, od kdy jsou vázány.",
+      "scenar": "vyklad_pristoupeni_bez_pravni_moci",
+      "scenar_popis": "Vyklad: správní orgán ke smlouvě přistoupil (§ 162 odst. 2), souhlas právní moc nemá. Podle § 164 odst. 3 den uzavření není, podle § 164 odst. 2 je to den posledního podpisu 22. 3. 2027."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_164-odst_2",
+        "par_164-odst_3"
+      ],
+      "nazev": "Smlouva uzavřená dřív než podepsaná",
+      "popis": "Pokud úřad dá souhlas dopředu a ten nabude právní moci dřív, než všichni podepíšou, doslovně je smlouva uzavřena už v den právní moci souhlasu. To je den, kdy na listině ještě podpisy chybějí. Druhé čtení počítá vznik až od posledního podpisu, a podle toho, které platí, se liší začátek práv, povinností a lhůt ze smlouvy.",
+      "scenar": "vyklad_souhlas_pred_podpisy",
+      "scenar_popis": "Vyklad: souhlas nabude právní moci 1. 2. 2027, poslední podpis dojde 1. 3. Doslovně je smlouva uzavřena 1. 2., kdy ještě nikdo nepodepsal, podle druhého výkladu až 1. 3."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_163-odst_2"
+      ],
+      "nazev": "Neodvolatelný návrh bez pravidla o odvolání",
+      "popis": "Zákon mluví o návrhu, který je neodvolatelný, takže počítá i s návrhy odvolatelnými. Nikde ale neříká, jak a do kdy lze návrh po jeho doručení odvolat. Navrhovatel, kterému se změní poměry, tak neví, jestli může vzít návrh zpět, a druhá strana neví, jestli na návrh smí spoléhat.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_160-odst_3",
+        "par_160-odst_4"
+      ],
+      "nazev": "Spor s orgánem mimo správní soustavu nemá rozhodce",
+      "popis": "Organizační složky státu smějí uzavírat dohody i s jinými orgány veřejné moci, třeba se soudem nebo kanceláří parlamentu. Spory z dohod ale rozhoduje jen společně nadřízený správní orgán nebo nadřízené ústřední správní úřady. Když jedna strana do soustavy správních orgánů nepatří nebo sama je ústředním úřadem bez nadřízeného, nikdo spor rozhodnout nemá a dohodu nelze vymoci.",
+      "scenar": "vyklad_spor_bez_resitele",
+      "scenar_popis": "Vyklad: dohoda ministerstva s orgánem mimo soustavu správních orgánů nemá nikoho, kdo by spor rozhodl."
+    }
+  ],
+  "odkazy_eu": []
+}

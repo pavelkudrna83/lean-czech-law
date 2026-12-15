@@ -1,0 +1,60 @@
+{
+  "kus": "13",
+  "modul": "Pravo.Spravni.Kus13",
+  "paragrafy": [
+    "par_75",
+    "par_76",
+    "par_77",
+    "par_78",
+    "par_79"
+  ],
+  "pravidel": 12,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_79-odst_4"
+      ],
+      "nazev": "Osmidenní lhůta na náhradu běží i tomu, kdo o ní neví",
+      "popis": "Svědek, opatrovník nebo jiná osoba, které úřad má proplatit výdaje nebo ušlý výdělek, musí nárok uplatnit do osmi dnů od chvíle, kdy náklady vznikly, jinak nárok zanikne. Lhůta běží bez ohledu na to, jestli o svém nároku vůbec ví nebo jestli zná výši ušlého výdělku. Kdo se to dozví devátý den, přijde o peníze, i když nic nezanedbal.",
+      "scenar": "failing_nahrada_devaty_den_zanika",
+      "scenar_popis": "Failing: svědek měl náklady 1. 12. 2026, o nároku se dozvěděl později a uplatnil ho 10. 12. Nárok zanikl, i když o něm nevěděl."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_79-odst_4"
+      ],
+      "nazev": "Kdy vznikají průběžné náklady",
+      "popis": "Lhůta osmi dnů běží od chvíle, kdy náklady vznikly. U opatrovníka nebo jiné osoby, které náklady vznikají postupně po celé dny či týdny, není jasné, jestli se počítá od každé jednotlivé položky, nebo až od skončení činnosti. Podle prvního výkladu opatrovník přijde o náhradu za první dny, podle druhého dostane vše.",
+      "scenar": "vyklad_nahrada_prubezne_naklady",
+      "scenar_popis": "Výklad: opatrovník vykonává funkci 1. až 20. 12. 2026 a náhradu uplatní 22. 12. Počítá-li se vznik po položkách, je nárok za první dny zaniklý. Počítá-li se od konce činnosti, je včas."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_76-odst_2",
+        "par_76-odst_5"
+      ],
+      "nazev": "Usnesení bez řízení působí dřív, než se o něm člověk dozví",
+      "popis": "Některá usnesení, například o tom, kdo je účastníkem řízení, smí úřad vydat bez řízení a jejich účinky nastávají už vydáním. Člověk se o nich ale dozví až oznámením, takže mezitím s ním úřad může jednat jako s neúčastníkem a on o tom neví. Odvolat se sice může, ale odvolání nemá odkladný účinek, takže usnesení platí dál.",
+      "scenar": "failing_usneseni_bez_rizeni_pusobi_pred_oznamenim",
+      "scenar_popis": "Failing: usnesení o účastenství podle § 28 odst. 1 vydané bez řízení 1. 12. 2026 působí od vydání, ačkoli se ho dotčená osoba dozví až oznámením 14. 12. Odvolání jí může podat, ale nemá odkladný účinek."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_78-odst_3",
+        "par_77-odst_2"
+      ],
+      "nazev": "Podnět k nicotnosti, kterou vyslovuje soud, nemá adresáta",
+      "popis": "Když úřad zjistí, že jiný úřad vydal nicotné rozhodnutí, má dát podnět správnímu orgánu příslušnému k prohlášení nicotnosti. U nejtěžších vad, jako je vnitřní rozpor nebo neuskutečnitelnost, ale nicotnost vyslovuje jen soud a žádný takový správní orgán neexistuje. Předpis neříká, co má úřad v tom případě udělat, takže vadné rozhodnutí může dál strašit lidi, kterých se týká.",
+      "scenar": "vyklad_nicotnost_podnet_bez_adresata",
+      "scenar_popis": "Výklad: u vnitřně rozporného rozhodnutí nicotnost vyslovuje soud, správní orgán příslušný k prohlášení neexistuje, takže podnět podle § 78 odst. 3 nemá komu jít."
+    }
+  ],
+  "odkazy_eu": []
+}

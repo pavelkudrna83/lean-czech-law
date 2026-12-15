@@ -248,5 +248,585 @@
     "verdikt": "zamitnuto",
     "duvod": "Chybějící zvláštní lhůta v § 67 odst. 3 je běžná úprava. Obecně platí povinnost postupovat bez zbytečných průtahů a lhůty pro vydání rozhodnutí. Scénář je prázdný a tvrzená újma je nepodložená. Odvolání nezávisí na písemném potvrzení, protože ústní rozhodnutí je poučením o opravném prostředku a záznamem ve spisu zajištěné a odůvodnění se zaznamenává do spisu.",
     "model": "sonnet"
+  },
+  "FEDC5B40C": {
+    "verdikt": "zamitnuto",
+    "duvod": "Slovní spojení „až 30 dnů“ stojí v písm. a) jednou pro celý výčet důvodů, takže čtení „třicet dní za každý důvod“ v textu oporu nemá. Nejde o skutečnou dvojí výkladovou možnost.",
+    "model": "sonnet"
+  },
+  "FBB448BA5": {
+    "verdikt": "zamitnuto",
+    "duvod": "Oznámení rozhodnutí upravuje samostatně § 72 a odvolací lhůtu zvláštní ustanovení, a nález je přehlíží. Právní moc je vlastnost rozhodnutí a „oznámeno“ je běžný pojem, takže text nedokládá skutečně rozporné čtení.",
+    "model": "sonnet"
+  },
+  "FB71AA652": {
+    "verdikt": "zamitnuto",
+    "duvod": "Lhůta neběží jen „po dobu nezbytnou“, což je omezení, které nález ignoruje. Podle § 79 odst. 7 navíc údaje opatřuje úřad na žádost dotčené osoby, takže tvrzení, že na tom žadatel nemá žádný vliv, text nepotvrzuje.",
+    "model": "sonnet"
+  },
+  "F6E7EE525": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 70 výslovně dává dotčenému účastníkovi právo odvolat se proti opravnému rozhodnutí, takže otázku, jak se bránit, text řeší. Chybějící lhůta pro opravu zřejmých nesprávností je rozumná úprava a scénář chybí.",
+    "model": "sonnet"
+  },
+  "F8AA26169": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 79 odst. 4 stanoví osmidenní propadnou lhůtu od vzniku nákladů bez výjimky pro neznalost. Kdo nárok uplatní devátý den, o něj přijde, i když nic nezanedbal.",
+    "model": "sonnet"
+  },
+  "F968018F9": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Poté, co náklady vznikly“ je běžný pojem a doslovně se vztahuje ke vzniku každé položky. Čtení „od skončení činnosti“ v textu oporu nemá, takže nejde o skutečnou lemplovinu.",
+    "model": "sonnet"
+  },
+  "F07620AAD": {
+    "verdikt": "zamitnuto",
+    "duvod": "Bez předchozího řízení lze usnesení vydat jen při ustálené praxi téhož orgánu a oznamuje se podle § 72. Text konkrétní ztrátu práva, peněz ani času nedokládá, protože odvolání proti usnesení zůstává možné a absence odkladného účinku platí pro usnesení obecně. Újma je jen spekulativní.",
+    "model": "sonnet"
+  },
+  "F0B48ECE7": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 78 odst. 3 posílá podnět „správnímu orgánu příslušnému k prohlášení nicotnosti“, ale podle § 77 odst. 2 nicotnost z těchto důvodů vyslovuje jen soud. Pro tento případ proto žádný adresát neexistuje a zákon neříká, co má úřad udělat.",
+    "model": "sonnet"
+  },
+  "F9C19A079": {
+    "verdikt": "potvrzeno",
+    "duvod": "Věta „plně vyhoví… a jestliže… újma…, ledaže všichni souhlasili“ je skutečně dvojznačná. „Ledaže“ se může vztahovat jen na podmínku újmy, nebo na obě podmínky. Výsledek se liší: úřad buď vyřeší věc sám, nebo ji musí poslat výš.",
+    "model": "sonnet"
+  },
+  "FD82DCDEC": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Spolu s odvoláním“ je běžný výraz a znamená společně s odvoláním. Věta 1 téhož odstavce navíc počítá s tím, že se k novým důkazům, které účastník dříve uplatnit nemohl, přihlédne i „v průběhu odvolacího řízení“. Zmíněný účastník tedy o důkaz nepřijde.",
+    "model": "sonnet"
+  },
+  "FCE9BAC4F": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Pro účastníky výhodnější“ je běžný neurčitý pojem, který úřad při rozhodování posuzuje. Výklad kolizních zájmů účastníků patří k jeho obvyklé úvaze a text nemá dva protichůdné čitelné smysly.",
+    "model": "sonnet"
+  },
+  "FAAFD0211": {
+    "verdikt": "zamitnuto",
+    "duvod": "Mezera tu není. Účastník žádá po uplynutí lhůt pro vydání rozhodnutí, a při řízení z moci úřední, které ještě nezačalo, žádný účastník neexistuje. Nadřízený orgán má navíc v § 80 odst. 1 až 3 povinnost jednat sám z moci úřední.",
+    "model": "sonnet"
+  },
+  "FA53AEE46": {
+    "verdikt": "potvrzeno",
+    "duvod": "Lhůta odvolacího orgánu podle § 90 odst. 6 běží až od předání spisu a § 88 odst. 1 nemá žádný důsledek pro opožděné předání. Průtah prvního stupně tak celý nese odvolatel, který ho nezavinil, a scénář tuto újmu nepřehání.",
+    "model": "sonnet"
+  },
+  "F75CF39C1": {
+    "verdikt": "potvrzeno",
+    "duvod": "Před předáním spisu chrání § 88 odst. 2 jen náhradu škody, po předání chrání § 90 odst. 4 i právní nástupce. Zda nástupci o rozhodnutí o odvolání přijdou, tedy závisí na tom, kdy úřad spis předá, a to nástupci ovlivnit nemohou.",
+    "model": "sonnet"
+  },
+  "F7321F224": {
+    "verdikt": "zamitnuto",
+    "duvod": "Druhá věta výslovně upravuje případ více odvolatelů, takže první věta se vykládá jako pravidlo pro jednoho. Při jiném čtení by druhá věta byla zbytečná, proto jde o zjevný vztah obecného a zvláštního ustanovení, ne o skutečnou dvojznačnost.",
+    "model": "sonnet"
+  },
+  "F94999D97": {
+    "verdikt": "zamitnuto",
+    "duvod": "Vymezení „do vydání rozhodnutí“ je běžný neurčitý časový pojem. Okamžik vydání rozhodnutí řeší jiná ustanovení správního řádu o oznámení rozhodnutí. Nejistota odvolatele o dni vydání je obvyklá a nejde o lemplovinu.",
+    "model": "sonnet"
+  },
+  "F17788B4C": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález jen předpokládá, že se spis musí po vrácení znovu předávat. Po vrácení věci prvnímu stupni běží řízení dál a platí obecné lhůty pro vyřízení věci. Scénář je spekulace a neukazuje, že by se někdo nemohl na žádnou lhůtu opřít.",
+    "model": "sonnet"
+  },
+  "FA4FD9373": {
+    "verdikt": "zamitnuto",
+    "duvod": "Druhé „jestliže“ před „bylo rozhodnuto ve věci osobního stavu“ vymezuje samostatnou větev. Dobrá víra patří jen k ní, takže druhé čtení je gramaticky nepřesvědčivé. Ochranu dobré víry jinde řeší i odst. 4 a 5.",
+    "model": "sonnet"
+  },
+  "F98932DDF": {
+    "verdikt": "zamitnuto",
+    "duvod": "Lhůta 30 dnů se přirozeně počítá od podnětu. Čtení „od vlastního závěru úřadu“ by lhůtu vyprázdnilo, takže nejde o dvě rovnocenná čtení, ale o běžnou stručnost textu.",
+    "model": "sonnet"
+  },
+  "FED53A868": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text výslovně váže lhůtu na to, kdy se o důvodu dozvěděl „příslušný správní orgán“, tedy ten, který o zahájení rozhoduje. U nadřízeného je to okamžik předání. Přičítání vědomosti prvního stupně je obecná výkladová otázka, ne lemplovina textu.",
+    "model": "sonnet"
+  },
+  "FBCD47C43": {
+    "verdikt": "potvrzeno",
+    "duvod": "Citovaný § 95 odst. 2 žádnou lhůtu pro předání věci nadřízenému nestanoví. Objektivní roční lhůta z § 96 odst. 1 tak může uplynout jen kvůli průtahu úřadu a účastník, který upozornil včas, to nemůže ovlivnit. Scénář odpovídá textu.",
+    "model": "sonnet"
+  },
+  "F09B61064": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 97 odst. 2 zastaví řízení po 15 měsících od právní moci, zatímco § 96 odst. 1 dovoluje zahájení až do jednoho roku. Pomalost úřadu tedy vede k zastavení a nezákonné rozhodnutí zůstane. Scénář s daty sedí, formulace „pár týdnů“ je jen mírné zveličení.",
+    "model": "sonnet"
+  },
+  "F0444E0E3": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text věc řeší větou „postupuje se podle ustanovení hlavy VIII“, tedy podle pravidel o odvolání. Nález jen chce podrobnější úpravu a scénář je prázdný.",
+    "model": "sonnet"
+  },
+  "F2A5CD5DB": {
+    "verdikt": "zamitnuto",
+    "duvod": "Pokračování téže věty v odst. 3 rozlišuje „jeho právní moci“ od „právní moci … přezkoumávaného rozhodnutí“. „Jeho“ se proto vztahuje k rozhodnutí v přezkumném řízení. Souvisí s tím i odst. 1 a 2, takže dvojí čtení neobstojí.",
+    "model": "sonnet"
+  },
+  "F676256A8": {
+    "verdikt": "zamitnuto",
+    "duvod": "Věta za středníkem („bylo-li však…, určí správní orgán…“) je samostatná výjimka bez výhrady o okolnostech případu. Dvojí čtení tedy nevzniká. Dobrá víra žadatele je jiná otázka, než jakou nález tvrdí.",
+    "model": "sonnet"
+  },
+  "F3C70925B": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 100 odst. 2 stanoví tříletou lhůtu od právní moci jako nejzazší, i když důvod podle odst. 1 písm. b) vznikne až později. Scénář sedí na text: žadatel přijde o obnovu kvůli pozdnímu zrušení podkladu, které nemohl ovlivnit.",
+    "model": "sonnet"
+  },
+  "F8E96FE2D": {
+    "verdikt": "potvrzeno",
+    "duvod": "Věta „kterýkoli z účastníků původního řízení, nebo jeho právní nástupce za předpokladu, že je… přímo dotčen“ se opravdu čte dvojím způsobem. Podmínka dotčení se může vázat jen na nástupce, nebo na oba. Obě čtení vedou k jinému výsledku (žádost se přijme, nebo se řízení zastaví).",
+    "model": "sonnet"
+  },
+  "F551CE643": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nový soused o žádné právo, peníze ani čas nepřišel, jen není oprávněn řízení spustit. Citovaný text neukazuje újmu, a scénář ji proto přehání. Řízení může zahájit i správní orgán.",
+    "model": "sonnet"
+  },
+  "F5E65C6D7": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 108 odst. 4 počítá lhůtu od okamžiku, kdy „měla být povinnost splněna dobrovolně“. § 109 odst. 2 písm. b) stejným slovesem označuje „původní lhůtu“ a náhradní lhůtu od ní odlišuje. Text tedy neponechává dvojí výklad.",
+    "model": "sonnet"
+  },
+  "FE412A654": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález tvrdí, že odst. 1 zbavuje povinného nákladů při neexistující nebo nepřípustné exekuci. Odst. 1 ale jen odkazuje na § 115 písm. e) a f), jejichž znění v textu není, takže obsah je domyšlený. Odst. 4 je navíc zvláštní pravidlo pro vydaný exekuční příkaz.",
+    "model": "sonnet"
+  },
+  "FE90CD16A": {
+    "verdikt": "zamitnuto",
+    "duvod": "Tvrzení, že § 115 nemá odstavce a že písm. c) znamená zastavení na žádost navrhovatele, text nedokládá, protože § 115 v podkladu chybí. Vztah odst. 2 (zvláštní pravidlo) a odst. 4 (obecné „vždy“) se dá vyložit běžným pravidlem o přednosti zvláštní úpravy.",
+    "model": "sonnet"
+  },
+  "FA9F8D8C9": {
+    "verdikt": "zamitnuto",
+    "duvod": "Čtvrtá věta navazuje na první větu a míří na totéž prohlášení „že tyto věci opustil“, které první věta výslovně vyžaduje písemně. Kontext tedy odpovídá a ústní prohlášení nevytváří dvojí výklad.",
+    "model": "sonnet"
+  },
+  "FDD67ED59": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 119 odst. 3 ukládá úřadu povinného informovat, ale bez termínu. Šestiměsíční uskladnění se počítá od uskladnění a § 118 odst. 3 zakazuje prominutí zmeškání. Povinný tak přijde o věci kvůli zpoždění úřadu. Výpočet konce lhůty (4. 7. 2027 je neděle, 6. 7. svátek, tedy středa 7. 7.) sedí.",
+    "model": "sonnet"
+  },
+  "FD22D164D": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 117 odst. 2 výslovně vylučuje námitky po vykonání úkonu a odvolání proti takovému úkonu není. Když úřad vykoná úkon v den doručení, povinný o jedinou obranu přijde bez vlastního zavinění.",
+    "model": "sonnet"
+  },
+  "F86024633": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text dokládá jen rozdílného nabyvatele vlastnictví (stát, nebo obec). Žádné právo, peníze ani čas člověka tím neztrácí. Povinný o věci přijde v obou případech, jde tedy o nedůslednost bez újmy.",
+    "model": "sonnet"
+  },
+  "F61FB3C68": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález si vymýšlí roli oprávněného, který exekuci navrhl. Citovaný text žádného takového účastníka nezná a § 117 odst. 1 míří na povinného a toho, komu úkon ukládá povinnost. Situace není předpisem opomenutá.",
+    "model": "sonnet"
+  },
+  "F77AD0521": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Vyrozumí nejméně 5 dnů předem“ přirozeně znamená, že se povinný dozví, ne že se dopis odešle. Čtení od odeslání je uměle vykonstruované. Pro doručení navíc platí obecná úprava části první (§ 118 odst. 1).",
+    "model": "sonnet"
+  },
+  "F435BB9FD": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 122 odst. 3 říká „provede … vyklizení vždy“, a tím konflikt s odst. 1 rozhoduje. Slovo „vždy“ nález přehlíží. Druhé čtení, podle kterého se nevyklízí, v textu oporu nemá.",
+    "model": "sonnet"
+  },
+  "F101808A2": {
+    "verdikt": "zamitnuto",
+    "duvod": "Věta první § 124 odst. 4 je jednoznačná, nepodařené věci připadají státu. Absence výjimky pro obec ve větě první, kterou zákon u věty druhé uvádí, svědčí spíš pro doslovné čtení. Jde o případné opomenutí, ne o dvojí výklad textu.",
+    "model": "sonnet"
+  },
+  "F9A99288A": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 124 odst. 2 běží šest měsíců od uschování a § 124 odst. 1 nedává úřadu termín pro vyrozumění. Při pozdním vyrozumění zbude povinnému jen pár dní a věci se prodají. Výtěžek mu po srážkách sice připadne, ale právo věci vyzvednout zanikne bez jeho viny.",
+    "model": "sonnet"
+  },
+  "F030F5B60": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 124 odst. 4 výslovně stanoví, že když schovatel odmítne věci převzít, připadnou státu. Povinný tak přijde o majetek bez prodeje a bez šestiměsíční lhůty kvůli rozhodnutí třetí osoby, které nemohl ovlivnit.",
+    "model": "sonnet"
+  },
+  "F191FCF22": {
+    "verdikt": "potvrzeno",
+    "duvod": "Věta o „postupném ukládání pokut do výše … až do výše 100 000 Kč“ opravdu připouští obě čtení, strop jedné pokuty i strop součtu. Rozdíl je v tom, kolik povinný nakonec zaplatí.",
+    "model": "sonnet"
+  },
+  "F21D0B616": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 2 dovoluje osobní prohlídku povinného, když to vyžaduje účel exekuce. Odst. 5 pro prohlídku „povinného nebo jiné osoby“ žádá důvodné podezření a marnou výzvu. Text neříká, který z nich u povinného převáží.",
+    "model": "sonnet"
+  },
+  "FF7FF2727": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 126 odst. 6 říká, že prohlídka na žádost může být provedena „pouze“ za přítomnosti přizvané osoby. To je jednoznačné a speciální vůči obecnému „může přizvat“ v § 128, takže druhé čtení je vymyšlené.",
+    "model": "sonnet"
+  },
+  "F12C3655A": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 3 ukládá cizímu držiteli objektu strpět prohlídku, jakmile tam má povinný jakékoli věci. Žádá přitom jen přítomnost věcí povinného. Odst. 2 u povinného vyžaduje účel exekuce a důvodný předpoklad, že tam hledaná věc je. Nezúčastněná třetí osoba je tak chráněna hůř než povinný.",
+    "model": "sonnet"
+  },
+  "F011069AC": {
+    "verdikt": "zamitnuto",
+    "duvod": "Už uložená pokuta je vykonatelné rozhodnutí. Že předpis výslovně neřeší její osud po pozdějším splnění povinnosti, je rozumná úprava a ne zjevná mezera. Nález navíc nemá konkrétní scénář.",
+    "model": "sonnet"
+  },
+  "FE4E41F05": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález žádá pevnou lhůtu mezi pokutami. Přiměřenost nechává § 129 na uvážení orgánu, který výši pokuty určuje „s ohledem na povahu nesplněné povinnosti“. Jde o běžnou neurčitost, ne o mezeru.",
+    "model": "sonnet"
+  },
+  "FFFE0B41F": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 5 používá slovo „žadatel“ důsledně a odděluje řízení o žádosti od ostatních. Výjimka z předchozího souhlasu se tedy v řízení z moci úřední nepoužije a druhý výklad, že míří na každého účastníka, v textu oporu nemá.",
+    "model": "sonnet"
+  },
+  "F404338F7": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle odst. 7 je vyhláška a vyrozumění povinné jen při změnách podle odst. 1 a odst. 2 písm. a). U postoupení podle odst. 5, pověření podle odst. 2 písm. b) a odst. 4 jen „lze“ oznámit vyhláškou a vyrozumění účastníků zákon nepožaduje. Účastník tak může ztrácet čas podáními nepříslušnému úřadu, aniž to zavinil.",
+    "model": "sonnet"
+  },
+  "FB6484B5E": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 7 věta třetí opravdu vyrozumění o neúspěchu u odst. 5 neukládá. Újma ale není doložená, protože řízení běží dál u původního úřadu a žadatel o žádné právo ani peníze nepřijde. Tvrzení o odpovědi, která nikdy nepřijde, je přehnané.",
+    "model": "sonnet"
+  },
+  "F69C8EA7B": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 4 ukládá pověřit jen podřízený orgán ve vlastním obvodu nadřízeného, který sousedí s nezpůsobilým orgánem. Pro případ, že takový orgán neexistuje, text nic neříká a odst. 1 ani odst. 5 to nenahrazují. Mezera je skutečná a řízení může uváznout bez viny účastníka.",
+    "model": "sonnet"
+  },
+  "FFF5A8B9D": {
+    "verdikt": "zamitnuto",
+    "duvod": "Žádost účastníka je jen podnět k diskrečnímu („může“) rozhodnutí nadřízeného a chybějící zvláštní lhůta je u takové úpravy běžná. Obecné lhůty a ochrana proti nečinnosti jsou jinde v zákoně. Scénář chybí a „zmaření žádosti“ je spekulace.",
+    "model": "sonnet"
+  },
+  "FA1EA0299": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 4 zakazuje napadenému členovi jen hlasovat. Odst. 2 počítá většinu z „přítomných členů“ i usnášeníschopnost z přítomnosti. Text neříká, zda se napadený do přítomných počítá. Uvedené příklady (pětičlenný a sedmičlenný orgán) dávají při obou čteních opravdu různý výsledek.",
+    "model": "sonnet"
+  },
+  "F51A7D83D": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 133 odst. 6 lhůty po dobu sporu neběží. Nadřízený orgán, který spor podle odst. 2 rozhoduje, žádnou lhůtu nemá, na rozdíl od odst. 3 s patnácti dny. Účastník tedy čeká neomezeně kvůli sporu úřadů a scénář s přeloženou lhůtou odpovídá textu.",
+    "model": "sonnet"
+  },
+  "F503FFD28": {
+    "verdikt": "zamitnuto",
+    "duvod": "Začátek a konec negativního sporu o příslušnost se přirozeně odvozují z odmítnutí příslušnosti a ze soudního rozhodnutí o žalobě. To je běžná výkladová otázka, ne mezera v zákoně. Žalobu podává účastník nebo orgán sám, takže se o sporu dozví. Scénář chybí.",
+    "model": "sonnet"
+  },
+  "FDC563C8C": {
+    "verdikt": "zamitnuto",
+    "duvod": "Změna zákona nebo rozhodných okolností obvykle znamená jinou „věc“, takže tvrzení, že novou informaci nelze získat ani při mírnějším výkladu, je text nedoložené. Předběžná informace je navíc nezávazná a žadatel může dál podat samotnou žádost, takže újma je přehnaná.",
+    "model": "sonnet"
+  },
+  "F43295C21": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text § 139 odst. 4 výslovně uvádí „neúplných“ vedle ostatních vad a nedokládá, že žadatel přijde o právo kvůli něčemu, co nemohl ovlivnit. Žadatel zná svůj záměr a údaje do žádosti dodává sám, takže újma je přehnaná a jde o běžné pravidlo právní jistoty.",
+    "model": "sonnet"
+  },
+  "FC1C9D2BE": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 2 říká, že při neodstranění vad se informace „neposkytne“, tedy žádná informace nevznikla. Odst. 3 omezuje požadování jen v téže věci, takže jde o běžnou interpretační otázku, nikoli o dvojí čtení s jinými výsledky.",
+    "model": "sonnet"
+  },
+  "F22E9F430": {
+    "verdikt": "zamitnuto",
+    "duvod": "Právo být přítomen platí jen při nehrozícím nebezpečí z prodlení a „vyrozumět“ lze rozumně vykládat jako včas. Absence pevné lhůty je běžná neurčitost, nikoli mezera, kterou by předpis měl upravit.",
+    "model": "sonnet"
+  },
+  "FF566F55E": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text výslovně stanoví, že zrušení nebo změna podmiňujícího rozhodnutí je důvodem obnovy řízení, takže zákon věc řeší. Není doloženo, že člověk přijde o právo nebo čas kvůli něčemu nevyhnutelnému, protože obnova je výslovná cesta nápravy.",
+    "model": "sonnet"
+  },
+  "FD89111D2": {
+    "verdikt": "zamitnuto",
+    "duvod": "Zpětvzetí odvolání ukončuje odvolací řízení a pravidlo o právní moci navazujícího rozhodnutí se vztahuje na rozhodnutí o odvolání. Navazující výrok je vázán na obecnou úpravu právní moci (§ 73), takže nejde o skutečné dvojí čtení, ale o běžný výklad.",
+    "model": "sonnet"
+  },
+  "FEF574540": {
+    "verdikt": "zamitnuto",
+    "duvod": "Usnesení se jen poznamenává do spisu, ale účastník má podle § 38 právo nahlížet do spisu a podmínka „bez nebezpečí újmy“ je zákonným omezením pro úřad. Text nedokládá, že účastník přijde o právo, a scénář újmu přehání.",
+    "model": "sonnet"
+  },
+  "FD517F775": {
+    "verdikt": "potvrzeno",
+    "duvod": "Text § 141 odst. 3 výslovně činí odvolání vedlejšího účastníka nepřípustné, pokud se neodvolal navrhovatel nebo odpůrce. Vedlejší účastník tak přijde o opravný prostředek kvůli kroku jiných osob, který nemůže ovlivnit.",
+    "model": "sonnet"
+  },
+  "F370BB67F": {
+    "verdikt": "zamitnuto",
+    "duvod": "Začátek lhůty k odvolání neurčuje § 143, ale obecná úprava odvolání, která ji váže na oznámení rozhodnutí. Citovaný text proto ke dvojímu čtení nevede a nález přehlíží jiná ustanovení téhož zákona.",
+    "model": "sonnet"
+  },
+  "F8B6DA879": {
+    "verdikt": "zamitnuto",
+    "duvod": "Účastník rozhodnutí slyší ústně a hned na místě dostane písemné potvrzení. Písemné vyhotovení se musí doručit bez zbytečného odkladu a § 143 odst. 3 ukládá zvýšenou ochranu práv účastníků. Dvacetidenní průtah ze scénáře je porušením zákona úřadem, takže to není újma ze samotného pravidla.",
+    "model": "sonnet"
+  },
+  "F9AB481C5": {
+    "verdikt": "zamitnuto",
+    "duvod": "Počítání lhůt upravuje obecně § 40, podle kterého se den události nezapočítává. Formulace „ode dne vyvěšení“ je běžná a žádný druhý výklad z ní nevzniká.",
+    "model": "sonnet"
+  },
+  "F9D2346E6": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Mohl uplatnit“ je běžný neurčitý pojem, který se vykládá podle okolností případu. Nález ho jen staví do protikladu formální a skutečné znalosti a o dvojím čtení textu nic nedokládá.",
+    "model": "sonnet"
+  },
+  "FE364735F": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 144 odst. 6 dovoluje doručit rozhodnutí neznámým účastníkům podle § 27 odst. 2 jen vyhláškou, takže jim odvolací lhůta uplyne, aniž by o rozhodnutí mohli vědět. Známému účastníkovi se doručuje jednotlivě a stejné odvolání by podal včas. Soused tak o právo přijde bez vlastního zavinění.",
+    "model": "sonnet"
+  },
+  "F401D9B11": {
+    "verdikt": "zamitnuto",
+    "duvod": "Zákon u konceptu požaduje lhůtu jen podle jeho obecné úpravy a dělat z toho mezeru je přehnané. Absence minimální délky je rozumná úprava, kterou řeší požadavek přiměřenosti. Nález navíc nemá žádný scénář.",
+    "model": "sonnet"
+  },
+  "F03A6C85A": {
+    "verdikt": "zamitnuto",
+    "duvod": "Věty § 145 odst. 1 na sebe navazují. Nejdřív rozhoduje čas podání zásilky a pravidlo o pochybnostech se použije, až když pořadí nejde spolehlivě určit. Kolize obou pravidel je vykonstruovaná.",
+    "model": "sonnet"
+  },
+  "F20A2DCA5": {
+    "verdikt": "zamitnuto",
+    "duvod": "Třetí věta říká, že po vyhovění nejlepší žádosti se ostatní zastaví, a čtvrtá věta řeší zamítnutí. Smíšený případ je případ okrajový a pochopitelný ze systematiky, takže dvojí čtení textu nedokládá.",
+    "model": "sonnet"
+  },
+  "F8031EEBB": {
+    "verdikt": "zamitnuto",
+    "duvod": "Přerušení trvá jen do právní moci rozhodnutí o lepší žádosti a zastavení řízení je také rozhodnutí, takže tvrzení, že ostatní žádosti zůstanou přerušené, text nedokládá. Další postup řeší obecná úprava zastavení a přerušení řízení a obdobně § 145 odst. 2 věta čtvrtá.",
+    "model": "sonnet"
+  },
+  "F728C7DF4": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text říká, že se lhůta vyhlašuje „současně“ s vyhlášením, takže přirozený počátek je vyhlášení. Obecná pravidla o počítání lhůt ho určují také, takže vážný dvojí výklad s jiným výsledkem tu není.",
+    "model": "sonnet"
+  },
+  "F2AA8F2E0": {
+    "verdikt": "zamitnuto",
+    "duvod": "Zahájení je výslovně podmíněno zveřejněním ve dvou médiích, takže bez splnění podmínky se řízení nezahájí, dokud se nezveřejní. Žádosti došlé před zahájením navíc řeší odst. 3, a je to běžná, rozumná úprava.",
+    "model": "sonnet"
+  },
+  "F6384B6A8": {
+    "verdikt": "potvrzeno",
+    "duvod": "Text výslovně vylučuje prominutí zmeškání po uplynutí lhůty, takže žadatel, kterému v podání zabránila nemoc, přijde o možnost účastnit se výběru bez vlastní viny. Jde o jasné legální pravidlo s tvrdým dopadem, které svinarnu splňuje.",
+    "model": "sonnet"
+  },
+  "F579890F3": {
+    "verdikt": "zamitnuto",
+    "duvod": "Úřad už výběr oznámil a bude ho zahajovat vyhlášením, takže nečinnost řeší obecné povinnosti úřadu a ochrana před nečinností. Neexistence zvláštní lhůty je běžná úprava a scénář, že se výběr nikdy nezahájí, je spekulace.",
+    "model": "sonnet"
+  },
+  "F087A7212": {
+    "verdikt": "zamitnuto",
+    "duvod": "Vyloučení pro podjatost řeší odkaz na § 14 a komisi jmenuje a může upravit vedoucí úřadu. Patová situace v komisi je běžná mezera, kterou zákon nemusí řešit, a tvrzení, že všichni čekají, je přehnané.",
+    "model": "sonnet"
+  },
+  "F879603E5": {
+    "verdikt": "zamitnuto",
+    "duvod": "Scénář, kdy záruka 5 000 Kč jistí povinnost 1 000 Kč, odporuje odst. 3, podle kterého výše záruky nesmí být v nápadném nepoměru k rozsahu povinnosti. Propadnutí navíc dopadá na toho, kdo povinnost nesplnil, a detaily výběru a vracení peněžité záruky odkazují na zvláštní zákon.",
+    "model": "sonnet"
+  },
+  "F4B8C50C3": {
+    "verdikt": "potvrzeno",
+    "duvod": "Záruka podle odst. 2 jistí povinnost, která vzniká až využitím oprávnění, a v řízení se nikdy neukládá. Doslovně se tak podle § 147 odst. 5 vrací hned, kdežto podle smyslu se má držet až do splnění, takže vznikají dvě čtení s opačným výsledkem.",
+    "model": "sonnet"
+  },
+  "F7BE0CE1B": {
+    "verdikt": "zamitnuto",
+    "duvod": "Náležitosti poučení a následky jeho vad patří k obecné úpravě rozhodnutí. Příkaz je podle odst. 3 rozhodnutí, takže ta úprava dopadá i na něj. Scénář je navíc prázdný a text § 150 mezeru nedokládá.",
+    "model": "sonnet"
+  },
+  "FBBF000B3": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 3 váže právní moc na převzetí dokladu účastníkem a nevyžaduje, aby v řízení nebyl další účastník. Soused bez písemného rozhodnutí tak může o odvolání přijít, aniž to mohl ovlivnit.",
+    "model": "sonnet"
+  },
+  "FA83C67D3": {
+    "verdikt": "zamitnuto",
+    "duvod": "Když si žadatel doklad nepřevezme, rozhodnutí logicky nenabývá právní moci a žadatel to sám ví. Je to rozumná úprava, kde nikdo nepřichází o právo, a ne mezera, kterou by předpis měl řešit.",
+    "model": "sonnet"
+  },
+  "FB6BA42C5": {
+    "verdikt": "zamitnuto",
+    "duvod": "Tvrzení, že zákon „jinde v témže kusu“ rozlišuje změnu a nicotnost, citovaný § 151 nedokládá. Následky změny a nicotnosti řeší obecná úprava přezkumu rozhodnutí.",
+    "model": "sonnet"
+  },
+  "FC830CEE9": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 5 výslovně vymezuje, jak lze o rozkladu rozhodnout, a je zvláštní vůči obecnému odkazu v odst. 4. Částečně důvodný rozklad tak řeší písm. b), takže jde o běžné pravidlo lex specialis, ne o dvojí čtení.",
+    "model": "sonnet"
+  },
+  "F0B4C5BC4": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález přehlíží pojistky v odst. 3. Návrh připravuje rozkladová komise, jejíž většinu tvoří externí odborníci, a použijí se § 14 a 134 o vyloučení. Pro rozhodnutí ministra v prvním stupni navíc není nadřízený orgán. Z textu neplyne, že člověk o právo, peníze nebo čas přijde.",
+    "model": "sonnet"
+  },
+  "F65D0EDD1": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 2 výslovně odnímá odvolání i rozklad ostatním účastníkům a vylučuje přezkumné řízení. Soused tak nemá nápravu ani tehdy, když úřad změnil jeho práva bez souhlasu, ačkoli to zákon zakazuje. Prohlášení žalobce neovlivní.",
+    "model": "sonnet"
+  },
+  "F6576B249": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text jasně váže právní moc nového rozhodnutí na zastavení řízení o žalobě. Co se stane, když soud rozhodne jinak, určuje úprava soudního řízení správního, ne správní řád. Nejde o mezeru, kterou by měl správní řád řešit.",
+    "model": "sonnet"
+  },
+  "FEA2B6F7B": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 156 odst. 2 výslovně dovoluje zrušení se zpětnými účinky po celou dobu trvání účinků osvědčení, takže u trvalých účinků žádná lhůta nehrozí. Ochrana důvěřivého adresáta z textu nevyplývá, protože odkaz na přezkumné řízení je jen „přiměřený“.",
+    "model": "sonnet"
+  },
+  "FF74C016B": {
+    "verdikt": "zamitnuto",
+    "duvod": "Kdo o osvědčení požádal, nedostal je a může se kdykoli zeptat. Z textu nevyplývá, že by tím přišel o právo, peníze nebo čas, a scénář újmu přehání.",
+    "model": "sonnet"
+  },
+  "F8514C032": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Bez dalšího“ je běžný neurčitý pojem, který znamená bez dalších podmínek a úkonů. Chybějící konkrétní lhůta není dvojí čtení textu.",
+    "model": "sonnet"
+  },
+  "F905DFB73": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 155 ověření odděluje od osvědčení, ale § 156 ho mezi opravitelné a zrušitelné úkony nezahrnuje. § 158 odst. 2 míří jen na části II, III, V a VI, takže pro vadné ověření pravidlo o nápravě chybí.",
+    "model": "sonnet"
+  },
+  "FD210FA3A": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 161 odst. 2 ukládá řízení zastavit po uzavření smlouvy, ale smlouva je účinná až po souhlasu dalších osob podle odst. 1. Když soused souhlas odmítne, člověk přijde o řízení i o smlouvu a ztratí čas, přestože odmítnutí neovlivnil.",
+    "model": "sonnet"
+  },
+  "FFC55DA1B": {
+    "verdikt": "potvrzeno",
+    "duvod": "Souhlas, který se podle § 162 odst. 2 jen předpokládá z přistoupení, žádnou právní moc nenabývá. Proto se § 164 odst. 3 na den uzavření použít nedá, a není jasné, zda platí odst. 3, nebo odst. 2.",
+    "model": "sonnet"
+  },
+  "F2FAC619E": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 164 odst. 1 vyžaduje písemnou smlouvu s projevy vůle všech stran na téže listině, takže bez podpisů žádná smlouva nevznikne. Odst. 3 jen určuje, kdy nastane účinek souhlasu, a spor tu není.",
+    "model": "sonnet"
+  },
+  "FA22DB2F3": {
+    "verdikt": "zamitnuto",
+    "duvod": "Podle § 163 odst. 1 návrh vyjadřuje vůli být vázán a odst. 3 vyjmenovává, jak zaniká. Zmínka o neodvolatelnosti v odst. 2 jen upřesňuje zrušení před doručením a nevytváří mezeru, kterou by předpis měl řešit. Scénář k nálezu chybí.",
+    "model": "sonnet"
+  },
+  "F944402F6": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 160 odst. 3 dovoluje dohody i s jinými orgány veřejné moci, ale odst. 4 a § 169 odst. 1 písm. c) určují rozhodce jen pro správní orgány a jejich nadřízené. Dohoda se soudem nebo s ústředním úřadem bez nadřízeného tak žádného rozhodce v textu nemá.",
+    "model": "sonnet"
+  },
+  "F199C1D89": {
+    "verdikt": "zamitnuto",
+    "duvod": "Třicetidenní lhůta se týká jen podnětu a běží od okamžiku, kdy se strana o důvodu dozvěděla, takže ji strana může ovlivnit. Přezkum z moci úřední zůstává otevřený a odst. 2 ukládá vadnou smlouvu zrušit, takže text neukazuje, že člověk o nějaké právo přijde. Scénář, že podnět po třiceti dnech neuspěje, text nedokládá.",
+    "model": "sonnet"
+  },
+  "F51CB8708": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 2 výslovně vyžaduje souhlas správního orgánu ke zrušení. Smlouva proto nemůže zaniknout dřív, než souhlas existuje, a zpětný zánik ke dni souhlasu stran je ve srovnání s textem násilný výklad. Ve skutečnosti jde o dva přijatelné výklady jen na papíře.",
+    "model": "sonnet"
+  },
+  "FC1C7349D": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 2 vyžaduje, aby strana souhlas vyslovila. Kdo mlčí, tedy souhlas nevyslovil, a odst. 3 dává cestu ke správnímu orgánu, když „některá ze stran se zrušením nesouhlasí“. Mlčení lze rozumně pokrýt pod nesouhlas, takže nejde o mezeru, kterou by předpis měl zaplnit.",
+    "model": "sonnet"
+  },
+  "FCFA1FA6E": {
+    "verdikt": "zamitnuto",
+    "duvod": "Písmeno a) používá u kraje výslovně „alespoň jednou“, ale u obcí s rozšířenou působností říká „jsou smluvními stranami“, tedy obě. Smíšená dvojice proto nepadá pod a) ani b) a zbytková klauzule c) („jinou veřejnoprávní smlouvu podle § 160“) ji jasně pokryje. Dvojí čtení tak není skutečné.",
+    "model": "sonnet"
+  },
+  "F8F93F829": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 168 výslovně vyjímá smlouvy podle § 160 z požadavku souhlasu, i když se přímo dotýkají práv nebo povinností třetí osoby. Taková osoba tak o ochranu, kterou mají dotčené osoby u jiných smluv, přijde bez svého zavinění.",
+    "model": "sonnet"
+  },
+  "FCAF249B2": {
+    "verdikt": "zamitnuto",
+    "duvod": "Citovaný text neobsahuje § 161, takže tvrzení, že stranou je člověk nebo firma, nelze z textu doložit. Rozhodnutí nadřízeného orgánu je už vyšší stupeň, takže chybějící odvolání nebo rozklad je obvyklé a text nevylučuje soudní přezkum. Finding újmu přehání.",
+    "model": "sonnet"
+  },
+  "FDF8A3D8B": {
+    "verdikt": "zamitnuto",
+    "duvod": "Neexistence lhůty pro souhlas třetí osoby je běžná neurčitost a § 168 dává správnímu orgánu výslovnou alternativu, totiž místo smlouvy vydat rozhodnutí ve správním řízení. Strany tak nejsou odkázány na neomezené čekání.",
+    "model": "sonnet"
+  },
+  "F82E99041": {
+    "verdikt": "zamitnuto",
+    "duvod": "Převzetí věci ministerstvem je rozumná diskreční úprava příslušnosti a výchozí příslušnost krajského úřadu v písm. b) je jasná. Scénář chybí a „nejistota“ se opírá o běžný neurčitý pojem, ne o mezeru, kterou by předpis měl vyplnit.",
+    "model": "sonnet"
+  },
+  "F0CFDCA98": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odstavec 1 používá „zveřejněn“ pro samotné vyvěšení návrhu, takže „ode dne jeho zveřejnění“ míří na vyvěšení. Doručení vyhláškou je jiný pojem a čtení od doručení je vykonstruované.",
+    "model": "sonnet"
+  },
+  "FAF437B77": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 173 odst. 1 rozlišuje veřejnou vyhlášku správního orgánu od zveřejnění „též“ na obecních deskách a účinnost váže na vyvěšení veřejné vyhlášky. Rozhoduje tedy vyvěšení správního orgánu a tvrzená dvojí účinnost text nedokládá.",
+    "model": "sonnet"
+  },
+  "FCA2B511F": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 5 se týká vyrozumění o vyřízení stížnosti a odst. 6 jen výsledku šetření a opatření k nápravě u důvodné stížnosti. Každý upravuje jiný obsah, takže si neodporují. Samotné zjištění „stížnost vyřízena“ stěžovatel dostane vždy.",
+    "model": "sonnet"
+  },
+  "F80A96F91": {
+    "verdikt": "potvrzeno",
+    "duvod": "Text jasně žádá zveřejnění jen 15 dnů a lhůta pro nezmeškatelné odůvodněné námitky je 30 dnů. Vlastník, který návrh po sejmutí z desky nenajde, tak o možnost informovaně namítat přijde bez vlastního zavinění. Dálkový přístup § 172 odst. 2 zaručuje jen u rozsáhlých návrhů.",
+    "model": "sonnet"
+  },
+  "F348A904C": {
+    "verdikt": "zamitnuto",
+    "duvod": "Překročení 60 dnů je podmíněné tím, že nelze zajistit podklady, což je běžný neurčitý pojem. Odst. 5 navíc ukládá vyrozumění v této lhůtě a odst. 7 dává možnost obrátit se na nadřízený orgán. Scénář „dva roky“ text nedokládá.",
+    "model": "sonnet"
+  },
+  "F4F9B2860": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 1 dává právo obracet se na správní orgány se stížností na chování jejich úředních osob a z toho je zřejmé, že stížnost patří orgánu, jehož úředník jednal. Odst. 4 upravuje jen běžný případ stížnosti v probíhajícím řízení, takže jde o rozumnou úpravu, ne mezeru.",
+    "model": "sonnet"
+  },
+  "F5FD00C8B": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 7 nestanoví žádnou lhůtu pro přešetření ani povinnost stěžovatele vyrozumět, i když odst. 5 pro první stupeň obojí upravuje. Žádná jiná ustanovení v citovaném textu to neřeší, takže jde o skutečnou mezeru.",
+    "model": "sonnet"
+  },
+  "F07195976": {
+    "verdikt": "zamitnuto",
+    "duvod": "Zákon situaci řeší: dotčená osoba se zjišťuje stanovisko, a ten, koho se změna dotkne, může kdykoli uplatnit i připomínky podle odst. 4. Že text nerozepisuje opakované zveřejnění ani novou lhůtu, je rozumná úprava, ne mezera.",
+    "model": "sonnet"
+  },
+  "F81658918": {
+    "verdikt": "potvrzeno",
+    "duvod": "Text výslovně říká, že nadřízeným ministra je vedoucí ministerstva, tedy on sám. Stěžovatel proto o stížnosti na ministra nebo o podnětu proti němu nechá rozhodnout toho, na koho si stěžuje, a nemůže to nijak ovlivnit.",
+    "model": "sonnet"
+  },
+  "F01DB4165": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 182 odst. 1 jen omezuje použití nicotnosti na úkony po účinnosti zákona. Neříká, že se musí použít na každý takový úkon, takže ve starém řízení podle § 179 odst. 1 se řízení dokončí podle dřívějších předpisů a rozpor tu není.",
+    "model": "sonnet"
+  },
+  "F820A2419": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 178 odst. 1 dává obecné pravidlo pro případ, že zvláštní zákon nadřízeného neurčí: je to orgán rozhodující o odvolání nebo vykonávající dozor. Korporace bez dozoru prostě nadřízeného nemá, což je běžný stav, ne opomenutí zákona.",
+    "model": "sonnet"
+  },
+  "FE1EA6ED9": {
+    "verdikt": "zamitnuto",
+    "duvod": "Formulace „může řešit v rámci jiného správního řízení“ je běžný neurčitý pojem a rozumná úprava subsidiarity určovacího řízení. Odstavec 1 navíc vyžaduje, aby žadatel prokázal nezbytnost určení pro uplatnění práv, a scénář o neběžícím řízení je spekulativní a přehnaný.",
+    "model": "sonnet"
   }
 }

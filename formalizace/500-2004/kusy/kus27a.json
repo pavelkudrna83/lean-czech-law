@@ -1,0 +1,90 @@
+{
+  "kus": "27a",
+  "modul": "Pravo.Spravni.Kus27a",
+  "paragrafy": [
+    "par_151",
+    "par_152",
+    "par_153",
+    "par_154"
+  ],
+  "pravidel": 15,
+  "scenaru": 25,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_151-odst_3",
+        "par_151-odst_1"
+      ],
+      "nazev": "Doklad uzavře věc dřív, než se ostatní účastníci mohou ozvat",
+      "popis": "Když úřad žadateli zcela vyhoví a vydá jen doklad, rozhodnutí je pravomocné hned v den, kdy si žadatel doklad převezme. Ostatní účastníci, například soused, žádné písemné rozhodnutí nedostanou a jejich odvolání, i když by jinak bylo včas, přijde až po právní moci. Pravidlo přitom nevyžaduje, aby v řízení nebyl nikdo další, takže na ně dopadá bez jejich vlivu.",
+      "scenar": "failing_doklad_ostatni_ucastnik_po_pravni_moci",
+      "scenar_popis": "Failing: soused, který je také účastníkem, podá odvolání v pátek 8. 1. 2027. Podle běžné patnáctidenní lhůty by bylo včas, ale rozhodnutí je pravomocné už od převzetí dokladu žadatelem 4. 1., takže odvolání míří proti pravomocnému rozhodnutí."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_151-odst_3"
+      ],
+      "nazev": "Nepřevzatý doklad",
+      "popis": "Rozhodnutí vydané formou dokladu nabývá právní moci výhradně dnem převzetí. Zákon neříká, co se stane, když si účastník doklad nepřevezme, třeba ho nechá ležet na poště. Rozhodnutí pak podle textu nikdy nenabude právní moci ani účinků a žadatel ani úřad neví, na čem jsou.",
+      "scenar": "vyklad_doklad_neprevzat",
+      "scenar_popis": "Výklad: když doklad nikdo nepřevezme, text žádný den právní moci neurčuje."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_151-odst_4"
+      ],
+      "nazev": "Doklad po změně nebo nicotnosti rozhodnutí",
+      "popis": "Doklad pozbývá platnost jen tehdy, když je pravomocné rozhodnutí zrušeno. O změně rozhodnutí ani o vyslovení nicotnosti, které zákon jinde v témže kusu rozlišuje, text mlčí. Člověk tak může dál držet platný doklad o právu, které už má jiný rozsah nebo které vůbec nevzniklo.",
+      "scenar": "vyklad_doklad_po_zmene_a_nicotnosti",
+      "scenar_popis": "Výklad: po změně rozhodnutí nebo vyslovení nicotnosti zůstává doklad podle textu platný."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_152-odst_4",
+        "par_152-odst_5"
+      ],
+      "nazev": "Rozklad důvodný jen zčásti",
+      "popis": "Odstavec 5 dovoluje rozhodnutí zrušit nebo změnit jen tehdy, když se rozkladu vyhoví úplně a nikomu nevznikne újma, jinak zbývá rozklad zamítnout. Odstavec 4 přitom odkazuje na pravidla o odvolání. Podle jednoho čtení se rozklad, který má pravdu jen zčásti, musí celý zamítnout, podle druhého se postupuje jako u odvolání. Kdo podá částečně oprávněný rozklad, může tak dopadnout úplně jinak podle toho, jak úřad text přečte.",
+      "scenar": "vyklad_rozklad_castecne_duvodny",
+      "scenar_popis": "Výklad: rozklad důvodný jen zčásti. Při čtení odstavce 5 jako úplného výčtu se musí zamítnout, při čtení s odkazem na odvolání podle odstavce 4 se rozhodne jinak."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_152-odst_1",
+        "par_152-odst_2"
+      ],
+      "nazev": "Ministr přezkoumává sám sebe",
+      "popis": "Rozklad lze podat i proti rozhodnutí, které vydal sám ministr nebo vedoucí ústředního úřadu, a o rozkladu pak rozhoduje opět on. Rozkladová komise mu jen předkládá návrh. Člověk tak nedostane přezkum od někoho jiného, než kdo o jeho věci už jednou rozhodl.",
+      "scenar": "failing_ministr_rozhoduje_o_vlastnim",
+      "scenar_popis": "Failing: rozhodl-li v prvním stupni ministr, o rozkladu rozhoduje znovu tentýž ministr."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_153-odst_2"
+      ],
+      "nazev": "Ostatní účastníci bez obrany po uspokojení žalobce",
+      "popis": "Když žalobce sdělí soudu, že je uspokojen, ztrácí odvolání nebo rozklad i všichni ostatní účastníci a přezkumné řízení je vyloučeno vždy. Pokud úřad chybou změní práva souseda bez jeho souhlasu, i když to zákon zakazuje, soused nemá podle tohoto zákona žádný prostředek, jak se bránit. Ztrátu práv přitom způsobí prohlášení žalobce, které soused nemůže ovlivnit.",
+      "scenar": "failing_uspokojeni_ostatni_bez_ochrany",
+      "scenar_popis": "Failing: úřad bez souhlasu změní práva souseda, takže rozhodnutí vydat nesměl. Žalobce přesto sdělí soudu, že je uspokojen, a soused nemá odvolání ani přezkum."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_153-odst_2"
+      ],
+      "nazev": "Rozhodnutí úřadu, když soud řízení nezastaví",
+      "popis": "Nové rozhodnutí, kterým úřad uspokojil žalobce, nabývá právní moci jen dnem právní moci soudního rozhodnutí o zastavení řízení. Zákon neříká, co s ním bude, když žalobce uspokojen není a soud věc rozhodne jinak. Nové rozhodnutí pak podle textu nikdy nenabude právní moci a účastníci neví, které rozhodnutí platí.",
+      "scenar": "vyklad_uspokojeni_bez_zastaveni",
+      "scenar_popis": "Výklad: když soud řízení nezastaví, text žádný den právní moci rozhodnutí úřadu neurčuje."
+    }
+  ],
+  "odkazy_eu": []
+}

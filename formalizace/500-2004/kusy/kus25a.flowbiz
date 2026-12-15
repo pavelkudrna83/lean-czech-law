@@ -1,0 +1,57 @@
+// § 143 a 144 správního řádu: řízení na místě a řízení s velkým počtem účastníků.
+FLOW Řízení na místě ustanoveni..par143 actor..uredniOsoba
+  STARTS WHEN oprávněná úřední osoba chce na místě uložit povinnost. ustanoveni..par143-odst1
+  IF jde o vydání příkazu na místě. ustanoveni..par143-odst4 step..lzeNaMiste
+    odstavce 1 až 3 se nepoužijí.
+    FINISH
+  IF životu nebo zdraví hrozí bezprostřední nebezpečí, hrozí vážná majetková újma nebo došlo k náhlé havárii. ustanoveni..par143-odst1-pisma step..lzeNaMiste
+    povinnost lze uložit na místě.
+  ELSE IF je důvodná obava, že se povinný bude splnění vyhýbat. ustanoveni..par143-odst1-pismb step..lzeNaMiste
+    povinnost lze uložit na místě.
+  ELSE IF jde o záruku za splnění povinnosti, předběžné opatření nebo pořádkové opatření. ustanoveni..par143-odst1-pismc step..lzeNaMiste
+    povinnost lze uložit na místě.
+  ELSE IF jde o řízení navazující na výkon dozoru. ustanoveni..par143-odst1-pismd step..lzeNaMiste
+    povinnost lze uložit na místě.
+    IF dozor provádí týž správní orgán. ustanoveni..par143-odst5
+      oznámení o zahájení řízení z moci úřední lze učinit na místě dozoru.
+  ELSE ustanoveni..par143-odst1 step..lzeNaMiste
+    FAIL pro uložení povinnosti na místě chybí zákonný důvod.
+  úřední osoba zjistí stav věci. ustanoveni..par143-odst2 step..lzeNaMiste
+  úřední osoba zvýšenou měrou dbá na práva a oprávněné zájmy účastníků. ustanoveni..par143-odst3
+  úřední osoba vyhlásí rozhodnutí ústně. ustanoveni..par143-odst2
+  účastník na místě dostane písemné potvrzení o ústním vyhlášení. ustanoveni..par143-odst2 actor..ucastnik
+  IF zvláštní zákon dává odvolání odkladný účinek. ustanoveni..par143-odst2 step..odkladnyUcinek
+    povinnost se do rozhodnutí o odvolání neplní.
+  ELSE ustanoveni..par143-odst2 step..dnyBezVyhotoveni
+    povinnost se plní hned, i když je podáno odvolání.
+  správní orgán bez zbytečného odkladu doručí písemné vyhotovení rozhodnutí. ustanoveni..par143-odst2 actor..spravniOrgan
+  účastník se může odvolat. ustanoveni..par143-odst2 step..vcasOdvolaniNaMiste actor..ucastnik
+  // Zda lhůta k odvolání běží od ústního vyhlášení, nebo od doručení vyhotovení, text kusu neříká.
+  FINISH
+
+FLOW Řízení s velkým počtem účastníků ustanoveni..par144 actor..spravniOrgan
+  STARTS WHEN řízení má více než 30 účastníků, nestanoví-li zvláštní zákon jinak. ustanoveni..par144-odst1 step..velkyPocet
+  IF správní orgán uvědomí účastníky o zahájení veřejnou vyhláškou. ustanoveni..par144-odst2 step..lhutaVyhlaskyOk
+    ve vyhlášce stanoví lhůtu nejméně 15 dnů ode dne vyvěšení na úřední desce.
+    // Zda se den vyvěšení do lhůty počítá, text neříká.
+    WAIT UNTIL lhůta stanovená ve vyhlášce uplyne AT MOST 15 days
+    ON TIMEOUT
+      řízení je zahájeno uplynutím lhůty. step..zahajeni
+  IF správní orgán nahradí výzvu podle § 36 odst. 3 zveřejněním konceptu. ustanoveni..par144-odst3
+    koncept výroku a odůvodnění uvede lhůtu, místo a způsob podávání námitek.
+    // Nejkratší délku této lhůty text nestanoví.
+    účastník podá námitky nebo navrhne doplnění řízení. actor..ucastnik
+    IF námitku mohl účastník uplatnit již dříve. step..namitkaPripustna
+      k námitce se nepřihlíží.
+  IF je potřeba ustanovit opatrovníka. ustanoveni..par144-odst4 step..spolecnyOpatrovnik
+    jedna osoba smí být opatrovníkem více účastníků, jejichž zájmy si neodporují.
+  IF někdo podá odvolání. ustanoveni..par144-odst5 step..lhutaVyjadreniOk
+    odvolatel nemusí přikládat stejnopisy pro ostatní účastníky. actor..odvolatel
+    správní orgán uvědomí účastníky o odvolání veřejnou vyhláškou.
+    ve vyhlášce určí lhůtu k vyjádření nejméně 5 dnů.
+  FOR EACH účastník, kterému se doručuje písemnost. ustanoveni..par144-odst6 step..zpusobDoruceni
+    IF je to účastník podle § 27 odst. 1 a správní orgán ho zná.
+      písemnost se mu doručuje jednotlivě.
+    ELSE step..vcasOdvolaniUcastnika
+      písemnost včetně rozhodnutí lze doručit veřejnou vyhláškou.
+  FINISH

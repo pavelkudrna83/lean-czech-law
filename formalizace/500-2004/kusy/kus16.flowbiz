@@ -1,0 +1,60 @@
+FLOW Přezkumné řízení ustanoveni..par94
+  STARTS WHEN lze důvodně pochybovat o souladu pravomocného rozhodnutí s právními předpisy. ustanoveni..par94-odst1 actor..spravni-organ
+  // Přezkum lze zahájit i u předběžně vykonatelného rozhodnutí, které ještě nenabylo právní moci.
+  IF účastník dal podnět k přezkumnému řízení. ustanoveni..par94-odst1 actor..ucastnik
+    Podnět není návrhem na zahájení řízení.
+    IF správní orgán neshledá důvody k zahájení přezkumu. step..vcasSdeleni actor..spravni-organ
+      Správní orgán sdělí podateli tuto skutečnost s důvody do 30 dnů.
+      // Text neříká, od kterého dne se 30 dnů počítá.
+      FINISH
+  IF přezkum není přípustný podle druhu rozhodnutí. ustanoveni..par94-odst2 step..pripustne
+    // Souhlas k úkonu, vklad do katastru, osobní stav s dobrou vírou, rozhodnutí podle § 97 a vrácená věc s novým rozhodnutím.
+    FAIL
+  IF jde o usnesení, které nelze přezkoumat samostatně ani spolu s rozhodnutím. ustanoveni..par94-odst3 step..prezkoumatUsneseni
+    FAIL
+  IF jde o předběžné opatření a přezkum už nemá smysl ani pro náhradu škody. ustanoveni..par96-odst3 step..prezkumPredbeznehoOpatreni
+    FAIL
+  IF orgán, který rozhodnutí vydal, může podnětu plně vyhovět bez újmy jiným nebo s jejich souhlasem. ustanoveni..par95-odst2 step..kdoProvede actor..prvostupnovy-organ
+    Přezkum provede orgán, který rozhodnutí vydal.
+  ELSE ustanoveni..par95-odst2 step..kdoProvede
+    Orgán, který rozhodnutí vydal, předá věc nadřízenému. actor..prvostupnovy-organ
+    // Lhůtu pro předání text nestanoví.
+    Nadřízený zahájí přezkum, když po předběžném posouzení lze mít důvodně za to, že rozhodnutí odporuje předpisům. ustanoveni..par95-odst1 actor..nadrizeny-organ
+  IF usnesení o zahájení přijde po dvou měsících od dozvědění nebo po roce od právní moci. ustanoveni..par96-odst1 step..vcasZahajeni
+    FAIL
+  IF podnět šel přes orgán, který rozhodnutí vydal, a ten věc předal. ustanoveni..par96-odst1 step..vcasZahajeniPoPredani
+    // Text neříká, zda se nadřízený dozvěděl podáním podnětu, nebo předáním věci.
+    Včasnost zahájení se posoudí ode dne, kdy se příslušný orgán o důvodu dozvěděl.
+  Účastníky jsou účastníci původního řízení, jichž se přezkum týká, nebo jejich právní nástupci. ustanoveni..par95-odst4
+  IF jde o rozhodnutí ústředního správního úřadu. ustanoveni..par95-odst6 actor..ministr
+    Rozhoduje ministr nebo vedoucí ústředního správního úřadu.
+  IF je přezkoumáváno rozhodnutí odvolacího orgánu. ustanoveni..par95-odst3
+    Lze přezkoumat i rozhodnutí prvního stupně.
+  IF hrozí vážná újma účastníkovi nebo veřejnému zájmu. ustanoveni..par95-odst5 actor..spravni-organ
+    Orgán může usnesením pozastavit vykonatelnost nebo jiné účinky přezkoumávaného rozhodnutí.
+  IF po zahájení přezkumu předběžně vykonatelného rozhodnutí účastník podá odvolání. ustanoveni..par94-odst1 actor..ucastnik
+    Dál se postupuje podle ustanovení o odvolacím řízení.
+    // Co se stane se zahájeným přezkumem, text neříká.
+  Soulad se posuzuje podle práva a skutečností v době vydání rozhodnutí. ustanoveni..par96-odst2
+  K vadám řízení bez možného vlivu na soulad rozhodnutí se nepřihlíží. ustanoveni..par96-odst2
+  IF porušení je zjevné ze spisu, ostatní podmínky jsou splněny a vysvětlení účastníků není třeba. ustanoveni..par98 step..zkracene
+    Dokazování se neprovádí.
+    Prvním úkonem je rozhodnutí o zrušení nebo změně.
+  ELSE ustanoveni..par96-odst2
+    Orgán posoudí spis a podle potřeby zajistí vyjádření účastníků a orgánů, které řízení vedly.
+  IF uplynulo 15 měsíců od právní moci přezkoumávaného rozhodnutí. ustanoveni..par97-odst2 step..lzeRozhodnout
+    Orgán řízení usnesením zastaví.
+    Usnesení se pouze poznamená do spisu.
+    FINISH
+  IF předpis porušen nebyl. ustanoveni..par97-odst1 step..vysledek
+    Orgán řízení usnesením zastaví.
+    Usnesení se pouze poznamená do spisu.
+    FINISH
+  ELSE IF újma osoby v dobré víře by byla ve zjevném nepoměru k újmě jiného účastníka nebo veřejného zájmu. ustanoveni..par94-odst4 step..vysledek
+    Orgán řízení zastaví.
+    FINISH
+  ELSE ustanoveni..par97-odst3 step..vysledek
+    Orgán rozhodnutí zruší, změní, nebo zruší a věc vrátí.
+    Orgán, kterému se věc vrátí, je vázán právním názorem přezkumného orgánu.
+    Orgán šetří práva nabytá v dobré víře, hlavně při změně rozhodnutí a určení jeho účinků. ustanoveni..par94-odst5
+    FINISH

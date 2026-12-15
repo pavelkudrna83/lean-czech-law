@@ -1,0 +1,49 @@
+{
+  "kus": "26",
+  "modul": "Pravo.Spravni.Kus26",
+  "paragrafy": [
+    "par_147",
+    "par_148",
+    "par_149",
+    "par_150"
+  ],
+  "pravidel": 17,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_147-odst_5",
+        "par_147-odst_6"
+      ],
+      "nazev": "Peněžitá záruka propadne celá, i když chybí drobnost",
+      "popis": "Když člověk složí záruku v penězích a povinnost nesplní úplně, propadne mu celá záruka, i když dluží jen malou část. Kdo složil záruku ve věcech, dostane po prodeji zpátky všechno, co přebývá nad dluh a náklady. Stejná situace tak dopadne úplně jinak jen podle toho, jestli záruka byla v penězích nebo ve věcech. Poškodí to toho, kdo zvolil peníze, třeba při povinnosti 1 000 Kč, záruce 5 000 Kč a chybějících 100 Kč přijde o všech 5 000 Kč.",
+      "scenar": "vyklad_nepenezita_vraci_prebytek",
+      "scenar_popis": "Výklad: stejná situace u nepeněžité záruky v hodnotě 5 000 Kč s náklady prodeje 500 Kč, složitel dostane zpět 4 400 Kč. Peněžitý složitel nedostane nic."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_147-odst_2",
+        "par_147-odst_5"
+      ],
+      "nazev": "Kdy se vrací záruka za povinnost z povolení",
+      "popis": "Záruka podle odstavce 2 jistí povinnost, která vznikne až tím, že žadatel povolení využije, takže v řízení se mu žádná povinnost neukládá. Pravidlo o vrácení ale říká, že se záruka vrací, když v řízení povinnost uložena nebyla. Doslova by se tedy musela vrátit hned po skončení řízení a nic by nejistila, podle smyslu by ji úřad měl držet až do splnění. Žadatel ani úřad z textu nepoznají, kdy má záruka odejít zpátky.",
+      "scenar": "vyklad_opravneni_doslovne_vraci",
+      "scenar_popis": "Výklad: záruka podle odst. 2, oprávnění ještě nevyužito. Doslovně se vrací hned, protože povinnost v řízení uložena nebyla."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_150-odst_4",
+        "par_150-odst_3"
+      ],
+      "nazev": "Chybí následek vadného poučení o odporu",
+      "popis": "Zákon přikazuje, aby příkaz obsahoval poučení o odporu, lhůtě a úřadu, kam se odpor podává. Neříká ale, co se stane, když poučení chybí nebo je chybné. Lhůta osm dnů proto podle textu běží stejně a příkaz se stane pravomocným, i když člověka úřad poučil špatně. Doplatí na to ten, kdo se spolehl na chybné poučení úřadu.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

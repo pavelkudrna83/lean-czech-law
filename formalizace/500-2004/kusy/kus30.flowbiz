@@ -1,0 +1,105 @@
+// Opatření obecné povahy a stížnosti, § 172 až 177 správního řádu.
+FLOW Návrh opatření obecné povahy ustanoveni..par172
+  STARTS WHEN Správní orgán připraví návrh opatření obecné povahy s odůvodněním. ustanoveni..par172-odst1 actor..spravni-organ
+  Správní orgán návrh projedná s dotčenými orgány. ustanoveni..par172-odst1 actor..spravni-organ
+  Správní orgán doručí návrh veřejnou vyhláškou. ustanoveni..par172-odst1 actor..spravni-organ
+  Vyhlášku vyvěsí na své úřední desce a na úředních deskách dotčených obcí. ustanoveni..par172-odst1 step..vyveseniRozhodne
+  // Text neříká, které z více vyvěšení je rozhodující.
+  Vyhláška vyzve dotčené osoby k připomínkám a námitkám. ustanoveni..par172-odst1
+  IF je to potřeba. ustanoveni..par172-odst1
+    Návrh se zveřejní i jiným způsobem v místě obvyklým.
+  Návrh musí být zveřejněn nejméně 15 dnů. ustanoveni..par172-odst1 step..zverejnenNavrhDost
+  // Lhůta pro námitky je 30 dnů, návrh tedy smí zmizet z desky dřív, než lhůta skončí.
+  Dotčená osoba si návrh přečte, dokud visí na desce. ustanoveni..par172-odst1 step..navrhViditelny actor..dotcena-osoba
+  IF rozsah návrhu nedovolí vyvěsit úplné znění. ustanoveni..par172-odst2
+    Na desce se uvede, o jaké opatření jde a čích zájmů se přímo dotýká.
+    Na desce se uvede, kde a v jaké lhůtě se lze s návrhem seznámit.
+    Úplné znění s odůvodněním se zveřejní způsobem umožňujícím dálkový přístup.
+  IF zákon stanoví nebo správní orgán určí veřejné projednání. ustanoveni..par172-odst3 actor..spravni-organ
+    IF hrozí nebezpečí z prodlení. step..oznameniProjednaniVcas
+      Dobu a místo projednání správní orgán oznámí nejméně 5 dní předem.
+    ELSE step..oznameniProjednaniVcas
+      Dobu a místo projednání správní orgán oznámí nejméně 15 dnů předem.
+    Oznámení vyvěsí na své desce a na deskách dotčených obcí.
+  ELSE ustanoveni..par172-odst3
+    Řízení o návrhu je písemné.
+  IN PARALLEL ustanoveni..par172-odst4
+    BRANCH Připomínky actor..dotcena-osoba
+      Kdokoli přímo dotčený podá písemné připomínky nebo ústní připomínky na veřejném projednání.
+      Správní orgán se připomínkami zabývá jako podkladem. actor..spravni-organ
+      Správní orgán se s nimi vypořádá v odůvodnění opatření. actor..spravni-organ
+    BRANCH Námitky ustanoveni..par172-odst5 actor..vlastnik
+      IF podatel není vlastník nemovitosti a správní orgán mu právo námitek neurčil. step..muzeNamitky
+        FAIL
+      Podatel podá písemné odůvodněné námitky.
+      Lhůta pro námitky končí třicátý den od zveřejnění návrhu. step..konecNamitek
+      // Text neříká, zda zveřejnění je den vyvěšení, nebo den doručení veřejnou vyhláškou.
+      IF námitky přijdou po 30 dnech od zveřejnění návrhu. step..vcasNamitky
+        Zmeškání úkonu nelze prominout.
+        FAIL
+      O námitkách rozhoduje správní orgán, který opatření vydává. actor..spravni-organ
+      IF vyřízení námitky přímo ovlivní zájmy jiné osoby jinak než návrh a není zjevně v její prospěch. step..zjistitStanovisko
+        Správní orgán zjistí stanovisko této osoby. actor..spravni-organ
+        // Text neříká, zda tato osoba smí podat vlastní námitky a v jaké lhůtě.
+      Rozhodnutí o námitkách s vlastním odůvodněním se uvede v odůvodnění opatření.
+      Proti rozhodnutí o námitkách se nelze odvolat ani podat rozklad.
+      Změna nebo zrušení pravomocného rozhodnutí o námitkách může vést ke změně opatření.
+  RUN FLOW Vydání opatření obecné povahy ustanoveni..par173-odst1
+  FINISH
+
+FLOW Vydání opatření obecné povahy ustanoveni..par173
+  STARTS WHEN Správní orgán vydá opatření obecné povahy s odůvodněním. ustanoveni..par173-odst1 actor..spravni-organ
+  Správní orgán opatření oznámí veřejnou vyhláškou. ustanoveni..par173-odst1
+  Opatření zveřejní i na úředních deskách dotčených obcí. ustanoveni..par173-odst1 step..vyveseniRozhodne
+  IF hrozí vážná újma veřejnému zájmu. ustanoveni..par173-odst1 step..ucinnostOOP
+    Opatření nabývá účinnosti už dnem vyvěšení.
+    // Zvláštní zákon může dovolit účinnost i před projednáním návrhu.
+  ELSE ustanoveni..par173-odst1 step..ucinnostOOP
+    Opatření nabývá účinnosti patnáctým dnem po dni vyvěšení.
+  Do opatření a odůvodnění může každý nahlédnout u správního orgánu. ustanoveni..par173-odst1 actor..kdokoli
+  Proti opatření nelze podat opravný prostředek. ustanoveni..par173-odst2
+  IF má se vymáhat povinnost, jejíž rozsah opatření určilo. ustanoveni..par173-odst3 step..exekuceMozna
+    IF nebylo vydáno rozhodnutí, které povinnost prohlásilo a povinnou osobu jmenovitě uvádí.
+      FAIL
+  Soulad opatření s předpisy lze posoudit v přezkumném řízení. ustanoveni..par174-odst2
+  IF usnesení o zahájení přezkumu přijde po 3 letech od účinnosti. ustanoveni..par174-odst2 step..vcasZahajeniPrezkumu
+    FAIL
+  Rozhodnutí v přezkumném řízení působí až ode dne právní moci. ustanoveni..par174-odst2
+  // Pro řízení platí obdobně část první a přiměřeně část druhá. ustanoveni..par174-odst1
+  FINISH
+
+FLOW Stížnost ustanoveni..par175
+  STARTS WHEN Dotčená osoba si stěžuje na nevhodné chování úřední osoby nebo na postup správního orgánu. ustanoveni..par175-odst1 actor..stezovatel
+  IF zákon poskytuje jiný prostředek ochrany. ustanoveni..par175-odst1 step..stiznostPripustna
+    FAIL
+  Podání stížnosti nesmí být stěžovateli na újmu. ustanoveni..par175-odst2
+  Stěžovatel podá stížnost písemně nebo ústně u orgánu, který vede řízení. ustanoveni..par175-odst3 actor..stezovatel
+  // Text neříká, kde se stížnost podává, když žádné řízení neběží. ustanoveni..par175-odst4
+  IF ústní stížnost nelze ihned vyřídit. ustanoveni..par175-odst3
+    Správní orgán o ní sepíše písemný záznam. actor..spravni-organ
+  Správní orgán prošetří skutečnosti ve stížnosti. ustanoveni..par175-odst4 actor..spravni-organ
+  IF to považuje za vhodné. ustanoveni..par175-odst4
+    Vyslechne stěžovatele, osoby, proti nimž stížnost směřuje, a další osoby.
+  WAIT UNTIL stížnost je vyřízena AT MOST 60 days ustanoveni..par175-odst5 step..vcasVyrizeniStiznosti
+  ON TIMEOUT ustanoveni..par175-odst5 step..vcasVyrizeniStiznosti
+    // Lhůtu lze překročit, když nejde zajistit podklady, a strop text nestanoví.
+    Správní orgán pokračuje v šetření.
+  Stěžovatel je o vyřízení vyrozuměn. ustanoveni..par175-odst5 step..stezovatelVyrozumen
+  IF stížnost je důvodná nebo částečně důvodná. ustanoveni..par175-odst6 actor..spravni-organ
+    Správní orgán bezodkladně učiní nezbytná opatření k nápravě.
+  Výsledek šetření a přijatá opatření se zapíšou do spisu. ustanoveni..par175-odst6
+  IF stěžovatel požádal o vyrozumění o výsledku. ustanoveni..par175-odst6 step..stezovatelVyrozumen
+    Stěžovatel je vyrozuměn o výsledku šetření a nápravě.
+  IF stěžovatel má za to, že stížnost nebyla řádně vyřízena. ustanoveni..par175-odst7 actor..stezovatel
+    Stěžovatel požádá nadřízený orgán o přešetření způsobu vyřízení.
+    // Lhůtu pro žádost ani pro přešetření text nestanoví.
+  FINISH
+
+FLOW Použití zásad mimo správní řízení ustanoveni..par177
+  STARTS WHEN Správní orgán vykonává veřejnou správu. ustanoveni..par177-odst1 actor..spravni-organ
+  IF zvláštní zákon vylučuje správní řád a odpovídající zásady sám neobsahuje. ustanoveni..par177-odst1
+    Použijí se základní zásady z § 2 až 8.
+  IF úkon nespadá pod část druhou ani třetí. ustanoveni..par177-odst2
+    Správní orgán postupuje obdobně podle části čtvrté.
+  // Ministerstvo vnitra vydá prováděcí předpis k § 79 odst. 4 a 5. ustanoveni..par176
+  FINISH

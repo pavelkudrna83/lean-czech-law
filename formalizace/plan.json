@@ -1,6 +1,6 @@
 {
   "nazev": "Formalizace správního řádu a zveřejnění",
-  "ted": "Pouštím celou sadu testů webu, pak commit webu a staging",
+  "ted": "Hotovo. Správní řád celý, 62 potvrzených nálezů na stagingu. Produkce čeká na Pavla.",
   "kroky": [
     {
       "text": "Pilot: § 24, 40, 83, 84",
@@ -114,11 +114,11 @@
         },
         {
           "text": "Testy webu",
-          "stav": "probiha"
+          "stav": "hotovo"
         },
         {
           "text": "Staging a kontrola v Brave",
-          "stav": "ceka"
+          "stav": "hotovo"
         }
       ]
     },

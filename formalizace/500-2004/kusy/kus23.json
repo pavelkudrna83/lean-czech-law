@@ -1,0 +1,60 @@
+{
+  "kus": "23",
+  "modul": "Pravo.Spravni.Kus23",
+  "paragrafy": [
+    "par_135",
+    "par_136",
+    "par_137",
+    "par_138",
+    "par_139"
+  ],
+  "pravidel": 16,
+  "scenaru": 20,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_139-odst_3",
+        "par_139-odst_4"
+      ],
+      "nazev": "Propadlá předběžná informace a zákaz žádat znovu",
+      "popis": "Předběžná informace přestane platit, když se změní zákon nebo rozhodné okolnosti, i když za to žadatel nemůže. Zákon přitom dovoluje požádat v téže věci jen jednou. Člověk, který si nechal záměr předem prověřit, tak po změně zákona zůstane bez platné informace a novou si vyžádat nesmí.",
+      "scenar": "svinarna_informace_propadla_nelze_znovu",
+      "scenar_popis": "Sviňárna: informace propadla 1. 7. 2027 změnou zákona, kterou žadatel nezpůsobil, a novou informaci v téže věci už požadovat nemůže ani podle mírnějšího výkladu."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_139-odst_4"
+      ],
+      "nazev": "Neúplné údaje bez viny ruší informaci od počátku",
+      "popis": "Předběžná informace je od počátku neplatná, pokud vychází z neúplných údajů, a zákon přitom nerozlišuje, kdo neúplnost způsobil. Žadatel, který v dobré víře neuvedl něco, o čem nevěděl, že je důležité, dopadne stejně jako ten, kdo údaje úmyslně zatajil. Zákon sám zatajení jmenuje zvlášť, takže zavinění rozlišovat umí, ale tady to nedělá.",
+      "scenar": "svinarna_neuplne_udaje_bez_zavineni",
+      "scenar_popis": "Sviňárna: žadatel nezavinil, že údaje byly neúplné, a informace je přesto od počátku neplatná, stejně jako kdyby údaje zatajil."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_139-odst_2",
+        "par_139-odst_3"
+      ],
+      "nazev": "Počítá se do „jen jednou“ i odmítnutá žádost?",
+      "popis": "Zákon říká, že předběžnou informaci lze v téže věci požadovat jen jednou. Když žadatel neopraví vady žádosti, úřad informaci neposkytne. Z textu nejde poznat, jestli takový neúspěšný pokus vyčerpal jedinou možnost, nebo jestli může žadatel podat novou bezvadnou žádost. Podle prvního čtení přijde člověk o informaci kvůli formální chybě natrvalo.",
+      "scenar": "vyklad_jednou_po_zadosti_s_vadami",
+      "scenar_popis": "Výklad: první žádost skončila bez informace pro neodstraněné vady. Podle jednoho čtení § 139 odst. 3 už žadatel podruhé žádat nesmí, podle druhého smí."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_138-odst_3"
+      ],
+      "nazev": "Vyrozumění o zajištění důkazu bez předstihu",
+      "popis": "Budoucí účastníci mají právo být u zajištění důkazu a úřad je o tom má vyrozumět. Zákon ale neříká, s jakým předstihem. Úřad tak může formálně splnit povinnost i vyrozuměním ve stejný den, kdy se důkaz zajišťuje, a právo být přítomen tím ztratí smysl.",
+      "scenar": "vyklad_vyrozumeni_v_den_ukonu",
+      "scenar_popis": "Výklad: vyrozumění doručené v pondělí 14. 6. 2027 o zajištění důkazu téhož dne text splňuje, i když se účastník nemá jak dostavit."
+    }
+  ],
+  "odkazy_eu": []
+}

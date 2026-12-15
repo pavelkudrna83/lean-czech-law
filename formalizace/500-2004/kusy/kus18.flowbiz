@@ -1,0 +1,47 @@
+// Exekuce podle správního řádu, § 103 až § 112.
+FLOW exekuce ustanoveni..par103 actor..exekucniOrgan
+  STARTS WHEN povinný v určené lhůtě dobrovolně nesplní povinnost z exekučního titulu. ustanoveni..par103-odst1 step..zahajitExekuci
+  exekučním orgánem je orgán, který je podle zákona oprávněn k exekuci. ustanoveni..par103-odst2
+  IF titulem není vykonatelné rozhodnutí ani vykonatelný smír. ustanoveni..par104
+    FAIL exekuci nelze vést.
+  titul u exekučního orgánu uplatní orgán, který rozhodl v prvním stupni nebo schválil smír. ustanoveni..par105-odst1-pisma actor..titulovyOrgan
+  titul může uplatnit také osoba oprávněná z exekučního titulu. ustanoveni..par105-odst1-pismb actor..opravneny
+  oba mohou o provedení exekuce požádat i soud nebo soudního exekutora. ustanoveni..par105-odst2
+  IF jde o peněžité plnění. ustanoveni..par106-odst1 step..exekutorPenezite
+    exekuci vede obecný správce daně, pokud zákon neurčí titulový orgán. actor..spravceDane
+    obecní nebo krajský úřad vede exekuci sám, je-li titulovým orgánem on nebo jiný orgán samosprávy. ustanoveni..par106-odst2
+    na žádost obecního úřadu provede exekuci obecný správce daně. ustanoveni..par106-odst2 actor..spravceDane
+    postupuje se podle pravidel pro správu daní. ustanoveni..par106-odst3
+  ELSE ustanoveni..par107-odst1 step..exekutorNepenezite
+    exekuci vede titulový orgán moci výkonné nebo úřad samosprávy.
+    jinak exekuci provede obecní úřad obce s rozšířenou působností podle sídla titulového orgánu. ustanoveni..par107-odst2 actor..orp
+  IF exekuce míří na jiného než povinného uvedeného v titulu. ustanoveni..par108-odst1 step..lzeVymahatVuci
+    IF přechod povinnosti není doložen listinou úřadu, soudu nebo notáře a nevyplývá ze zákona. ustanoveni..par108-odst2
+      FAIL vůči této osobě exekuci vést nelze.
+  IF povinnost je nepeněžitá a nehrozí zmaření účelu exekuce. ustanoveni..par109-odst1 step..lzeVyzvat
+    exekuční orgán může vydat exekuční výzvu s náhradní lhůtou.
+    výzva uvede titul, povinnost, původní lhůtu, náhradní lhůtu a upozornění na nařízení exekuce. ustanoveni..par109-odst2
+    proti výzvě se nelze odvolat. ustanoveni..par109-odst3 step..lzeOdvolat
+    IF povinný v náhradní lhůtě povinnost splní.
+      FINISH povinnost je splněna.
+  IF od dne, kdy měla být povinnost splněna dobrovolně, uplynulo pět let. ustanoveni..par108-odst4 step..vcasNarizeni
+    FAIL exekuci už nelze nařídit.
+  // Text neříká, zda po výzvě běží pět let od původní, nebo od náhradní lhůty.
+  počátek pětileté lhůty po výzvě je sporný. ustanoveni..par108-odst4 step..vcasNarizeniPoVyzve
+  IF orgán jedná z moci úřední a není příslušný. ustanoveni..par110-pisma step..lzeNaridit
+    FAIL z moci úřední nařídí exekuci jen příslušný exekuční orgán.
+  exekuční orgán nařídí exekuci exekučním příkazem z moci úřední nebo na žádost. ustanoveni..par110
+  příkaz uvede titul, povinnost, způsob provedení a postižené věci a práva. ustanoveni..par111-odst1
+  příkaz se oznamuje povinnému a dalším osobám, kterým z něj plynou práva nebo povinnosti. ustanoveni..par111-odst2
+  proti exekučnímu příkazu se nelze odvolat. ustanoveni..par111-odst3 step..lzeOdvolat
+  způsob provedení exekuce se řídí povahou uložené povinnosti. ustanoveni..par112 step..pripustnyZpusob
+  IF povinnost je zastupitelná. ustanoveni..par112-pisma
+    exekuce se provede náhradním výkonem.
+  ELSE ustanoveni..par112-pismb
+    exekuce se provede přímým vynucením, zejména vyklizením, odebráním věci a předvedením.
+  donucovací pokuty lze uložit u obou druhů plnění. ustanoveni..par112-pismc
+  IF povinný po nařízení exekuce zemřel nebo zanikl. ustanoveni..par108-odst3
+    exekuce pokračuje proti dědici, jeho zákonnému zástupci, správci dědictví nebo právnímu nástupci.
+  IF od dne, kdy měla být povinnost splněna dobrovolně, uplynulo deset let. ustanoveni..par108-odst4 step..vcasProvadeni
+    FAIL v provádění exekuce už nelze pokračovat.
+  FINISH exekuce je provedena. ustanoveni..par112

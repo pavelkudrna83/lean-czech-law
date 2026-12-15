@@ -1,0 +1,74 @@
+{
+  "kus": "25a",
+  "modul": "Pravo.Spravni.Kus25a",
+  "paragrafy": [
+    "par_143",
+    "par_144"
+  ],
+  "pravidel": 12,
+  "scenaru": 18,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_143-odst_2"
+      ],
+      "nazev": "Od kdy běží odvolání proti rozhodnutí na místě",
+      "popis": "Rozhodnutí na místě se vyhlásí ústně a písemné vyhotovení přijde až později. Text neříká, jestli patnáctidenní lhůta k odvolání běží od ústního vyhlášení, nebo od doručení písemného vyhotovení. Kdo počká na papír, aby věděl, proti čemu se odvolává, může podle jednoho čtení přijít o odvolání, podle druhého je v pořádku.",
+      "scenar": "vyklad_odvolani_na_miste",
+      "scenar_popis": "Výklad: rozhodnutí vyhlášené ústně 1. 12. 2026, písemné vyhotovení doručené 14. 12., odvolání podané 22. 12. Počítá-li se lhůta od ústního vyhlášení, je pozdě. Počítá-li se od doručení vyhotovení, je včas."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_143-odst_2"
+      ],
+      "nazev": "Plnit povinnost dřív, než člověk vidí odůvodnění",
+      "popis": "Odvolání proti rozhodnutí na místě nemá odkladný účinek, takže povinnost se plní hned. Písemné vyhotovení s odůvodněním ale úřad doručuje až dodatečně a jen bez zbytečného odkladu, bez pevné lhůty. Člověk tak může týdny plnit povinnost, aniž ví, na čem ji úřad postavil, a průtah úřadu nese on.",
+      "scenar": "failing_plneni_bez_vyhotoveni",
+      "scenar_popis": "Failing: povinnost vyhlášená 1. 12. 2026 se plní hned, písemné vyhotovení s odůvodněním dorazí až 21. 12. Účastník dvacet dní plní a nemá v ruce, proč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_144-odst_2"
+      ],
+      "nazev": "Počítá se den vyvěšení vyhlášky?",
+      "popis": "Lhůta ve vyhlášce o zahájení řízení nesmí být kratší než 15 dnů ode dne vyvěšení. Není jasné, zda se den vyvěšení počítá jako první den, nebo se začíná až dnem následujícím jako u jiných lhůt. Podle toho buď řízení bylo řádně zahájeno, nebo bylo zahájeno s vadou, a o tom se mohou účastníci a úřad přít.",
+      "scenar": "vyklad_vyhlaska_den_vyveseni",
+      "scenar_popis": "Výklad: vyhláška vyvěšená v úterý 1. 12. 2026 s lhůtou do 15. 12. Počítá-li se den vyvěšení, lhůta vyhoví a řízení je zahájeno. Počítá-li se podle § 40 od dalšího dne, je o den kratší a řízení zahájeno není."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_144-odst_3"
+      ],
+      "nazev": "Kdo „mohl“ námitku uplatnit dříve",
+      "popis": "Po zveřejnění konceptu nelze uplatnit námitky, které účastník mohl uplatnit už dříve. Účastníci se ale o zahájení řízení dozvídají jen z vyhlášky na úřední desce. Pokud „mohl“ znamená, že formálně byl účastníkem, soused, který se o řízení dozvěděl až pozdě, o námitku přijde. Pokud to znamená, že o řízení skutečně věděl, námitku uplatnit smí.",
+      "scenar": "vyklad_namitka_po_konceptu",
+      "scenar_popis": "Výklad: řízení zahájeno vyhláškou 16. 11. 2026, soused se o něm dozvěděl 10. 12., koncept zveřejněn 14. 12. Při formálním výkladu svou námitku ztratil, při výkladu podle skutečné znalosti ji uplatnit může."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_144-odst_6"
+      ],
+      "nazev": "Rozhodnutí sousedům jen na úřední desce",
+      "popis": "V řízení s více než 30 účastníky lze i rozhodnutí doručit veřejnou vyhláškou. Jednotlivě ho dostávají jen známí hlavní účastníci, ostatní dotčení, typicky sousedé, ne. Lhůta k odvolání jim tak uběhne, i když o rozhodnutí nevěděli, zatímco hlavní účastník s rozhodnutím v ruce se týž den odvolá včas.",
+      "scenar": "failing_soused_vyhlaskou",
+      "scenar_popis": "Failing: rozhodnutí vydané 2. 11. 2026 bylo sousedovi podle § 27 odst. 2 doručeno jen vyhláškou 20. 11., lhůta k odvolání skončila v pondělí 7. 12. Soused se o rozhodnutí dozvěděl 10. 12. a odvolání podané 14. 12. je opožděné. Známý účastník podle § 27 odst. 1, který rozhodnutí převzal 10. 12., by se týž den odvolal včas."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_144-odst_3"
+      ],
+      "nazev": "Bez nejkratší lhůty k námitkám proti konceptu",
+      "popis": "Pro vyhlášku o zahájení řízení zákon žádá nejméně 15 dnů a pro vyjádření k odvolání nejméně 5 dnů. U konceptu rozhodnutí, který nahrazuje možnost vyjádřit se k podkladům, ale žádné minimum nestanoví. Úřad tak může na námitky dát velmi krátkou lhůtu a účastníci, kteří sledují jen úřední desku, nestihnou zareagovat.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

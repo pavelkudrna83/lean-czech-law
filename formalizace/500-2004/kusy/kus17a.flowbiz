@@ -1,0 +1,61 @@
+FLOW Účinky rozhodnutí v přezkumném řízení ustanoveni..par99
+  STARTS WHEN správní orgán v přezkumném řízení ruší nebo mění rozhodnutí vydané v rozporu s právními předpisy. ustanoveni..par99-odst1 actor..spravni-organ
+  Účinky mohou nastat zpětně od právní moci přezkoumávaného rozhodnutí nebo od právní moci rozhodnutí v přezkumném řízení. ustanoveni..par99-odst1
+  Správní orgán v rozhodnutí určí, odkdy jeho účinky nastávají. ustanoveni..par99-odst1 step..denUcinku
+  IF přezkoumávané rozhodnutí uložilo povinnost. ustanoveni..par99-odst2 step..ucinky
+    IF okolnosti případu odůvodňují jiné řešení.
+      Orgán určí den účinků s ohledem na obsah přezkoumávaného rozhodnutí. ustanoveni..par99-odst1
+    ELSE
+      Účinky nastávají ode dne právní moci nebo předběžné vykonatelnosti přezkoumávaného rozhodnutí.
+  ELSE IF přezkoumávané rozhodnutí přiznalo právo. ustanoveni..par99-odst3 step..ucinky
+    IF rozhodnutí bylo vydáno na základě nesprávných či neúplných údajů uvedených žadatelem.
+      Účinky nastávají ode dne právní moci nebo předběžné vykonatelnosti přezkoumávaného rozhodnutí.
+      // Text neříká, zda i zde platí výhrada jiného řešení, a nerozlišuje chybu v dobré víře.
+    ELSE IF okolnosti případu odůvodňují jiné řešení.
+      Orgán určí den účinků s ohledem na obsah přezkoumávaného rozhodnutí. ustanoveni..par99-odst1
+    ELSE
+      Účinky nastávají ode dne právní moci nebo předběžné vykonatelnosti rozhodnutí v přezkumném řízení.
+      // Slovo „jeho“ lze vztáhnout i k přezkoumávanému rozhodnutí.
+  FINISH
+
+FLOW Obnova řízení na žádost účastníka ustanoveni..par100
+  STARTS WHEN účastník podá žádost o obnovu řízení ukončeného pravomocným rozhodnutím ve věci. ustanoveni..par100-odst1 actor..ucastnik
+  Žádost lze podat u kteréhokoliv správního orgánu, který ve věci rozhodoval. ustanoveni..par100-odst2
+  IF hrozí vážná újma účastníkovi nebo veřejnému zájmu. ustanoveni..par100-odst6 step..odkladnyZadosti actor..spravni-organ
+    Žádosti se přizná odkladný účinek.
+  IF účastník mohl důvod obnovy uplatnit v odvolacím řízení. ustanoveni..par100-odst2 step..vcasZadost
+    FAIL
+  IF žádost přišla po 3 měsících od dozvědění o důvodu nebo po 3 letech od právní moci. ustanoveni..par100-odst2 step..vcasZadost
+    // Když se důvod objeví až po třech letech, účastník žádost podat nemůže.
+    FAIL
+  IF chybí důvod obnovy nebo nemůže odůvodnit jiné řešení věci. ustanoveni..par100-odst1 step..duvodObnovy
+    // Důvodem jsou nové skutečnosti, které existovaly a účastník je nemohl uplatnit, nepravdivé důkazy, nebo zrušené podkladové rozhodnutí.
+    Rozhodnutí o zamítnutí žádosti se oznámí pouze žadateli. ustanoveni..par100-odst6 step..oznamitZamitnuti actor..spravni-organ
+    Žadatel proti němu může podat odvolání. actor..ucastnik
+    FAIL
+  O obnově rozhodne správní orgán, který ve věci rozhodl v posledním stupni. ustanoveni..par100-odst2 actor..spravni-organ
+  RUN FLOW Odkladný účinek obnovy
+  FINISH
+
+FLOW Obnova řízení z moci úřední ustanoveni..par100-odst3
+  STARTS WHEN správní orgán posledního stupně zjistí důvod obnovy podle odstavce 1. ustanoveni..par100-odst3 actor..spravni-organ
+  IF rozhodnutí bylo dosaženo trestným činem. ustanoveni..par100-odst4 step..trestnyCin
+    Příslušný správní orgán o obnově rozhodne z moci úřední.
+    Tříletá lhůta začíná běžet dnem následujícím po dni nabytí právní moci rozsudku.
+  ELSE IF na novém řízení není veřejný zájem nebo uplynuly 3 roky od právní moci. ustanoveni..par100-odst3 step..zMociUredni
+    FAIL
+  Rozhodnutí o obnově musí být vydáno do konce tříleté lhůty. ustanoveni..par100-odst3
+  Na obnovu se obdobně užije § 94 odst. 4 a 5. ustanoveni..par100-odst5
+  RUN FLOW Odkladný účinek obnovy
+  FINISH
+
+FLOW Odkladný účinek obnovy ustanoveni..par100-odst6
+  STARTS WHEN správní orgán vydá rozhodnutí, jímž se řízení obnovuje. ustanoveni..par100-odst6 actor..spravni-organ
+  IF napadené rozhodnutí už bylo vykonáno. step..odkladnyObnovy
+    FINISH
+  IF orgán vyloučil odkladný účinek z důvodů podle § 85 odst. 2. step..odkladnyObnovy
+    FINISH
+  IF vykonatelnost nebo jiné účinky rozhodnutí zanikly podle zvláštního zákona. step..odkladnyObnovy
+    FINISH
+  Rozhodnutí o obnově má odkladný účinek. step..odkladnyObnovy
+  FINISH

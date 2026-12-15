@@ -1,0 +1,70 @@
+{
+  "kus": "22a",
+  "modul": "Pravo.Spravni.Kus22a",
+  "paragrafy": [
+    "par_131",
+    "par_132"
+  ],
+  "pravidel": 8,
+  "scenaru": 13,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_131-odst_5"
+      ],
+      "nazev": "Výjimka ze souhlasu mluví o žadateli i v řízení bez žádosti",
+      "popis": "Věc lze jinému úřadu postoupit v jakémkoli řízení, ale výjimka, kdy cílový úřad nemusí souhlasit, mluví jen o žadateli. V řízení, které úřad zahájil sám, však žádný žadatel není. Podle jednoho výkladu tu výjimka neplatí a souhlas je potřeba vždycky. Podle druhého se výjimka týká i účastníka, který v obvodu cílového úřadu bydlí, takže se stejná věc jednou postoupí a jindy ne a účastník neví, který úřad o něm rozhodne.",
+      "scenar": "vyklad_postoupeni_zadatel_dvoji_cteni",
+      "scenar_popis": "Výklad: řízení z moci úřední, účastník bydlí v obvodu cílového úřadu, ten nesouhlasil. Podle toho, jak se čte slovo „žadatel“, je postoupení nepřípustné, nebo přípustné."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_131-odst_7",
+        "par_131-odst_5",
+        "par_131-odst_4",
+        "par_131-odst_2-pism_b"
+      ],
+      "nazev": "O změně úřadu se účastník nemusí dozvědět",
+      "popis": "Vyhláška a vyrozumění účastníků jsou povinné jen tehdy, když věc převezme nadřízený, nebo když ji dostane jiný úřad kvůli většímu dopadu v jeho obvodu. Úřad, který věc postoupí z vhodnosti nebo pověří jiný úřad kvůli spojení řízení či kvůli podjatosti všech úředníků, nemusí účastníkovi nic sdělit. Člověk pak může dál posílat podání úřadu, který už věc nevede, a neví, kdo o něm rozhoduje.",
+      "scenar": "failing_postoupeni_bez_vyrozumeni",
+      "scenar_popis": "Failing: při postoupení podle odst. 5 nemusí být účastník o změně úřadu vůbec vyrozuměn a nemusí být vydána ani veřejná vyhláška."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_131-odst_7",
+        "par_131-odst_5"
+      ],
+      "nazev": "Neúspěšná žádost o postoupení zůstane bez odpovědi",
+      "popis": "Kdo požádá o převzetí věci nebo o pověření jiného úřadu podle odstavce 1 nebo 2 a neuspěje, musí se to dozvědět. Žadatel, který požádá o postoupení podle odstavce 5, tuhle jistotu nemá, ačkoli se bez jeho žádosti nebo souhlasu postoupit nesmí. Může tak čekat na odpověď, která nikdy nepřijde, a neví, jestli jeho žádost vůbec někdo posoudil.",
+      "scenar": "failing_postoupeni_odmitnuti_bez_odpovedi",
+      "scenar_popis": "Failing: žadatel, který o postoupení požádal a neuspěl, nemá podle odst. 7 nárok na vyrozumění."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_131-odst_4"
+      ],
+      "nazev": "Při podjatosti všech úředníků nemusí existovat vhodný sousední úřad",
+      "popis": "Když jsou z věci vyloučeni všichni úředníci úřadu, nadřízený musí pověřit úřad, který je v jeho obvodu a zároveň sousedí s obvodem nezpůsobilého úřadu. U úřadu na hranici kraje nebo tam, kde nadřízený má jen jeden podřízený úřad, takový soused nemusí existovat. Zákon neříká, co se má stát potom, a řízení může uváznout, aniž by za to účastník mohl.",
+      "scenar": "failing_vylouceni_zadny_soused_v_obvodu",
+      "scenar_popis": "Failing: jediný sousední orgán leží v obvodu jiného nadřízeného, odstavec 4 nikoho neurčí."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_131-odst_1",
+        "par_131-odst_2",
+        "par_131-odst_7"
+      ],
+      "nazev": "Žádná lhůta pro vyřízení žádosti o změnu příslušnosti",
+      "popis": "Účastník smí požádat, aby věc převzal nadřízený nebo aby ji dostal jiný úřad, a o neúspěchu se má dozvědět. Text ale neříká, do kdy musí nadřízený o žádosti rozhodnout ani do kdy má účastníkovi odpovědět. Řízení mezitím běží u původního úřadu, takže pozdní odpověď může žádost fakticky zmařit.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

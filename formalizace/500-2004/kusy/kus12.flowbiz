@@ -1,0 +1,85 @@
+// Obsah, vyhotovení, oprava, vydání, oznámení, právní moc a vykonatelnost rozhodnutí podle § 68 až 74 správního řádu.
+FLOW Obsah a vyhotovení rozhodnutí ustanoveni..par68
+  STARTS WHEN úřad připravuje rozhodnutí ve věci. actor..urad ustanoveni..par68-odst1
+  úřad do výroku uvede řešení otázky, použitá ustanovení a označení účastníků. actor..urad ustanoveni..par68-odst2
+  úřad do výroku uvede lhůtu ke splnění ukládané povinnosti. actor..urad ustanoveni..par68-odst2
+  IF úřad prvního stupně všem účastníkům v plném rozsahu vyhoví. ustanoveni..par68-odst4 step..obsahujeOduvodneni
+    odůvodnění není třeba.
+  ELSE ustanoveni..par68-odst3
+    úřad uvede důvody výroku, podklady a své úvahy. actor..urad
+    úřad uvede, jak se vypořádal s návrhy a námitkami účastníků. actor..urad
+  úřad sestaví poučení o odvolání. actor..urad ustanoveni..par68-odst5 step..pouceniUplne
+  IF odvolání nemá odkladný účinek. ustanoveni..par68-odst6
+    úřad tuto skutečnost uvede v poučení. actor..urad
+  úřad písemné vyhotovení označí, opatří číslem jednacím, datem, razítkem a podpisem. actor..urad ustanoveni..par69-odst1
+  úřad uvede jména a příjmení všech účastníků. actor..urad ustanoveni..par69-odst2
+  IF účastník požádal o elektronické doručení. ustanoveni..par69-odst3
+    úřední osoba vyhotoví elektronickou verzi se zaručeným elektronickým podpisem. actor..uredniOsoba
+  IF účastník požádá o stejnopis. ustanoveni..par69-odst4
+    úřad vydá stejnopis celého rozhodnutí nebo jen výroku. actor..urad
+  FINISH rozhodnutí je vyhotoveno.
+
+FLOW Oprava zřejmé nesprávnosti ustanoveni..par70
+  STARTS WHEN účastník požádá o opravu nebo úřad zjistí zřejmou nesprávnost sám. actor..ucastnik
+  IF oprava se týká výroku. step..formaOpravy
+    úřad vydá opravné rozhodnutí jako první úkon ve věci opravy. actor..urad
+  ELSE
+    úřad provede opravu usnesením. actor..urad
+  IF účastník může být opravou přímo dotčen. step..odvolaniProtiOprave
+    účastník se může proti opravě odvolat. actor..ucastnik
+  ELSE
+    FINISH proti opravě se odvolat nemůže.
+  // Text neurčuje lhůtu pro opravu ani to, jak oprava výroku ovlivní lhůtu k odvolání proti původnímu rozhodnutí.
+  FINISH rozhodnutí je opraveno.
+
+FLOW Vydání rozhodnutí ve lhůtě ustanoveni..par71
+  STARTS WHEN řízení je zahájeno. actor..urad ustanoveni..par71-odst1
+  úřad vydá rozhodnutí bez zbytečného odkladu. actor..urad
+  IF rozhodnutí nelze vydat bezodkladně. ustanoveni..par71-odst3 step..konecLhutyVydani
+    lhůta je třicet dní od zahájení řízení.
+    IF je třeba ústní jednání, místní šetření, předvolání, předvedení, veřejná vyhláška nebo jde o zvlášť složitý případ. ustanoveni..par71-odst3-pisma step..prodlouzeniA
+      přičte se až třicet dní.
+      // Zda se třicet dní přičítá za každý důvod zvlášť, text neříká.
+    IF je třeba dožádání, znalecký posudek nebo doručení do ciziny. ustanoveni..par71-odst3-pismb
+      přičte se doba k tomu nutná.
+    IF úřad opatřuje údaje podle § 6 odst. 2. ustanoveni..par71-odst4
+      po tuto dobu lhůta neběží.
+  WAIT UNTIL úřad rozhodnutí vypraví, ústně vyhlásí, vyvěsí veřejnou vyhláškou nebo poznamená do spisu AT MOST 30 days ustanoveni..par71-odst2 step..vydanoVcas
+  ON TIMEOUT
+    IF účastník průtah sám způsobil. ustanoveni..par71-odst5 step..smiSeDovolavat
+      FAIL tento účastník se nedodržení lhůty dovolávat nemůže.
+    ELSE
+      účastník se může nedodržení lhůty dovolávat. actor..ucastnik
+  FINISH rozhodnutí je vydáno.
+
+FLOW Oznámení rozhodnutí ustanoveni..par72
+  STARTS WHEN rozhodnutí je vydáno. actor..urad
+  IF rozhodnutí bylo ústně vyhlášeno. ustanoveni..par72-odst1 step..ustniVyhlaseniOznamuje
+    IF účastník se současně vzdal nároku na písemné vyhotovení nebo zákon stanoví jinak.
+      ústní vyhlášení má účinky oznámení.
+      úřad tuto skutečnost poznamená do spisu. actor..urad
+    ELSE
+      úřad doručí stejnopis písemného vyhotovení do vlastních rukou. actor..urad
+  ELSE ustanoveni..par72-odst1
+    úřad doručí stejnopis písemného vyhotovení do vlastních rukou. actor..urad
+  IF všichni účastníci se vzdali nároku na písemné vyhotovení. ustanoveni..par72-odst2 step..jenZaznamDoSpisu
+    úřad místo písemného vyhotovení učiní jen záznam do spisu. actor..urad
+  IF účastník se vzdal práva na oznamování rozhodnutí v řízení. ustanoveni..par72-odst3 step..lzeSeVzdatOznameni
+    rozhodnutí, jímž řízení končí nebo se mu ukládá povinnost, se mu přesto oznámí. actor..urad
+  FINISH rozhodnutí je oznámeno.
+
+FLOW Právní moc a vykonatelnost ustanoveni..par73
+  STARTS WHEN rozhodnutí je oznámeno. ustanoveni..par73-odst1
+  IF proti rozhodnutí už nelze podat odvolání. ustanoveni..par73-odst1 step..vPravniMoci
+    rozhodnutí je v právní moci. step..denPravniMoci
+    // U více účastníků text neříká, zda rozhoduje oznámení každému zvlášť, nebo poslednímu z nich.
+    rozhodnutí je závazné pro účastníky a pro všechny správní orgány. ustanoveni..par73-odst2
+  ELSE ustanoveni..par73-odst1
+    rozhodnutí zatím v právní moci není.
+  IF odvolání nemá odkladný účinek. ustanoveni..par74-odst1 step..predbezneVykonatelne
+    rozhodnutí je předběžně vykonatelné.
+  rozhodnutí je vykonatelné dnem právní moci nebo pozdějším dnem uvedeným ve výroku. ustanoveni..par74-odst1 step..denVykonatelnosti
+  IF rozhodnutí ukládá povinnost k plnění. ustanoveni..par74-odst2
+    rozhodnutí je vykonatelné až po uplynutí lhůty ke splnění povinnosti.
+  stejná pravidla platí obdobně pro jiné právní účinky rozhodnutí. ustanoveni..par74-odst3
+  FINISH rozhodnutí je vykonatelné. ustanoveni..par74-odst1

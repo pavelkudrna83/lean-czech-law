@@ -1,0 +1,80 @@
+{
+  "kus": "21",
+  "modul": "Pravo.Spravni.Kus21",
+  "paragrafy": [
+    "par_126",
+    "par_127",
+    "par_128",
+    "par_129",
+    "par_130"
+  ],
+  "pravidel": 9,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_129-odst_1"
+      ],
+      "nazev": "Strop pokuty pro každou zvlášť, nebo pro součet",
+      "popis": "Zákon dovoluje ukládat pokuty postupně „až do výše 100 000 Kč“ (nebo do výše nákladů náhradního výkonu), ale neříká, jestli jde o strop jedné pokuty, nebo všech dohromady. Podle prvního čtení může úřad ukládat pokuty po 80 000 Kč donekonečna, podle druhého je po součtu 100 000 Kč konec. Rozdíl nese povinný ve své peněžence.",
+      "scenar": "vyklad_strop_pokut_zvlast_nebo_souctem",
+      "scenar_popis": "Výklad: tři postupné pokuty po 80 000 Kč. Platí-li strop pro každou zvlášť, jsou v pořádku, platí-li pro součet 240 000 Kč, překračují ho."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_126-odst_2",
+        "par_126-odst_5"
+      ],
+      "nazev": "Osobní prohlídka povinného bez výzvy",
+      "popis": "Odstavec 2 dovoluje osobní prohlídku povinného, kdykoli to vyžaduje účel exekuce. Odstavec 5 ale pro osobní prohlídku „povinného nebo jiné osoby“ žádá důvodné podezření a marnou výzvu k vydání věci. Není jasné, jestli povinného smí úřední osoba prohledat i bez předchozí výzvy.",
+      "scenar": "vyklad_osobni_prohlidka_povinneho_bez_vyzvy",
+      "scenar_popis": "Výklad: povinného nikdo nevyzval, účel exekuce ale prohlídku vyžaduje. Podle odst. 2 samotného ho prohledat lze, podle odst. 5 bez výzvy a podezření ne."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_126-odst_6",
+        "par_128"
+      ],
+      "nazev": "Přizvaná osoba na žádost, povinně, nebo podle uvážení",
+      "popis": "Věta „osobní prohlídka může být na žádost … provedena pouze za přítomnosti přizvané osoby“ jde číst tak, že žádost úřad zavazuje, ale i tak, že je to jen možnost. Paragraf 128, na který odkazuje, navíc říká, že úřad osoby přizvat „může“. Prohledávaný tak neví, jestli se svou žádostí prohlídku bez svědka zastaví.",
+      "scenar": "vyklad_prizvana_osoba_na_zadost",
+      "scenar_popis": "Výklad: prohledávaná žena požádá o přizvanou osobu, úřad nikoho nepřizve. Podle jednoho čtení je prohlídka nepřípustná, podle druhého (§ 128 „může přizvat“) v pořádku."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_126-odst_2",
+        "par_126-odst_3"
+      ],
+      "nazev": "Nezúčastněný soused chráněn méně než povinný",
+      "popis": "Byt povinného smí úřad prohledat jen tehdy, když to vyžaduje účel exekuce a hledaná věc tam podle důvodného předpokladu je. Prostory cizího člověka, u kterého má povinný byt nebo místnost, musí být zpřístupněny, jakmile tam má povinný jakékoli své věci, bez dalších podmínek. Člověk, který s exekucí nemá nic společného, tak má slabší ochranu než sám povinný.",
+      "scenar": "failing_treti_osoba_chranena_mene",
+      "scenar_popis": "Failing: povinný má v garáži souseda staré krabice, hledaná věc tam podle ničeho není. Garáž souseda prohledat lze, vlastní byt povinného za stejných okolností ne."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_129-odst_1",
+        "par_129-odst_2"
+      ],
+      "nazev": "Pokuty po splnění povinnosti",
+      "popis": "Donucovací pokuta má povinného přimět ke splnění povinnosti. Text ale neříká, co se stane s pokutami uloženými a dosud nezaplacenými, když povinný povinnost mezitím splní. Úřad je podle odstavce 2 dál vybírá a vymáhá, takže člověk může platit, i když už udělal, co měl.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_129-odst_1"
+      ],
+      "nazev": "Žádný čas na splnění mezi pokutami",
+      "popis": "Pokuty se ukládají „postupně“, ale zákon neurčuje, kolik času musí mít povinný na splnění povinnosti, než přijde další. Stanoví jen lhůtu k zaplacení pokuty. Úřad tak může pokuty vršit rychleji, než je povinný reálně schopen povinnost splnit.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

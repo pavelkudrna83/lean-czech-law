@@ -1,0 +1,101 @@
+{
+  "kus": "30",
+  "modul": "Pravo.Spravni.Kus30",
+  "paragrafy": [
+    "par_172",
+    "par_173",
+    "par_174",
+    "par_175",
+    "par_176",
+    "par_177"
+  ],
+  "pravidel": 14,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_172-odst_1",
+        "par_172-odst_5"
+      ],
+      "nazev": "Od kdy běží 30 dní na námitky",
+      "popis": "Návrh se doručuje veřejnou vyhláškou a námitky jdou podat do 30 dnů „ode dne jeho zveřejnění“. Nejde poznat, jestli zveřejnění je den, kdy úřad návrh vyvěsí, nebo den, kdy je vyhláška doručena, tedy o 15 dní později. Rozdíl je patnáct dní a zmeškání nelze prominout. Vlastník, který se spolehne na delší čtení, přijde o námitky úplně.",
+      "scenar": "vyklad_namitky_od_vyveseni_nebo_doruceni",
+      "scenar_popis": "Výklad: návrh vyvěšen 4. 1. 2027, námitky podané 10. 2. Počítá-li se od vyvěšení, lhůta skončila 3. 2. a námitky jsou pozdě. Počítá-li se od doručení vyhláškou 19. 1., lhůta končí 18. 2. a námitky jsou včas."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_172-odst_1",
+        "par_173-odst_1"
+      ],
+      "nazev": "Které vyvěšení se počítá",
+      "popis": "Úřad musí návrh i hotové opatření vyvěsit na své desce a na deskách všech dotčených obcí. Obce ale často vyvěsí o pár dní později a text neříká, které vyvěšení rozhoduje. Podle toho se liší den, kdy opatření začne platit, i den, kdy skončí lhůta pro námitky. Člověk, který sleduje desku své obce, může podat námitky pozdě, aniž by to mohl poznat.",
+      "scenar": "vyklad_ktera_deska_rozhoduje",
+      "scenar_popis": "Výklad: správní orgán vyvěsil 4. 1. 2027, obecní úřad až 11. 1. Opatření je účinné 19. 1., nebo 26. 1., podle toho, které vyvěšení rozhoduje. Námitky podané 8. 2. jsou podle jednoho čtení pozdě a podle druhého včas."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_175-odst_5",
+        "par_175-odst_6"
+      ],
+      "nazev": "Dozví se stěžovatel výsledek",
+      "popis": "Jeden odstavec říká, že stěžovatel musí být o vyřízení stížnosti vyrozuměn vždy do 60 dnů. Hned další říká, že o výsledku šetření a nápravě se dozví, jen když o to požádal. Kdo o vyrozumění zvlášť nepožádal, nemusí se dozvědět, jak to dopadlo. Pak ale těžko posoudí, jestli má žádat nadřízený úřad o přešetření.",
+      "scenar": "vyklad_stiznost_vyrozumeni_bez_zadosti",
+      "scenar_popis": "Výklad: stěžovatel, který o vyrozumění zvlášť nepožádal, se podle odst. 5 dozví o vyřízení, podle odst. 6 o výsledku šetření ne."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_172-odst_1",
+        "par_172-odst_5"
+      ],
+      "nazev": "Návrh zmizí z desky dřív, než skončí lhůta",
+      "popis": "Návrh musí viset na úřední desce jen 15 dní, ale lhůta pro námitky trvá 30 dní a zmeškání nelze prominout. Úřad tedy smí návrh sundat v polovině lhůty. Vlastník, který se o něm dozví později, ho na desce už nenajde, a přesto musí stihnout podat odůvodněné námitky.",
+      "scenar": "failing_navrh_sejmut_pred_koncem_namitek",
+      "scenar_popis": "Failing: návrh visel zákonných 15 dnů od 4. do 18. 1. 2027 a 19. 1. byl sejmut. Vlastník, který přijde 25. 1., ho na desce nenajde, ačkoli lhůta pro námitky ještě běží."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_175-odst_5"
+      ],
+      "nazev": "Vyřízení stížnosti bez stropu",
+      "popis": "Stížnost se má vyřídit do 60 dnů, ale úřad může lhůtu překročit, když nemá podklady. Text neříká, o kolik smí lhůtu překročit, ani že musí stěžovateli dát vědět, že se vyřízení protáhne. Stěžovatel tak může čekat neomezeně dlouho.",
+      "scenar": "vyklad_stiznost_bez_stropu",
+      "scenar_popis": "Výklad: když nejde zajistit podklady, je i vyřízení po dvou letech v souladu s textem."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_175-odst_1",
+        "par_175-odst_4"
+      ],
+      "nazev": "Kam se stěžovat, když neběží řízení",
+      "popis": "Stěžovat si lze i na nevhodné chování úředníka, a to i mimo jakékoli řízení. Zákon ale říká jen to, že se stížnost podává u úřadu, který vede řízení. Když žádné řízení neběží, třeba po jednání na přepážce, text neříká, kterému úřadu stížnost patří.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_175-odst_7"
+      ],
+      "nazev": "Přešetření stížnosti bez lhůty",
+      "popis": "Stěžovatel, který má za to, že jeho stížnost nebyla řádně vyřízena, může požádat nadřízený úřad o přešetření. Text nestanoví žádnou lhůtu, do kdy musí nadřízený úřad věc přešetřit, ani že musí stěžovateli odpovědět. Stěžovatel nemá jak poznat, jestli se jeho žádostí vůbec někdo zabývá.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_172-odst_5"
+      ],
+      "nazev": "Nově dotčená osoba po vyřízení námitky",
+      "popis": "Když vyřízení cizí námitky změní řešení tak, že to nově zasáhne jiného člověka, úřad jen „zjistí jeho stanovisko“. Text neříká, jestli tento člověk může podat vlastní námitky a v jaké lhůtě, ani jestli se změněný návrh musí znovu zveřejnit. Jeho původní třicetidenní lhůta mezitím mohla dávno uplynout.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

@@ -1,0 +1,58 @@
+// Přezkum, změna, výpověď a zrušení veřejnoprávní smlouvy podle § 165 až 167 správního řádu.
+FLOW Přezkum souladu veřejnoprávní smlouvy s právními předpisy ustanoveni..par165
+  STARTS WHEN správní orgán zjistí možný rozpor smlouvy s právními předpisy. ustanoveni..par165-odst1 actor..spravni-organ
+  // Úřad není vázán lhůtami § 96 odst. 1 a § 97 odst. 2.
+  IF přezkum zahajuje správní orgán z moci úřední kdykoli po uzavření smlouvy. step..prezkumZMociUredni ustanoveni..par165-odst7
+    Řízení se zahájí bez ohledu na čas od uzavření smlouvy.
+  ELSE IF strana, která není správním orgánem, dala podnět do 30 dnů ode dne, kdy se o důvodu dozvěděla. step..podnetStrany ustanoveni..par165-odst1 actor..smluvni-strana
+    Správní orgán podnět posoudí.
+  ELSE
+    Podnět strany je po lhůtě. ustanoveni..par165-odst1
+  Příslušnost se určí podle druhu smlouvy. step..prislusnyKPrezkumu ustanoveni..par165-odst5
+  Účastníky jsou smluvní strany a u smlouvy podle § 162 také orgán, který dával souhlas. step..jeUcastnikPrezkumu ustanoveni..par165-odst6
+  IF smlouva je v rozporu s právními předpisy. ustanoveni..par165-odst2
+    Zruší se jen vadná ustanovení, pokud je lze oddělit, jinak celá smlouva. step..rozsahZruseni ustanoveni..par165-odst3
+    Úkony vůči třetím osobám provedené v převzaté působnosti zůstávají nedotčeny. ustanoveni..par165-odst4
+    Po právní moci nebo předběžné vykonatelnosti přechází působnost zpět na původně příslušné orgány. ustanoveni..par165-odst4
+    Účinky rozhodnutí se určí přiměřeně podle § 99. ustanoveni..par165-odst7
+    FINISH
+  ELSE
+    Smlouva zůstává v platnosti. ustanoveni..par165-odst2
+    FINISH
+
+FLOW Změna obsahu veřejnoprávní smlouvy ustanoveni..par166-odst1
+  STARTS WHEN smluvní strany chtějí změnit obsah smlouvy. actor..smluvni-strana
+  IF změna je písemnou dohodou všech stran a má souhlas, který byl třeba k uzavření. step..zmenaPlatna
+    Změna je účinná.
+    FINISH
+  ELSE
+    FAIL Změna neplatí.
+
+FLOW Výpověď veřejnoprávní smlouvy ustanoveni..par166-odst2
+  STARTS WHEN smluvní strana chce smlouvu vypovědět. actor..smluvni-strana
+  IF výpověď je písemná, výpověď byla ve smlouvě dohodnuta a byla dohodnuta výpovědní lhůta. step..vypovedPlatna
+    Smlouva skončí uplynutím dohodnuté výpovědní lhůty.
+    FINISH
+  ELSE
+    FAIL Výpověď nejde.
+
+FLOW Zrušení veřejnoprávní smlouvy na návrh strany ustanoveni..par167
+  STARTS WHEN smluvní strana podá písemný návrh na zrušení smlouvy. ustanoveni..par167-odst1 actor..smluvni-strana
+  IF návrh je písemný a opírá se o některý ze zákonných důvodů a jeho podmínky. step..navrhPripustny ustanoveni..par167-odst1
+    // Důvody jsou dohoda ve smlouvě, podstatná změna poměrů, rozpor s předpisy, veřejný zájem a skryté skutečnosti.
+    Ostatní strany se k návrhu vyjádří. ustanoveni..par167-odst2 actor..smluvni-strana
+    // Zákon nestanoví lhůtu k vyjádření a neříká, co znamená mlčení.
+    IF všechny ostatní strany písemně souhlasí. step..posledniSouhlas ustanoveni..par167-odst2
+      Smlouva zaniká dnem, kdy navrhovateli došel poslední písemný souhlas. step..zanikDohodou ustanoveni..par167-odst2
+      // Byl-li k uzavření třeba souhlas správního orgánu, je třeba i ke zrušení.
+      FINISH
+    ELSE IF některá ze stran se zrušením nesouhlasí. step..lzeZadatOrgan ustanoveni..par167-odst3
+      Navrhovatel může požádat správní orgán podle § 169 odst. 1 o rozhodnutí. actor..smluvni-strana
+      Správní orgán o zrušení rozhodne. actor..spravni-organ
+      FINISH
+    ELSE
+      // Strana mlčí a text pro tento případ žádný další krok nemá.
+      Smlouva trvá dál. ustanoveni..par167-odst3
+      FINISH
+  ELSE
+    FAIL Návrh není přípustný. ustanoveni..par167-odst1

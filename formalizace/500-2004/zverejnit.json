@@ -2,13 +2,13 @@
   "predpis": "500/2004 Sb.",
   "nazev": "správní řád",
   "zneni_k": "2026-12-15",
-  "kusu": 13,
-  "paragrafu": 69,
-  "pravidel": 155,
-  "scenaru": 249,
+  "kusu": 38,
+  "paragrafu": 184,
+  "pravidel": 454,
+  "scenaru": 696,
   "kontrola": {
-    "celkem": 50,
-    "potvrzeno": 27
+    "celkem": 166,
+    "potvrzeno": 62
   },
   "nalezy": [
     {
@@ -523,6 +523,752 @@
       "lean": {
         "veta": "Pravo.Spravni.Kus11.vyklad_lhuta_k_zaplaceni",
         "tvrzeni": "Výklad: úřad 6. 1. 2027 vyzve k zaplacení poplatku do 21. 1. a řízení přeruší. Žadatel nezaplatí. Když lhůta během přerušení běží, 1. 2. se řízení zastaví. Když podle § 65 odst. 1 neběží, nikdy neuplyne, protože přerušení trvá až do zaplacení, a řízení zastavit nelze."
+      }
+    },
+    {
+      "id": "F8AA26169",
+      "typ": "svinarna",
+      "nazev": "Osmidenní lhůta na náhradu běží i tomu, kdo o ní neví",
+      "popis": "Svědek, opatrovník nebo jiná osoba, které úřad má proplatit výdaje nebo ušlý výdělek, musí nárok uplatnit do osmi dnů od chvíle, kdy náklady vznikly, jinak nárok zanikne. Lhůta běží bez ohledu na to, jestli o svém nároku vůbec ví nebo jestli zná výši ušlého výdělku. Kdo se to dozví devátý den, přijde o peníze, i když nic nezanedbal.",
+      "ustanoveni": [
+        {
+          "kotva": "par_79-odst_4",
+          "text": "§ 79 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_79-odst_4"
+        }
+      ],
+      "overeni": "§ 79 odst. 4 stanoví osmidenní propadnou lhůtu od vzniku nákladů bez výjimky pro neznalost. Kdo nárok uplatní devátý den, o něj přijde, i když nic nezanedbal.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus13.failing_nahrada_devaty_den_zanika",
+        "tvrzeni": "Failing: svědek měl náklady 1. 12. 2026, o nároku se dozvěděl později a uplatnil ho 10. 12. Nárok zanikl, i když o něm nevěděl."
+      }
+    },
+    {
+      "id": "F0B48ECE7",
+      "typ": "netahlovina",
+      "nazev": "Podnět k nicotnosti, kterou vyslovuje soud, nemá adresáta",
+      "popis": "Když úřad zjistí, že jiný úřad vydal nicotné rozhodnutí, má dát podnět správnímu orgánu příslušnému k prohlášení nicotnosti. U nejtěžších vad, jako je vnitřní rozpor nebo neuskutečnitelnost, ale nicotnost vyslovuje jen soud a žádný takový správní orgán neexistuje. Předpis neříká, co má úřad v tom případě udělat, takže vadné rozhodnutí může dál strašit lidi, kterých se týká.",
+      "ustanoveni": [
+        {
+          "kotva": "par_78-odst_3",
+          "text": "§ 78 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_78-odst_3"
+        },
+        {
+          "kotva": "par_77-odst_2",
+          "text": "§ 77 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_77-odst_2"
+        }
+      ],
+      "overeni": "§ 78 odst. 3 posílá podnět „správnímu orgánu příslušnému k prohlášení nicotnosti“, ale podle § 77 odst. 2 nicotnost z těchto důvodů vyslovuje jen soud. Pro tento případ proto žádný adresát neexistuje a zákon neříká, co má úřad udělat.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus13.vyklad_nicotnost_podnet_bez_adresata",
+        "tvrzeni": "Výklad: u vnitřně rozporného rozhodnutí nicotnost vyslovuje soud, správní orgán příslušný k prohlášení neexistuje, takže podnět podle § 78 odst. 3 nemá komu jít."
+      }
+    },
+    {
+      "id": "F9C19A079",
+      "typ": "lemplovina",
+      "nazev": "Na co se vztahuje souhlas všech u samonápravy",
+      "popis": "Úřad smí své rozhodnutí po odvolání sám opravit, když odvolání plně vyhoví a nikomu tím neuškodí, ledaže všichni souhlasí. Z věty nejde poznat, jestli souhlas všech nahrazuje jen podmínku, že nikdo neutrpí újmu, nebo i podmínku plného vyhovění. Když úřad vyhoví jen zčásti a všichni souhlasí, podle jednoho čtení věc vyřeší hned sám, podle druhého ji musí poslat výš a účastníci čekají déle.",
+      "ustanoveni": [
+        {
+          "kotva": "par_87",
+          "text": "§ 87",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_87"
+        }
+      ],
+      "overeni": "Věta „plně vyhoví… a jestliže… újma…, ledaže všichni souhlasili“ je skutečně dvojznačná. „Ledaže“ se může vztahovat jen na podmínku újmy, nebo na obě podmínky. Výsledek se liší: úřad buď vyřeší věc sám, nebo ji musí poslat výš.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus14.vyklad_autoremedura_castecne_se_souhlasem",
+        "tvrzeni": "Výklad: úřad odvolání vyhoví jen zčásti a všichni dotčení souhlasí. Podle jednoho čtení smí rozhodnutí sám změnit, podle druhého musí věc poslat odvolacímu orgánu."
+      }
+    },
+    {
+      "id": "FA53AEE46",
+      "typ": "svinarna",
+      "nazev": "Průtah prvního stupně prodlouží čekání odvolatele",
+      "popis": "Úřad, který rozhodl, má poslat spis nadřízenému do třiceti dnů. Lhůta nadřízeného pro rozhodnutí ale začíná až dnem, kdy spis skutečně dostane. Když úřad spis pošle o půl roku později, nadřízený je pořád v lhůtě a celé zdržení nese člověk, který se odvolal.",
+      "ustanoveni": [
+        {
+          "kotva": "par_88-odst_1",
+          "text": "§ 88 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_88-odst_1"
+        },
+        {
+          "kotva": "par_90-odst_6",
+          "text": "§ 90 odst. 6",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_90-odst_6"
+        }
+      ],
+      "overeni": "Lhůta odvolacího orgánu podle § 90 odst. 6 běží až od předání spisu a § 88 odst. 1 nemá žádný důsledek pro opožděné předání. Průtah prvního stupně tak celý nese odvolatel, který ho nezavinil, a scénář tuto újmu nepřehání.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus15.failing_pozdni_predani_prodlouzi_cekani",
+        "tvrzeni": "Failing: odvolání doručeno 1. 12. 2026, úřad předá spis až 1. 6. 2027, pět měsíců po lhůtě. Odvolací orgán přesto rozhodne 25. 6. 2027 včas, protože jeho lhůta běží až od předání. Průtah úřadu prvního stupně se celý přenese na odvolatele."
+      }
+    },
+    {
+      "id": "F75CF39C1",
+      "typ": "svinarna",
+      "nazev": "Ochrana právních nástupců záleží na tom, kdy úřad pošle spis",
+      "popis": "Když nastane důvod k zastavení řízení dřív, než úřad pošle spis nadřízenému, řízení se zastaví, ledaže jde o náhradu škody. Když nastane až potom, nadřízený řízení nezastaví ani tehdy, když rozhodnutí může mít význam pro právní nástupce. Stejná situace tak dopadne pro nástupce jinak jen podle toho, jak rychle úřad spis odeslal.",
+      "ustanoveni": [
+        {
+          "kotva": "par_88-odst_2",
+          "text": "§ 88 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_88-odst_2"
+        },
+        {
+          "kotva": "par_90-odst_4",
+          "text": "§ 90 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_90-odst_4"
+        }
+      ],
+      "overeni": "Před předáním spisu chrání § 88 odst. 2 jen náhradu škody, po předání chrání § 90 odst. 4 i právní nástupce. Zda nástupci o rozhodnutí o odvolání přijdou, tedy závisí na tom, kdy úřad spis předá, a to nástupci ovlivnit nemohou.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus15.vyklad_nastupci_podle_chvile_predani",
+        "tvrzeni": "Výklad: stejný důvod zastavení, rozhodnutí o odvolání má význam jen pro právní nástupce. Před předáním spisu úřad prvního stupně řízení zastaví, po předání odvolací orgán nezastaví."
+      }
+    },
+    {
+      "id": "FBCD47C43",
+      "typ": "svinarna",
+      "nazev": "Úřad může podnět prodržet až za roční hranici",
+      "popis": "Když úřad, který rozhodnutí vydal, podnětu nevyhoví, má věc předat nadřízenému, ale žádnou lhůtu k tomu nemá. Přezkum přitom jde zahájit nejpozději rok od právní moci rozhodnutí. Úřad tak může podnět podaný včas držet u sebe tak dlouho, že nadřízený už přezkum zahájit nesmí, i když jedná hned. Následky nese účastník, který na nezákonné rozhodnutí upozornil včas.",
+      "ustanoveni": [
+        {
+          "kotva": "par_95-odst_2",
+          "text": "§ 95 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_95-odst_2"
+        },
+        {
+          "kotva": "par_96-odst_1",
+          "text": "§ 96 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_96-odst_1"
+        }
+      ],
+      "overeni": "Citovaný § 95 odst. 2 žádnou lhůtu pro předání věci nadřízenému nestanoví. Objektivní roční lhůta z § 96 odst. 1 tak může uplynout jen kvůli průtahu úřadu a účastník, který upozornil včas, to nemůže ovlivnit. Scénář odpovídá textu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus16.failing_predani_bez_lhuty",
+        "tvrzeni": "Failing: podnět došel 2. 2. 2026, orgán ho předá až 4. 1. 2027 a nadřízený zahájí 20. 1. 2027, tedy do dvou měsíců od předání. Rok od právní moci ale uplynul 5. 1. 2027 a přezkum už nejde."
+      }
+    },
+    {
+      "id": "F09B61064",
+      "typ": "svinarna",
+      "nazev": "Včas zahájený přezkum propadne kvůli pomalosti úřadu",
+      "popis": "Přezkum lze zahájit až do roka od právní moci, ale rozhodnout v něm se musí do 15 měsíců. Úřad, který zahájí ke konci roku, má na rozhodnutí jen pár týdnů, a když nestihne, řízení zastaví a nezákonné rozhodnutí zůstane v platnosti. Poškozený účastník tak ztrácí nápravu jen proto, že úřad pracoval pomalu, a nijak to nemohl ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_97-odst_2",
+          "text": "§ 97 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_97-odst_2"
+        },
+        {
+          "kotva": "par_96-odst_1",
+          "text": "§ 96 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_96-odst_1"
+        }
+      ],
+      "overeni": "§ 97 odst. 2 zastaví řízení po 15 měsících od právní moci, zatímco § 96 odst. 1 dovoluje zahájení až do jednoho roku. Pomalost úřadu tedy vede k zastavení a nezákonné rozhodnutí zůstane. Scénář s daty sedí, formulace „pár týdnů“ je jen mírné zveličení.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus16.failing_zahajeno_vcas_rozhodnuto_pozde",
+        "tvrzeni": "Failing: zahájeno včas 20. 12. 2026, ale úřad rozhodne až 20. 4. 2027, po 15 měsících od právní moci 5. 1. 2026. Řízení se zastaví a nezákonné rozhodnutí zůstává."
+      }
+    },
+    {
+      "id": "F3C70925B",
+      "typ": "svinarna",
+      "nazev": "Pomalé zrušení podkladu zavře cestu k obnově",
+      "popis": "Obnovu lze žádat nejpozději do tří let od právní moci rozhodnutí, a to i tehdy, když důvod vznikne až později. Pokud soud nebo jiný úřad zruší rozhodnutí, na kterém to původní stálo, až po třech letech, člověk už o obnovu požádat nemůže. Nese tak následky toho, jak pomalu rozhodoval někdo jiný, a nijak to nemohl ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_100-odst_2",
+          "text": "§ 100 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_100-odst_2"
+        },
+        {
+          "kotva": "par_100-odst_1-pism_b",
+          "text": "§ 100 odst. 1 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_100-odst_1-pism_b"
+        }
+      ],
+      "overeni": "§ 100 odst. 2 stanoví tříletou lhůtu od právní moci jako nejzazší, i když důvod podle odst. 1 písm. b) vznikne až později. Scénář sedí na text: žadatel přijde o obnovu kvůli pozdnímu zrušení podkladu, které nemohl ovlivnit.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus17a.failing_podklad_zrusen_po_trech_letech",
+        "tvrzeni": "Failing: soud zrušil podkladové rozhodnutí až 2. 3. 2026, účastník se to dozvěděl 5. 3. 2026 a žádá 20. 3. 2026. Tři roky od právní moci 10. 1. 2023 už uplynuly, žádost je pozdě."
+      }
+    },
+    {
+      "id": "F8E96FE2D",
+      "typ": "lemplovina",
+      "nazev": "Ke komu se váže podmínka přímého dotčení",
+      "popis": "Zákon říká, že o nové řízení může požádat kterýkoli účastník původního řízení, nebo jeho právní nástupce, je-li původním rozhodnutím přímo dotčen. Z věty nejde poznat, jestli podmínka dotčení platí jen pro nástupce, nebo i pro samotného účastníka. Účastník, kterého se rozhodnutí přímo nedotýká, tak podle jednoho čtení žádat smí a podle druhého mu úřad řízení zastaví.",
+      "ustanoveni": [
+        {
+          "kotva": "par_102-odst_3",
+          "text": "§ 102 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_102-odst_3"
+        }
+      ],
+      "overeni": "Věta „kterýkoli z účastníků původního řízení, nebo jeho právní nástupce za předpokladu, že je… přímo dotčen“ se opravdu čte dvojím způsobem. Podmínka dotčení se může vázat jen na nástupce, nebo na oba. Obě čtení vedou k jinému výsledku (žádost se přijme, nebo se řízení zastaví).",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus17b.vyklad_dotceni_ucastnika",
+        "tvrzeni": "Výklad: účastník původního řízení, kterého rozhodnutí přímo nedotýká, žádost podat smí, nebo nesmí, podle toho, ke komu se váže podmínka přímého dotčení."
+      }
+    },
+    {
+      "id": "FDD67ED59",
+      "typ": "svinarna",
+      "nazev": "Pozdní informace o uskladnění zkrátí lhůtu",
+      "popis": "Šest měsíců na vyzvednutí věcí běží od uskladnění, ne od chvíle, kdy se to povinný dozví. Zákon přitom úřadu nedává žádný termín, kdy ho má informovat. Když úřad informuje pozdě, zbude povinnému pár dní nebo vůbec nic a věci připadnou státu. Zmeškání v exekuci nelze prominout, takže povinný nese následek zpoždění úřadu.",
+      "ustanoveni": [
+        {
+          "kotva": "par_119-odst_3",
+          "text": "§ 119 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_119-odst_3"
+        },
+        {
+          "kotva": "par_118-odst_3",
+          "text": "§ 118 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_118-odst_3"
+        }
+      ],
+      "overeni": "§ 119 odst. 3 ukládá úřadu povinného informovat, ale bez termínu. Šestiměsíční uskladnění se počítá od uskladnění a § 118 odst. 3 zakazuje prominutí zmeškání. Povinný tak přijde o věci kvůli zpoždění úřadu. Výpočet konce lhůty (4. 7. 2027 je neděle, 6. 7. svátek, tedy středa 7. 7.) sedí.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus19.failing_pozde_informovan",
+        "tvrzeni": "Sviňárna: věci uskladněné 4. 1. 2027, úřad povinného informuje až 28. 6. 2027. Lhůta končí ve středu 7. 7. 2027 a na vyzvednutí zbude devět dnů. Zmeškání nelze prominout."
+      }
+    },
+    {
+      "id": "FD22D164D",
+      "typ": "svinarna",
+      "nazev": "Rychlý výkon vezme právo na námitky",
+      "popis": "Námitky jsou jediná obrana proti úkonům, proti kterým se nelze odvolat, ale podat je lze jen do chvíle, kdy je úkon vykonán. Když úřad příkaz doručí a týž den vykoná, člověk se bránit vůbec nestihne. O tom, jestli má člověk nějakou obranu, tak rozhoduje rychlost úřadu, ne on sám.",
+      "ustanoveni": [
+        {
+          "kotva": "par_117-odst_2",
+          "text": "§ 117 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_117-odst_2"
+        }
+      ],
+      "overeni": "§ 117 odst. 2 výslovně vylučuje námitky po vykonání úkonu a odvolání proti takovému úkonu není. Když úřad vykoná úkon v den doručení, povinný o jedinou obranu přijde bez vlastního zavinění.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus19.failing_namitky_vykonano_v_den_doruceni",
+        "tvrzeni": "Failing: příkaz byl doručen 1. 2. 2027 a týž den vykonán, námitky z 2. 2. už podat nelze."
+      }
+    },
+    {
+      "id": "F9A99288A",
+      "typ": "svinarna",
+      "nazev": "Půlroční lhůta běží dřív, než se člověk dozví",
+      "popis": "Šest měsíců na vyzvednutí věcí z úschovy běží ode dne uschování, ne ode dne, kdy úřad člověku řekne, kde věci jsou. Úřad přitom pro své vyrozumění žádnou lhůtu nemá. Když se s ním opozdí, člověku zbude třeba jen devět dní a pak mu věci prodají, ačkoli zpoždění nezavinil.",
+      "ustanoveni": [
+        {
+          "kotva": "par_124-odst_1",
+          "text": "§ 124 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_124-odst_1"
+        },
+        {
+          "kotva": "par_124-odst_2",
+          "text": "§ 124 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_124-odst_2"
+        }
+      ],
+      "overeni": "Podle § 124 odst. 2 běží šest měsíců od uschování a § 124 odst. 1 nedává úřadu termín pro vyrozumění. Při pozdním vyrozumění zbude povinnému jen pár dní a věci se prodají. Výtěžek mu po srážkách sice připadne, ale právo věci vyzvednout zanikne bez jeho viny.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus20.failing_pozde_vyrozumeny_ma_devet_dni",
+        "tvrzeni": "Failing: úřad vyrozuměl povinného o úschově až 28. 6. 2027, na vyzvednutí mu zbývá devět dní místo šesti měsíců."
+      }
+    },
+    {
+      "id": "F030F5B60",
+      "typ": "svinarna",
+      "nazev": "Schovatel odmítne a věci propadnou",
+      "popis": "Když schovatel odmítne věci převzít, připadnou rovnou státu nebo obci. Člověk tak přijde o veškerý majetek z bytu kvůli rozhodnutí někoho cizího, bez šestiměsíční lhůty a bez prodeje, z něhož by dostal aspoň zbytek peněz. Úřad přitom mohl hledat jiného schovatele.",
+      "ustanoveni": [
+        {
+          "kotva": "par_124-odst_4",
+          "text": "§ 124 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_124-odst_4"
+        }
+      ],
+      "overeni": "§ 124 odst. 4 výslovně stanoví, že když schovatel odmítne věci převzít, připadnou státu. Povinný tak přijde o majetek bez prodeje a bez šestiměsíční lhůty kvůli rozhodnutí třetí osoby, které nemohl ovlivnit.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus20.failing_schovatel_odmitl_veci_propadnou",
+        "tvrzeni": "Failing: schovatel odmítl věci převzít a povinný o ně okamžitě přijde ve prospěch státu."
+      }
+    },
+    {
+      "id": "F191FCF22",
+      "typ": "lemplovina",
+      "nazev": "Strop pokuty pro každou zvlášť, nebo pro součet",
+      "popis": "Zákon dovoluje ukládat pokuty postupně „až do výše 100 000 Kč“ (nebo do výše nákladů náhradního výkonu), ale neříká, jestli jde o strop jedné pokuty, nebo všech dohromady. Podle prvního čtení může úřad ukládat pokuty po 80 000 Kč donekonečna, podle druhého je po součtu 100 000 Kč konec. Rozdíl nese povinný ve své peněžence.",
+      "ustanoveni": [
+        {
+          "kotva": "par_129-odst_1",
+          "text": "§ 129 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_129-odst_1"
+        }
+      ],
+      "overeni": "Věta o „postupném ukládání pokut do výše … až do výše 100 000 Kč“ opravdu připouští obě čtení, strop jedné pokuty i strop součtu. Rozdíl je v tom, kolik povinný nakonec zaplatí.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus21.vyklad_strop_pokut_zvlast_nebo_souctem",
+        "tvrzeni": "Výklad: tři postupné pokuty po 80 000 Kč. Platí-li strop pro každou zvlášť, jsou v pořádku, platí-li pro součet 240 000 Kč, překračují ho."
+      }
+    },
+    {
+      "id": "F21D0B616",
+      "typ": "lemplovina",
+      "nazev": "Osobní prohlídka povinného bez výzvy",
+      "popis": "Odstavec 2 dovoluje osobní prohlídku povinného, kdykoli to vyžaduje účel exekuce. Odstavec 5 ale pro osobní prohlídku „povinného nebo jiné osoby“ žádá důvodné podezření a marnou výzvu k vydání věci. Není jasné, jestli povinného smí úřední osoba prohledat i bez předchozí výzvy.",
+      "ustanoveni": [
+        {
+          "kotva": "par_126-odst_2",
+          "text": "§ 126 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_126-odst_2"
+        },
+        {
+          "kotva": "par_126-odst_5",
+          "text": "§ 126 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_126-odst_5"
+        }
+      ],
+      "overeni": "Odst. 2 dovoluje osobní prohlídku povinného, když to vyžaduje účel exekuce. Odst. 5 pro prohlídku „povinného nebo jiné osoby“ žádá důvodné podezření a marnou výzvu. Text neříká, který z nich u povinného převáží.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus21.vyklad_osobni_prohlidka_povinneho_bez_vyzvy",
+        "tvrzeni": "Výklad: povinného nikdo nevyzval, účel exekuce ale prohlídku vyžaduje. Podle odst. 2 samotného ho prohledat lze, podle odst. 5 bez výzvy a podezření ne."
+      }
+    },
+    {
+      "id": "F12C3655A",
+      "typ": "svinarna",
+      "nazev": "Nezúčastněný soused chráněn méně než povinný",
+      "popis": "Byt povinného smí úřad prohledat jen tehdy, když to vyžaduje účel exekuce a hledaná věc tam podle důvodného předpokladu je. Prostory cizího člověka, u kterého má povinný byt nebo místnost, musí být zpřístupněny, jakmile tam má povinný jakékoli své věci, bez dalších podmínek. Člověk, který s exekucí nemá nic společného, tak má slabší ochranu než sám povinný.",
+      "ustanoveni": [
+        {
+          "kotva": "par_126-odst_2",
+          "text": "§ 126 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_126-odst_2"
+        },
+        {
+          "kotva": "par_126-odst_3",
+          "text": "§ 126 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_126-odst_3"
+        }
+      ],
+      "overeni": "Odst. 3 ukládá cizímu držiteli objektu strpět prohlídku, jakmile tam má povinný jakékoli věci. Žádá přitom jen přítomnost věcí povinného. Odst. 2 u povinného vyžaduje účel exekuce a důvodný předpoklad, že tam hledaná věc je. Nezúčastněná třetí osoba je tak chráněna hůř než povinný.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus21.failing_treti_osoba_chranena_mene",
+        "tvrzeni": "Failing: povinný má v garáži souseda staré krabice, hledaná věc tam podle ničeho není. Garáž souseda prohledat lze, vlastní byt povinného za stejných okolností ne."
+      }
+    },
+    {
+      "id": "F404338F7",
+      "typ": "svinarna",
+      "nazev": "O změně úřadu se účastník nemusí dozvědět",
+      "popis": "Vyhláška a vyrozumění účastníků jsou povinné jen tehdy, když věc převezme nadřízený, nebo když ji dostane jiný úřad kvůli většímu dopadu v jeho obvodu. Úřad, který věc postoupí z vhodnosti nebo pověří jiný úřad kvůli spojení řízení či kvůli podjatosti všech úředníků, nemusí účastníkovi nic sdělit. Člověk pak může dál posílat podání úřadu, který už věc nevede, a neví, kdo o něm rozhoduje.",
+      "ustanoveni": [
+        {
+          "kotva": "par_131-odst_7",
+          "text": "§ 131 odst. 7",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_131-odst_7"
+        },
+        {
+          "kotva": "par_131-odst_5",
+          "text": "§ 131 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_131-odst_5"
+        },
+        {
+          "kotva": "par_131-odst_4",
+          "text": "§ 131 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_131-odst_4"
+        },
+        {
+          "kotva": "par_131-odst_2-pism_b",
+          "text": "§ 131 odst. 2 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_131-odst_2-pism_b"
+        }
+      ],
+      "overeni": "Podle odst. 7 je vyhláška a vyrozumění povinné jen při změnách podle odst. 1 a odst. 2 písm. a). U postoupení podle odst. 5, pověření podle odst. 2 písm. b) a odst. 4 jen „lze“ oznámit vyhláškou a vyrozumění účastníků zákon nepožaduje. Účastník tak může ztrácet čas podáními nepříslušnému úřadu, aniž to zavinil.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus22a.failing_postoupeni_bez_vyrozumeni",
+        "tvrzeni": "Failing: při postoupení podle odst. 5 nemusí být účastník o změně úřadu vůbec vyrozuměn a nemusí být vydána ani veřejná vyhláška."
+      }
+    },
+    {
+      "id": "F69C8EA7B",
+      "typ": "netahlovina",
+      "nazev": "Při podjatosti všech úředníků nemusí existovat vhodný sousední úřad",
+      "popis": "Když jsou z věci vyloučeni všichni úředníci úřadu, nadřízený musí pověřit úřad, který je v jeho obvodu a zároveň sousedí s obvodem nezpůsobilého úřadu. U úřadu na hranici kraje nebo tam, kde nadřízený má jen jeden podřízený úřad, takový soused nemusí existovat. Zákon neříká, co se má stát potom, a řízení může uváznout, aniž by za to účastník mohl.",
+      "ustanoveni": [
+        {
+          "kotva": "par_131-odst_4",
+          "text": "§ 131 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_131-odst_4"
+        }
+      ],
+      "overeni": "Odst. 4 ukládá pověřit jen podřízený orgán ve vlastním obvodu nadřízeného, který sousedí s nezpůsobilým orgánem. Pro případ, že takový orgán neexistuje, text nic neříká a odst. 1 ani odst. 5 to nenahrazují. Mezera je skutečná a řízení může uváznout bez viny účastníka.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus22a.failing_vylouceni_zadny_soused_v_obvodu",
+        "tvrzeni": "Failing: jediný sousední orgán leží v obvodu jiného nadřízeného, odstavec 4 nikoho neurčí."
+      }
+    },
+    {
+      "id": "FA1EA0299",
+      "typ": "lemplovina",
+      "nazev": "Počítá se podjatý člen mezi přítomné?",
+      "popis": "Když účastník namítne podjatost člena kolegiálního orgánu, tento člen nesmí hlasovat. Zákon ale neříká, jestli se pořád počítá mezi přítomné, a na tom závisí výsledek. V pětičlenném orgánu se čtyřmi přítomnými a dvěma hlasy pro námitku jednou námitka projde a podruhé ne. V sedmičlenném orgánu se čtyřmi přítomnými je orgán podle jednoho čtení usnášeníschopný a podle druhého vůbec ne.",
+      "ustanoveni": [
+        {
+          "kotva": "par_134-odst_2",
+          "text": "§ 134 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_134-odst_2"
+        },
+        {
+          "kotva": "par_134-odst_4",
+          "text": "§ 134 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_134-odst_4"
+        }
+      ],
+      "overeni": "Odst. 4 zakazuje napadenému členovi jen hlasovat. Odst. 2 počítá většinu z „přítomných členů“ i usnášeníschopnost z přítomnosti. Text neříká, zda se napadený do přítomných počítá. Uvedené příklady (pětičlenný a sedmičlenný orgán) dávají při obou čteních opravdu různý výsledek.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus22b.vyklad_namitka_dva_vyklady",
+        "tvrzeni": "Výklad: pětičlenný orgán, přítomni čtyři včetně napadeného člena, pro námitku hlasují dva ze tří hlasujících. Když se napadený počítá mezi přítomné, námitka neprojde, když ne, projde."
+      }
+    },
+    {
+      "id": "F51A7D83D",
+      "typ": "svinarna",
+      "nazev": "Spor úřadů zastaví lhůty bez konce",
+      "popis": "Když se dva úřady přou, kdo věc vyřídí, lhůty v řízení neběží. Nadřízený úřad, který spor rozhoduje, ale nemá žádnou lhůtu, dokdy to udělat. Člověk tak čeká neomezeně dlouho kvůli sporu, který vyvolaly úřady a který nemůže nijak ovlivnit. Třicetidenní lhůta se při sporu dlouhém přes rok protáhne o víc než rok.",
+      "ustanoveni": [
+        {
+          "kotva": "par_133-odst_2",
+          "text": "§ 133 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_133-odst_2"
+        },
+        {
+          "kotva": "par_133-odst_6",
+          "text": "§ 133 odst. 6",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_133-odst_6"
+        }
+      ],
+      "overeni": "Podle § 133 odst. 6 lhůty po dobu sporu neběží. Nadřízený orgán, který spor podle odst. 2 rozhoduje, žádnou lhůtu nemá, na rozdíl od odst. 3 s patnácti dny. Účastník tedy čeká neomezeně kvůli sporu úřadů a scénář s přeloženou lhůtou odpovídá textu.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus22b.failing_spor_lhuty_bez_konce",
+        "tvrzeni": "Failing: spor u nadřízeného orgánu nemá žádnou lhůtu, a když ho nikdo nerozhodne, lhůta stojí ještě 1. 1. 2028 a třicetidenní lhůta od 1. 12. 2026 při čtyřsetdenním sporu skončí až v roce 2028."
+      }
+    },
+    {
+      "id": "FD517F775",
+      "typ": "svinarna",
+      "nazev": "Vedlejší účastník se nemůže odvolat sám",
+      "popis": "Vedlejší účastník sporného řízení se může odvolat jen tehdy, když se odvolal navrhovatel nebo odpůrce. Když se hlavní strany s rozhodnutím smíří, odvolání vedlejšího účastníka je nepřípustné, i když ho podal včas a rozhodnutí se ho týká. O jeho obraně tak rozhoduje cizí krok, který nemůže ovlivnit a o kterém se v běžící lhůtě ani nemusí dozvědět.",
+      "ustanoveni": [
+        {
+          "kotva": "par_141-odst_3",
+          "text": "§ 141 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_141-odst_3"
+        }
+      ],
+      "overeni": "Text § 141 odst. 3 výslovně činí odvolání vedlejšího účastníka nepřípustné, pokud se neodvolal navrhovatel nebo odpůrce. Vedlejší účastník tak přijde o opravný prostředek kvůli kroku jiných osob, který nemůže ovlivnit.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus24.failing_vedlejsi_odvolani_bez_hlavniho",
+        "tvrzeni": "Sviňárna: vedlejší účastník podá odvolání včas, ale navrhovatel ani odpůrce se neodvolali, takže je nepřípustné."
+      }
+    },
+    {
+      "id": "FE364735F",
+      "typ": "svinarna",
+      "nazev": "Rozhodnutí sousedům jen na úřední desce",
+      "popis": "V řízení s více než 30 účastníky lze i rozhodnutí doručit veřejnou vyhláškou. Jednotlivě ho dostávají jen známí hlavní účastníci, ostatní dotčení, typicky sousedé, ne. Lhůta k odvolání jim tak uběhne, i když o rozhodnutí nevěděli, zatímco hlavní účastník s rozhodnutím v ruce se týž den odvolá včas.",
+      "ustanoveni": [
+        {
+          "kotva": "par_144-odst_6",
+          "text": "§ 144 odst. 6",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_144-odst_6"
+        }
+      ],
+      "overeni": "§ 144 odst. 6 dovoluje doručit rozhodnutí neznámým účastníkům podle § 27 odst. 2 jen vyhláškou, takže jim odvolací lhůta uplyne, aniž by o rozhodnutí mohli vědět. Známému účastníkovi se doručuje jednotlivě a stejné odvolání by podal včas. Soused tak o právo přijde bez vlastního zavinění.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus25a.failing_soused_vyhlaskou",
+        "tvrzeni": "Failing: rozhodnutí vydané 2. 11. 2026 bylo sousedovi podle § 27 odst. 2 doručeno jen vyhláškou 20. 11., lhůta k odvolání skončila v pondělí 7. 12. Soused se o rozhodnutí dozvěděl 10. 12. a odvolání podané 14. 12. je opožděné. Známý účastník podle § 27 odst. 1, který rozhodnutí převzal 10. 12., by se týž den odvolal včas."
+      }
+    },
+    {
+      "id": "F6384B6A8",
+      "typ": "svinarna",
+      "nazev": "Zmeškání nelze prominout ani bez viny",
+      "popis": "Kdo nestihne lhůtu pro podání žádosti ve výběrovém řízení, nemá žádnou možnost nápravy, ani když mu v tom zabránila nemoc, úraz nebo jiná překážka, kterou nemohl ovlivnit. Jinde správní řád zmeškání z vážného důvodu odpustit dovoluje. Tady člověk nese celý následek sám.",
+      "ustanoveni": [
+        {
+          "kotva": "par_146-odst_2",
+          "text": "§ 146 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_146-odst_2"
+        }
+      ],
+      "overeni": "Text výslovně vylučuje prominutí zmeškání po uplynutí lhůty, takže žadatel, kterému v podání zabránila nemoc, přijde o možnost účastnit se výběru bez vlastní viny. Jde o jasné legální pravidlo s tvrdým dopadem, které svinarnu splňuje.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus25b.failing_vyber_nemoc_bez_prominuti",
+        "tvrzeni": "Failing: žadatel byl v nemocnici a podal žádost den po lhůtě. Zmeškání nelze prominout ani s omluvitelným důvodem."
+      }
+    },
+    {
+      "id": "F4B8C50C3",
+      "typ": "lemplovina",
+      "nazev": "Kdy se vrací záruka za povinnost z povolení",
+      "popis": "Záruka podle odstavce 2 jistí povinnost, která vznikne až tím, že žadatel povolení využije, takže v řízení se mu žádná povinnost neukládá. Pravidlo o vrácení ale říká, že se záruka vrací, když v řízení povinnost uložena nebyla. Doslova by se tedy musela vrátit hned po skončení řízení a nic by nejistila, podle smyslu by ji úřad měl držet až do splnění. Žadatel ani úřad z textu nepoznají, kdy má záruka odejít zpátky.",
+      "ustanoveni": [
+        {
+          "kotva": "par_147-odst_2",
+          "text": "§ 147 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_147-odst_2"
+        },
+        {
+          "kotva": "par_147-odst_5",
+          "text": "§ 147 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_147-odst_5"
+        }
+      ],
+      "overeni": "Záruka podle odst. 2 jistí povinnost, která vzniká až využitím oprávnění, a v řízení se nikdy neukládá. Doslovně se tak podle § 147 odst. 5 vrací hned, kdežto podle smyslu se má držet až do splnění, takže vznikají dvě čtení s opačným výsledkem.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus26.vyklad_opravneni_doslovne_vraci",
+        "tvrzeni": "Výklad: záruka podle odst. 2, oprávnění ještě nevyužito. Doslovně se vrací hned, protože povinnost v řízení uložena nebyla."
+      }
+    },
+    {
+      "id": "FBBF000B3",
+      "typ": "svinarna",
+      "nazev": "Doklad uzavře věc dřív, než se ostatní účastníci mohou ozvat",
+      "popis": "Když úřad žadateli zcela vyhoví a vydá jen doklad, rozhodnutí je pravomocné hned v den, kdy si žadatel doklad převezme. Ostatní účastníci, například soused, žádné písemné rozhodnutí nedostanou a jejich odvolání, i když by jinak bylo včas, přijde až po právní moci. Pravidlo přitom nevyžaduje, aby v řízení nebyl nikdo další, takže na ně dopadá bez jejich vlivu.",
+      "ustanoveni": [
+        {
+          "kotva": "par_151-odst_3",
+          "text": "§ 151 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_151-odst_3"
+        },
+        {
+          "kotva": "par_151-odst_1",
+          "text": "§ 151 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_151-odst_1"
+        }
+      ],
+      "overeni": "Odst. 3 váže právní moc na převzetí dokladu účastníkem a nevyžaduje, aby v řízení nebyl další účastník. Soused bez písemného rozhodnutí tak může o odvolání přijít, aniž to mohl ovlivnit.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus27a.failing_doklad_ostatni_ucastnik_po_pravni_moci",
+        "tvrzeni": "Failing: soused, který je také účastníkem, podá odvolání v pátek 8. 1. 2027. Podle běžné patnáctidenní lhůty by bylo včas, ale rozhodnutí je pravomocné už od převzetí dokladu žadatelem 4. 1., takže odvolání míří proti pravomocnému rozhodnutí."
+      }
+    },
+    {
+      "id": "F65D0EDD1",
+      "typ": "svinarna",
+      "nazev": "Ostatní účastníci bez obrany po uspokojení žalobce",
+      "popis": "Když žalobce sdělí soudu, že je uspokojen, ztrácí odvolání nebo rozklad i všichni ostatní účastníci a přezkumné řízení je vyloučeno vždy. Pokud úřad chybou změní práva souseda bez jeho souhlasu, i když to zákon zakazuje, soused nemá podle tohoto zákona žádný prostředek, jak se bránit. Ztrátu práv přitom způsobí prohlášení žalobce, které soused nemůže ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_153-odst_2",
+          "text": "§ 153 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_153-odst_2"
+        }
+      ],
+      "overeni": "Odst. 2 výslovně odnímá odvolání i rozklad ostatním účastníkům a vylučuje přezkumné řízení. Soused tak nemá nápravu ani tehdy, když úřad změnil jeho práva bez souhlasu, ačkoli to zákon zakazuje. Prohlášení žalobce neovlivní.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus27a.failing_uspokojeni_ostatni_bez_ochrany",
+        "tvrzeni": "Failing: úřad bez souhlasu změní práva souseda, takže rozhodnutí vydat nesměl. Žalobce přesto sdělí soudu, že je uspokojen, a soused nemá odvolání ani přezkum."
+      }
+    },
+    {
+      "id": "FEA2B6F7B",
+      "typ": "svinarna",
+      "nazev": "Zpětné zrušení osvědčení bez časového omezení",
+      "popis": "Když úřad vydá chybné osvědčení, může ho zrušit tak, jako by nikdy neplatilo, a to po celou dobu, kdy osvědčení působí. U osvědčení s trvalými účinky tak může přijít i po dvaceti letech. Člověk, který na papír od úřadu spoléhal, přijde zpětně o všechno, co na něm stavěl, přestože chybu udělal úřad. Text odkazuje na přezkumné řízení jen „přiměřeně“, takže ochrana takového člověka z něj jasně nevyplývá.",
+      "ustanoveni": [
+        {
+          "kotva": "par_156-odst_2",
+          "text": "§ 156 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_156-odst_2"
+        }
+      ],
+      "overeni": "§ 156 odst. 2 výslovně dovoluje zrušení se zpětnými účinky po celou dobu trvání účinků osvědčení, takže u trvalých účinků žádná lhůta nehrozí. Ochrana důvěřivého adresáta z textu nevyplývá, protože odkaz na přezkumné řízení je jen „přiměřený“.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus27b.failing_zpetne_zruseni_po_dvaceti_letech",
+        "tvrzeni": "Failing: osvědčení z 1. 12. 2026 s trvalými účinky lze zrušit i 1. 12. 2046 a zrušení působí zpětně až k 1. 12. 2026."
+      }
+    },
+    {
+      "id": "F905DFB73",
+      "typ": "netahlovina",
+      "nazev": "Chybné ověření nejde opravit ani zrušit",
+      "popis": "Paragraf 155 počítá s ověřením vedle osvědčení a sdělení, ale pravidla o opravě a zrušení v § 156 ověření vůbec nezmiňují. Paragraf 158 odst. 2 tuto mezeru nezacelí, protože míří jen na úkony z jiných částí zákona. Když úřad ověří něco chybně, text kusu neříká, jak chybu napravit, a s vadným ověřením pak zůstane jak člověk, tak ten, kdo na ověření spoléhá.",
+      "ustanoveni": [
+        {
+          "kotva": "par_155-odst_2",
+          "text": "§ 155 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_155-odst_2"
+        },
+        {
+          "kotva": "par_156-odst_1",
+          "text": "§ 156 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_156-odst_1"
+        },
+        {
+          "kotva": "par_156-odst_2",
+          "text": "§ 156 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_156-odst_2"
+        },
+        {
+          "kotva": "par_158-odst_2",
+          "text": "§ 158 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_158-odst_2"
+        }
+      ],
+      "overeni": "§ 155 ověření odděluje od osvědčení, ale § 156 ho mezi opravitelné a zrušitelné úkony nezahrnuje. § 158 odst. 2 míří jen na části II, III, V a VI, takže pro vadné ověření pravidlo o nápravě chybí.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus27b.failing_overeni_nelze_opravit_ani_zrusit",
+        "tvrzeni": "Failing: vadné ověření nejde podle tohoto kusu opravit ani zrušit. Paragraf 156 ho nezmiňuje a § 158 odst. 2 se na úkony části čtvrté nevztahuje."
+      }
+    },
+    {
+      "id": "FD210FA3A",
+      "typ": "svinarna",
+      "nazev": "Řízení zastavené dřív, než smlouva začne platit",
+      "popis": "Když úřad místo rozhodnutí uzavře s člověkem smlouvu, musí běžící řízení zastavit hned po uzavření. Smlouva ale začne platit až se souhlasem ostatních dotčených, třeba sousedů. Když soused souhlas odmítne, člověk nemá ani platnou smlouvu, ani rozhodnutí, a řízení musí začít znovu, i když odmítnutí nemohl nijak ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_161-odst_1",
+          "text": "§ 161 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_161-odst_1"
+        },
+        {
+          "kotva": "par_161-odst_2",
+          "text": "§ 161 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_161-odst_2"
+        }
+      ],
+      "overeni": "§ 161 odst. 2 ukládá řízení zastavit po uzavření smlouvy, ale smlouva je účinná až po souhlasu dalších osob podle odst. 1. Když soused souhlas odmítne, člověk přijde o řízení i o smlouvu a ztratí čas, přestože odmítnutí neovlivnil.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus28.failing_rizeni_zastaveno_smlouva_neucinna",
+        "tvrzeni": "Failing: § 161 odst. 1 a 2. Smlouva je uzavřena, řízení se zastaví, soused jako účastník podle § 27 odst. 2 souhlas odmítne. Smlouva neplatí a řízení, které by skončilo rozhodnutím, už neběží."
+      }
+    },
+    {
+      "id": "FFC55DA1B",
+      "typ": "lemplovina",
+      "nazev": "Souhlas přistoupením nemá právní moc",
+      "popis": "Když úřad ke smlouvě účastníků sám přistoupí, zákon říká, že tím souhlas udělil. Jenže smlouva se souhlasem úřadu je uzavřena až dnem, kdy souhlas nabude právní moci, a souhlas daný podpisem žádnou právní moc nenabývá. Dá se tedy číst, že smlouva vznikla podpisem, nebo že den jejího vzniku vůbec nenastal, a strany nevědí, od kdy jsou vázány.",
+      "ustanoveni": [
+        {
+          "kotva": "par_162-odst_2",
+          "text": "§ 162 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_162-odst_2"
+        },
+        {
+          "kotva": "par_164-odst_3",
+          "text": "§ 164 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_164-odst_3"
+        }
+      ],
+      "overeni": "Souhlas, který se podle § 162 odst. 2 jen předpokládá z přistoupení, žádnou právní moc nenabývá. Proto se § 164 odst. 3 na den uzavření použít nedá, a není jasné, zda platí odst. 3, nebo odst. 2.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus28.vyklad_pristoupeni_bez_pravni_moci",
+        "tvrzeni": "Vyklad: správní orgán ke smlouvě přistoupil (§ 162 odst. 2), souhlas právní moc nemá. Podle § 164 odst. 3 den uzavření není, podle § 164 odst. 2 je to den posledního podpisu 22. 3. 2027."
+      }
+    },
+    {
+      "id": "F944402F6",
+      "typ": "netahlovina",
+      "nazev": "Spor s orgánem mimo správní soustavu nemá rozhodce",
+      "popis": "Organizační složky státu smějí uzavírat dohody i s jinými orgány veřejné moci, třeba se soudem nebo kanceláří parlamentu. Spory z dohod ale rozhoduje jen společně nadřízený správní orgán nebo nadřízené ústřední správní úřady. Když jedna strana do soustavy správních orgánů nepatří nebo sama je ústředním úřadem bez nadřízeného, nikdo spor rozhodnout nemá a dohodu nelze vymoci.",
+      "ustanoveni": [
+        {
+          "kotva": "par_160-odst_3",
+          "text": "§ 160 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_160-odst_3"
+        },
+        {
+          "kotva": "par_160-odst_4",
+          "text": "§ 160 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_160-odst_4"
+        }
+      ],
+      "overeni": "§ 160 odst. 3 dovoluje dohody i s jinými orgány veřejné moci, ale odst. 4 a § 169 odst. 1 písm. c) určují rozhodce jen pro správní orgány a jejich nadřízené. Dohoda se soudem nebo s ústředním úřadem bez nadřízeného tak žádného rozhodce v textu nemá.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus28.vyklad_spor_bez_resitele",
+        "tvrzeni": "Vyklad: dohoda ministerstva s orgánem mimo soustavu správních orgánů nemá nikoho, kdo by spor rozhodl."
+      }
+    },
+    {
+      "id": "F8F93F829",
+      "typ": "svinarna",
+      "nazev": "Smlouva mezi úřady bez souhlasu dotčeného člověka",
+      "popis": "Smlouva, která přímo zasahuje do práv nebo povinností třetí osoby, potřebuje její písemný souhlas. Výslovně to ale neplatí pro smlouvy podle § 160, tedy mezi obcemi, kraji a jinými úřady. Člověk, kterého taková smlouva přímo zasáhne, se k ní nemusí vůbec vyjádřit a smlouva platí od uzavření.",
+      "ustanoveni": [
+        {
+          "kotva": "par_168",
+          "text": "§ 168",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_168"
+        }
+      ],
+      "overeni": "§ 168 výslovně vyjímá smlouvy podle § 160 z požadavku souhlasu, i když se přímo dotýkají práv nebo povinností třetí osoby. Taková osoba tak o ochranu, kterou mají dotčené osoby u jiných smluv, přijde bez svého zavinění.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus29b.failing_koordinacni_smlouva_bez_souhlasu_treti",
+        "tvrzeni": "Failing: smlouva podle § 160 mezi dvěma obcemi, která přímo zasahuje do práv třetí osoby, je účinná dnem uzavření, i když třetí osoba nikdy nesouhlasila."
+      }
+    },
+    {
+      "id": "F80A96F91",
+      "typ": "svinarna",
+      "nazev": "Návrh zmizí z desky dřív, než skončí lhůta",
+      "popis": "Návrh musí viset na úřední desce jen 15 dní, ale lhůta pro námitky trvá 30 dní a zmeškání nelze prominout. Úřad tedy smí návrh sundat v polovině lhůty. Vlastník, který se o něm dozví později, ho na desce už nenajde, a přesto musí stihnout podat odůvodněné námitky.",
+      "ustanoveni": [
+        {
+          "kotva": "par_172-odst_1",
+          "text": "§ 172 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_172-odst_1"
+        },
+        {
+          "kotva": "par_172-odst_5",
+          "text": "§ 172 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_172-odst_5"
+        }
+      ],
+      "overeni": "Text jasně žádá zveřejnění jen 15 dnů a lhůta pro nezmeškatelné odůvodněné námitky je 30 dnů. Vlastník, který návrh po sejmutí z desky nenajde, tak o možnost informovaně namítat přijde bez vlastního zavinění. Dálkový přístup § 172 odst. 2 zaručuje jen u rozsáhlých návrhů.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus30.failing_navrh_sejmut_pred_koncem_namitek",
+        "tvrzeni": "Failing: návrh visel zákonných 15 dnů od 4. do 18. 1. 2027 a 19. 1. byl sejmut. Vlastník, který přijde 25. 1., ho na desce nenajde, ačkoli lhůta pro námitky ještě běží."
+      }
+    },
+    {
+      "id": "F5FD00C8B",
+      "typ": "netahlovina",
+      "nazev": "Přešetření stížnosti bez lhůty",
+      "popis": "Stěžovatel, který má za to, že jeho stížnost nebyla řádně vyřízena, může požádat nadřízený úřad o přešetření. Text nestanoví žádnou lhůtu, do kdy musí nadřízený úřad věc přešetřit, ani že musí stěžovateli odpovědět. Stěžovatel nemá jak poznat, jestli se jeho žádostí vůbec někdo zabývá.",
+      "ustanoveni": [
+        {
+          "kotva": "par_175-odst_7",
+          "text": "§ 175 odst. 7",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_175-odst_7"
+        }
+      ],
+      "overeni": "Odst. 7 nestanoví žádnou lhůtu pro přešetření ani povinnost stěžovatele vyrozumět, i když odst. 5 pro první stupeň obojí upravuje. Žádná jiná ustanovení v citovaném textu to neřeší, takže jde o skutečnou mezeru."
+    },
+    {
+      "id": "F81658918",
+      "typ": "svinarna",
+      "nazev": "Ministr je nadřízený sám sobě",
+      "popis": "Zákon říká, že nadřízeným ministra je vedoucí jeho ministerstva. Tím je ale zase ministr. Když si člověk stěžuje na ministra, například že nic nedělá, rozhoduje o tom stejný člověk, na kterého si stěžuje. Totéž platí pro vedoucího jiného ústředního úřadu.",
+      "ustanoveni": [
+        {
+          "kotva": "par_178-odst_2",
+          "text": "§ 178 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2004/500#par_178-odst_2"
+        }
+      ],
+      "overeni": "Text výslovně říká, že nadřízeným ministra je vedoucí ministerstva, tedy on sám. Stěžovatel proto o stížnosti na ministra nebo o podnětu proti němu nechá rozhodnout toho, na koho si stěžuje, a nemůže to nijak ovlivnit.",
+      "lean": {
+        "veta": "Pravo.Spravni.Kus31.vyklad_ministr_sam_sobe_nadrizeny",
+        "tvrzeni": "Výklad: nadřízeným ministra je vedoucí ministerstva, tedy ministr sám."
       }
     }
   ]

@@ -1,0 +1,95 @@
+{
+  "kus": "25b",
+  "modul": "Pravo.Spravni.Kus25b",
+  "paragrafy": [
+    "par_145",
+    "par_146"
+  ],
+  "pravidel": 11,
+  "scenaru": 22,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_145-odst_1"
+      ],
+      "nazev": "Osobní žádost proti poště ve stejnou minutu",
+      "popis": "Když jedna žádost přijde osobně a druhá poštou ve stejnou minutu, zákon říká, že rozhoduje čas podání zásilky na poště, a zároveň že v pochybnostech vyhrává osobní předání. Pokud se čas podání na poště porovná s časem osobního předání, vyhraje zásilka podaná den předem. Pokud se to bere jako pochybnost, vyhraje osobní žadatel. Jeden z nich tak přijde o přednost podle toho, jak si úřad text vyloží.",
+      "scenar": "vyklad_predstih_osobne_proti_poste",
+      "scenar_popis": "Výklad: osobní žádost a poštovní zásilka podaná den předem dojdou v tutéž minutu. Podle okamžiku podání vyhraje pošta, podle pravidla o pochybnostech vyhraje osobní žádost."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_145-odst_2"
+      ],
+      "nazev": "Shodné pořadí, jedné vyhověno a druhá zamítnuta",
+      "popis": "Když mají dvě žádosti stejné nejlepší pořadí a úřad jedné vyhoví a druhou zamítne, platí najednou pravidlo o zastavení ostatních řízení i pravidlo o pokračování další žádostí v pořadí. Podle toho, které se použije, žadatel na dalším místě buď dostane šanci, nebo jeho řízení skončí. Text mezi tím nerozhoduje.",
+      "scenar": "vyklad_shodne_poradi_vyhoveno_i_zamitnuto",
+      "scenar_popis": "Výklad: dvě žádosti se stejným pořadím, jedné vyhověno a druhá zamítnuta. Když stačí vyhovět jedné, platí třetí i čtvrtá věta najednou a postup nejde určit. Když je třeba vyhovět všem, pokračuje se další žádostí."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_145-odst_2"
+      ],
+      "nazev": "První žadatel vezme žádost zpět",
+      "popis": "Zákon počítá jen s tím, že úřad nejlepší žádosti vyhoví, nebo ji zamítne. Když ale první žadatel žádost vezme zpět a řízení se zastaví, neříká, že se má pokračovat s dalším v pořadí. Ostatní žadatelé tak mohou zůstat v přerušeném řízení bez jasného dalšího kroku.",
+      "scenar": "failing_zastaveno_bez_postupu",
+      "scenar_popis": "Failing: první žadatel vzal žádost zpět a řízení bylo zastaveno. Zákon neříká, co s ostatními žádostmi, zůstávají přerušené."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_146-odst_2"
+      ],
+      "nazev": "Od kdy se počítá třicet dnů na žádosti",
+      "popis": "Lhůta pro podávání žádostí nesmí být kratší než třicet dnů, ale zákon neříká, od kdy se počítá. Řízení je přitom zahájeno až patnáctým dnem po vyvěšení. Když úřad počítá od vyvěšení, mají žadatelé od zahájení řízení jen patnáct dnů, a přesto by to podle jiného čtení bylo v pořádku.",
+      "scenar": "vyklad_lhuta_zadosti_od_ceho",
+      "scenar_popis": "Výklad: vyvěšeno 1. 3., lhůta pro žádosti do 31. 3. Od vyvěšení je to třicet dnů, ale od zahájení 16. 3. zbývá jen patnáct."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_146-odst_2"
+      ],
+      "nazev": "Média oznámení nezveřejní včas",
+      "popis": "Řízení o výběru je zahájeno patnáctým dnem jen tehdy, když oznámení do té doby vyjde aspoň ve dvou médiích. Zákon ale neříká, co se stane, když se to nepovede. Není jasné, jestli je řízení zahájeno později, nebo vůbec, a co se žádostmi, které lidé mezitím podali.",
+      "scenar": "failing_zahajeni_jedno_medium",
+      "scenar_popis": "Failing: oznámení vyšlo jen v jednom médiu, den zahájení zákon neurčuje."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_146-odst_2"
+      ],
+      "nazev": "Zmeškání nelze prominout ani bez viny",
+      "popis": "Kdo nestihne lhůtu pro podání žádosti ve výběrovém řízení, nemá žádnou možnost nápravy, ani když mu v tom zabránila nemoc, úraz nebo jiná překážka, kterou nemohl ovlivnit. Jinde správní řád zmeškání z vážného důvodu odpustit dovoluje. Tady člověk nese celý následek sám.",
+      "scenar": "failing_vyber_nemoc_bez_prominuti",
+      "scenar_popis": "Failing: žadatel byl v nemocnici a podal žádost den po lhůtě. Zmeškání nelze prominout ani s omluvitelným důvodem."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_146-odst_3"
+      ],
+      "nazev": "Přerušení bez lhůty na zahájení výběru",
+      "popis": "Když žádost dojde před zahájením výběrového řízení, úřad jiné řízení přeruší a žadateli oznámí, že výběr bude zahájen. Zákon ale nedává žádnou lhůtu, do kdy to musí udělat. Žadatel tak může čekat v přerušeném řízení libovolně dlouho.",
+      "scenar": "failing_preruseni_bez_zahajeni",
+      "scenar_popis": "Failing: výběr se nikdy nezahájí a jiné řízení zůstává přerušené bez konce."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_146-odst_6"
+      ],
+      "nazev": "Komise nenajde většinu",
+      "popis": "Úřad rozhoduje na základě doporučení komise, která potřebuje většinu hlasů všech členů. Když se komise rozdělí napůl nebo někdo chybí či je vyloučen pro podjatost, doporučení nevznikne. Zákon neříká, co se pak stane, a všichni žadatelé čekají.",
+      "scenar": "failing_komise_pat",
+      "scenar_popis": "Failing: čtyřčlenná komise hlasuje dva proti dvěma a doporučení nevznikne."
+    }
+  ],
+  "odkazy_eu": []
+}

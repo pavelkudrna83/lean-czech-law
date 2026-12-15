@@ -1,0 +1,60 @@
+// Část čtvrtá správního řádu: vyjádření, osvědčení, ověření a sdělení. Úvod části páté: veřejnoprávní smlouva.
+FLOW Vydání vyjádření, osvědčení, ověření nebo sdělení ustanoveni..par155
+  STARTS WHEN dotčená osoba požádá správní orgán o vyjádření, osvědčení, ověření nebo sdělení. actor..dotcena-osoba ustanoveni..par155-odst2
+  IF povaha úkonu nevyžaduje zkoumat skutkový stav ani čerpat z evidence určitého orgánu. step..muzeVydatKterykoli ustanoveni..par155-odst1
+    Úkon smí vydat kterýkoli věcně příslušný správní orgán. actor..spravni-organ
+  ELSE
+    Úkon vydá orgán, který skutkový stav zkoumá nebo evidenci vede. actor..spravni-organ ustanoveni..par155-odst1
+  IF předpoklady k provedení úkonu jsou splněny. step..radneProvedeno ustanoveni..par155-odst2
+    Správní orgán úkon bez dalšího provede. actor..spravni-organ
+    // Zda „bez dalšího“ znamená hned, nebo jen bez dalšího řízení, text nerozhoduje.
+    FINISH
+  ELSE
+    Správní orgán úkon neprovede. actor..spravni-organ ustanoveni..par155-odst3
+    IF dotčená osoba požádá o vysvětlení. step..musiUvedomit actor..dotcena-osoba ustanoveni..par155-odst3
+      Správní orgán ji písemně uvědomí a sdělí důvody. actor..spravni-organ
+    FAIL Úkon nebyl proveden. ustanoveni..par155-odst3
+
+FLOW Oprava a zrušení vadného úkonu ustanoveni..par156
+  STARTS WHEN správní orgán zjistí vadu vydaného vyjádření, osvědčení nebo sdělení. actor..spravni-organ ustanoveni..par156-odst1
+  IF vadu lze opravit a oprava nikomu nezpůsobí újmu. step..lzeOpravit ustanoveni..par156-odst1
+    Správní orgán úkon opraví usnesením. actor..spravni-organ
+    Usnesení se jen poznamená do spisu.
+    FINISH
+  ELSE IF úkon je v rozporu s právními předpisy a jeho účinky stále trvají. step..zruseni ustanoveni..par156-odst2
+    Správní orgán, který úkon vydal, jej zruší usnesením. actor..spravni-organ
+    Zrušení působí zpětně ode dne vydání úkonu.
+    Na postup se přiměřeně použijí pravidla o přezkumném řízení.
+    FINISH
+  ELSE
+    // Ověření § 156 nezmiňuje, pro jeho vady text kusu žádný postup nemá.
+    FAIL Úkon už opravit ani zrušit nelze. ustanoveni..par156-odst2
+
+FLOW Prohlášení úkonu za jiný úkon ustanoveni..par157
+  STARTS WHEN správní orgán zjistí, že úkon nebo nicotné rozhodnutí má náležitosti jiného úkonu. actor..spravni-organ
+  IF prohlášení nikomu nezpůsobí újmu a orgán byl příslušný k oběma úkonům. step..lzePrekvalifikovat
+    Správní orgán usnesením prohlásí, že jde o úkon, jehož náležitosti splňuje. actor..spravni-organ
+    FINISH
+  ELSE
+    FAIL Úkon zůstává takový, jak byl vydán.
+
+FLOW Jiné úkony správního orgánu ustanoveni..par158
+  STARTS WHEN správní orgán provádí úkon, který není vyjádřením, osvědčením ani sdělením. actor..spravni-organ
+  IF úkon není upraven v části první, třetí, páté, šesté ani čtvrté. step..pouzijeCastCtvrta ustanoveni..par158-odst1
+    Pravidla části čtvrté se na něj použijí obdobně.
+  IF úkon patří do části druhé, třetí, páté nebo šesté a jeho zrušení není zvlášť upraveno. step..zrusitelnyPodle158 ustanoveni..par158-odst2
+    Na jeho zrušení se přiměřeně použije pravidlo o zrušení nezákonného úkonu. ustanoveni..par156-odst2
+  FINISH
+
+FLOW Uzavření veřejnoprávní smlouvy ustanoveni..par159
+  STARTS WHEN strany chtějí založit, změnit nebo zrušit práva a povinnosti z veřejného práva. actor..strana-smlouvy ustanoveni..par159-odst1
+  IF smlouva má aspoň dvě strany, neporušuje ani neobchází předpisy a je v souladu s veřejným zájmem. step..platnaSmlouva ustanoveni..par159-odst2
+    IF stranou je správní orgán. ustanoveni..par159-odst3
+      IF smlouva nesnižuje důvěryhodnost veřejné správy, je účelná a slouží úkolům veřejné správy. step..lzeUzavritOrganem actor..spravni-organ
+        Správní orgán smlouvu uzavře.
+      ELSE
+        FAIL Správní orgán smlouvu uzavřít nesmí.
+    Smlouva se posuzuje podle svého skutečného obsahu. ustanoveni..par159-odst4
+    FINISH
+  ELSE
+    FAIL Smlouva nesmí vzniknout.

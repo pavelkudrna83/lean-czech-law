@@ -1,0 +1,68 @@
+{
+  "kus": "29b",
+  "modul": "Pravo.Spravni.Kus29b",
+  "paragrafy": [
+    "par_168",
+    "par_169",
+    "par_170",
+    "par_171"
+  ],
+  "pravidel": 4,
+  "scenaru": 8,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_169-odst_1-pism_a",
+        "par_169-odst_1-pism_b",
+        "par_169-odst_1-pism_c"
+      ],
+      "nazev": "Kdo rozsoudí smlouvu velké a malé obce",
+      "popis": "Písmeno a) mluví o smlouvě, jejímiž stranami jsou obce s rozšířenou působností, písmeno b) o obcích, které jimi nejsou. Když smlouvu uzavře jedna velká obec s rozšířenou působností a jedna malá obec, text nedává jasnou odpověď. Podle jednoho čtení rozhoduje Ministerstvo vnitra, podle druhého společně nadřízený úřad podle písmene c). Obce tak mohou skončit ve sporu o to, kdo jejich spor vůbec rozhodne.",
+      "scenar": "vyklad_smisene_obce",
+      "scenar_popis": "Výklad: smlouva mezi obcí s rozšířenou působností a obyčejnou obcí. Podle jednoho čtení nespadá pod písmeno a) ani b) a spor rozhoduje společně nadřízený orgán podle písmene c), podle druhého ho rozhoduje Ministerstvo vnitra."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_168"
+      ],
+      "nazev": "Smlouva mezi úřady bez souhlasu dotčeného člověka",
+      "popis": "Smlouva, která přímo zasahuje do práv nebo povinností třetí osoby, potřebuje její písemný souhlas. Výslovně to ale neplatí pro smlouvy podle § 160, tedy mezi obcemi, kraji a jinými úřady. Člověk, kterého taková smlouva přímo zasáhne, se k ní nemusí vůbec vyjádřit a smlouva platí od uzavření.",
+      "scenar": "failing_koordinacni_smlouva_bez_souhlasu_treti",
+      "scenar_popis": "Failing: smlouva podle § 160 mezi dvěma obcemi, která přímo zasahuje do práv třetí osoby, je účinná dnem uzavření, i když třetí osoba nikdy nesouhlasila."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_169-odst_1-pism_d",
+        "par_169-odst_2"
+      ],
+      "nazev": "Spor s úřadem soudí jeho nadřízený a odvolat se nejde",
+      "popis": "U smlouvy, kterou úřad uzavřel s člověkem nebo firmou, rozhoduje spor nadřízený toho úřadu, tedy nadřízený protistrany. Proti jeho rozhodnutí se podle odstavce 2 nelze odvolat ani podat rozklad. Člověk tak má jedinou instanci, která patří ke stejné soustavě jako jeho protivník ve sporu.",
+      "scenar": "failing_spor_rozhoduje_nadrizeny_protistrany",
+      "scenar_popis": "Failing: spor z dohody občana s úřadem podle § 161 rozhoduje nadřízený protistrany a proti jeho rozhodnutí se nelze odvolat."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_168"
+      ],
+      "nazev": "Na souhlas třetí osoby se čeká bez konce",
+      "popis": "Smlouva dotýkající se třetí osoby je účinná až jejím písemným souhlasem, ale zákon neříká, do kdy musí souhlas přijít ani kdy se má za to, že získán nebyl. Strany smlouvy i třetí osoba tak mohou zůstat neomezeně dlouho v nejistotě, zda smlouva začne platit, nebo zda úřad místo ní vydá rozhodnutí.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_169-odst_1-pism_b"
+      ],
+      "nazev": "Kdy si spor obcí vezme ministerstvo",
+      "popis": "Spor dvou malých obcí rozhoduje krajský úřad, nepřevezme-li věc Ministerstvo vnitra. Zákon neříká, za jakých podmínek, do kdy a jakým úkonem ministerstvo věc převezme, ani co se stane s řízením, které už krajský úřad vede. Obce dopředu nevědí, kdo jejich spor rozhodne.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

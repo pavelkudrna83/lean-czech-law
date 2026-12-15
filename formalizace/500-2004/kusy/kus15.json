@@ -1,0 +1,72 @@
+{
+  "kus": "15",
+  "modul": "Pravo.Spravni.Kus15",
+  "paragrafy": [
+    "par_88",
+    "par_89",
+    "par_90",
+    "par_91",
+    "par_92",
+    "par_93"
+  ],
+  "pravidel": 13,
+  "scenaru": 20,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_88-odst_1",
+        "par_90-odst_6"
+      ],
+      "nazev": "Průtah prvního stupně prodlouží čekání odvolatele",
+      "popis": "Úřad, který rozhodl, má poslat spis nadřízenému do třiceti dnů. Lhůta nadřízeného pro rozhodnutí ale začíná až dnem, kdy spis skutečně dostane. Když úřad spis pošle o půl roku později, nadřízený je pořád v lhůtě a celé zdržení nese člověk, který se odvolal.",
+      "scenar": "failing_pozdni_predani_prodlouzi_cekani",
+      "scenar_popis": "Failing: odvolání doručeno 1. 12. 2026, úřad předá spis až 1. 6. 2027, pět měsíců po lhůtě. Odvolací orgán přesto rozhodne 25. 6. 2027 včas, protože jeho lhůta běží až od předání. Průtah úřadu prvního stupně se celý přenese na odvolatele."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_88-odst_2",
+        "par_90-odst_4"
+      ],
+      "nazev": "Ochrana právních nástupců záleží na tom, kdy úřad pošle spis",
+      "popis": "Když nastane důvod k zastavení řízení dřív, než úřad pošle spis nadřízenému, řízení se zastaví, ledaže jde o náhradu škody. Když nastane až potom, nadřízený řízení nezastaví ani tehdy, když rozhodnutí může mít význam pro právní nástupce. Stejná situace tak dopadne pro nástupce jinak jen podle toho, jak rychle úřad spis odeslal.",
+      "scenar": "vyklad_nastupci_podle_chvile_predani",
+      "scenar_popis": "Výklad: stejný důvod zastavení, rozhodnutí o odvolání má význam jen pro právní nástupce. Před předáním spisu úřad prvního stupně řízení zastaví, po předání odvolací orgán nezastaví."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_91-odst_3"
+      ],
+      "nazev": "Zpětvzetí jednoho z více odvolatelů",
+      "popis": "První věta říká, že když odvolatel vezme odvolání zpět, řízení je zastaveno dnem zpětvzetí. Druhá věta říká, že při více odvolatelích je zastaveno až zpětvzetím posledního. Doslovně podle první věty by zpětvzetí jednoho ukončilo řízení i ostatním a rozhodnutí by nabylo právní moci, podle druhé řízení běží dál.",
+      "scenar": "vyklad_zpetvzeti_jednoho_ze_dvou",
+      "scenar_popis": "Výklad: ze dvou odvolatelů vzal odvolání zpět jen jeden. Podle první věty je řízení zastaveno a rozhodnutí je 2. 12. v právní moci, podle druhé věty řízení běží dál."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_91-odst_3"
+      ],
+      "nazev": "Zpětvzetí v den vydání rozhodnutí",
+      "popis": "Odvolání lze vzít zpět „nejpozději do vydání rozhodnutí“. Text neříká, jestli to platí i v den, kdy bylo rozhodnutí vydáno. Odvolatel navíc den vydání předem nezná, protože se o rozhodnutí dozví až z oznámení.",
+      "scenar": "vyklad_zpetvzeti_v_den_vydani",
+      "scenar_popis": "Výklad: zpětvzetí v den vydání rozhodnutí je podle jednoho čtení včas a podle druhého ne."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_92-odst_2",
+        "par_88-odst_1"
+      ],
+      "nazev": "Chybí lhůta po vrácení věci prvnímu stupni",
+      "popis": "Když nadřízený zjistí, že odvolání bylo podané včas, vrátí věc úřadu, který rozhodl. Lhůta pro předání spisu se ale počítá od doručení odvolání, takže v tu chvíli už obvykle uplynula. Text neříká, do kdy má úřad spis znovu předat, a odvolatel tak nemá žádnou lhůtu, o kterou by se mohl opřít.",
+      "scenar": "vyklad_vraceni_bez_lhuty",
+      "scenar_popis": "Výklad: odvolání doručeno 1. 12. 2026, odvolací orgán věc vrátí 15. 1. 2027. Třicetidenní lhůta pro předání spisu počítaná od doručení odvolání už v tu chvíli uplynula a jiná lhůta pro nové předání v textu není."
+    }
+  ],
+  "odkazy_eu": []
+}

@@ -1,0 +1,36 @@
+{
+  "kus": "17b",
+  "modul": "Pravo.Spravni.Kus17b",
+  "paragrafy": [
+    "par_101",
+    "par_102"
+  ],
+  "pravidel": 9,
+  "scenaru": 10,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_102-odst_3"
+      ],
+      "nazev": "Ke komu se váže podmínka přímého dotčení",
+      "popis": "Zákon říká, že o nové řízení může požádat kterýkoli účastník původního řízení, nebo jeho právní nástupce, je-li původním rozhodnutím přímo dotčen. Z věty nejde poznat, jestli podmínka dotčení platí jen pro nástupce, nebo i pro samotného účastníka. Účastník, kterého se rozhodnutí přímo nedotýká, tak podle jednoho čtení žádat smí a podle druhého mu úřad řízení zastaví.",
+      "scenar": "vyklad_dotceni_ucastnika",
+      "scenar_popis": "Výklad: účastník původního řízení, kterého rozhodnutí přímo nedotýká, žádost podat smí, nebo nesmí, podle toho, ke komu se váže podmínka přímého dotčení."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_102-odst_2",
+        "par_102-odst_3"
+      ],
+      "nazev": "Účastníkem ano, žadatelem ne",
+      "popis": "Kdo je účastníkem nového řízení, se posuzuje podle stavu v době nového řízení, ale požádat o ně smí jen účastník původního řízení nebo jeho právní nástupce. Člověk, kterého se původní rozhodnutí dnes přímo dotýká, například nový soused, který není právním nástupcem, tak v novém řízení účastníkem je, ale sám ho vyvolat nemůže. Okruh žadatelů a okruh účastníků se rozcházejí a nový dotčený zůstává odkázaný na to, že řízení zahájí někdo jiný.",
+      "scenar": "failing_novy_ucastnik_nemuze_zadat",
+      "scenar_popis": "Failing: nový soused je v novém řízení účastníkem, ale o nové řízení požádat nesmí v žádném čtení, protože nebyl účastníkem původního řízení ani právním nástupcem."
+    }
+  ],
+  "odkazy_eu": []
+}

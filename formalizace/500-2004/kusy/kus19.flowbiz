@@ -1,0 +1,68 @@
+// Exekuce podle správního řádu, § 113 až § 120.
+FLOW provadeniExekuce ustanoveni..par113 actor..exekucniOrgan
+  STARTS WHEN exekuce byla nařízena a provádí se. ustanoveni..par114-odst1
+  úřední osoba prokazuje pověřením, podle jakého exekučního příkazu postupuje. ustanoveni..par114-odst1 actor..uredniOsoba
+  každý musí úřední osobě umožnit přístup na místo exekuce. ustanoveni..par114-odst2
+  IF jsou závažné důvody k odložení nebo přerušení. ustanoveni..par113-odst1 step..odlozit
+    // Typicky žádost o posečkání s důvěryhodným příslibem splnění, nebo šetření důvodů zastavení.
+    orgán usnesením exekuci odloží nebo přeruší.
+    stanoví-li to zákon, orgán exekuci odloží nebo přeruší vždy.
+    orgán si může vyžádat součinnost toho, kdo o odložení požádal.
+    proti usnesení se nelze odvolat.
+    WAIT UNTIL důvody odložení pominou. ustanoveni..par113-odst2 step..pokracovat
+    IF exekuce mezitím nebyla zastavena. ustanoveni..par113-odst2
+      orgán v exekuci pokračuje.
+  IF nastal některý z důvodů zastavení. ustanoveni..par115 step..zastavit
+    // Zánik povinnosti, zánik práva nebo zrušení titulu, žádost oprávněného, nepoměrné obtíže,
+    // neexistující povinnost nebo povinný, nepřípustnost před nařízením nebo po něm.
+    orgán exekuci usnesením zastaví na žádost nebo z moci úřední. ustanoveni..par115-pisma
+    proti usnesení o zastavení se nelze odvolat. ustanoveni..par115
+  náhrada nákladů je paušál 2 000 Kč a hotové výdaje. ustanoveni..par116-odst3 step..vyseNakladu
+  hotové výdaje zálohově platí orgán ze svého rozpočtu. ustanoveni..par116-odst3
+  kdo náklady nahradí, závisí na důvodu zastavení. ustanoveni..par116-odst1 step..platceBezOdst4
+  IF exekuce byla zastavena pro neexistující povinnost nebo pro nepřípustnost před nařízením. ustanoveni..par116-odst1
+    povinný náklady nehradí.
+  ELSE IF exekuce byla zastavena na žádost toho, kdo ji navrhl. ustanoveni..par116-odst2
+    náklady hradí ten, kdo o zastavení požádal.
+  ELSE ustanoveni..par116-odst1
+    náklady hradí povinný.
+  // Text odst. 4 říká, že po vydání exekučního příkazu hradí povinný vždy.
+  po vydání exekučního příkazu, odebrání věci nebo vyklizení hradí povinný náklady vždy. ustanoveni..par116-odst4 step..platceSOdst4
+  orgán náhradu nákladů uloží povinnému rozhodnutím. ustanoveni..par116-odst3
+  při společných úkonech proti více povinným orgán náklady rozvrhne poměrně. ustanoveni..par116-odst5 step..rozvrh
+  orgán, který náhradu uložil, náklady vybírá a vymáhá. ustanoveni..par116-odst6
+  IF povinný nebo jiná osoba s povinností nesouhlasí s neodvolatelným úkonem. ustanoveni..par117-odst1 step..muzeNamitat
+    IF úkon už byl vykonán. ustanoveni..par117-odst2 step..namitkyPripustne
+      FAIL námitky už podat nelze.
+    osoba podá námitky. ustanoveni..par117-odst1 actor..povinny
+    IF námitky míří proti odložení, příkazu k vyklizení nebo zastavení. ustanoveni..par117-odst3 step..odkladnyUcinek
+      námitky mají odkladný účinek. ustanoveni..par117-odst3-pisma
+    ELSE IF uplatňují zánik povinnosti, zánik práva, neexistenci povinnosti nebo nepřípustnost. ustanoveni..par117-odst3-pismd
+      námitky mají odkladný účinek.
+    ELSE IF orgán z vážných důvodů rozhodne o odkladném účinku. ustanoveni..par117-odst3-pisme
+      námitky mají odkladný účinek.
+    o námitkách rozhoduje exekuční orgán a odvolat se nelze. ustanoveni..par117-odst4
+  použijí se obecná ustanovení části první a přiměřeně hlav I až X. ustanoveni..par118-odst1
+  účastníkem je jen povinný. ustanoveni..par118-odst2 step..ucastnik
+  zmeškání úkonu nelze prominout. ustanoveni..par118-odst3 step..lzeProminout
+  obnova řízení ani nové rozhodnutí nejsou přípustné. ustanoveni..par118-odst3
+  IF titul ukládá práci, kterou může udělat i někdo jiný. ustanoveni..par119-odst1 step..poveritJinou
+    orgán příkazem pověří jinou osobu, pokud souhlasí.
+    práce se provádí na náklad a nebezpečí povinného.
+    pověření přesně vymezí svěřenou práci. ustanoveni..par119-odst2
+    orgán může povinnému uložit zálohu na náklady. ustanoveni..par119-odst4 step..lhutaZalohyPripustna
+    lhůta k zaplacení zálohy je nejméně osm dnů od právní moci usnesení. ustanoveni..par119-odst4 step..zalohaVcas
+  IF je třeba přemístit věci povinného mimo jeho pozemky. ustanoveni..par119-odst3
+    IF povinný při exekuci písemně neprohlásí, že věci opustil. ustanoveni..par119-odst3 step..uskladnit
+      orgán věci uskladní na šest měsíců a povinného o tom informuje.
+      // Text nestanoví, kdy má orgán povinného informovat, lhůta běží od uskladnění.
+      WAIT UNTIL povinný si věci vyzvedne AT MOST 183 days ustanoveni..par119-odst3 step..konecUskladneni
+      ON TIMEOUT ustanoveni..par119-odst3 step..vlastnik
+        věci připadnou státu, nebo samosprávě, vede-li exekuci její orgán.
+      povinný hradí náklady uskladnění.
+      zbytek lhůty od informování může být kratší než šest měsíců. ustanoveni..par119-odst3 step..zbyvaDnu
+    IF povinný prohlásí, že věci opustil. ustanoveni..par119-odst3 step..opusteno
+      věci připadnou státu.
+    případnou likvidaci platí povinný. ustanoveni..par119-odst3
+  přímé vynucení se provede zejména vyklizením objektu, odebráním movité věci nebo předvedením. ustanoveni..par120
+  FINISH exekuce je provedena nebo zastavena. ustanoveni..par115

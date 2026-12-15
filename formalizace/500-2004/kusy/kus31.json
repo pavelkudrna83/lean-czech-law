@@ -1,0 +1,51 @@
+{
+  "kus": "31",
+  "modul": "Pravo.Spravni.Kus31",
+  "paragrafy": [
+    "par_178",
+    "par_179",
+    "par_180",
+    "par_181",
+    "par_182",
+    "par_183",
+    "par_184"
+  ],
+  "pravidel": 8,
+  "scenaru": 15,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_178-odst_2"
+      ],
+      "nazev": "Ministr je nadřízený sám sobě",
+      "popis": "Zákon říká, že nadřízeným ministra je vedoucí jeho ministerstva. Tím je ale zase ministr. Když si člověk stěžuje na ministra, například že nic nedělá, rozhoduje o tom stejný člověk, na kterého si stěžuje. Totéž platí pro vedoucího jiného ústředního úřadu.",
+      "scenar": "vyklad_ministr_sam_sobe_nadrizeny",
+      "scenar_popis": "Výklad: nadřízeným ministra je vedoucí ministerstva, tedy ministr sám."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_182-odst_1",
+        "par_179-odst_1"
+      ],
+      "nazev": "Nicotnost ve starém řízení",
+      "popis": "Řízení zahájená před rokem 2006 se mají dokončit podle starých předpisů. Zároveň se ale pravidla o nicotnosti mají použít na každý úkon úřadu po 1. 1. 2006. U rozhodnutí vydaného v roce 2006 ve starém řízení tak text dovoluje obě odpovědi a člověk neví, jestli se může dovolávat toho, že rozhodnutí je nicotné.",
+      "scenar": "vyklad_nicotnost_stare_rizeni_prednost_182",
+      "scenar_popis": "Výklad B: tatáž fakta, má-li přednost § 182 odst. 1, nicotnost se použije."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_178-odst_2"
+      ],
+      "nazev": "Korporace bez dozoru nemá nadřízeného",
+      "popis": "U pověřených osob zákon pamatuje na situaci, kdy odvolací orgán chybí, a určuje náhradní. U jiné veřejnoprávní korporace říká jen, že nadřízený je orgán pověřený dozorem. Když dozorem není pověřen nikdo, zákon mlčí a člověk nemá komu podat stížnost na nečinnost nebo podnět k přezkumu.",
+      "scenar": "failing_korporace_bez_dozoru",
+      "scenar_popis": "Failing: korporace, nad kterou nikdo není pověřen dozorem, nadřízený orgán nemá."
+    }
+  ],
+  "odkazy_eu": []
+}

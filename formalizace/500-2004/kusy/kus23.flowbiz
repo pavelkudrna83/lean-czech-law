@@ -1,0 +1,94 @@
+// Kus 23: § 135 až 139 správního řádu. Součinnost policie, dotčené orgány, vysvětlení, zajištění důkazu a předběžná informace.
+
+FLOW Součinnost policie ustanoveni..par135
+  STARTS WHEN správní orgán má provést úkon. actor..spravni-organ
+  IF hrozí ztížení nebo zmaření úkonu, nebo nebezpečí osobám či majetku. step..lzePozadatPolicii
+    Správní orgán může požádat Policii České republiky o součinnost. actor..spravni-organ
+  ELSE
+    Správní orgán provede úkon bez policie. actor..spravni-organ
+  FINISH
+
+FLOW Dotčené orgány ustanoveni..par136
+  STARTS WHEN v řízení vystupuje jiný orgán veřejné moci. actor..spravni-organ
+  IF orgán určuje zvláštní zákon nebo vydává závazné stanovisko či vyjádření jako podklad rozhodnutí. ustanoveni..par136-odst1 step..jeDotcenyOrgan
+    Orgán je dotčeným orgánem. ustanoveni..par136-odst1 actor..dotceny-organ
+  ELSE IF jde o územní samosprávný celek ve věci jeho práva na samosprávu. ustanoveni..par136-odst2 step..jeDotcenyOrgan
+    Územní samosprávný celek má postavení dotčeného orgánu. ustanoveni..par136-odst2 actor..samosprava
+  ELSE
+    Orgán dotčeným orgánem není. ustanoveni..par136-odst1
+    FINISH
+  Dotčený orgán poskytne správnímu orgánu všechny informace důležité pro řízení. ustanoveni..par136-odst3 actor..dotceny-organ
+  Dotčený orgán může nahlížet do spisu a dostat kopie podstatných materiálů. ustanoveni..par136-odst4 actor..dotceny-organ
+  Dotčený orgán se vyjadřuje k ostatním podkladům, je-li to třeba nebo si to vyhradil. ustanoveni..par136-odst4 actor..dotceny-organ
+  Dotčený orgán může podat podnět k zahájení přezkumného řízení. ustanoveni..par136-odst4 actor..dotceny-organ
+  IF oba orgány souhlasí se společným úkonem, nejde o vydání rozhodnutí a účastníkům nehrozí újma. ustanoveni..par136-odst5 step..lzeSpolecnyUkon
+    Správní orgán a dotčený orgán provedou úkon společně nebo se použije výsledek úkonu dotčeného orgánu. ustanoveni..par136-odst5
+  IF mezi orgány vznikne rozpor o otázce, která je předmětem rozhodování. ustanoveni..par136-odst6
+    IF druhou stranou rozporu není samospráva ve věci svého práva na samosprávu. ustanoveni..par136-odst6 step..resiSeDohodovacimRizenim
+      RUN FLOW dohodovací řízení přiměřeně podle ustanovení o sporech o příslušnost. ustanoveni..par136-odst6
+      IF dohodovací řízení skončí bez výsledku. ustanoveni..par136-odst6
+        Ústřední úřad, který řízení navrhl, předloží bez zbytečného odkladu zprávu a návrhy vládě. ustanoveni..par136-odst6 actor..ustredni-urad
+  FINISH
+
+FLOW Vysvětlení ustanoveni..par137
+  STARTS WHEN správní orgán prověřuje oznámení, podnět nebo vlastní zjištění před zahájením řízení z moci úřední. ustanoveni..par137-odst1 actor..spravni-organ
+  IF rozhodné skutečnosti lze zjistit jiným úředním postupem. ustanoveni..par137-odst1 step..povinnostVysvetleni
+    Správní orgán vysvětlení nepožaduje. ustanoveni..par137-odst1
+    FINISH
+  Správní orgán předvolá osobu k podání vysvětlení, případně ji předvede. ustanoveni..par137-odst1 actor..spravni-organ
+  IF osoba má důvod vysvětlení odepřít jako při odepření součinnosti při dokazování. ustanoveni..par137-odst1 step..povinnostVysvetleni
+    Osoba vysvětlení nepodá a pokutu dostat nesmí. ustanoveni..par137-odst1 actor..osoba
+  ELSE IF osoba vysvětlení bezdůvodně odepře. ustanoveni..par137-odst2 step..pokutaZaOdepreniPripustna
+    Správní orgán může uložit pořádkovou pokutu nejvýš 5 000 Kč. ustanoveni..par137-odst2 actor..spravni-organ
+  ELSE
+    Osoba podá vysvětlení. ustanoveni..par137-odst2 actor..osoba
+    Úřední osoba sepíše záznam s identifikací osoby, popisem skutečností, datem a svým podpisem. ustanoveni..par137-odst3 actor..uredni-osoba
+    Záznam se nepoužije jako důkazní prostředek. ustanoveni..par137-odst4 step..zaznamJeDukaz
+  FINISH
+
+FLOW Zajištění důkazu ustanoveni..par138
+  STARTS WHEN před zahájením řízení hrozí, že důkaz později nepůjde provést. ustanoveni..par138-odst1 actor..spravni-organ
+  IF důkaz může podstatně ovlivnit rozhodnutí a obava z jeho ztráty je důvodná. ustanoveni..par138-odst1 step..lzeZajistitDukaz
+    Příslušný je orgán příslušný k řízení nebo orgán, v jehož obvodu je ohrožený důkazní prostředek. ustanoveni..par138-odst2
+    Správní orgán vydá usnesení o zajištění důkazu. ustanoveni..par138-odst1 actor..spravni-organ
+    IF hrozí nebezpečí z prodlení. ustanoveni..par138-odst1 step..lzeOznamitDodatecne
+      Usnesení lze oznámit dodatečně, ne však osobám, které musí poskytnout osobní součinnost. ustanoveni..par138-odst1
+    ELSE
+      Usnesení se oznámí osobám, jichž se přímo dotýká. ustanoveni..par138-odst1
+      Správní orgán vyrozumí známé budoucí účastníky o jejich právu být přítomni. ustanoveni..par138-odst3 step..pravoBytPritomen
+      // Text neurčuje, s jakým předstihem musí vyrozumění přijít.
+      Vyrozumění je splněno, přijde-li nejpozději v den úkonu. ustanoveni..par138-odst3 step..vyrozumeniSplneno
+    Úkon provádí osoba, která může být oprávněnou úřední osobou. ustanoveni..par138-odst2 actor..uredni-osoba
+    O zajištění důkazu se sepíše protokol. ustanoveni..par138-odst4
+    IF listinu samotnou zajistit nelze. ustanoveni..par138-odst4
+      Pořídí se kopie s ověřovací doložkou. ustanoveni..par138-odst4
+    IF jde o znalecký posudek. ustanoveni..par138-odst4
+      Před zahájením řízení se jen ustanoví znalec a posudek se čte až v řízení. ustanoveni..par138-odst4
+    FINISH
+  ELSE
+    Důkaz se nezajistí. ustanoveni..par138-odst1
+    FINISH
+
+FLOW Předběžná informace ustanoveni..par139
+  STARTS WHEN někdo požádá příslušný správní orgán o písemnou předběžnou informaci. ustanoveni..par139-odst1 actor..zadatel
+  IF žadatel už v téže věci předběžnou informaci požadoval. ustanoveni..par139-odst3 step..lzeZnovuPocitajiZadosti
+    // Text neříká, zda se počítá i žádost odmítnutá pro neodstraněné vady.
+    Druhá žádost v téže věci není přípustná. ustanoveni..par139-odst3 step..lzeZnovuPocitajiPoskytnute
+    FAIL
+  IF zvláštní zákon předběžnou informaci nepřipouští nebo se týká otázky, o které orgán nerozhoduje. ustanoveni..par139-odst2 step..lzePoskytnoutInformaci
+    Správní orgán informaci neposkytne. ustanoveni..par139-odst2 actor..spravni-organ
+    FAIL
+  IF podání má vady. ustanoveni..par139-odst2
+    Správní orgán vady vytkne. ustanoveni..par139-odst2 actor..spravni-organ
+    IF žadatel vady neodstraní. ustanoveni..par139-odst2 step..lzePoskytnoutInformaci
+      Správní orgán informaci bez dalšího neposkytne. ustanoveni..par139-odst2 actor..spravni-organ
+      FAIL
+  Správní orgán sdělí, zda záměr vyžaduje rozhodnutí, a podle jakých hledisek bude žádost posuzovat. ustanoveni..par139-odst1-pisma ustanoveni..par139-odst1-pismb actor..spravni-organ
+  Správní orgán může omezit dobu platnosti informace. ustanoveni..par139-odst4
+  WHILE informace platí. ustanoveni..par139-odst4 step..platiInformace
+    IF uplyne doba platnosti, nabude účinnosti rozporný předpis nebo se změní rozhodné okolnosti. ustanoveni..par139-odst4 step..platiInformace
+      Informace přestává platit. ustanoveni..par139-odst4
+  IF informace vychází z údajů nepravdivých, neúplných, zkreslených nebo zatajených. ustanoveni..par139-odst4 step..neplatnaOdPocatku
+    // Nezáleží na tom, zda vadu údajů způsobil žadatel.
+    Informace je neplatná od počátku. ustanoveni..par139-odst4
+  FINISH

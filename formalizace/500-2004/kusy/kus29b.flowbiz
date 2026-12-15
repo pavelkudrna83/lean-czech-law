@@ -1,0 +1,52 @@
+// Veřejnoprávní smlouvy, § 168 až 171 správního řádu.
+FLOW Účinnost veřejnoprávní smlouvy vůči třetí osobě ustanoveni..par168
+  STARTS WHEN Správní orgán uzavře veřejnoprávní smlouvu. actor..spravni-organ
+  IF Smlouva je podle § 160 nebo se přímo nedotýká práv či povinností třetí osoby. step..ucinnost
+    Smlouva nabývá účinnosti bez souhlasu třetí osoby.
+    FINISH
+  // Zákon nestanoví, jak dlouho se na souhlas třetí osoby čeká.
+  IF Třetí osoba vysloví se smlouvou písemný souhlas. actor..treti-osoba step..ucinnost
+    Smlouva nabývá účinnosti v okamžiku souhlasu.
+    FINISH
+  ELSE
+    Smlouva účinnosti nenabude. step..ucinnost
+    Správní orgán může místo uzavření smlouvy vydat rozhodnutí ve správním řízení. actor..spravni-organ step..rozhodnutiMistoSmlouvy
+    V řízení využije podklady získané při přípravě smlouvy.
+    FINISH
+
+FLOW Spor z veřejnoprávní smlouvy ustanoveni..par169-odst1
+  STARTS WHEN Mezi smluvními stranami vznikne spor ze smlouvy. actor..smluvni-strana
+  IF Jde o smlouvu podle § 160 a stranou je kraj nebo jsou stranami obce s rozšířenou působností. ustanoveni..par169-odst1-pisma step..rozhoduje
+    Spor rozhodne Ministerstvo vnitra. actor..ministerstvo-vnitra
+    Ministerstvo vnitra věc projedná s věcně příslušným ústředním správním úřadem.
+  ELSE IF Jde o smlouvu podle § 160 a stranami jsou obce bez rozšířené působnosti. ustanoveni..par169-odst1-pismb step..rozhoduje
+    // Zákon neříká, kdy a jakým postupem Ministerstvo vnitra věc převezme.
+    IF Ministerstvo vnitra věc převezme. actor..ministerstvo-vnitra
+      Spor rozhodne Ministerstvo vnitra.
+    ELSE
+      Spor rozhodne příslušný krajský úřad. actor..krajsky-urad
+  ELSE IF Jde o jinou smlouvu podle § 160. ustanoveni..par169-odst1-pismc step..rozhoduje
+    IF Smluvní strany mají společně nadřízený správní orgán.
+      Spor rozhodne společně nadřízený správní orgán. actor..nadrizeny-organ
+    ELSE
+      Spor vyřeší v dohodě ústřední správní úřady nadřízené orgánům nadřízeným smluvním stranám. actor..ustredni-urad
+  ELSE IF Jde o smlouvu podle § 161. ustanoveni..par169-odst1-pismd step..rozhoduje
+    Spor rozhodne orgán nadřízený správnímu orgánu, který je stranou smlouvy. actor..nadrizeny-organ
+  ELSE IF Jde o smlouvu podle § 162. ustanoveni..par169-odst1-pisme step..rozhoduje
+    Spor rozhodne správní orgán, který k uzavření smlouvy udělil souhlas. actor..souhlasici-organ
+  Proti rozhodnutí sporu nelze podat odvolání ani rozklad. ustanoveni..par169-odst2 step..odvolani
+  FINISH
+
+FLOW Použití dalších ustanovení na veřejnoprávní smlouvy ustanoveni..par170
+  STARTS WHEN Správní orgán postupuje podle části o veřejnoprávních smlouvách. actor..spravni-organ
+  Obdobně použije ustanovení části první správního řádu.
+  Přiměřeně použije ustanovení části druhé správního řádu.
+  Není-li stanoveno jinak, přiměřeně použije občanský zákoník.
+  Nepoužije ustanovení o neplatnosti a odporovatelnosti, o odstoupení od smlouvy, o změně dlužníka či věřitele mimo nástupnictví a o započtení.
+  FINISH
+
+FLOW Opatření obecné povahy ustanoveni..par171
+  STARTS WHEN Zvláštní zákon uloží správnímu orgánu vydat závazné opatření obecné povahy. actor..spravni-organ
+  // Opatření obecné povahy není právním předpisem ani rozhodnutím.
+  Správní orgán postupuje podle části o opatřeních obecné povahy.
+  FINISH

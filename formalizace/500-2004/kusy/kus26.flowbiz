@@ -1,0 +1,74 @@
+// Správní řád § 147 až § 150: záruka, dílčí rozhodnutí, závazné stanovisko a příkaz.
+FLOW Záruka za splnění povinnosti ustanoveni..par147
+  STARTS WHEN účastník požádá o záruku nebo ji zvláštní zákon dovolí uložit. ustanoveni..par147-odst1 actor..ucastnik
+  IF záruka může přispět k zajištění účelu řízení. ustanoveni..par147-odst1 step..lzeZaruku actor..spravniOrgan
+    Správní orgán rozhodne o přijetí nebo uložení záruky. ustanoveni..par147-odst1
+    Záruka za povinnost z využití oprávnění se týká jen řízení o žádosti. ustanoveni..par147-odst2 actor..zadatel
+    Rozhodnutí se oznámí jen účastníkovi, kterého se týká. ustanoveni..par147-odst3
+    Odvolat se může jen tento účastník. ustanoveni..par147-odst3 step..muzeOdvolatZaruka
+    Odvolání nemá odkladný účinek. ustanoveni..par147-odst3
+    Výše záruky nesmí být v nápadném nepoměru k očekávané povinnosti. ustanoveni..par147-odst3
+    IF žadatel v určené lhůtě nesložil záruku přijatou na jeho žádost. ustanoveni..par147-odst4 step..zastavitProNeslozeni
+      Správní orgán řízení o žádosti usnesením zastaví. ustanoveni..par147-odst4
+      FINISH řízení je zastaveno. ustanoveni..par147-odst2
+    Peněžitou záruku orgán vybírá a vrací podle zvláštního zákona. ustanoveni..par147-odst3
+    Nepeněžitá záruka se uloží u správního orgánu. ustanoveni..par147-odst3
+    Orgán ji může předat do úschovy nebo ke skladování. ustanoveni..par147-odst3
+    IF povinnost byla splněna nebo v řízení uložena nebyla. ustanoveni..par147-odst5 step..zarukaSeVraci
+      Záruka se vrátí tomu, kdo ji složil. ustanoveni..par147-odst5
+    ELSE IF jde o peněžitou záruku. ustanoveni..par147-odst5 step..vratitPenezite
+      Záruka propadne ve prospěch toho, kdo by byl oprávněn z exekuce. ustanoveni..par147-odst5
+    ELSE ustanoveni..par147-odst6
+      Správní orgán rozhodne o prodeji nepeněžité záruky. ustanoveni..par147-odst6
+      Přebytek po odečtení nákladů ocenění a prodeje se vrátí složiteli. ustanoveni..par147-odst6 step..vratitNepenezite
+  ELSE ustanoveni..par147-odst1
+    FINISH záruka se nepřijme ani neuloží. ustanoveni..par147-odst1
+
+FLOW Mezitímní rozhodnutí a rozhodnutí v části věci ustanoveni..par148
+  STARTS WHEN správní orgán zváží rozhodnout jen o základu nebo o části věci. ustanoveni..par148-odst1 actor..spravniOrgan
+  IF povaha věci to umožňuje a je to účelné. ustanoveni..par148-odst1 step..lzeCastecne
+    IF stačí rozhodnout o základu věci. ustanoveni..par148-odst1-pisma
+      Správní orgán vydá mezitímní rozhodnutí. ustanoveni..par148-odst1-pisma
+    ELSE ustanoveni..par148-odst1-pismb
+      Správní orgán vydá rozhodnutí v části věci. ustanoveni..par148-odst1-pismb
+    IF dílčí rozhodnutí nabylo právní moci. ustanoveni..par148-odst2 step..lzeOZbytku
+      Správní orgán rozhodne o zbytku věci. ustanoveni..par148-odst2
+  IF účastník se dílčího rozhodnutí domáhá jako ochrany před nečinností. ustanoveni..par148-odst3 actor..ucastnik
+    Nadřízený orgán může vydání přikázat. ustanoveni..par148-odst3 actor..nadrizenyOrgan
+    Nadřízený orgán může dílčí rozhodnutí vydat i sám. ustanoveni..par148-odst3
+
+FLOW Rozhodnutí podmíněné závazným stanoviskem ustanoveni..par149
+  STARTS WHEN rozhodnutí závisí na závazném stanovisku dotčeného orgánu. ustanoveni..par149-odst1 actor..dotcenyOrgan
+  IF správní orgán ví o řízení, v němž má stanovisko vzniknout. ustanoveni..par149-odst2 step..prerusitKvuliStanovisku actor..spravniOrgan
+    Správní orgán řízení usnesením přeruší. ustanoveni..par149-odst2
+  IF v řízení o žádosti vzniklo stanovisko, které žádosti brání. ustanoveni..par149-odst3 step..zamitnoutPodleStanoviska
+    Správní orgán už neprovádí další dokazování. ustanoveni..par149-odst3
+    FINISH žádost je zamítnuta. ustanoveni..par149-odst3
+  IF odvolání míří proti obsahu závazného stanoviska. ustanoveni..par149-odst4 actor..odvolaciOrgan
+    Odvolací orgán pošle odvolání s vyjádřeními nadřízenému dotčeného orgánu. ustanoveni..par149-odst4
+    Nadřízený dotčeného orgánu stanovisko potvrdí nebo změní. ustanoveni..par149-odst4 actor..nadrizenyOrgan
+    Po tuto dobu lhůta odvolacího orgánu neběží. ustanoveni..par149-odst4 step..konecSeStavenim
+  IF správní orgán zjistí nezákonné závazné stanovisko. ustanoveni..par149-odst5
+    Dá podnět orgánu příslušnému k přezkumnému řízení. ustanoveni..par149-odst5
+    Vyčká jeho rozhodnutí. ustanoveni..par149-odst5
+  IF stanovisko bylo zrušeno nebo změněno po právní moci rozhodnutí. ustanoveni..par149-odst6 step..duvodObnovy
+    Je to důvod obnovy řízení. ustanoveni..par149-odst6
+
+FLOW Příkaz ustanoveni..par150
+  STARTS WHEN správní orgán považuje skutková zjištění za dostatečná. ustanoveni..par150-odst1 actor..spravniOrgan
+  IF jde o řízení z moci úřední nebo o sporné řízení. ustanoveni..par150-odst1 step..lzePrikaz
+    Příkaz může být prvním úkonem v řízení. ustanoveni..par150-odst1
+    IF podkladem je jen kontrolní protokol. ustanoveni..par150-odst2 step..protokolStaci
+      Protokol stačí jen při splnění všech podmínek odstavce 2. ustanoveni..par150-odst2
+    IF účastník je přítomen a plně uzná důvody příkazu. ustanoveni..par150-odst5 step..lzeNaMiste actor..ucastnik
+      Správní orgán vydá příkaz na místě. ustanoveni..par150-odst5
+      Účastník musí být předem prokazatelně poučen o následku podpisu. ustanoveni..par150-odst5
+      IF účastník podepíše prohlášení, že s povinností souhlasí. ustanoveni..par150-odst5
+        FINISH příkaz je pravomocný a vykonatelný. ustanoveni..par150-odst5
+    Správní orgán vydá písemný příkaz s poučením o odporu. ustanoveni..par150-odst4
+    WAIT UNTIL povinný podá odpor u orgánu, který příkaz vydal AT MOST 8 days ustanoveni..par150-odst3 step..vcasOdpor actor..ucastnik
+    ON TIMEOUT ustanoveni..par150-odst3 step..pravomocnyPrikaz
+      FINISH příkaz je pravomocný a vykonatelný. ustanoveni..par150-odst3
+    Podáním odporu se příkaz ruší a řízení pokračuje. ustanoveni..par150-odst3
+    Lhůty pro vydání rozhodnutí běží znovu ode dne podání odporu. ustanoveni..par150-odst3
+    Odpor nelze vzít zpět. ustanoveni..par150-odst3

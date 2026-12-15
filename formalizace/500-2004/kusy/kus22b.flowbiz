@@ -1,0 +1,55 @@
+// Kus 22b: spory o příslušnost (§ 133) a rozhodování kolegiálního orgánu (§ 134).
+FLOW Určení příslušnosti ustanoveni..par133
+  STARTS WHEN úřad zjistí, že příslušnost k řízení není jasná.
+  IF zvláštní zákon věcnou příslušnost neurčuje ustanoveni..par133-odst1
+    Řízení v prvním stupni vede ústřední úřad, do jehož působnosti věc patří. actor..ustredniUrad
+    Když takový úřad není, vede řízení ústřední úřad s nejbližší působností.
+  IF se za příslušné považuje více orgánů ustanoveni..par133-odst2
+    Orgány to bezodkladně oznámí nejblíže společně nadřízenému orgánu. actor..spravniOrgan
+    Kdo spor řeší, určí pravidlo o řešiteli sporu. step..resitelSporu
+    IF jde o spor samospráv v samostatné působnosti ustanoveni..par133-odst5
+      FINISH tento postup se na spor nepoužije.
+    ELSE IF orgány mají společně nadřízený orgán a nejsou ústředními úřady
+      Spor rozhodne nejblíže společně nadřízený orgán. actor..nadrizenyOrgan
+      // Zákon nadřízenému orgánu pro rozhodnutí sporu nedává žádnou lhůtu.
+    ELSE ustanoveni..par133-odst3
+      RUN FLOW Dohodovací řízení
+  ELSE IF se žádný orgán nepovažuje za příslušný ustanoveni..par133-odst4
+    Účastník nebo správní orgán může podat žalobu k soudu. actor..ucastnik
+  Po dobu určování příslušnosti a trvání sporu neběží lhůty pro úkony v řízení. step..lhutaBezi ustanoveni..par133-odst6
+  Lhůta se prodlouží o dny, kdy kvůli sporu neběžela. step..konecLhutySeSporem ustanoveni..par133-odst6
+
+FLOW Dohodovací řízení ustanoveni..par133-odst3
+  STARTS WHEN návrh prvního ústředního úřadu dojde poslednímu z ostatních. step..zahajeniDohody
+  Na dohodu mají úřady patnáct dnů od zahájení. step..konecDohody
+  WAIT UNTIL se úřady dohodnou AT MOST 15 days
+  ON TIMEOUT
+    Vznikne kompetenční spor. step..vznikaKompetencniSpor
+    Úřady bezodkladně podají žalobu k Nejvyššímu správnímu soudu. actor..ustredniUrad
+  FINISH spor je vyřešen dohodou.
+
+FLOW Rozhodování kolegiálního orgánu ustanoveni..par134
+  STARTS WHEN kolegiální orgán vede řízení. ustanoveni..par134-odst1
+  Řízení vede předseda, předsedající nebo člen, na němž se orgán usnese. actor..predseda ustanoveni..par134-odst1
+  IF úkon smí předseda provést sám step..predsedaSamostatne ustanoveni..par134-odst1
+    Předseda úkon provede bez hlasování. actor..predseda
+  ELSE ustanoveni..par134-odst1
+    Orgán se nejdřív poradí. actor..kolegialniOrgan
+    Při poradě a hlasování smějí být jen členové a zapisovatel.
+    Každý člen smí před hlasováním navrhnout usnesení. actor..clen
+    IF je přítomna nadpoloviční většina všech členů step..zpusobily ustanoveni..par134-odst2
+      Hlasování řídí předseda. actor..predseda ustanoveni..par134-odst3
+      Členové hlasují jednotlivě a předseda hlasuje poslední. ustanoveni..par134-odst3
+      Při více než sedmi hlasujících smějí členové hlasovat současně. step..soucasneHlasovani ustanoveni..par134-odst3
+      Usnesení je přijato nadpoloviční většinou hlasů přítomných členů. step..prijato ustanoveni..par134-odst2
+      Protokol o hlasování podepíšou všichni přítomní členové a zapisovatel. ustanoveni..par134-odst3
+      Do protokolu o hlasování nesmí nikdo nahlížet při nahlížení do spisu. ustanoveni..par134-odst3
+    ELSE
+      FAIL orgán není způsobilý se usnášet. ustanoveni..par134-odst2
+  IF účastník vznesl námitku podjatosti člena ustanoveni..par134-odst4
+    O námitce rozhoduje usnesením orgán jako celek. step..namitkaPrijata actor..kolegialniOrgan
+    Člen, proti němuž námitka směřuje, hlasovat nesmí.
+    // Text neříká, zda se napadený člen počítá mezi přítomné členy.
+    IF orgán není způsobilý se usnést
+      Postupuje se obdobně podle pravidla o podjatosti mimo tento kus.
+  Podrobnosti jednání stanoví jednací řád orgánu. ustanoveni..par134-odst5

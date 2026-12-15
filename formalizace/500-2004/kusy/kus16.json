@@ -1,0 +1,80 @@
+{
+  "kus": "16",
+  "modul": "Pravo.Spravni.Kus16",
+  "paragrafy": [
+    "par_94",
+    "par_95",
+    "par_96",
+    "par_97",
+    "par_98"
+  ],
+  "pravidel": 10,
+  "scenaru": 22,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_94-odst_2"
+      ],
+      "nazev": "Komu patří dobrá víra žadatele",
+      "popis": "Věta vyjmenuje souhlas k úkonu, vklad do katastru a osobní stav a na konci dodá „a žadatel nabyl práv v dobré víře“. Nejde poznat, zda se dobrá víra vyžaduje jen u osobního stavu, nebo u všech případů. U vkladu do katastru, který žadatel získal nepoctivě, podle jednoho čtení přezkum nejde vůbec a podle druhého jde. Na tom závisí, jestli se poškozený soused nebo věřitel může domoci nápravy.",
+      "scenar": "vyklad_dobra_vira_vklad",
+      "scenar_popis": "Výklad: vklad do katastru, žadatel nebyl v dobré víře. Patří-li dobrá víra jen k osobnímu stavu, přezkum nejde, patří-li ke všem případům, přezkum jde."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_94-odst_1"
+      ],
+      "nazev": "Od kdy běží 30 dnů na odpověď na podnět",
+      "popis": "Úřad, který neshledá důvod k přezkumu, to má podateli sdělit do 30 dnů. Text neříká, jestli se lhůta počítá od podání podnětu, nebo od chvíle, kdy úřad dospěje k závěru. Při druhém čtení může úřad podnět posuzovat libovolně dlouho a lhůtu nikdy nepromešká, takže člověk neví, kdy se odpovědi dočká.",
+      "scenar": "vyklad_sdeleni_od_kdy",
+      "scenar_popis": "Výklad: podnět 2. 3. 2026, úřad uzavře posouzení 4. 5. a sdělí to 25. 5. Od podnětu je to pozdě, od závěru včas."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_96-odst_1",
+        "par_95-odst_2"
+      ],
+      "nazev": "Kdy se nadřízený „dozvěděl“ o vadě",
+      "popis": "Podnět často dojde úřadu, který rozhodnutí vydal, a ten ho teprve později předá nadřízenému. Dvouměsíční lhůta běží ode dne, kdy se o důvodu dozvěděl příslušný úřad, ale text neříká, jestli je to den podání podnětu, nebo den předání. Podle prvního čtení je zahájení pozdě, podle druhého včas, a výsledek přezkumu tak záleží na výkladu, ne na věci.",
+      "scenar": "vyklad_dozvedeni_podnet_nebo_predani",
+      "scenar_popis": "Výklad: podnět 2. 2. 2026, předání 1. 4., zahájení 15. 5. 2026. Počítá-li se od podnětu, je pozdě, počítá-li se od předání, je včas."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_95-odst_2",
+        "par_96-odst_1"
+      ],
+      "nazev": "Úřad může podnět prodržet až za roční hranici",
+      "popis": "Když úřad, který rozhodnutí vydal, podnětu nevyhoví, má věc předat nadřízenému, ale žádnou lhůtu k tomu nemá. Přezkum přitom jde zahájit nejpozději rok od právní moci rozhodnutí. Úřad tak může podnět podaný včas držet u sebe tak dlouho, že nadřízený už přezkum zahájit nesmí, i když jedná hned. Následky nese účastník, který na nezákonné rozhodnutí upozornil včas.",
+      "scenar": "failing_predani_bez_lhuty",
+      "scenar_popis": "Failing: podnět došel 2. 2. 2026, orgán ho předá až 4. 1. 2027 a nadřízený zahájí 20. 1. 2027, tedy do dvou měsíců od předání. Rok od právní moci ale uplynul 5. 1. 2027 a přezkum už nejde."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_97-odst_2",
+        "par_96-odst_1"
+      ],
+      "nazev": "Včas zahájený přezkum propadne kvůli pomalosti úřadu",
+      "popis": "Přezkum lze zahájit až do roka od právní moci, ale rozhodnout v něm se musí do 15 měsíců. Úřad, který zahájí ke konci roku, má na rozhodnutí jen pár týdnů, a když nestihne, řízení zastaví a nezákonné rozhodnutí zůstane v platnosti. Poškozený účastník tak ztrácí nápravu jen proto, že úřad pracoval pomalu, a nijak to nemohl ovlivnit.",
+      "scenar": "failing_zahajeno_vcas_rozhodnuto_pozde",
+      "scenar_popis": "Failing: zahájeno včas 20. 12. 2026, ale úřad rozhodne až 20. 4. 2027, po 15 měsících od právní moci 5. 1. 2026. Řízení se zastaví a nezákonné rozhodnutí zůstává."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_94-odst_1"
+      ],
+      "nazev": "Souběh přezkumu a pozdějšího odvolání",
+      "popis": "Přezkum lze zahájit i u předběžně vykonatelného rozhodnutí před právní mocí. Když pak někdo podá odvolání, má se postupovat podle pravidel o odvolání. Text ale neříká, co se stane s už zahájeným přezkumem, zda se zastaví, přeruší, nebo spojí s odvoláním. Účastník neví, které řízení vlastně běží a ve kterém se má bránit.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}
