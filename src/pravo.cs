@@ -17,6 +17,8 @@
 #:include Rozbor.cs
 #:include Text.cs
 #:include Flowbiz.cs
+#:include Formalizace.cs
+#:include Prubeh.cs
 #:include ../tests/Testy.cs
 
 // Kontrola konzistence českého práva z otevřených dat e-Sbírky.
@@ -46,6 +48,9 @@ return prikaz switch
     "rozbor" => Rozbor.Spust(args[1..]),
     "dosie" => Dosie.Spust(args[1], args[2], args[3], args[4..]),
     "text" => Text.Spust(args[1], args[2], DateOnly.Parse(args[3]), args[4]),
+    "prubeh" => Formalizace.JenPrubeh(args[1], args[2]),
+    "zverejni" => Formalizace.Zverejni(args[1], args[2], args[3]),
+    "formalizuj" => Formalizace.Spust(args[1..]),
     "flowbiz" => Flowbiz.Spust(args[1], args[2], args[3]),
     "lean" => Lean.Spust(args[1], args[2], args.Length > 3 ? args[3] : "lean"),
     _ => Chyba(),

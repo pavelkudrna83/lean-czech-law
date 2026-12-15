@@ -1,0 +1,55 @@
+{
+  "kus": "06b",
+  "modul": "Pravo.Spravni.Kus06b",
+  "paragrafy": [
+    "par_33",
+    "par_34",
+    "par_35"
+  ],
+  "pravidel": 10,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_35-odst_2"
+      ],
+      "nazev": "Doručování uložením u úřadu bez časového omezení",
+      "popis": "Když si účastníci se shodným zájmem na výzvu nezvolí společného zmocněnce, smí jim úřad doručovat tak, že písemnost jen uloží u sebe, a to až do chvíle, kdy sám ustanoví společného zástupce. Kdy to musí udělat, zákon neříká. Úřad tak může ustanovení odkládat třeba rok a celou dobu doručovat písemnosti, o kterých lidé nevědí. Následky průtahu na straně úřadu nesou účastníci.",
+      "scenar": "failing_ulozeni_bez_casoveho_omezeni",
+      "scenar_popis": "Failing (sviňárna): výzva z 1. 12. 2026 měla patnáctidenní lhůtu do 16. 12. Úřad společného zástupce nikdy neustanoví, a tak smí ještě 16. 12. 2027, rok po lhůtě, doručovat uložením u sebe, aniž by se to účastníci dozvěděli."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_34-odst_2"
+      ],
+      "nazev": "Běží lhůta k osobnímu úkonu od doručení zastoupenému?",
+      "popis": "Když má zastoupený něco v řízení udělat osobně, doručuje úřad přímo jemu. Hned následující věta ale říká, že doručení zastoupenému nemá účinky pro běh lhůt. Jde to číst tak, že lhůta k osobnímu úkonu běží, i tak, že vůbec nezačne. Člověk nebo úřad pak mohou spočítat konec lhůty každý jinak.",
+      "scenar": "vyklad_osobni_ukon_lhuta",
+      "scenar_popis": "Výklad: předvolání k osobnímu úkonu se podle zákona doručuje zastoupenému. Podle jednoho čtení osmidenní lhůta od 1. 12. 2026 skončí 9. 12., podle druhého vůbec nezačne běžet."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_33-odst_2-pism_c"
+      ],
+      "nazev": "Generální plná moc uložená v den zahájení řízení",
+      "popis": "Plná moc pro budoucí řízení musí být u úřadu uložena do zahájení řízení. Text neříká, zda stačí uložení ve stejný den, kdy řízení začne. Podle jednoho čtení zmocněnec člověka zastupuje, podle druhého ne a písemnosti jdou jinam, než člověk čeká.",
+      "scenar": "vyklad_generalni_plna_moc_stejny_den",
+      "scenar_popis": "Výklad: plná moc uložená v týž den, kdy řízení začalo (15. 12. 2026), podle jednoho čtení platí a podle druhého ne."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_33-odst_1"
+      ],
+      "nazev": "Co když účastník udělí druhou plnou moc",
+      "popis": "Zákon říká, že účastník smí mít v téže věci jen jednoho zmocněnce. Neříká ale, co se stane, když přesto udělí plnou moc někomu dalšímu. Není jasné, jestli tím první plná moc zaniká, nebo druhá neplatí, a komu má úřad doručovat. Účastník se tak může ocitnout bez zástupce, o kterém si myslí, že ho má.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

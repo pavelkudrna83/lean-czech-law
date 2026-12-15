@@ -1,0 +1,67 @@
+// Zastoupení účastníka na základě plné moci a účinky zastoupení podle § 33 a 34.
+FLOW Zastoupení na základě plné moci ustanoveni..par33
+  STARTS WHEN účastník si chce zvolit zmocněnce. actor..ucastnik ustanoveni..par33-odst1
+  IF účastník už v téže věci zmocněnce má. step..lzeZvolitZmocnence ustanoveni..par33-odst1
+    FAIL druhého zmocněnce v téže věci současně mít nesmí.
+  ELSE
+    zmocnění se prokazuje písemnou plnou mocí nebo se udělí ústně do protokolu.
+  rozsah zmocnění určuje plná moc. ustanoveni..par33-odst2
+  IF zmocnění je k určitému úkonu, skupině úkonů nebo části řízení. ustanoveni..par33-odst2-pisma
+    zmocněnec jedná jen v tomto rozsahu.
+  ELSE IF zmocnění je pro celé řízení. ustanoveni..par33-odst2-pismb
+    zmocněnec jedná v celém řízení.
+  ELSE IF zmocnění je pro neurčitý počet budoucích řízení. ustanoveni..par33-odst2-pismc
+    IF podpis není úředně ověřen a plná moc nebyla udělena do protokolu. step..ucinnaGeneralniPlnaMoc
+      FAIL taková plná moc pro řízení neplatí.
+    ELSE IF plná moc nebyla u věcně příslušného úřadu do zahájení řízení. step..ucinnaGeneralniPlnaMoc
+      FAIL pro toto řízení plná moc neplatí.
+    // Zda stačí uložit plnou moc v týž den, kdy řízení začne, text nerozhoduje.
+  ELSE
+    rozsah určí zvláštní zákon. ustanoveni..par33-odst2-pismd
+  IF zmocněnec chce za sebe pověřit jinou osobu. actor..zmocnenec ustanoveni..par33-odst3
+    IF plná moc to výslovně nedovoluje a zvláštní zákon nestanoví jinak. step..smiSubstituci
+      FAIL jinou osobu pověřit nesmí.
+    ELSE
+      jiná osoba jedná za účastníka místo zmocněnce.
+  zástupce vystupuje jménem zastoupeného. actor..zmocnenec ustanoveni..par34-odst1
+  práva a povinnosti z jeho úkonů vznikají přímo zastoupenému. ustanoveni..par34-odst1
+  IF rozsah zastoupení je sporný. step..rozsahVPochybnosti ustanoveni..par34-odst3
+    zástupce jedná v celém řízení.
+  úřad doručuje písemnost. actor..urad ustanoveni..par34-odst2
+  IF zastoupený má v řízení něco vykonat osobně. step..adresat ustanoveni..par34-odst2
+    písemnost se doručí zastoupenému.
+    // Zda od tohoto doručení běží lhůta, text nerozhoduje.
+  ELSE
+    písemnost se doručí jen zástupci.
+    TRY úřad doručuje zmocněnci. ustanoveni..par33-odst4
+      lhůta běží od doručení zástupci. step..konecLhuty ustanoveni..par34-odst2
+    ON FAILURE
+      úřad postupuje podle § 32 odst. 2 písm. d) nebo § 32 odst. 3. actor..urad ustanoveni..par33-odst4
+      úřad vyrozumí účastníka o tomto postupu a o obsahu písemnosti. ustanoveni..par33-odst4
+  IF úřad doručil běžnou písemnost jen zastoupenému. step..konecLhuty ustanoveni..par34-odst2
+    doručení nemá účinky pro běh lhůt.
+  IF jiná osoba než zástupce učinila úkon ve prospěch účastníka. ustanoveni..par34-odst4
+    IF účastník požádá a jinému účastníkovi nemůže vzniknout újma. step..uznatUkony
+      úřad může úkony usnesením uznat za úkony zástupce. actor..urad
+    ELSE
+      úřad usnesení, kterým nevyhoví, oznámí jen podateli. actor..urad
+  FINISH účastník je v řízení zastoupen.
+
+// Společný zmocněnec a společný zástupce podle § 35.
+FLOW Společný zmocněnec a společný zástupce ustanoveni..par35
+  STARTS WHEN více účastníků uplatňuje v řízení shodný zájem. ustanoveni..par35-odst1
+  IF účastníci si společného zmocněnce zvolí bez výzvy. actor..ucastnik ustanoveni..par35-odst1
+    FINISH společný zmocněnec jedná za skupinu.
+  úřad může účastníky vyzvat, aby si v přiměřené lhůtě zvolili společného zmocněnce. actor..urad ustanoveni..par35-odst1
+  výzva musí upozornit, že úřad může doručovat uložením u sebe. ustanoveni..par35-odst2
+  IF účastníci si na výzvu společného zmocněnce zvolí. ustanoveni..par35-odst1
+    FINISH společný zmocněnec jedná za skupinu.
+  IF účastníci nezvolili a hrozí průtahy. step..lzeUstanovitSpolecnehoZastupce ustanoveni..par35-odst2
+    do ustanovení zástupce smí úřad doručovat uložením u sebe. step..doruceniUlozenim actor..urad
+    // Jak dlouho smí toto období trvat, zákon neomezuje.
+    úřad usnesením ustanoví společného zástupce s přihlédnutím k zájmům účastníků. actor..urad
+    funkce zástupce zaniká dnem, kdy účastníci oznámí zvoleného společného zmocněnce. step..funkceZastupceTrva
+  FOR EACH skupina účastníků se shodným zájmem. ustanoveni..par35-odst3
+    skupina může mít vlastního společného zmocněnce nebo zástupce.
+  pro společného zmocněnce i zástupce platí § 34 obdobně. ustanoveni..par35-odst4
+  FINISH skupina je v řízení zastoupena.

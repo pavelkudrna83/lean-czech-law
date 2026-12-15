@@ -1,0 +1,57 @@
+{
+  "kus": "03",
+  "modul": "Pravo.Spravni.Kus03",
+  "paragrafy": [
+    "par_17",
+    "par_18",
+    "par_19"
+  ],
+  "pravidel": 11,
+  "scenaru": 18,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_18-odst_5",
+        "par_18-odst_6"
+      ],
+      "nazev": "Věcná oprava protokolu bez vyrozumění",
+      "popis": "Když úřad v protokolu opraví překlep, který může mít právní význam, musí o tom účastníky vyrozumět. Když ale protokol opraví věcně, tedy závažněji, rozhodne usnesením, které se jen poznamená do spisu, a povinnost dát vědět účastníkům v textu není. Člověk se tak o změně zápisu svého výslechu nebo jednání nemusí vůbec dozvědět a nemůže se proti ní ozvat.",
+      "scenar": "svinarna_jina_oprava_bez_vyrozumeni",
+      "scenar_popis": "Sviňárna: § 18 odst. 5 a 6, o opravě překlepu s právním významem se účastník dozví, o věcné opravě protokolu s právním významem ne, usnesení se jen poznamená do spisu."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_19-odst_8"
+      ],
+      "nazev": "Třetí den doručení připadne na víkend",
+      "popis": "Když člověk požádá, aby mu úřad důležitou písemnost nedoručoval do vlastních rukou, platí, že ji dostal třetí den po odeslání. Zákon neříká, jestli se tento den posouvá, když padne na sobotu, neděli nebo svátek. Podle toho, jak se to vyloží, končí lhůta k odvolání dřív nebo později, takže kdo podá odvolání poslední den podle mírnějšího čtení, může o odvolání přijít.",
+      "scenar": "vyklad_treti_den_v_sobotu",
+      "scenar_popis": "Výklad: § 19 odst. 8, odesláno ve středu 9. 12. 2026, třetí den je sobota 12. 12. Bez posunu lhůta k odvolání končí 28. 12. a odvolání 29. 12. je pozdě. S posunem na pondělí 14. 12. končí 29. 12. a je včas."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_19-odst_8"
+      ],
+      "nazev": "Pomalá pošta zkrátí lhůtu k odvolání",
+      "popis": "Písemnost doručovaná na žádost jiným způsobem se považuje za doručenou třetím dnem po odeslání, i když ji pošta fyzicky donese mnohem později. Zákon nedává člověku možnost doložit, že dopis přišel až později. Lhůta k odvolání mu tak běží dřív, než písemnost vůbec drží v ruce, a zpoždění pošty, které nemohl ovlivnit, jde celé na jeho účet.",
+      "scenar": "svinarna_pomala_posta_zkrati_lhutu",
+      "scenar_popis": "Sviňárna: § 19 odst. 8, odesláno v pondělí 7. 12. 2026, pošta dopis doručí až v pátek 18. 12. Doručeno je ale už 10. 12., odvolání 4. 1. 2027 je pozdě, přestože od skutečného převzetí by bylo včas."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_19-odst_8"
+      ],
+      "nazev": "Opožděné potvrzení elektronického doručení",
+      "popis": "Při doručení na elektronickou adresu je písemnost doručena ve chvíli, kdy ji adresát potvrdí podepsanou zprávou, a má na to čas do následujícího pracovního dne. Když potvrdí o den později, zákon jen říká, že úřad má doručit znovu jinou cestou, ale neříká, jestli opožděné potvrzení přesto neplatí jako doručení. Podle jednoho čtení začne lhůta k odvolání běžet už dnem potvrzení, podle druhého až náhradním doručením, a rozdíl může dělat i dva týdny.",
+      "scenar": "vyklad_pozdni_potvrzeni_el",
+      "scenar_popis": "Výklad: § 19 odst. 8, adresát potvrdí až v úterý 8. 12., úřad pak doručí náhradně 21. 12. Podle jednoho čtení je doručeno 8. 12. a odvolání 5. 1. 2027 je pozdě, podle druhého 21. 12. a stejné odvolání je včas."
+    }
+  ],
+  "odkazy_eu": []
+}

@@ -617,6 +617,82 @@ public static class Testy
                 Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  Krok. step..nic\n  FINISH", kotvy, ["vcasOdvolani"]), "nesoulad kroků s Lean");
         });
 
+        Bezpecne("Formalizace", () =>
+        {
+            string[] radky =
+            [
+                "par_1\t§ 1", "par_1-odst_1\t(1) aaaa", "par_2\t§ 2", "par_2-odst_1\t(1) bbbb",
+                "par_3\t§ 3", "par_3-odst_1\t(1) cccc", "par_24\t§ 24", "par_24-odst_1\t(1) dddd",
+            ];
+            var kusy = Formalizace.Kusy(radky, 70, new HashSet<string> { "par_24" });
+            Seznam(["par_1,par_2", "par_3"], kusy.Select(k => string.Join(",", k.Paragrafy)), "paragrafy po kusech do limitu, hotové vynechané");
+            Rovno(4, kusy[0].Radky.Count, "kus nese všechny řádky svých paragrafů");
+            Rovno("par_24", Formalizace.Paragraf("par_24-odst_1-pism_a"), "paragraf z kotvy");
+            Rovno("par_24a", Formalizace.Paragraf("par_24a-odst_1"), "paragraf s písmenem");
+
+            var odp = "Tady je výsledek:\n```json\n{\"flowbiz\": \"FLOW A\", \"lean\": \"x\", \"nalezy\": [{\"typ\": \"svinarna\", \"ustanoveni\": [\"par_3-odst_1\"], \"nazev\": \"N\", \"popis\": \"P\", \"scenar\": \"failing_x\"}, {\"typ\": \"spatny\", \"nazev\": \"X\"}]}\n```";
+            var v = Formalizace.ParseOdpoved(odp);
+            Rovno("FLOW A", v?.Flowbiz, "popis z odpovědi");
+            Rovno(1, v?.Nalezy.Count, "nález s neznámým typem se zahodí");
+            Rovno("svinarna", v?.Nalezy[0]["typ"]?.GetValue<string>(), "typ nálezu");
+            Rovno<Formalizace.Vystup?>(null, Formalizace.ParseOdpoved("nic"), "odpověď bez JSON");
+
+            Seznam([], Formalizace.Audit("theorem a : 1 = 1 := by decide +kernel"), "čistý Lean");
+            Seznam(["sorry", "axiom", "native_decide"], Formalizace.Audit("theorem a : x := sorry\naxiom b : False\nexample : y := by native_decide"), "zakázané konstrukce");
+            Seznam([], Formalizace.Audit("-- tady není sorry ani axiom\ntheorem a : 1 = 1 := rfl"), "zmínka v komentáři nevadí");
+        });
+
+        Bezpecne("Zverejnit", () =>
+        {
+            var lean = "namespace Kroky\ndef a := 1\ndef b := 2\nend Kroky\n/-- Failing: úřad zkrátí lhůtu. -/\ntheorem failing_x : a = 1 := by decide +kernel\ntheorem happy_y : b = 2 := by decide +kernel";
+            var vety = Formalizace.DocVety(lean);
+            Rovno("Failing: úřad zkrátí lhůtu.", vety.GetValueOrDefault("failing_x"), "popis věty z doc komentáře");
+            Rovno(2, Formalizace.PocetVet(lean), "počet scénářů");
+
+            var nalez = new System.Text.Json.Nodes.JsonObject { ["typ"] = "svinarna", ["nazev"] = "Pozdní oprava", ["popis"] = "P", ["ustanoveni"] = new System.Text.Json.Nodes.JsonArray("par_83-odst_2"), ["scenar"] = "failing_x", ["scenar_popis"] = "Failing: úřad zkrátí lhůtu." };
+            var zamitnuty = new System.Text.Json.Nodes.JsonObject { ["typ"] = "lemplovina", ["nazev"] = "Slabé", ["popis"] = "Q", ["ustanoveni"] = new System.Text.Json.Nodes.JsonArray("par_1"), ["scenar"] = null };
+            var kus = System.Text.Json.Nodes.JsonNode.Parse("""{"kus": "01", "modul": "Pravo.Spravni.Kus01", "paragrafy": ["par_83", "par_1"], "pravidel": 3, "scenaru": 4}""")!;
+            kus["nalezy"] = new System.Text.Json.Nodes.JsonArray(nalez, zamitnuty);
+            var idA = Formalizace.IdNalezu(nalez);
+            var idB = Formalizace.IdNalezu(zamitnuty);
+            Rovno(true, System.Text.RegularExpressions.Regex.IsMatch(idA, "^F[0-9A-F]{8}$"), "tvar id nálezu formalizace");
+            var verdikty = new Dictionary<string, System.Text.Json.Nodes.JsonObject>
+            {
+                [idA] = new() { ["verdikt"] = "potvrzeno", ["duvod"] = "D" },
+                [idB] = new() { ["verdikt"] = "zamitnuto", ["duvod"] = "slabé" },
+            };
+            var z = Formalizace.Zverejnit([kus], verdikty, "500/2004 Sb.", "správní řád", "2026-12-15");
+            Rovno(1, z["nalezy"]!.AsArray().Count, "zveřejní se jen potvrzené");
+            Rovno(2, z["kontrola"]!["celkem"]!.GetValue<int>(), "kolik nálezů prošlo kontrolou");
+            Rovno(1, z["kontrola"]!["potvrzeno"]!.GetValue<int>(), "kolik potvrzeno");
+            Rovno(3, z["pravidel"]!.GetValue<int>(), "počet pravidel");
+            Rovno(2, z["paragrafu"]!.GetValue<int>(), "počet paragrafů");
+            var u = z["nalezy"]![0]!["ustanoveni"]![0]!;
+            Rovno("§ 83 odst. 2", u["text"]!.GetValue<string>(), "ustanovení čitelně");
+            Rovno("https://e-sbirka.gov.cz/sb/2004/500#par_83-odst_2", u["url"]!.GetValue<string>(), "odkaz na e-Sbírku");
+            Rovno("Pravo.Spravni.Kus01.failing_x", z["nalezy"]![0]!["lean"]!["veta"]!.GetValue<string>(), "plné jméno věty");
+        });
+
+        Bezpecne("Prubeh", () =>
+        {
+            var plan = System.Text.Json.Nodes.JsonNode.Parse("""{"nazev": "Plán <x>", "kroky": [{"text": "A", "stav": "hotovo"}, {"text": "B", "stav": "probiha"}]}""")!;
+            List<Prubeh.Radek> kusy = [new("01", "§ 1, § 2", "prijato", 3, ""), new("02", "§ 3", "chyby", 0, "popis: x"), new("03", "§ 4", "ceka", 0, "")];
+            var html = Prubeh.Html(plan, kusy, "teď kus 02", new DateTime(2026, 12, 15, 14, 5, 0));
+            Rovno(true, html.Contains("<meta http-equiv=\"refresh\" content=\"60\">"), "obnova každou minutu");
+            Rovno(true, html.Contains("Plán &lt;x&gt;"), "text se escapuje");
+            Rovno(true, html.Contains("1 / 3"), "počet přijatých kusů");
+            Rovno(true, html.Contains("15. 12. 2026 14:05"), "čas aktualizace");
+            Rovno(true, html.Contains("teď kus 02"), "co právě běží");
+            var plan2 = System.Text.Json.Nodes.JsonNode.Parse("""{"nazev": "P", "ted": "Píšu n8n flow", "kroky": [{"text": "Flow", "stav": "probiha", "faze": [{"text": "Implementace", "stav": "hotovo"}, {"text": "Testy", "stav": "probiha"}]}]}""")!;
+            var html2 = Prubeh.Html(plan2, [], "", new DateTime(2026, 12, 15, 14, 5, 0));
+            Rovno(true, html2.Contains("Píšu n8n flow"), "co teď dělá Claude");
+            Rovno(true, html2.Contains("Implementace") && html2.Contains("Testy"), "fáze kroku");
+            Rovno(true, html2.Contains("color-scheme: dark"), "tmavý režim");
+            var vrstvy = System.Text.Json.Nodes.JsonNode.Parse("""{"popis": "Od nejvyšší síly.", "skupiny": [{"nazev": "Soudní rozhodnutí", "vrstvy": [{"nazev": "Nejvyšší správní soud", "zavaznost": "Jen v dané věci.", "popis": "Správní právo", "kontrola": "hotovo", "formalizace": "probiha", "konflikty": "ceka"}]}]}""")!;
+            var html3 = Prubeh.Html(plan2, [], "", new DateTime(2026, 12, 15, 14, 5, 0), vrstvy);
+            Rovno(true, html3.Contains("Vrstvy práva") && html3.Contains("Soudní rozhodnutí") && html3.Contains("Nejvyšší správní soud") && html3.Contains("Jen v dané věci."), "tabulka vrstev práva se skupinou a závazností");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

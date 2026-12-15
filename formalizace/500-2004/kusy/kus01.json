@@ -1,0 +1,66 @@
+{
+  "kus": "01",
+  "modul": "Pravo.Spravni.Kus01",
+  "paragrafy": [
+    "par_1",
+    "par_2",
+    "par_3",
+    "par_4",
+    "par_5",
+    "par_6",
+    "par_7",
+    "par_8",
+    "par_9",
+    "par_10",
+    "par_11",
+    "par_12"
+  ],
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_12"
+      ],
+      "nazev": "Souhlas nadřízeného jen u vrácení, nebo i u dalšího postoupení?",
+      "popis": "Věta „může je postoupit dalšímu správnímu orgánu nebo vrátit jen se souhlasem svého nadřízeného“ se dá číst tak, že souhlas je potřeba k obojímu, nebo jen k vrácení. Podle druhého čtení může úřad, který podání dostal omylem, poslat je dál komukoli bez kontroly. Podání pak může putovat mezi úřady a člověk čeká, aniž by kdokoli nad tím musel dohlédnout.",
+      "scenar": "vyklad_dalsi_postoupeni_bez_souhlasu",
+      "scenar_popis": "Výklad (lemplovina): druhý úřad chce podání bez souhlasu nadřízeného poslat třetímu. Podle jednoho čtení nesmí, podle druhého smí."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_6-odst_2"
+      ],
+      "nazev": "Úřad má údaj u sebe, ale člověk ho musí donést, když nepožádá",
+      "popis": "Úřad obstará údaj ze své vlastní evidence jen tehdy, když o to člověk sám požádá. Kdo o této možnosti neví, musí si potvrzení shánět a nosit úřadu, který ho přitom sám vede. Doplácí na to hlavně lidé bez právního povědomí, protože povinnost poučit podle § 4 odst. 2 platí jen „je-li to potřebné“.",
+      "scenar": "failing_podklad_z_vlastni_evidence_bez_zadosti",
+      "scenar_popis": "Failing (sviňárna): úřad údaj sám vede, ale osoba nevěděla, že má požádat, takže ho musí shánět a donést sama."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_12"
+      ],
+      "nazev": "O dalším postoupení se podatel dozvědět nemusí",
+      "popis": "Když úřad podání postoupí poprvé, musí o tom podatele uvědomit. Když ho ale druhý úřad pošle dál nebo vrátí, text žádné uvědomění neukládá, a usnesení se jen poznamenají do spisu. Člověk tak nemusí vědět, kde jeho podání leží a komu má volat kvůli průtahům.",
+      "scenar": "failing_podatel_neuvedomen_o_dalsim",
+      "scenar_popis": "Failing (mezera): o druhém postoupení text uvědomění podatele neukládá."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_12"
+      ],
+      "nazev": "Co s lhůtou, když podání putuje k příslušnému úřadu",
+      "popis": "§ 12 ukládá nepříslušnému úřadu postoupit podání jen „bezodkladně“, bez počtu dní, a vůbec neříká, zda se lhůta člověka počítá ke dni, kdy podání dal nepříslušnému úřadu. Pokud úřad s postoupením otálí, z textu kusu nevyplývá, kdo nese následky zmeškané lhůty.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": [
+    "par_2-odst_1: mezinárodní smlouvy, které jsou součástí právního řádu (obecný odkaz, bez jmenovité smlouvy či předpisu EU)"
+  ],
+  "pravidel": 8,
+  "scenaru": 20
+}

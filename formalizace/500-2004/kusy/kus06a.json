@@ -1,0 +1,46 @@
+{
+  "kus": "06a",
+  "modul": "Pravo.Spravni.Kus06a",
+  "paragrafy": [
+    "par_31",
+    "par_32"
+  ],
+  "pravidel": 11,
+  "scenaru": 13,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_32-odst_8"
+      ],
+      "nazev": "Kdy přesně končí opatrovník",
+      "popis": "Zákon říká, že funkce opatrovníka zaniká, jakmile pominou důvody, ale úřad si to do spisu poznamená až ve chvíli, kdy se to dozví. Nejde poznat, jestli opatrovník přestává být opatrovníkem hned, nebo až poznámkou ve spisu. Když mezitím opatrovník převezme rozhodnutí, podle jednoho čtení člověku lhůta k odvolání vůbec nezačala, podle druhého mu už propadla. Poškozený je člověk, který se vrátil a o doručení opatrovníkovi neví.",
+      "scenar": "vyklad_zanik_opatrovnika",
+      "scenar_popis": "Výklad: účastník se 2. 11. 2026 vrátil a důvod opatrovnictví pominul, úřad to poznamenal do spisu až 30. 11. Rozhodnutí převzal opatrovník 11. 11. Podle čtení „funkce zaniká hned“ už opatrovníkem nebyl a odvolání podané 7. 12. je včas. Podle čtení „platí až poznámka“ lhůta uběhla 26. 11. a odvolání je opožděné."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_32-odst_3",
+        "par_32-odst_2-pism_d",
+        "par_32-odst_2-pism_e"
+      ],
+      "nazev": "Omezení práva není odnětí práva",
+      "popis": "Člověk neznámého pobytu dostane opatrovníka jen tehdy, když se mu ukládá povinnost nebo odnímá právo. Text neříká, jestli sem patří i případ, kdy se jeho právo jen omezuje, třeba když se jeho pozemek zatíží věcným břemenem. Podle užšího čtení nikdo jeho zájmy nehájí a dozví se to jen z vyhlášky na úřední desce, podle širšího čtení dostane opatrovníka.",
+      "scenar": "vyklad_omezeni_prava",
+      "scenar_popis": "Výklad: majiteli pozemku neznámého pobytu, kterému se právo jen omezuje, se podle širšího čtení opatrovník ustanoví, podle užšího čtení dostane jen veřejnou vyhlášku."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_32-odst_8"
+      ],
+      "nazev": "Konec opatrovnictví se nikomu neoznamuje",
+      "popis": "Když funkce opatrovníka zanikne a úřad o tom nemá pochybnost, jen si to poznamená do spisu. Zákon neukládá dát to vědět opatrovníkovi ani samotnému člověku. Opatrovník tak nemusí vědět, že už za člověka nejedná, a člověk nemusí vědět, že mu teď písemnosti chodí přímo a běží mu lhůty.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

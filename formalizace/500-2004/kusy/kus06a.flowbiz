@@ -1,0 +1,50 @@
+// Zástupce účastníka a opatrovník podle § 31 a § 32 správního řádu.
+FLOW Zastoupení účastníka a opatrovník ustanoveni..par31
+  STARTS WHEN v řízení vystupuje účastník, který potřebuje zástupce. actor..ucastnik
+  // Zástupcem je zákonný zástupce, opatrovník nebo zmocněnec.
+  IF účastník nemá procesní způsobilost. step..musiZakonnyZastupce ustanoveni..par32-odst1
+    IF účastník nemá zákonného zástupce, nebo ho zástupce nemůže zastupovat, a nemá opatrovníka podle zvláštního zákona. step..duvodPismA ustanoveni..par32-odst2-pisma
+      RUN FLOW Ustanovení opatrovníka
+    ELSE
+      Účastníka zastupuje zákonný zástupce. actor..zakonny-zastupce
+      FINISH
+  ELSE IF účastník spadá pod některý další důvod z písmen b) až i). ustanoveni..par32-odst2
+    RUN FLOW Ustanovení opatrovníka
+  ELSE
+    Účastník jedná sám nebo přes zmocněnce. actor..ucastnik
+    FINISH
+
+FLOW Ustanovení opatrovníka ustanoveni..par32-odst2
+  STARTS WHEN správní orgán zjistí důvod podle § 32 odst. 2. actor..spravni-organ
+  IF jde o osobu neznámého pobytu, osobu, které se nedaří doručovat, nebo osobu neznámou. ustanoveni..par32-odst3
+    Správní orgán posoudí, zda se účastníkovi ukládá povinnost nebo odnímá právo. step..zatezujici
+    // Zda sem patří i pouhé omezení práva, text nerozhoduje.
+    IF rozhodnutí na účastníka takto nedopadá. step..doruceniVyhlaskou
+      Správní orgán doručuje veřejnou vyhláškou. actor..spravni-organ
+      FINISH
+  Správní orgán rozhodne, že opatrovníka ustanoví. step..ustanovitOpatrovnika
+  Správní orgán vybere osobu, která o opatrovance pečuje, nebo jinou vhodnou osobu. ustanoveni..par32-odst4
+  IF lze mít důvodně za to, že vybraná osoba má zájem na výsledku řízení. step..lzeUstanovit ustanoveni..par32-odst4
+    Správní orgán vybere jinou osobu.
+  IF vybrané osobě brání v přijetí závažné důvody. step..musiPrijmout ustanoveni..par32-odst4
+    Správní orgán vybere jinou osobu.
+  ELSE
+    Vybraná osoba musí funkci přijmout. actor..opatrovnik
+  Správní orgán vydá usnesení o ustanovení opatrovníka. actor..spravni-organ ustanoveni..par32-odst5
+  IN PARALLEL ustanoveni..par32-odst6
+    BRANCH
+      Usnesení se oznámí opatrovníkovi. actor..opatrovnik
+    BRANCH
+      IF povaha věci ani stav opatrovance oznámení nevylučují. step..oznamitOpatrovanci
+        Usnesení se oznámí opatrovanci. actor..opatrovanec
+  WHILE funkce opatrovníka trvá. step..opatrovnikTrva ustanoveni..par32-odst8
+    // Text nerozhoduje, zda funkce končí už pominutím důvodu, nebo až poznámkou ve spisu.
+    Písemnosti pro opatrovance se doručují opatrovníkovi. step..vcasOdvolaniPresOpatrovnika
+    IF opatrovník nedbá o zájmy opatrovance nebo má zájem na výsledku řízení. step..vymenitOpatrovnika ustanoveni..par32-odst7
+      Správní orgán usnesením zruší ustanovení a ustanoví opatrovníkem někoho jiného. actor..spravni-organ
+  // Funkce zaniká zastoupením zákonným zástupcem, nabytím procesní způsobilosti nebo pominutím důvodů.
+  IF o zániku funkce je pochybnost. ustanoveni..par32-odst8
+    Správní orgán rozhodne usnesením a oznámí ho opatrovníkovi a opatrovanci nebo jeho zákonnému zástupci. actor..spravni-organ
+  ELSE
+    Správní orgán zánik poznamená do spisu, jakmile se o něm dozví. actor..spravni-organ
+  FINISH

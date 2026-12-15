@@ -1,0 +1,130 @@
+{
+  "nazev": "Formalizace správního řádu a zveřejnění",
+  "ted": "Web: přidávám nálezy formalizace do souhrnu pro stránku /failing-state/law",
+  "kroky": [
+    {
+      "text": "Pilot: § 24, 40, 83, 84",
+      "stav": "hotovo",
+      "faze": [
+        {
+          "text": "Vytažení textu zákona z dat e-Sbírky",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Kontrola popisu FlowBizSpec, testy",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Kalendář, pravidla a 11 scénářů v Leanu",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Revize s Pavlem, typy nálezů",
+          "stav": "hotovo"
+        }
+      ]
+    },
+    {
+      "text": "Příkaz formalizuj",
+      "stav": "hotovo",
+      "faze": [
+        {
+          "text": "Testy dělení na kusy, čtení odpovědi a auditu",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Implementace s branou kontrol a opravami",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Tahle stránka průběhu",
+          "stav": "hotovo"
+        }
+      ]
+    },
+    {
+      "text": "n8n flow Pravo.Formalizace",
+      "stav": "hotovo",
+      "faze": [
+        {
+          "text": "Skript spouštěč a hlídač",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Flow v JSON",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Nahrání do lokálního n8n",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Test běhu flow",
+          "stav": "hotovo"
+        }
+      ]
+    },
+    {
+      "text": "Celý správní řád po kusech",
+      "stav": "probiha",
+      "faze": [
+        {
+          "text": "Zkušební kus 01",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Ladění zadání podle prvního kusu",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Zbylých 30 kusů",
+          "stav": "probiha"
+        }
+      ]
+    },
+    {
+      "text": "Kontrolní vzorek nálezů druhým modelem",
+      "stav": "probiha",
+      "faze": [
+        {
+          "text": "Implementace a testy",
+          "stav": "hotovo"
+        },
+        {
+          "text": "Běh nad všemi nálezy",
+          "stav": "ceka"
+        }
+      ]
+    },
+    {
+      "text": "Web: nálezy formalizace",
+      "stav": "probiha",
+      "faze": [
+        {
+          "text": "Souhrn pro web v pravo-lean",
+          "stav": "probiha"
+        },
+        {
+          "text": "Sekce na stránce /failing-state/law: lemplovina, sviňárna, netáhlovina",
+          "stav": "ceka"
+        },
+        {
+          "text": "Testy webu",
+          "stav": "ceka"
+        },
+        {
+          "text": "Staging a kontrola v Brave",
+          "stav": "ceka"
+        }
+      ]
+    },
+    {
+      "text": "Zveřejnění na produkci po tvém souhlasu",
+      "stav": "ceka"
+    },
+    {
+      "text": "Další vrstva: konflikty mezi zákony, pak EU a mezinárodní právo",
+      "stav": "ceka"
+    }
+  ]
+}

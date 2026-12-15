@@ -1,0 +1,13 @@
+{
+  "predpis": "500/2004 Sb.", "nazev": "správní řád", "zneni_k": "2026-12-15",
+  "kusu": 2, "paragrafu": 20, "pravidel": 9, "scenaru": 31,
+  "kontrola": {"celkem": 3, "potvrzeno": 2},
+  "nalezy": [
+    {"id": "F1A2B3C4D", "typ": "svinarna", "nazev": "Pozdní oprava poučení zkrátí lhůtu", "popis": "Úřad opraví chybné poučení pozdě a člověku zbude pár dní.",
+     "ustanoveni": [{"kotva": "par_83-odst_2", "text": "§ 83 odst. 2", "url": "https://e-sbirka.gov.cz/sb/2004/500#par_83-odst_2"}],
+     "overeni": "Text to tak stanoví.", "lean": {"veta": "Pravo.Spravni.Scenare.failing_opravne_usneseni_pozde", "tvrzeni": "Failing: oprava 85. den neprodlouží lhůtu."}},
+    {"id": "F5E6F7A8B", "typ": "lemplovina", "nazev": "Fikce doručení v sobotu", "popis": "Zákon neříká, jestli se desátý den posouvá na pondělí.",
+     "ustanoveni": [{"kotva": "par_24-odst_1", "text": "§ 24 odst. 1", "url": "https://e-sbirka.gov.cz/sb/2004/500#par_24-odst_1"}],
+     "overeni": "Obě čtení obstojí."}
+  ]
+}

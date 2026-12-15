@@ -1,0 +1,11 @@
+{
+  "popis": "Vrstvy práva od nejvyšší síly po nejnižší.",
+  "skupiny": [
+    {"nazev": "Předpisy", "vrstvy": [
+      {"nazev": "Zákony", "zavaznost": "Všichni.", "popis": "Formalizace začala správním řádem.", "kontrola": "hotovo", "formalizace": "probiha", "konflikty": "ceka"}
+    ]},
+    {"nazev": "Soudní rozhodnutí", "vrstvy": [
+      {"nazev": "Nejvyšší správní soud", "zavaznost": "Rozšířený senát sjednocuje výklad pro senáty NSS.", "popis": "Správní právo.", "kontrola": "ceka", "formalizace": "ceka", "konflikty": "ceka"}
+    ]}
+  ]
+}

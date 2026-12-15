@@ -1,0 +1,437 @@
+using System.Diagnostics;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+
+namespace PravoLean;
+
+/// <summary>
+/// Formalizace předpisu po kusech přes ClaudePool: z textu kusu vznikne popis ve FlowBizSpec, modul Lean
+/// s pravidly a scénáři a seznam nálezů (lemplovina, sviňárna, netáhlovina). Kus se přijme, jen když projde
+/// kontrola popisu, build Leanu a audit zakázaných konstrukcí. Jinak dostane model chyby zpátky k opravě.
+/// </summary>
+public static partial class Formalizace
+{
+    public sealed record Kus(List<string> Paragrafy, List<string> Radky);
+    public sealed record Vystup(string Flowbiz, string Lean, List<JsonObject> Nalezy, List<string> OdkazyEu);
+
+    public static readonly HashSet<string> Typy = ["lemplovina", "svinarna", "netahlovina"];
+
+    [GeneratedRegex(@"^(par_[0-9]+[a-z]*)")]
+    private static partial Regex ParagrafRe();
+
+    public static string Paragraf(string kotva) => ParagrafRe().Match(kotva) is { Success: true } m ? m.Groups[1].Value : kotva.Split('-')[0];
+
+    /// <summary>Rozdělí řádky textu (kotva, tabulátor, text) na kusy celých paragrafů do zhruba daného počtu znaků.</summary>
+    public static List<Kus> Kusy(IEnumerable<string> radky, int maxZnaku, ISet<string> hotove)
+    {
+        var podleParagrafu = new List<(string Par, List<string> Radky)>();
+        foreach (var r in radky)
+        {
+            var par = Paragraf(r.Split('\t')[0]);
+            if (!par.StartsWith("par_")) continue;
+            if (podleParagrafu.Count == 0 || podleParagrafu[^1].Par != par) podleParagrafu.Add((par, []));
+            podleParagrafu[^1].Radky.Add(r);
+        }
+        var kusy = new List<Kus>();
+        Kus? aktualni = null;
+        var znaku = 0;
+        foreach (var (par, rs) in podleParagrafu.Where(p => !hotove.Contains(p.Par)))
+        {
+            var delka = rs.Sum(r => r.Length);
+            if (aktualni is null || (znaku + delka > maxZnaku && aktualni.Paragrafy.Count > 0))
+            {
+                aktualni = new Kus([], []);
+                kusy.Add(aktualni);
+                znaku = 0;
+            }
+            aktualni.Paragrafy.Add(par);
+            aktualni.Radky.AddRange(rs);
+            znaku += delka;
+        }
+        return kusy;
+    }
+
+    /// <summary>Vytáhne z odpovědi modelu objekt JSON. Nálezy s neznámým typem zahodí.</summary>
+    public static Vystup? ParseOdpoved(string odpoved)
+    {
+        var a = odpoved.IndexOf('{');
+        var b = odpoved.LastIndexOf('}');
+        if (a < 0 || b <= a) return null;
+        JsonNode? n;
+        try { n = JsonNode.Parse(odpoved[a..(b + 1)]); } catch (JsonException) { return null; }
+        if (n?["flowbiz"]?.GetValue<string>() is not { } f || n["lean"]?.GetValue<string>() is not { } l) return null;
+        var nalezy = (n["nalezy"] as JsonArray ?? [])
+            .OfType<JsonObject>()
+            .Where(x => x["typ"]?.GetValue<string>() is { } t && Typy.Contains(t))
+            .Select(x => (JsonObject)x.DeepClone())
+            .ToList();
+        var eu = (n["odkazy_eu"] as JsonArray ?? []).Select(x => x?.ToString() ?? "").Where(s => s.Length > 0).ToList();
+        return new Vystup(f, l, nalezy, eu);
+    }
+
+    [GeneratedRegex(@"\b(sorry|admit|axiom|native_decide|implemented_by|extern|unsafe)\b")]
+    private static partial Regex ZakazaneRe();
+
+    /// <summary>Zakázané konstrukce v kódu Lean mimo komentáře.</summary>
+    public static List<string> Audit(string lean)
+    {
+        var bezKomentaru = Regex.Replace(lean, @"/-.*?-/", "", RegexOptions.Singleline);
+        bezKomentaru = Regex.Replace(bezKomentaru, @"--[^\n]*", "");
+        return [.. ZakazaneRe().Matches(bezKomentaru).Select(m => m.Value).Distinct()];
+    }
+
+    [GeneratedRegex(@"/--\s*(.*?)\s*-/\s*theorem\s+([A-Za-z_][A-Za-z0-9_]*)", RegexOptions.Singleline)]
+    private static partial Regex DocVetaRe();
+
+    [GeneratedRegex(@"^theorem\s", RegexOptions.Multiline)]
+    private static partial Regex VetaRe();
+
+    /// <summary>Doc komentáře vět (scénářů) podle jména věty.</summary>
+    public static Dictionary<string, string> DocVety(string lean) =>
+        DocVetaRe().Matches(lean).GroupBy(m => m.Groups[2].Value)
+            .ToDictionary(g => g.Key, g => Regex.Replace(g.Last().Groups[1].Value, @"\s+", " ").Trim());
+
+    public static int PocetVet(string lean) => VetaRe().Matches(lean).Count;
+
+    /// <summary>Stabilní id nálezu formalizace: F a osm šestnáctkových číslic z typu, názvu a ustanovení.</summary>
+    public static string IdNalezu(JsonNode n)
+    {
+        var klic = $"{n["typ"]}|{n["nazev"]}|{string.Join(",", (n["ustanoveni"] as JsonArray ?? []).Select(x => x?.ToString()))}";
+        return "F" + Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(klic)))[..8];
+    }
+
+    static string UrlPredpisu(string citace) => citace.Split(' ')[0].Split('/') is [var c, var r] ? $"https://e-sbirka.gov.cz/sb/{r}/{c}" : "https://e-sbirka.gov.cz";
+
+    /// <summary>Data pro web: jen nálezy, které kontrola druhým modelem potvrdila, a čísla o formalizaci.</summary>
+    public static JsonObject Zverejnit(IReadOnlyList<JsonNode> kusy, IReadOnlyDictionary<string, JsonObject> verdikty, string citace, string nazev, string zneniK)
+    {
+        var url = UrlPredpisu(citace);
+        var vsechny = kusy.SelectMany(k => (k["nalezy"] as JsonArray ?? []).Select(n => (Kus: k, N: n!))).ToList();
+        var potvrzene = new JsonArray();
+        foreach (var (kus, n) in vsechny)
+        {
+            var id = IdNalezu(n);
+            if (!verdikty.TryGetValue(id, out var v) || v["verdikt"]?.GetValue<string>() != "potvrzeno") continue;
+            var o = new JsonObject
+            {
+                ["id"] = id,
+                ["typ"] = n["typ"]?.GetValue<string>(),
+                ["nazev"] = n["nazev"]?.GetValue<string>(),
+                ["popis"] = n["popis"]?.GetValue<string>(),
+                ["ustanoveni"] = new JsonArray([.. (n["ustanoveni"] as JsonArray ?? []).Select(x => x?.ToString() ?? "").Select(k =>
+                    (JsonNode)new JsonObject { ["kotva"] = k, ["text"] = Pravidla.Ustanoveni(k), ["url"] = url + "#" + k })]),
+                ["overeni"] = v["duvod"]?.GetValue<string>(),
+            };
+            if (n["scenar"]?.GetValue<string>() is { Length: > 0 } s)
+                o["lean"] = new JsonObject { ["veta"] = $"{kus["modul"]}.{s}", ["tvrzeni"] = n["scenar_popis"]?.GetValue<string>() ?? "" };
+            potvrzene.Add(o);
+        }
+        return new JsonObject
+        {
+            ["predpis"] = citace,
+            ["nazev"] = nazev,
+            ["zneni_k"] = zneniK,
+            ["kusu"] = kusy.Count,
+            ["paragrafu"] = kusy.Sum(k => (k["paragrafy"] as JsonArray)?.Count ?? 0),
+            ["pravidel"] = kusy.Sum(k => k["pravidel"]?.GetValue<int>() ?? 0),
+            ["scenaru"] = kusy.Sum(k => k["scenaru"]?.GetValue<int>() ?? 0),
+            ["kontrola"] = new JsonObject
+            {
+                ["celkem"] = vsechny.Count(x => verdikty.ContainsKey(IdNalezu(x.N))),
+                ["potvrzeno"] = potvrzene.Count,
+            },
+            ["nalezy"] = potvrzene,
+        };
+    }
+
+    static string PromptKontroly(IEnumerable<(string Id, JsonNode N)> nalezy, IReadOnlyDictionary<string, string> text) => $$"""
+        Jsi kontrolor. Jiný model formalizoval správní řád (500/2004 Sb.) a hlásí problémy tří typů:
+        lemplovina (text jde číst dvojím způsobem s jiným výsledkem), svinarna (jasné legální pravidlo, které dopadá na člověka
+        nespravedlivě nebo ukazuje na chybu), netahlovina (situace, kterou předpis neupravuje, přestože by měl).
+        U každého nálezu rozhodni podle citovaného textu, jestli obstojí. Zamítni nález, který si text vymýšlí, přehání,
+        přehlíží jiné ustanovení téhož zákona, které věc řeší, nebo jde o běžnou a rozumnou úpravu. Buď přísný.
+
+        {{string.Join("\n\n", nalezy.Select(x => $"ID {x.Id}\ntyp: {x.N["typ"]}\nnázev: {x.N["nazev"]}\npopis: {x.N["popis"]}\nscénář: {x.N["scenar_popis"]}\ntext:\n" +
+            string.Join("\n", (x.N["ustanoveni"] as JsonArray ?? []).Select(k => k?.ToString() ?? "").SelectMany(k => text.Where(t => t.Key == k || t.Key.StartsWith(Paragraf(k) + "-") || t.Key == Paragraf(k)).Select(t => t.Key + ": " + t.Value)).Distinct())))}}
+
+        Odpověz jen polem JSON: [{"id": "...", "verdikt": "potvrzeno|zamitnuto", "duvod": "jedna až dvě věty česky"}]
+        """;
+
+    /// <summary>zverejni &lt;text.tsv&gt; &lt;složka&gt; &lt;znění k&gt;: kontrola nálezů druhým modelem a zápis zverejnit.json.</summary>
+    public static int Zverejni(string textSoubor, string slozka, string zneniK)
+    {
+        var url = Environment.GetEnvironmentVariable("CLAUDEPOOL") ?? "http://127.0.0.1:8765";
+        var model = Environment.GetEnvironmentVariable("KONTROLA_MODEL") ?? "sonnet";
+        var text = File.ReadLines(textSoubor).Select(r => r.Split('\t', 2)).Where(p => p.Length == 2)
+            .GroupBy(p => p[0]).ToDictionary(g => g.Key, g => string.Join(" ", g.Select(p => p[1])));
+        var kusy = Directory.GetFiles(Path.Combine(slozka, "kusy"), "kus*.json").Order(StringComparer.Ordinal)
+            .Select(f => JsonNode.Parse(File.ReadAllText(f))!).ToList();
+        var cacheSoubor = Path.Combine(slozka, "kontrola.json");
+        var cache = File.Exists(cacheSoubor) ? JsonNode.Parse(File.ReadAllText(cacheSoubor))!.AsObject() : [];
+        var chybi = kusy.SelectMany(k => (k["nalezy"] as JsonArray ?? []).Select(n => (Id: IdNalezu(n!), N: n!)))
+            .Where(x => cache[x.Id] is null).DistinctBy(x => x.Id).ToList();
+        Console.WriteLine($"Nálezů ke kontrole: {chybi.Count}, model {model}");
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+        foreach (var davka in chybi.Chunk(8))
+        {
+            const string jmeno = "pravo-formalizace-kontrola";
+            try
+            {
+                var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = PromptKontroly(davka, text), ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
+                var vysledek = JsonNode.Parse(odp.Content.ReadAsStringAsync().Result)?["result"]?.GetValue<string>() ?? "";
+                var a = vysledek.IndexOf('[');
+                var b = vysledek.LastIndexOf(']');
+                if (a < 0 || b <= a) { Console.WriteLine("  odpověď bez pole JSON"); continue; }
+                foreach (var v in JsonNode.Parse(vysledek[a..(b + 1)])!.AsArray().OfType<JsonObject>())
+                    if (v["id"]?.GetValue<string>() is { } id && davka.Any(x => x.Id == id) && v["verdikt"]?.GetValue<string>() is "potvrzeno" or "zamitnuto")
+                        cache[id] = new JsonObject { ["verdikt"] = v["verdikt"]!.GetValue<string>(), ["duvod"] = v["duvod"]?.GetValue<string>() ?? "", ["model"] = model };
+            }
+            catch (Exception e) { Console.WriteLine($"  dávka selhala: {e.GetBaseException().Message}"); }
+            finally { try { http.PostAsync(url + "/stop", new StringContent(new JsonObject { ["name"] = jmeno }.ToJsonString(), Encoding.UTF8, "application/json")).Wait(); } catch { } }
+            File.WriteAllText(cacheSoubor, cache.ToJsonString(Zapis));
+        }
+        var verdikty = cache.Where(p => p.Value is JsonObject).ToDictionary(p => p.Key, p => (JsonObject)p.Value!);
+        var z = Zverejnit(kusy, verdikty, "500/2004 Sb.", "správní řád", zneniK);
+        File.WriteAllText(Path.Combine(slozka, "zverejnit.json"), z.ToJsonString(Zapis));
+        Console.WriteLine($"Zkontrolováno {z["kontrola"]!["celkem"]}, potvrzeno {z["kontrola"]!["potvrzeno"]}");
+        return 0;
+    }
+
+    static readonly JsonSerializerOptions Zapis =new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+
+    static string Prompt(string predpis, string modul, Kus kus, string vzorKalendar, string vzorKroky, string vzorScenare) => $$"""
+        Formalizuješ český předpis {{predpis}} (správní řád) do Lean 4 a do popisu ve FlowBizSpec.
+        Cílem je najít v textu tři typy problémů:
+        - "lemplovina": text jde číst dvojím způsobem a výsledek se liší (nejasnost).
+        - "svinarna": pravidlo je jasné a legální, ale dopadá na člověka nespravedlivě nebo ukazuje na chybu či nekonzistenci
+          (například úřad svou chybou nebo průtahem zkrátí lhůtu člověka, člověk nese následky, které nemohl ovlivnit).
+        - "netahlovina": situace, kterou předpis neupravuje vůbec, přestože by měl (mezera).
+        Hlásit jen to, co doložíš textem kusu. Nevymýšlej. Raději žádný nález než slabý. U lemploviny a sviňárny musí být
+        scénář v Lean, který problém ukazuje.
+
+        TEXT KUSU (kotva, tabulátor, text):
+        {{string.Join("\n", kus.Radky)}}
+
+        FLOWBIZSPEC: klíčová slova FLOW, STARTS WHEN, IF, ELSE IF, ELSE, WAIT UNTIL … AT MOST <n> days, ON TIMEOUT, TRY,
+        ON FAILURE, RUN FLOW, FINISH, FAIL, FOR EACH, WHILE, IN PARALLEL, BRANCH. Odsazení přesně dvě mezery na úroveň,
+        věty česky, každá věta jedna myšlenka. Značky klíč..hodnota: ustanoveni..<kotva bez podtržítek> (např. kotva
+        par_40-odst_1-pism_c je ustanoveni..par40-odst1-pismc), step..<jméno definice v Lean>, actor..<role>.
+        Každý řádek musí mít ustanoveni.. vlastní nebo zděděné z nadřazeného bloku a smí odkazovat jen na kotvy z textu kusu.
+        Každá definice v namespace Kroky musí mít v popisu svůj step.. a každý step.. musí mít definici. Komentář začíná //.
+        Velkými písmeny na začátku řádku smí být jen klíčová slova.
+
+        LEAN 4 (verze 4.37, jen core, žádná Mathlib). Modul se jmenuje {{modul}} a bude v souboru lean/{{modul.Replace('.', '/')}}.lean.
+        Struktura:
+          import Pravo.Spravni.Kroky
+          namespace {{modul}}
+          open Pravo.Spravni
+          namespace Kroky
+          -- definice pravidel, každá s doc komentářem /-- § … : co pravidlo říká -/
+          end Kroky
+          -- scénáře jako theorem happy_… / failing_… / vyklad_… s doc komentářem, důkaz vždy `by decide +kernel`
+          end {{modul}}
+        Pravidla piš jako vyčíslitelné funkce nad Nat, Bool, Option a vlastními inductive typy s deriving DecidableEq.
+        Dny jsou pořadová čísla z kalendáře níže (den r m d, Kroky.konecDny, Kroky.konecMesice). Nepoužívej sorry, axiom,
+        native_decide ani nic, co nejde rozhodnout. Když paragraf nemá co počítat (definice pojmů, příslušnost), stačí
+        jednoduchá rozhodovací funkce (třeba kdo je účastník) nebo jen popis bez kroku. Nejméně jeden happy a jeden failing
+        scénář na každý kus, který má nějaký krok.
+
+        KALENDÁŘ (Pravo.Spravni, už existuje):
+        {{vzorKalendar}}
+
+        VZOR, už hotový kus pro § 24, 40, 83, 84 (Pravo.Spravni.Kroky, můžeš jeho funkce volat):
+        {{vzorKroky}}
+
+        VZOR SCÉNÁŘŮ:
+        {{vzorScenare}}
+
+        Odpověz jen jedním objektem JSON bez dalšího textu:
+        {"flowbiz": "<celý popis>", "lean": "<celý soubor Lean>",
+         "nalezy": [{"typ": "lemplovina|svinarna|netahlovina", "ustanoveni": ["<kotva s podtržítky>"], "nazev": "<krátký název>",
+                     "popis": "<dvě až čtyři věty pro laika, bez právnického žargonu, co je špatně a koho to poškodí>",
+                     "scenar": "<jméno theorem v Lean nebo null>"}],
+         "odkazy_eu": ["<kotva>: <na jaký předpis EU nebo mezinárodní smlouvu text odkazuje>"]}
+        """;
+
+    static (int Kod, string Vystup) Spust(string prikaz, string argumenty, string slozka)
+    {
+        var psi = new ProcessStartInfo(prikaz, argumenty) { WorkingDirectory = slozka, RedirectStandardOutput = true, RedirectStandardError = true };
+        using var p = Process.Start(psi)!;
+        var o = p.StandardOutput.ReadToEndAsync();
+        var e = p.StandardError.ReadToEndAsync();
+        p.WaitForExit();
+        return (p.ExitCode, o.Result + e.Result);
+    }
+
+    /// <summary>Chyby brány: kontrola popisu, audit a build modulu.</summary>
+    static List<string> Brana(Vystup v, Kus kus, string modul, string koren, string lake)
+    {
+        var chyby = new List<string>();
+        var kotvy = kus.Radky.Select(r => r.Split('\t')[0]).ToHashSet();
+        chyby.AddRange(Flowbiz.Kontrola(v.Flowbiz, kotvy, Flowbiz.LeanKroky(v.Lean)).Select(c => "popis: " + c));
+        chyby.AddRange(Audit(v.Lean).Select(z => "Lean: zakázaná konstrukce " + z));
+        foreach (var n in v.Nalezy)
+            foreach (var u in (n["ustanoveni"] as JsonArray ?? []).Select(x => x?.ToString() ?? ""))
+                if (!kotvy.Contains(u)) chyby.Add($"nález „{n["nazev"]}“: kotva {u} v kusu není");
+        if (chyby.Count > 0) return chyby;
+        var soubor = Path.Combine(koren, "lean", modul.Replace('.', '/') + ".lean");
+        Directory.CreateDirectory(Path.GetDirectoryName(soubor)!);
+        File.WriteAllText(soubor, v.Lean);
+        var (kod, vystup) = Spust(lake, "build " + modul, Path.Combine(koren, "lean"));
+        if (kod != 0)
+            chyby.Add("Lean build:\n" + string.Join("\n", vystup.Split('\n').Where(r => r.Contains("error")).Take(25)));
+        else foreach (var n in v.Nalezy)
+            if (n["scenar"]?.GetValue<string>() is { Length: > 0 } s && !v.Lean.Contains("theorem " + s))
+                chyby.Add($"nález „{n["nazev"]}“: scénář {s} v Lean není");
+        return chyby;
+    }
+
+    /// <summary>Doplní do záznamu přijatého kusu počty pravidel a scénářů a popisy scénářů, pokud chybí.</summary>
+    static void Doplnit(string zaznamSoubor, string leanSoubor)
+    {
+        if (!File.Exists(leanSoubor)) return;
+        var z = JsonNode.Parse(File.ReadAllText(zaznamSoubor))!;
+        if (z["pravidel"] is not null) return;
+        var lean = File.ReadAllText(leanSoubor);
+        var vety = DocVety(lean);
+        z["pravidel"] = Flowbiz.LeanKroky(lean).Count;
+        z["scenaru"] = PocetVet(lean);
+        foreach (var n in (z["nalezy"] as JsonArray ?? []).OfType<JsonObject>())
+            if (n["scenar"]?.GetValue<string>() is { Length: > 0 } s && vety.TryGetValue(s, out var p)) n["scenar_popis"] = p;
+        File.WriteAllText(zaznamSoubor, z.ToJsonString(Zapis));
+    }
+
+    /// <summary>prubeh &lt;text.tsv&gt; &lt;složka&gt;: jen přegeneruje stránku průběhu.</summary>
+    public static int JenPrubeh(string text, string slozka)
+    {
+        Prubeh.Zapis(slozka, Kusy(File.ReadLines(text), 7000, new HashSet<string> { "par_24", "par_40", "par_83", "par_84" }), "stránka přegenerována ručně");
+        return 0;
+    }
+
+    /// <summary>formalizuj &lt;text.tsv&gt; &lt;složka výstupu&gt; [--max N]: projde kusy, které ještě nemají přijatý výstup.</summary>
+    public static int Spust(string[] args)
+    {
+        var text = args[0];
+        var slozka = args[1];
+        var max = args.Length > 3 && args[2] == "--max" ? int.Parse(args[3]) : int.MaxValue;
+        var koren = Directory.GetCurrentDirectory();
+        var lake = Environment.GetEnvironmentVariable("LAKE") ?? "/opt/homebrew/bin/lake";
+        var url = Environment.GetEnvironmentVariable("CLAUDEPOOL") ?? "http://127.0.0.1:8765";
+        var model = Environment.GetEnvironmentVariable("FORMALIZACE_MODEL") ?? "opus";
+        const int pokusu = 4;
+        Directory.CreateDirectory(Path.Combine(slozka, "kusy"));
+        string[] hotoveRucne = ["par_24", "par_40", "par_83", "par_84"];
+        var kusy = Kusy(File.ReadLines(text), 7000, hotoveRucne.ToHashSet());
+        var lean = Path.Combine(koren, "lean", "Pravo", "Spravni");
+        var vzorKalendar = File.ReadAllText(Path.Combine(lean, "Kalendar.lean"));
+        var vzorKroky = File.ReadAllText(Path.Combine(lean, "Kroky.lean"));
+        var vzorScenare = string.Join("\n", File.ReadAllLines(Path.Combine(lean, "Scenare.lean")).Take(30));
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
+        Console.WriteLine($"Kusů: {kusy.Count}, model {model}");
+        Prubeh.Zapis(slozka, kusy, "spuštěno, čeká na první kus");
+
+        string Zaznam(string c) => Path.Combine(slozka, "kusy", $"kus{c}.json");
+        bool Hotovy(string c) => File.Exists(Zaznam(c)) || (File.Exists(Zaznam(c + "a")) && File.Exists(Zaznam(c + "b")));
+
+        // Zpracuje kus a vrátí, jestli byl přijat. Když ClaudePool nestihne odpovědět, kus rozpůlí a zkusí obě poloviny.
+        bool Zpracuj(Kus kus, string cislo, string popisPoradi)
+        {
+            if (File.Exists(Zaznam(cislo))) { Doplnit(Zaznam(cislo), Path.Combine(lean, $"Kus{cislo}.lean")); return true; }
+            var modul = $"Pravo.Spravni.Kus{cislo}";
+            var jmeno = $"pravo-formalizace-{cislo}";
+            var paragrafy = string.Join(", ", kus.Paragrafy.Select(p => "§ " + p[4..]));
+            Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] kus {popisPoradi}: {paragrafy}");
+            Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
+            var dotaz = Prompt("500/2004 Sb.", modul, kus, vzorKalendar, vzorKroky, vzorScenare);
+            Vystup? prijaty = null;
+            List<string> posledniChyby = [];
+            var timeout = false;
+            try
+            {
+                for (var pokus = 1; pokus <= pokusu && prijaty is null; pokus++)
+                {
+                    var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = dotaz, ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
+                    var telo = odp.Content.ReadAsStringAsync().Result;
+                    if (!odp.IsSuccessStatusCode)
+                    {
+                        Console.WriteLine($"  ClaudePool {(int)odp.StatusCode}: {telo[..Math.Min(200, telo.Length)]}");
+                        timeout = (int)odp.StatusCode == 504;
+                        posledniChyby = [$"ClaudePool {(int)odp.StatusCode}"];
+                        break;
+                    }
+                    var vysledek = JsonNode.Parse(telo)?["result"]?.GetValue<string>() ?? "";
+                    var v = ParseOdpoved(vysledek);
+                    posledniChyby = v is null ? ["odpověď není objekt JSON s poli flowbiz a lean"] : Brana(v, kus, modul, koren, lake);
+                    Console.WriteLine($"  pokus {pokus}: {(posledniChyby.Count == 0 ? "přijato" : $"{posledniChyby.Count} chyb")}");
+                    if (posledniChyby.Count == 0) { prijaty = v; break; }
+                    foreach (var c in posledniChyby.Take(5)) Console.WriteLine("    " + c.Split('\n')[0]);
+                    dotaz = "Brána výstup nepřijala. Oprav tyto chyby a pošli znovu celý objekt JSON:\n" + string.Join("\n", posledniChyby);
+                }
+            }
+            catch (Exception e) { Console.WriteLine($"  selhalo: {e.GetBaseException().Message}"); posledniChyby = [e.GetBaseException().Message]; }
+            finally
+            {
+                try { http.PostAsync(url + "/stop", new StringContent(new JsonObject { ["name"] = jmeno }.ToJsonString(), Encoding.UTF8, "application/json")).Wait(); } catch { }
+            }
+            var chybySoubor = Path.Combine(slozka, "kusy", $"kus{cislo}.chyby.txt");
+            if (prijaty is null)
+            {
+                var soubor = Path.Combine(koren, "lean", modul.Replace('.', '/') + ".lean");
+                if (File.Exists(soubor)) File.Delete(soubor);
+                if (timeout && kus.Paragrafy.Count > 1 && cislo.Length <= 3)
+                {
+                    var pul = kus.Paragrafy.Count / 2;
+                    var a = new Kus([.. kus.Paragrafy.Take(pul)], [.. kus.Radky.Where(r => kus.Paragrafy.Take(pul).Contains(Paragraf(r.Split('\t')[0])))]);
+                    var b = new Kus([.. kus.Paragrafy.Skip(pul)], [.. kus.Radky.Where(r => kus.Paragrafy.Skip(pul).Contains(Paragraf(r.Split('\t')[0])))]);
+                    Console.WriteLine($"  kus {cislo} nestihl odpověď, dělím ho na {cislo}a a {cislo}b");
+                    var okA = Zpracuj(a, cislo + "a", popisPoradi + "a");
+                    var okB = Zpracuj(b, cislo + "b", popisPoradi + "b");
+                    if (okA && okB) { if (File.Exists(chybySoubor)) File.Delete(chybySoubor); return true; }
+                }
+                File.WriteAllText(chybySoubor, string.Join("\n", posledniChyby));
+                Console.WriteLine($"  kus {cislo} nepřijat, chyby v kus{cislo}.chyby.txt");
+                Prubeh.Zapis(slozka, kusy, $"kus {cislo} nepřijat, pokračuje se dalším");
+                return false;
+            }
+            File.WriteAllText(Path.Combine(slozka, "kusy", $"kus{cislo}.flowbiz"), prijaty.Flowbiz);
+            var docVety = DocVety(prijaty.Lean);
+            foreach (var n in prijaty.Nalezy)
+                if (n["scenar"]?.GetValue<string>() is { Length: > 0 } sc && docVety.TryGetValue(sc, out var popisVety)) n["scenar_popis"] = popisVety;
+            var zaznam = new JsonObject
+            {
+                ["kus"] = cislo,
+                ["modul"] = modul,
+                ["paragrafy"] = new JsonArray([.. kus.Paragrafy.Select(p => (JsonNode)p)]),
+                ["pravidel"] = Flowbiz.LeanKroky(prijaty.Lean).Count,
+                ["scenaru"] = PocetVet(prijaty.Lean),
+                ["model"] = model,
+                ["datum"] = DateTime.Now.ToString("yyyy-MM-dd"),
+                ["nalezy"] = new JsonArray([.. prijaty.Nalezy]),
+                ["odkazy_eu"] = new JsonArray([.. prijaty.OdkazyEu.Select(s => (JsonNode)s)]),
+            };
+            File.WriteAllText(Zaznam(cislo), zaznam.ToJsonString(Zapis));
+            if (File.Exists(chybySoubor)) File.Delete(chybySoubor);
+            Console.WriteLine($"  nálezů: {prijaty.Nalezy.Count}, odkazů na EU a mezinárodní právo: {prijaty.OdkazyEu.Count}");
+            Prubeh.Zapis(slozka, kusy, $"kus {cislo} přijat");
+            return true;
+        }
+
+        var zpracovano = 0;
+        for (var i = 0; i < kusy.Count && zpracovano < max; i++)
+        {
+            var cislo = (i + 1).ToString("00");
+            if (Hotovy(cislo))
+            {
+                foreach (var c in new[] { cislo, cislo + "a", cislo + "b" })
+                    if (File.Exists(Zaznam(c))) Doplnit(Zaznam(c), Path.Combine(lean, $"Kus{c}.lean"));
+                continue;
+            }
+            zpracovano++;
+            Zpracuj(kusy[i], cislo, $"{cislo}/{kusy.Count}");
+        }
+        Prubeh.Zapis(slozka, kusy, "běh skončil");
+        return 0;
+    }
+}

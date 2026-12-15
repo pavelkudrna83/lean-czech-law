@@ -1,0 +1,58 @@
+{
+  "kus": "04",
+  "modul": "Pravo.Spravni.Kus04",
+  "paragrafy": [
+    "par_20",
+    "par_21",
+    "par_22",
+    "par_23"
+  ],
+  "pravidel": 12,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_20-odst_4",
+        "par_21-odst_5"
+      ],
+      "nazev": "Do schránky i písemnost s potvrzením převzetí",
+      "popis": "U fyzické osoby zákon dovoluje vhodit do schránky písemnost, která nejde do vlastních rukou, nebo jejíž doručení se nemá potvrzovat. U firem stejné pravidlo říká „a“, tedy jen písemnost, která splňuje obojí. Podle doslovného čtení tak může člověku skončit ve schránce i písemnost, u které měl převzetí potvrdit podpisem, a za doručenou se pak považuje, aniž by o ní věděl. Firmě by se to stát nemohlo.",
+      "scenar": "vyklad_schranka_nebo_a",
+      "scenar_popis": "Výklad: § 20 odst. 4 říká „nebo“, § 21 odst. 5 „a“. Písemnost s potvrzením převzetí, která nejde do vlastních rukou, smí podle doslovného čtení skončit ve schránce, podle čtení s „a“ ne. Právnické osobě ji do schránky vložit nelze."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_23-odst_4"
+      ],
+      "nazev": "Výzva dává 15 dnů, doručeno je už desátým dnem",
+      "popis": "Oznámení o uložené písemnosti vyzývá člověka, aby si ji vyzvedl do 15 dnů. Za doručenou se ale považuje už desátým dnem a od té chvíle běží lhůta k odvolání. Kdo si dopis vyzvedne čtrnáctý den, tedy přesně podle výzvy, a odvolá se do 15 dnů od vyzvednutí, přijde pozdě. Poučení podle odstavce 5 sice o následcích mluví, ale samotná výzva s patnácti dny člověka vede ke špatnému závěru.",
+      "scenar": "svinarna_vyzvednuti_ve_lhute_odvolani_pozde",
+      "scenar_popis": "Sviňárna: § 23 odst. 4, výzva dává patnáct dnů, adresát si písemnost vyzvedne 14. 12. 2026, tedy ve lhůtě. Doručena je ale už 11. 12., lhůta k odvolání končí 28. 12. a odvolání 29. 12., patnáctý den od vyzvednutí, je pozdě. Výsledek je stejný při obou výkladech fikce."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_20-odst_3"
+      ],
+      "nazev": "Soused převezme, lhůta běží bez adresáta",
+      "popis": "Písemnost s potvrzením převzetí smí doručovatel dát sousedovi nebo kolegovi, který slíbí, že ji předá. Doručeno je dnem, kdy ji převezme on, a zákon nijak neřeší, kdy a jestli ji adresát skutečně dostane. Když soused dopis předá o jedenáct dní později, lhůta osm dní k reakci už propadla a člověk nese následky zdržení, které nemohl ovlivnit.",
+      "scenar": "svinarna_soused_preda_pozde",
+      "scenar_popis": "Sviňárna: § 20 odst. 3, soused převezme výzvu s osmidenní lhůtou v pondělí 7. 12. 2026 a adresátovi ji dá až 18. 12. Lhůta skončila 15. 12., úkon 21. 12. je pozdě, i když adresát jednal tři dny po tom, co výzvu dostal do ruky."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_23-odst_4",
+        "par_23-odst_5"
+      ],
+      "nazev": "Chybějící poučení u uložené písemnosti",
+      "popis": "Zákon přikazuje, že s oznámením o uložení musí přijít poučení o následcích a označení úřadu s adresou. Neříká ale, co se stane, když poučení chybí nebo je neúplné, ani když oznámení neuvádí, kde a kdy si dopis vyzvednout. Není tak jasné, jestli i v takovém případě nastane doručení desátým dnem a začnou běžet lhůty.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

@@ -546,7 +546,28 @@ JsonObject SouhrnJson()
         ["procVadi"] = vysvetleni,
         ["kdoOpravi"] = kdoOpravi,
         ["oddily"] = oddilyJson,
+        ["formalizace"] = FormalizaceProWeb(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace"),
+        ["pokryti"] = Path.Combine(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace", "vrstvy.json") is var vrstvy && File.Exists(vrstvy) ? JsonNode.Parse(File.ReadAllText(vrstvy)) : null,
     };
+}
+
+/// <summary>Potvrzené nálezy formalizace (formalizace/&lt;předpis&gt;/zverejnit.json, příkaz pravo.cs zverejni) pro web.</summary>
+static JsonArray FormalizaceProWeb(string slozka)
+{
+    var vysledek = new JsonArray();
+    if (!Directory.Exists(slozka)) return vysledek;
+    foreach (var soubor in Directory.GetDirectories(slozka).Order(StringComparer.Ordinal).Select(d => Path.Combine(d, "zverejnit.json")).Where(File.Exists))
+    {
+        var z = JsonNode.Parse(File.ReadAllText(soubor))!;
+        vysledek.Add(new JsonObject
+        {
+            ["predpis"] = z["predpis"]?.DeepClone(), ["nazev"] = z["nazev"]?.DeepClone(), ["zneniK"] = z["zneni_k"]?.DeepClone(),
+            ["paragrafu"] = z["paragrafu"]?.DeepClone(), ["pravidel"] = z["pravidel"]?.DeepClone(), ["scenaru"] = z["scenaru"]?.DeepClone(),
+            ["zkontrolovano"] = z["kontrola"]?["celkem"]?.DeepClone(), ["potvrzeno"] = z["kontrola"]?["potvrzeno"]?.DeepClone(),
+            ["nalezy"] = z["nalezy"]?.DeepClone() ?? new JsonArray(),
+        });
+    }
+    return vysledek;
 }
 
 /// <summary>Úsek textu nálezu: prostý text, nebo odkaz (když je vyplněná adresa).</summary>

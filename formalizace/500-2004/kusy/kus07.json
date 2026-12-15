@@ -1,0 +1,41 @@
+{
+  "kus": "07",
+  "modul": "Pravo.Spravni.Kus07",
+  "paragrafy": [
+    "par_36",
+    "par_37",
+    "par_38",
+    "par_39"
+  ],
+  "pravidel": 6,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_36-odst_1",
+        "par_39-odst_1",
+        "par_39-odst_2"
+      ],
+      "nazev": "Konečný den pro návrhy: lhůta, nebo ne?",
+      "popis": "Úřad může usnesením určit, do kterého dne smí účastníci podávat návrhy. Zákon ale neříká, jestli jde o běžnou lhůtu podle § 39, která musí být přiměřená a dá se na žádost prodloužit, nebo o samostatnou uzávěrku, na kterou tato pravidla nedopadají. Podle prvního čtení může účastník požádat o delší čas a jeho pozdější návrh platí. Podle druhého čtení úřad návrh přijatý po uzávěrce odmítne a účastník přijde o důkaz.",
+      "scenar": "vyklad_uzaverka_navrhu_prodlouzeni",
+      "scenar_popis": "Výklad: konečný den pro návrhy 1. 2. 2027, usnesení ho posune na 8. 2., návrh přijde 5. 2. Čte-li se konečný den jako lhůta podle § 39, návrh je včas. Čte-li se jako samostatný institut bez možnosti prodloužení, je pozdě."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_39-odst_2"
+      ],
+      "nazev": "Žádost o prodloužení lhůtu nezastaví",
+      "popis": "Účastník může požádat o prodloužení lhůty, kterou mu určil úřad. Zákon ale neříká, že by žádost zastavila běh lhůty, a úřadu nedává žádný termín, dokdy o ní musí rozhodnout. Když úřad zamítne žádost až po konci lhůty, člověk, který požádal včas, je s úkonem pozdě kvůli tomu, že úřad otálel.",
+      "scenar": "failing_prodlouzeni_zamitnuto_po_konci",
+      "scenar_popis": "Failing: lhůta deset dnů od pondělí 4. 1. 2027 končí ve čtvrtek 14. 1. Účastník požádá o prodloužení v úterý 12. 1., úřad žádost zamítne až ve středu 20. 1. Úkon provedený hned následující den je opožděný, protože žádost běh lhůty nezastavila."
+    }
+  ],
+  "odkazy_eu": [
+    "par_37-odst_4: zaručený elektronický podpis (poznámka 16) je pojem evropské úpravy elektronických podpisů, původně směrnice 1999/93/ES, dnes nařízení (EU) č. 910/2014 (eIDAS)"
+  ]
+}

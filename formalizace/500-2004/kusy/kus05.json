@@ -1,0 +1,78 @@
+{
+  "kus": "05",
+  "modul": "Pravo.Spravni.Kus05",
+  "paragrafy": [
+    "par_25",
+    "par_26",
+    "par_27",
+    "par_28",
+    "par_29",
+    "par_30"
+  ],
+  "pravidel": 17,
+  "scenaru": 25,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_25-odst_2"
+      ],
+      "nazev": "Pozdní zveřejnění na internetu doručení neposune",
+      "popis": "Písemnost vyvěšená veřejnou vyhláškou je doručená patnáctý den po vyvěšení, stačí, když ji úřad dá na internet kdykoli během těch patnácti dnů. Úřad ji tak může zveřejnit dálkově až čtrnáctý den a doručeno je přesto den nato. Člověk, který úřední desku sleduje jen přes internet, má na seznámení jediný den a lhůty mu běží, jako by ji měl k dispozici celou dobu.",
+      "scenar": "svinarna_dalkove_az_ctrnacty_den",
+      "scenar_popis": "Sviňárna: úřad vyvěsí 1. 12. 2026, na internet písemnost dá až 15. 12. Doručeno je stejně 16. 12. a člověk, který sleduje jen internet, měl na seznámení jediný den."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_25-odst_3"
+      ],
+      "nazev": "Pozdní vyvěšení u obce nic neposune",
+      "popis": "Když se doručuje ve více obcích, obce mají písemnost vyvěsit bezodkladně, ale den doručení se počítá jen od vyvěšení u úřadu, který doručuje. Když obec vyvěsí o dva týdny později, je písemnost doručena stejně, i když na desce v místě, kde lidé bydlí, visela před doručením dva dny. Za průtah obecního úřadu zaplatí lidé kratší dobou na seznámení.",
+      "scenar": "svinarna_obec_vyvesila_pozde",
+      "scenar_popis": "Sviňárna: doručující orgán vyvěsí 1. 12. 2026, obec v místě, kde lidé žijí, až 14. 12. Doručeno je 16. 12. a na desce obce visela písemnost před doručením jen dva dny."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_25-odst_2"
+      ],
+      "nazev": "Patnáctý den vyvěšení o víkendu",
+      "popis": "Zákon říká, že vyhláškou doručená písemnost se považuje za doručenou patnáctým dnem po vyvěšení, ale neříká, zda se ten den posouvá z víkendu nebo svátku na pracovní den jako běžné lhůty. Podle jednoho čtení je doručeno v sobotu, podle druhého až v pondělí. Na tom závisí konec lhůty k odvolání, takže stejné odvolání je podle jednoho výkladu včas a podle druhého pozdě.",
+      "scenar": "vyklad_vyhlaska_patnacty_den_sobota",
+      "scenar_popis": "Výklad: vyvěšeno v pátek 4. 12. 2026, patnáctý den je sobota 19. 12. Bez posunu je doručeno v sobotu a odvolání podané v úterý 5. 1. 2027 je pozdě, s posunem na pondělí 21. 12. je včas."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_25-odst_2"
+      ],
+      "nazev": "Chybí doba, po kterou musí vyhláška viset",
+      "popis": "U vyvěšení na deskách obcí zákon žádá nejméně patnáct dnů, u desky úřadu, který doručuje, žádnou minimální dobu neuvádí. Není tak řečeno, zda je písemnost doručená, když ji úřad po pár dnech sejme. Kdo se na desku podívá později, nemusí ji najít, a přesto se může tvrdit, že mu byla doručena.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_25-odst_2"
+      ],
+      "nazev": "Dálkové zveřejnění po lhůtě",
+      "popis": "Písemnost je doručená patnáctý den, jen když byla v té době zveřejněna i na internetu. Co platí, když ji úřad na internet dá až po patnácti dnech, zákon neříká. Není jasné, zda je doručeno později, zda lhůta běží znovu, nebo zda se doručení vůbec nezdařilo, a člověk neví, odkdy mu běží lhůty.",
+      "scenar": "failing_vyhlaska_dalkove_pozde",
+      "scenar_popis": "Failing: dálkové zveřejnění až po patnáctém dni nestačí, den doručení text neurčuje."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_28-odst_1",
+        "par_28-odst_2"
+      ],
+      "nazev": "Vyloučený účastník a už vydané rozhodnutí",
+      "popis": "Úřad smí ve věci rozhodnout, i když se ještě vede spor o to, zda je někdo účastníkem. Když pak tento člověk uspěje s odvoláním, smí do patnácti dnů dodatečně udělat úkon, který zmeškal. Zákon ale neříká, co se stane s rozhodnutím ve věci, které mezitím už padlo, takže dodatečný úkon může být k ničemu.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

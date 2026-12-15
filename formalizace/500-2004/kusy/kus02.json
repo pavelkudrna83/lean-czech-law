@@ -1,0 +1,60 @@
+{
+  "kus": "02",
+  "modul": "Pravo.Spravni.Kus02",
+  "paragrafy": [
+    "par_13",
+    "par_14",
+    "par_15",
+    "par_16"
+  ],
+  "pravidel": 16,
+  "scenaru": 29,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_13-odst_4"
+      ],
+      "nazev": "Souhlas nadřízeného k odmítnutí protiprávního dožádání",
+      "popis": "První věta říká, že protiprávní dožádání úřad odmítne, poslední věta ale říká, že odmítnout lze jen s předchozím souhlasem nadřízeného. Nejde poznat, jestli souhlas platí i pro protiprávní dožádání, nebo jen pro odmítnutí kvůli nákladům a vlastní práci. Podle prvního čtení musí úřad bez souhlasu provést úkon, o kterém ví, že je protiprávní, podle druhého ho odmítne hned. Nejasné je i to, čí nadřízený má souhlas dát.",
+      "scenar": "vyklad_odmitnuti_rozdil",
+      "scenar_popis": "Výklad: obě čtení téhož textu dávají v téže situaci opačný výsledek."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_14-odst_6"
+      ],
+      "nazev": "Ministra nelze vyloučit pro podjatost",
+      "popis": "Na vedoucí ústředních úřadů a státní tajemníky se nepoužije nic z pravidel o podjatosti. I když má takový člověk na výsledku osobní zájem nebo věc už řešil na jiném stupni, vyloučen není a účastník proti němu nemůže ani podat námitku. Poškozený je člověk, o jehož věci rozhoduje někdo zaujatý, a zákon mu nedává žádnou obranu.",
+      "scenar": "failing_ministr_se_zajmem_nevyloucen",
+      "scenar_popis": "Failing: vedoucí ústředního úřadu se zájmem na výsledku vyloučen není."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_16-odst_3",
+        "par_16-odst_4"
+      ],
+      "nazev": "Tlumočníka si platí i ten, koho úřad do řízení zatáhl",
+      "popis": "Kdo neumí česky, má právo na tlumočníka, ale musí si ho obstarat a zaplatit sám, a to i v řízení, které proti němu úřad zahájil z vlastní iniciativy. Výjimku mají jen občané z tradičních národnostních menšin. Druhá věta navíc zvlášť ukládá placení cizincům v řízení o žádosti, což je zbytečné, když platí všichni, a vyvolává dojem, že jinde by to mělo být jinak. Doplatí na to cizinec, který řízení nevyvolal a bez tlumočníka se nemůže bránit.",
+      "scenar": "failing_cizinec_z_moci_uredni_plati",
+      "scenar_popis": "Failing: cizinec v řízení, které proti němu zahájil úřad, si tlumočníka platí sám."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_13-odst_3"
+      ],
+      "nazev": "Prodloužení dožádání bez stropu a bez následku zmeškání",
+      "popis": "Dožádaný úřad má na úkon třicet dní, nadřízený mu je ale může prodloužit o dobu nezbytně nutnou bez jakékoli horní hranice. Text neříká, co se stane, když úřad lhůtu zmešká, ani jestli jde o prodloužení požádat až po jejím uplynutí. Účastník čeká na úkon, který neovlivní a o kterém se ani nedozví, protože usnesení o dožádání dostává jen dožádaný úřad.",
+      "scenar": "vyklad_dozadani_bez_stropu",
+      "scenar_popis": "Výklad: prodloužení „o dobu nezbytně nutnou“ nemá strop, i úkon provedený téměř o deset let později je při prodloužení o 3650 dnů včas."
+    }
+  ],
+  "odkazy_eu": [
+    "par_13-odst_6: dožádání do ciziny odkazuje na zvláštní právní předpisy (pozn. 7), text kusu je jmenovitě neuvádí a žádný předpis EU ani mezinárodní smlouvu výslovně necituje"
+  ]
+}

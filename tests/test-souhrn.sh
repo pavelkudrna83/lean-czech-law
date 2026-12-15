@@ -8,6 +8,7 @@ fx=tests/fixtures/nalezy-prehled.json
 tmp=$(mktemp -d -t souhrn.XXXXXX)
 trap 'rm -rf "$tmp"' EXIT
 fail=0
+export PRAVO_FORMALIZACE=tests/fixtures/formalizace
 ok()  { echo "OK    $1"; }
 bad() { echo "CHYBA $1"; fail=1; }
 
@@ -114,6 +115,11 @@ grep -q 'starý obsah' "$out/s.html" && bad "starý obsah HTML zůstal" || ok "H
 if dotnet run src/souhrn.cs -- "$fx" "$tmp/nenalezeno/s.html" >/dev/null 2>&1; then bad "zápis do neexistující složky měl selhat"; else ok "zápis do neexistující složky selže"; fi
 
 # Snímek HTML výstupu hlídá, že se HTML nemění bez záměru.
+[ "$(jq '.formalizace | length' "$tmp/s.json")" = "1" ] && ok "formalizace v JSON pro web" || bad "formalizace v JSON chybí"
+[ "$(jq -r '.formalizace[0].nalezy[0].typ' "$tmp/s.json")" = "svinarna" ] && ok "nález formalizace nese typ" || bad "typ nálezu formalizace"
+[ "$(jq -r '.formalizace[0].zneniK' "$tmp/s.json")" = "2026-12-15" ] && ok "znění formalizace" || bad "znění formalizace"
+[ "$(jq -r '.pokryti.skupiny[1].vrstvy[0].nazev' "$tmp/s.json")" = "Nejvyšší správní soud" ] && ok "pokrytí vrstev v JSON" || bad "pokrytí vrstev v JSON chybí"
+
 golden=tests/fixtures/souhrn-golden.html
 if [ "${UPDATE_GOLDEN:-}" = "1" ]; then cp "$tmp/b.html" "$golden"; echo "SNÍMEK přepsán: $golden"; fi
 if [ -f "$golden" ] && cmp -s "$tmp/b.html" "$golden"; then ok "HTML odpovídá snímku"; else bad "HTML se liší od snímku $golden (diff: diff $golden <vygenerované>)"; [ -f "$golden" ] && diff "$golden" "$tmp/b.html" | head -20; fi
