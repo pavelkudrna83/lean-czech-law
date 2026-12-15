@@ -36,6 +36,19 @@ Kontrola popisu: `dotnet run src/pravo.cs -- flowbiz formalizace/500-2004/odvola
 6. **Svátky se v čase mění.** Velký pátek je svátkem až od roku 2016. Pro současné lhůty to nevadí, pro staré rozsudky ano. Kalendář musí dostat seznam svátků podle roku.
 7. **Zatím vynechané:** lhůty v hodinách, podání u nepříslušného orgánu (§ 40 odst. 1 písm. d) za středníkem), prominutí zmeškání (§ 24 odst. 2 a § 41), výjimka pro účastníky podle § 27 odst. 1 v § 84.
 
+## Typy nálezů
+
+Revize 15. 12. 2026 rozlišila tři typy. Názvy jsou Pavlovy, odborný popis je v závorce.
+
+- **Lemplovina** (nejasnost). Text jde číst dvojím způsobem a výsledek se liší (fikce doručení v sobotu). Vyjasní ji judikatura, nález pak říká, že bez znalosti rozsudků to člověk nepozná, a hlídá, jestli soudy rozhodují jednotně.
+- **Sviňárna** (legální, ale v neprospěch člověka). Pravidlo je jasné a legální, ale dopadá v neprospěch člověka tak, že to ukazuje na chybu nebo nekonzistenci zákona. Hledáme je cíleně.
+- **Netáhlovina** (mezera). Situace, kterou předpis neupravuje vůbec.
+
+Sviňárny v prvním kuse:
+
+1. **Pozdní oprava poučení** (`failing_opravne_usneseni_pozde`). Úřad opraví chybné poučení 85. den a odvolatel má místo 15 dnů jen 5, protože lhůta končí nejpozději 90. den (§ 83 odst. 2). Úřad tak vlastní chybou a pozdní opravou zkracuje lhůtu člověka.
+2. **Roční strop u neoznámeného rozhodnutí** (`failing_neoznamene_rok_od_prestupneho_dne`). Kdo se o rozhodnutí, které mu úřad neoznámil, dozví krátce před uplynutím roku, má místo 30 dnů jen pár dní a zmeškání nelze prominout (§ 84 odst. 1). V příkladu je to 8 dnů.
+
 ## Co z toho plyne pro automatizaci
 
 Tenhle kus jsem psal sám, abychom viděli, co notace a Lean potřebují. Další kusy má psát LLM přes ClaudePool a kontrola `flowbiz` plus build Leanu budou brána, přes kterou neprojde nic s neexistujícím ustanovením nebo bez pravidla. Hlídat se bude hlavně věcná správnost pravidel, kterou stroj neověří. Na ni je potřeba kontrolní vzorek s druhým modelem, stejně jako u dnešních nálezů.
