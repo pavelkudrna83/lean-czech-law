@@ -40,9 +40,13 @@ celkem="$(jq -r .celkem "$prubeh")"; prijato="$(jq -r .prijato "$prubeh")"; nale
 
 if [ "$prijato" = "$celkem" ]; then
     if [ "$(jq -r .hotovo "$STAV")" != "" ]; then vysledek false "" "hotovo_uz_hlaseno"; exit 0; fi
+    # Nálezy projdou kontrolou druhým modelem (zverejnit.json) a přijaté kusy jdou na server, kde je denní běh předá webu.
+    (cd "$REPO" && "$DOTNET" run src/pravo.cs -- zverejni "$SLOZKA/text.tsv" "$SLOZKA" "$DNES") >> "$LOG" 2>&1 || selhani "kontrola nálezů druhým modelem selhala"
+    "$REPO/server/nasad.sh" --jen-kod >> "$LOG" 2>&1 || selhani "kód se nepodařilo nahrát na server"
+    potvrzeno="$(jq -r .kontrola.potvrzeno "$REPO/$SLOZKA/zverejnit.json")"
     jq --arg d "$DNES" '.hotovo = $d' "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"
-    log "hotovo: $prijato kusů, $nalezu nálezů"
-    vysledek true "Formalizace správního řádu je hotová: $prijato kusů, $nalezu nálezů ke kontrole." "hotovo"
+    log "hotovo: $prijato kusů, $nalezu nálezů, potvrzeno $potvrzeno"
+    vysledek true "Formalizace správního řádu je hotová: $prijato kusů, $nalezu nálezů, kontrolou prošlo $potvrzeno. Na web je zítra ráno předá denní běh." "hotovo"
     exit 0
 fi
 

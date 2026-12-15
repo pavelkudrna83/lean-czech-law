@@ -92,3 +92,19 @@ ULOHA=/tmp/pravo-uloha DOTNET=~/.dotnet/dotnet LOG=/tmp/pravo-uloha/log server/d
 ```
 
 V `kod/` musí ležet kopie repa a v `data/` dumpy (`BEZ_STAHOVANI=1` přeskočí stahování).
+
+## Formalizace předpisů (laptop)
+
+Formalizace přepisuje předpis po kusech do FlowBizSpec a Lean 4 a hledá sviňárny, lemploviny a netáhloviny.
+Běží na laptopu, protože jazykové modely volá přes ClaudePool.
+
+- Lokální n8n flow `Pravo.Formalizace` každou hodinu v :10 spustí `server/formalizace.sh`. Ten běh na pozadí
+  rozjede, když neběží a zbývají nepřijaté kusy, a jednou za den nahlásí na telefon, když něco selhalo.
+- Kus se přijme, jen když projde branou (kontrola popisu proti textu zákona, build Leanu, zákaz `sorry` a axiomů).
+  Na timeout ClaudePoolu se kus rozpůlí na `NNa` a `NNb`.
+- Po posledním kusu skript pustí `zverejni` (kontrola nálezů druhým modelem do `zverejnit.json`)
+  a `server/nasad.sh --jen-kod`. Denní běh na serveru pak nálezy předá webu v `pravo-souhrn.json`.
+- `nasad.sh` posílá jen přijaté moduly `KusNN.lean`, rozpracované vynechá, protože server staví všechny moduly `Pravo`.
+- Průběh: `formalizace/prubeh.html` (obnovuje se každou minutu), log `~/Library/Logs/pravo-lean-formalizace.log`,
+  stav `~/.local/state/pravo-lean/formalizace-500-2004.json`. Plán prací je v `formalizace/plan.json`,
+  vrstvy práva a jejich pokrytí ve `formalizace/vrstvy.json`.
