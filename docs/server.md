@@ -71,6 +71,10 @@ Důkazy v Lean 4 se ověřují v kroku `lean-overeni` přes `~server/.elan/bin/l
 
 Na serveru se používá jen `/Users/server/dotnet11`. Skripty cílí na `net10.0` s `RollForward=Major`, takže na laptopu běží s .NET 10 a na serveru s runtime 11.
 
+`denne.sh` nastavuje `NUGET_SCRATCH=$HOME/.nuget/scratch`. Když na serveru jednou spustí `dotnet` root (15. 12. 2026
+večer), založí `/tmp/NuGetScratch` patřící rootovi a uživatel `server` pak ve sdílené složce nezíská zámek. Běh
+16. 12. ráno kvůli tomu spadl v kroku testy.
+
 ## Nasazení
 
 ```bash

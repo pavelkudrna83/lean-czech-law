@@ -38,6 +38,8 @@ DRZET_BEHU=14
 export DOTNET_ROOT="$(dirname "$DOTNET")"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
+# Zámky NuGetu ve vlastní složce, aby je nesdílel s dotnetem jiných uživatelů v /tmp/NuGetScratch.
+export NUGET_SCRATCH="$HOME/.nuget/scratch"
 export PATH="$DOTNET_ROOT:$(dirname "$LAKE"):/usr/bin:/bin:/usr/sbin:/sbin"
 
 KOD="$ULOHA/kod"

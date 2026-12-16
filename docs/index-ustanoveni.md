@@ -238,13 +238,21 @@ Dělení na kusy po článcích, částech a bodech je v `Formalizace.Kusy` a za
   | nad 0,9 | 17 | 23 | 0 |
 
   Užitečné pásmo začíná u 0,7. Nad 0,9 jsou hlavně sesterské předpisy se stejným textem a formální ustanovení.
-  Srovnání s qwen3-embedding:0.6b nedoběhlo (70 %), herní PC uprostřed usnulo.
-- **Obarvení není stabilní ani u Sonnetu.** Stejný model v jiném formátu se sám se sebou shoduje v úkonu přesně v 67 %
-  řádků a na kořeni slovníku v 79 %, v předmětu v 72 a 82 %, v modalitě v 96 %. Index na kořenech tedy ztrácí asi pětinu
-  shod jen šumem obarvení. Pro index to mluví pro mělké úrovně a pro záchrannou síť embeddingů.
+  **qwen3-embedding:0.6b** (26 minut, 287 191 dvojic) vychází skoro stejně: záchyt 30,5 %, Opus po pásmech
+  5/4/31, 14/5/21, 14/21/5 a 11/28/1 (situace / formálně / nesouvisí). Od podobnosti 0,7 mají modely společných jen
+  93 041 dvojic z 218 125 (bge-m3) a 176 424 (qwen). Každý tedy najde jiné kandidáty a sjednocení obou je levnější
+  cesta k vyššímu záchytu než větší model.
+- **Sonnet je ve stejném formátu stabilní.** Dva nezávislé běhy na náhodném vzorku 20 kusů (seed 42, tři předpisy) se
+  shodují v úkonu přesně v 93 % a na kořeni v 94 %, v předmětu 94 / 96 %, v aktérovi 95 / 98 %, v modalitě 97 %. Dřívější
+  67 / 79 % v úkonu srovnávalo dva různé formáty výstupu, ne náhodnost modelu. Index na úrovni slovníku tedy obarvením
+  Sonnetu ztrácí jen asi 6 % shod.
 - **Lokální Gemma 4 12B na obarvení nestačí:** proti Sonnetu na stejných 21 kusech úkon 31 / 40 % (přesně / kořen),
   předmět 41 / 53 %, kdo 16 / 20 %, modalita 88 %. Modalitu zvládá, slovník úkonů a předmětů trefuje zhruba o polovinu
-  hůř než Sonnet sám se sebou. Řádkový formát obarvení (`OBARVENI_FORMAT=radky`, model vrací jen značky k číslům řádků)
+  hůř než Sonnet sám se sebou.
+- **Na náhodném vzorku proti Sonnetu** (stejný formát, přesně / kořen): Haiku kdo 87 / 97 %, úkon 52 / 60 %, předmět
+  63 / 74 %, modalita 91 %, vynechá asi 15 % řádků. Gemma 4 12B kdo 49 / 55 %, úkon 33 / 40 %, předmět 37 / 50 %, modalita
+  83 %, vynechá asi 35 % řádků. Offline model se tedy na obarvení nevyplatí a Haiku jen na aktéry a modalitu. Úkony
+  a předměty musí obarvit Sonnet. Řádkový formát obarvení (`OBARVENI_FORMAT=radky`, model vrací jen značky k číslům řádků)
   zůstává, Sonnetu prošel na 61 z 61 kusů bez chyby a text popisu změnit nemůže.
 
 ## Otevřené otázky
