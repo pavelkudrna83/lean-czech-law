@@ -1,17 +1,17 @@
 {
-  "vygenerovano": "2026-12-15T09:51:54",
-  "datum_stavu": "2026-12-15",
+  "vygenerovano": "2026-12-16T19:09:05",
+  "datum_stavu": "2026-12-16",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
-    "predpisu_v_ucinnosti": 20020,
-    "zkontrolovano_predpisu": 15087,
+    "predpisu_v_ucinnosti": 20038,
+    "zkontrolovano_predpisu": 15105,
     "podle_druhu": {
       "OZNAMENI": 5634,
       "VYHLASKA": 2722,
       "SDELENI": 2557,
-      "ZAKON": 781,
-      "NARIZVLA": 706,
+      "ZAKON": 788,
+      "NARIZVLA": 715,
       "USNESENI": 679,
       "NALEZ": 619,
       "ZNENIUPL": 366,
@@ -26,8 +26,8 @@
       "DOHODA": 19,
       "SMLOUVA": 15,
       "ZASADY": 13,
-      "NARIZENI": 8,
-      "OSTATNI": 7,
+      "NARIZENI": 9,
+      "OSTATNI": 8,
       "SMERNICE": 7,
       "DEKRETUST": 6,
       "OPATRZAK": 4,
@@ -42,8 +42,8 @@
     "vynechano_novel": 4933,
     "vynechano_slovenskych": 848,
     "vynechano_jednorazovych": 122,
-    "zkontrolovano_odkazu": 275101,
-    "statickych_odkazu_vynechano": 39136
+    "zkontrolovano_odkazu": 275119,
+    "statickych_odkazu_vynechano": 39137
   },
   "souhrn": {
     "odkaz_na_zruseny_predpis": 245,
@@ -58,11 +58,11 @@
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22004,
     "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19350,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
-    "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16035,
+    "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16038,
     "citace z textu: cílový předpis nemá v datech osnovu": 9930,
     "citace z textu: relativní odkaz nejde vztáhnout k místu": 7569,
     "předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku": 6372,
-    "citace z textu: záměrný odkaz na dřívější znění": 4457,
+    "citace z textu: záměrný odkaz na dřívější znění": 4460,
     "předpis se nenovelizuje (nález, úplné znění, sdělení, oznámení, usnesení, rozhodnutí, opatření), odkaz odpovídá době vydání": 3386,
     "citace z textu: mimo normativní část (přílohy, úvod)": 2284,
     "citace z textu: ustanovení je v textu paragrafu, v osnově dat chybí jako uzel": 1992,
@@ -73,7 +73,7 @@
     "plánované zrušení cíle, ale zdroj zanikne nejpozději s ním": 183,
     "plánované zrušení cíle, ale zdroj je novelizační nebo přechodné místo": 177,
     "citace z textu: novelizační, přechodné nebo zrušovací místo": 101,
-    "citace z textu: předpis z doby před rokem 1990": 88,
+    "citace z textu: předpis z doby před rokem 1990": 90,
     "číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)": 25,
     "citace z textu: číslo předpisu není v metadatech": 20,
     "prohlášení chráněného území nebo léčivého zdroje, předmět trvá podle přechodných ustanovení": 17,
@@ -2853,6 +2853,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon č. 256/1992 Sb. zrušil § 48 zákona č. 101/2000 Sb. od 1. 6. 2000 a v dokladech není žádné přechodné ustanovení, které by ho nechávalo použitelný. Zákon o sčítání lidu z roku 1999 na něj přesto odkazuje.",
+        "komu_vadi": "Právník nebo úředník, který dnes čte zákon o sčítání 2001 a hledá, jaká pravidla ochrany osobních údajů platila.",
+        "modelovy_priklad": "Modelový příklad: Student práva zpracovává historii sčítání lidu a zjistí, že zákon odkazuje na předpis, který neexistuje. Sčítání proběhlo v roce 2001, takže to nikomu v praxi neubližuje a jde jen o chybu v textu starého zákona.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -2924,6 +2933,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Jde o jednorázové zmocnění předsedy Poslanecké sněmovny z roku 1993 vyhlásit úplné znění zákonů, které byly tehdy platné. Zákon č. 550/1991 Sb. zrušil až o čtyři roky později § 57 bod 1 zákona č. 48/1997 Sb., takže jde o historický odkaz a doklady nesvědčí o žádné chybě s dopadem.",
+        "komu_vadi": "Nikdo prakticky, jen historik práva nebo čtenář starých předpisů.",
+        "modelovy_priklad": "Modelový příklad: Student čte zákon z roku 1993 a vidí zmocnění k vyhlášení úplného znění zákona, který už neplatí. Nic z toho se ho netýká, protože zmocnění bylo jednorázové a zdravotní pojištění dnes řídí jiný zákon.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -10562,6 +10580,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Text výslovně říká, že příspěvek náleží naposledy za prosinec 2007, takže jde o ukončující a historické ustanovení. Doklady o zrušení vyhlášky se k datu 1. 1. 2012 plně nehodí (zákon č. 482/1991 Sb. ruší § 42 už od roku 1991), ale na posouzení to nic nemění.",
+        "komu_vadi": "Nikdo prakticky, jen čtenář historie sociálních dávek.",
+        "modelovy_priklad": "Modelový příklad: Pracovnice úřadu práce dostane od klienta dotaz, zda mu ještě náleží příspěvek na zvýšené životní náklady. Zákon jasně říká, že skončil po prosinci 2007, takže odkaz na zrušenou vyhlášku jí nezpůsobí žádný problém.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -10682,6 +10709,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Jde o stejné ustanovení jako u předchozího nálezu, tentokrát s odkazem na § 42 vyhlášky. Příspěvek podle něj náleží naposledy za prosinec 2007, takže jde o historický a vyčerpaný odkaz.",
+        "komu_vadi": "Nikdo prakticky, jen čtenář historie sociálních dávek.",
+        "modelovy_priklad": "Modelový příklad: Student sociální práce porovnává dávky před rokem 2008 a narazí na odkaz na zrušenou vyhlášku. Příspěvek skončil před lety, takže chyba nikomu nezpůsobí potíž.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -10932,11 +10968,11 @@
         "citace": "282/2006 Sb.",
         "nazev": "Vyhláška, kterou se stanoví vzor služebního průkazu",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2006/282/0000-00-00",
+        "eli": "/eli/cz/sb/2006/282/2006-06-09",
         "kotva": "par_1",
         "ustanoveni": "§ 1",
         "text": "Vzor služebního průkazu, kterým se prokazují zaměstnanci Ministerstva financí, pověření k výkonu činností podle zákona č. 69/2006 Sb., o provádění mezinárodních sankcí, a podle zákona č. 61/1996 Sb., o některých opatřeních proti legalizaci výnosů z trestné činnosti a o změně a doplnění souvisejících zákonů, je uveden v příloze této vyhlášky.",
-        "url": "https://e-sbirka.gov.cz/sb/2006/282/0000-00-00#par_1"
+        "url": "https://e-sbirka.gov.cz/sb/2006/282/2006-06-09#par_1"
       },
       "cil": {
         "citace": "61/1996 Sb.",
@@ -13228,6 +13264,15 @@
             "url_textu": "https://www.psp.cz/sqw/text/tiskt.sqw?o=10&ct=42&ct1=0"
           }
         ]
+      },
+      "rozbor": {
+        "verdikt": "nejiste",
+        "zavaznost": "stredni",
+        "zduvodneni": "Stavební zákon č. 183/2006 Sb. byl zrušen zákonem č. 283/2021 Sb. od 1. 1. 2024, ale text zmiňuje oba zákony vedle sebe a územní souhlas existuje jen ve starém. Doklady přechodná ustanovení neukazují a sněmovní tisk č. 42 se o věci nezmiňuje, takže záměrnost nelze potvrdit ani vyvrátit.",
+        "komu_vadi": "Stavebník a stavební úřad u staveb podle liniového zákona, zejména u řízení rozjetých před 1. 1. 2024.",
+        "modelovy_priklad": "Modelový příklad: Firma staví dočasnou stavbu u dopravní infrastruktury a zjišťuje, zda potřebuje územní souhlas. Zákon odkazuje na zrušený stavební zákon, takže si úřad a firma mohou vyložit, který režim platí, a řízení se zdrží.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -30025,7 +30070,7 @@
           "tisk": 372,
           "nazev": "Novela z. o sociálně-právní ochraně dětí",
           "uplny_nazev": "Návrh poslanců Václava Pláteníka a Marie Krškové na vydání zákona, kterým se mění zákon č. 359/1999 Sb., o sociálně-právní ochraně dětí, ve znění pozdějších předpisů",
-          "stav": "Vláda",
+          "stav": "Organizační výbor",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=372"
@@ -30413,21 +30458,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Cvičný poplach „OPUŠTĚNÍ LODĚ“ podle § 4 odst. 1 písm. a) zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_5"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1-pism_a",
         "ustanoveni": "§ 4 odst. 1 písm. a)",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1-pism_a"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1-pism_a"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -30451,21 +30496,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_6",
         "ustanoveni": "§ 6",
         "text": "Cvičný poplach „MUŽ PŘES PALUBU“ podle § 4 odst. 1 zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_6"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_6"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -30489,21 +30534,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_9-odst_2",
         "ustanoveni": "§ 9 odst. 2",
         "text": "(2) Dojde-li během postoje lodě v přístavu k výměně více než 25 % členů posádky lodě, zajistí velitel lodě do 24 hodin po vyplutí lodě z přístavu vyhlášení cvičných poplachů podle § 4 odst. 1.",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_9-odst_2"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_9-odst_2"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -30527,21 +30572,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_10",
         "ustanoveni": "§ 10",
         "text": "Před vyhlášením cvičného poplachu podle § 4 odst. 1 během postoje lodě v přístavu nebo na rejdě zajistí velitel lodě vyvěšení signálních vlajek U a Y podle Mezinárodního signálního kódu a oznámí záměr vyhlásit cvičný poplach radiotelefonem kapitánovi přístavu a v okolí se nacházejícím lodím. K vyhlášení cvičného poplachu během postoje lodě v přístavu nebo na rejdě se použije pouze elektrické zvonk …",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_10"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_10"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -32415,7 +32460,7 @@
           "tisk": 370,
           "nazev": "Novela z. o předpokladech pro výkon funkcí",
           "uplny_nazev": "Návrh poslanců Matěje Ondřeje Havla, Zdeňky Blišťanové, Jana Jakoba, Michala Kučery, Heleny Langšádlové, Jiřího Pospíšila, Vlastimila Válka, Michala Zuny a Marka Ženíška na vydání zákona, kterým se mění zákon č. 451/1991 Sb., kterým se stanoví některé další předpoklady pro výkon některých funkcí ve státních orgánech a organizacích České a Slovenské Federativní Republiky, České republiky a Slovenské republiky, ve znění pozdějších předpisů",
-          "stav": "Vláda",
+          "stav": "Organizační výbor",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=370"
@@ -32475,7 +32520,7 @@
           "tisk": 370,
           "nazev": "Novela z. o předpokladech pro výkon funkcí",
           "uplny_nazev": "Návrh poslanců Matěje Ondřeje Havla, Zdeňky Blišťanové, Jana Jakoba, Michala Kučery, Heleny Langšádlové, Jiřího Pospíšila, Vlastimila Válka, Michala Zuny a Marka Ženíška na vydání zákona, kterým se mění zákon č. 451/1991 Sb., kterým se stanoví některé další předpoklady pro výkon některých funkcí ve státních orgánech a organizacích České a Slovenské Federativní Republiky, České republiky a Slovenské republiky, ve znění pozdějších předpisů",
-          "stav": "Vláda",
+          "stav": "Organizační výbor",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=370"
@@ -32535,7 +32580,7 @@
           "tisk": 370,
           "nazev": "Novela z. o předpokladech pro výkon funkcí",
           "uplny_nazev": "Návrh poslanců Matěje Ondřeje Havla, Zdeňky Blišťanové, Jana Jakoba, Michala Kučery, Heleny Langšádlové, Jiřího Pospíšila, Vlastimila Válka, Michala Zuny a Marka Ženíška na vydání zákona, kterým se mění zákon č. 451/1991 Sb., kterým se stanoví některé další předpoklady pro výkon některých funkcí ve státních orgánech a organizacích České a Slovenské Federativní Republiky, České republiky a Slovenské republiky, ve znění pozdějších předpisů",
-          "stav": "Vláda",
+          "stav": "Organizační výbor",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=370"
@@ -41868,11 +41913,11 @@
         "citace": "346/2017 Sb.",
         "nazev": "Vyhláška o závazném vzoru potvrzení o dočasné neschopnosti uchazeče o zaměstnání plnit povinnosti uchazeče o zaměstnání z důvodu nemoci nebo úrazu a o závazném vzoru potvrzení o ošetření nebo vyšetření uchazeče o zaměstnání ve zdravotnickém zařízení",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2017/346/2017-10-20",
+        "eli": "/eli/cz/sb/2017/346/0000-00-00",
         "kotva": null,
         "ustanoveni": "celý předpis",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2017/346/2017-10-20"
+        "url": "https://e-sbirka.gov.cz/sb/2017/346/0000-00-00"
       },
       "zruseno": {
         "kdy": "2027-01-01",
@@ -42341,6 +42386,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon č. 148/2023 Sb. ruší zákon č. 215/2026 Sb. (čl. 84 bod 1) a ten zároveň mění zákon č. 249/2025 Sb. (čl. 81). Podle čl. 82 se u části ustanovení použije dosavadní znění do 31. 12. 2027, takže odkaz zůstává funkční po celou dobu, kdy cíl platí.",
+        "komu_vadi": "Žadatel o povolení záměru obnovitelného zdroje a krajský úřad, pokud by si spletli, které znění se kdy používá.",
+        "modelovy_priklad": "Modelový příklad: Firma plánuje větrnou elektrárnu a čte § 30 s odkazem na zákon o jednotném environmentálním stanovisku. Do konce roku 2027 odkaz funguje, takže žádný problém nevznikne.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -42429,6 +42483,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Odkaz míří na zákon č. 148/2023 Sb., který zruší čl. 84 bod 1 zákona č. 215/2026 Sb. Zároveň ten samý zákon mění § 30 zákona č. 249/2025 Sb. a ponechává dosavadní znění do 31. 12. 2027, takže mezera nevzniká.",
+        "komu_vadi": "Žadatel o povolení záměru obnovitelného zdroje a příslušný orgán.",
+        "modelovy_priklad": "Modelový příklad: Developer solárního parku žádá o povolení a úřad mu uloží dodatečná opatření podle odkazovaného ustanovení. Do konce roku 2027 vše funguje, takže v praxi nenastane žádná potíž.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -42517,6 +42580,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Čl. 82 bod 2 zákona č. 215/2026 Sb. výslovně říká, že do 31. 12. 2027 se postupuje podle dosavadního znění § 13 zákona č. 249/2025 Sb. Zákon č. 148/2023 Sb. je zrušen až od 1. 1. 2028, takže odkaz do té doby funguje.",
+        "komu_vadi": "Krajský úřad a investor záměru v akcelerační oblasti.",
+        "modelovy_priklad": "Modelový příklad: Krajský úřad uplatňuje stanovisko k územnímu opatření pro větrný park. Do konce roku 2027 postupuje podle dosavadního znění a odkaz na zákon o jednotném environmentálním stanovisku je funkční.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -42605,6 +42677,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 148/2023 Sb. se ruší celý od 1. 1. 2028 (čl. 84 bod 1 zákona 215/2026 Sb.). Ten ale současně mění zákon 249/2025 Sb. (čl. 81) a čl. 82 bod 2 výslovně nechává do 31. 12. 2027 platit stávající znění § 13.",
+        "komu_vadi": "Krajské úřady a investoři obnovitelných zdrojů v akceleračních oblastech, pokud by šlo o řízení kolem přelomu let 2027 a 2028.",
+        "modelovy_priklad": "Modelový příklad: Firma plánuje větrnou elektrárnu v akcelerační oblasti a řízení vede krajský úřad. Do konce roku 2027 se postupuje podle přechodné úpravy a od ledna 2028 podle novelizovaného znění. Zmatek by mohl vzniknout jen u řízení, která se táhnou přes přelom roku.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -42693,6 +42774,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Odkaz na § 6 odst. 2 písm. c) zákona 148/2023 Sb. míří na předpis zrušený od 1. 1. 2028 (čl. 84 bod 1 zákona 215/2026 Sb.). Zákon 215/2026 Sb. ale 249/2025 Sb. mění (čl. 81) a do konce roku 2027 ponechává použitelné dosavadní znění (čl. 82 bod 1).",
+        "komu_vadi": "Úřady, které stanovují podmínky a zmírňující opatření při povolování záměrů, a žadatelé o povolení.",
+        "modelovy_priklad": "Modelový příklad: Žadatel o povolení fotovoltaické elektrárny navrhne zmírňující opatření na ochranu přírody. Úřad je zapíše do podmínek povolení podle stávajícího znění. Po roce 2027 by se odkaz musel číst podle novely, jinak by mířil na zrušený zákon.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -42781,6 +42871,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Odkaz na celý zákon 148/2023 Sb. se rozbije až 1. 1. 2028, kdy se zákon ruší (čl. 84 bod 1 zákona 215/2026 Sb.). Do té doby výslovně platí dosavadní znění zákona 249/2025 Sb. (čl. 82 bod 1) a jeho novelizace je součástí téhož zákona (čl. 81).",
+        "komu_vadi": "Úřady povolující záměry v akceleračních oblastech a jejich žadatelé.",
+        "modelovy_priklad": "Modelový příklad: Úřad posuzuje žádost o povolení záměru a vychází z § 32 odst. 3 ve stávajícím znění. Praktický problém nehrozí, dokud platí přechodné ustanovení. Až po konci roku 2027 bude rozhodovat nové znění.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -42869,6 +42968,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Čl. 82 bod 1 zákona 215/2026 Sb. výslovně uvádí, že se do 31. 12. 2027 použije § 36 odst. 1 zákona 249/2025 Sb. ve starém znění. Zákon 148/2023 Sb. se ruší až od 1. 1. 2028 (čl. 84 bod 1).",
+        "komu_vadi": "Stavebníci a úřady, které řeší, jaké předpisy se na záměr obnovitelného zdroje použijí.",
+        "modelovy_priklad": "Modelový příklad: Investor staví solární park a chce vědět, podle jakých zákonů se jeho řízení povede. Obecné pravidlo § 36 odst. 1 ho odkáže i na zákon o jednotném environmentálním stanovisku. To je do konce roku 2027 v pořádku, protože přechodné ustanovení výslovně dovoluje starý text použít.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -42957,6 +43065,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 148/2023 Sb. se ruší od 1. 1. 2028 (čl. 84 bod 1 zákona 215/2026 Sb.). Čl. 82 bod 1 a bod 2 ale nechávají do 31. 12. 2027 použít dosavadní znění ustanovení o akceleračních oblastech.",
+        "komu_vadi": "Žadatelé o jednotné environmentální stanovisko pro obnovitelné zdroje a krajské úřady.",
+        "modelovy_priklad": "Modelový příklad: Firma podává žádost o jednotné environmentální stanovisko pro větrný park v akcelerační oblasti. Doplní náležitosti podle § 26 a zároveň podle zákona o jednotném stanovisku. Do konce roku 2027 to funguje, protože starý text je výslovně zachován.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -43865,6 +43982,15 @@
             "url_textu": "https://www.psp.cz/sqw/text/tiskt.sqw?o=10&ct=42&ct1=0"
           }
         ]
+      },
+      "rozbor": {
+        "verdikt": "prechodny_stav",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 148/2023 Sb. se ruší od 1. 1. 2028 (čl. 84 bod 1 zákona 215/2026 Sb.). Ten zároveň mění zákon 416/2009 Sb. (čl. 64) s účinností od 1. 1. 2027, tedy dřív než se odkaz rozbije. Sněmovní tisk 42 se o věci nezmiňuje.",
+        "komu_vadi": "Stavebníci staveb pro energetickou bezpečnost a úřady, které posuzují platnost jednotného environmentálního stanoviska.",
+        "modelovy_priklad": "Modelový příklad: Energetická společnost získá stanovisko k záměru pro energetickou bezpečnost s platností 7 let. Odkaz na zrušený zákon by mohl vyvolat spor o platnost stanoviska. Podle dokladů ale úprava přichází už od roku 2027, takže mezera nevznikne.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
       }
     },
     {
@@ -46909,7 +47035,16 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
-      "reseni": "nikdo"
+      "reseni": "nikdo",
+      "rozbor": {
+        "verdikt": "nejiste",
+        "zavaznost": "nizka",
+        "zduvodneni": "Doklady obsahují jen informaci, že předpis má dvě ustanovení označená § 2. Chybí text i cíl odkazu, takže nelze posoudit, zda jde o vadu, nebo o technický rys zpracování.",
+        "komu_vadi": "Prakticky nikdo. Mohlo by to zmást jen toho, kdo odkazuje na konkrétní § 2 této vyhlášky.",
+        "modelovy_priklad": "Modelový příklad: Majitel pozemku v okolí rezervace hledá, co se v § 2 zakazuje, a narazí na dvě ustanovení se stejným číslem. Vyhledávání ho může na chvíli zmást. Na jeho práva a povinnosti to nemá znatelný dopad.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
+      }
     },
     {
       "id": "NC1D8B9C5",
@@ -46932,7 +47067,16 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
-      "reseni": "nikdo"
+      "reseni": "nikdo",
+      "rozbor": {
+        "verdikt": "nejiste",
+        "zavaznost": "nizka",
+        "zduvodneni": "Doklady uvádějí jen to, že předpis obsahuje víc ustanovení označených § 5, bez textu a bez cíle odkazu. Z toho se nedá určit, zda jde o skutečné zdvojení.",
+        "komu_vadi": "Prakticky nikdo. Mohl by to zaznamenat jen právník nebo úředník, který cituje § 5 této vyhlášky.",
+        "modelovy_priklad": "Modelový příklad: Vodohospodář cituje v posudku § 5 vyhlášky o útvarech povrchových vod a není jasné, které ze dvou ustanovení myslí. Jde o drobnou nejasnost v citaci. Na vymezení útvarů vod to nic nemění.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
+      }
     },
     {
       "id": "N71664BA4",
@@ -46955,7 +47099,16 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
-      "reseni": "nikdo"
+      "reseni": "nikdo",
+      "rozbor": {
+        "verdikt": "nejiste",
+        "zavaznost": "nizka",
+        "zduvodneni": "U nálezu chybí text ustanovení, cíl odkazu i doklady ze Sbírky, takže z dat nelze poznat, proč se v předpisu objevují dvě ustanovení označená § 165. Může jít o chybu strojového zpracování (např. nesprávně rozpoznané číslování) nebo o skutečnou duplicitu v textu vyhlášky, což data nerozliší.",
+        "komu_vadi": "Zdravotnické pracovníky, úřady a soudy, které by ustanovení citovaly, ale jen pokud duplicita v předpisu skutečně existuje.",
+        "modelovy_priklad": "Modelový příklad: Pracovník krajského úřadu připravuje rozhodnutí a cituje „§ 165 vyhlášky č. 55/2011 Sb.“. Pokud existují dvě ustanovení se stejným označením, adresát si nemusí být jistý, které má na mysli. Z dostupných dat ale nelze říct, zda k tomu opravdu dochází, a případný dopad by byl spíše výkladový než finanční.",
+        "model": "sonnet",
+        "datum": "2026-12-15"
+      }
     },
     {
       "id": "N303261F4",
@@ -47769,7 +47922,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-15"
+    "datum_stavu": "2026-12-16"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -47819,7 +47972,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-15",
+    "datum_dat": "2026-12-16",
     "projednavanych_navrhu": 146,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
@@ -47876,7 +48029,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-15",
+    "datum": "2026-12-16",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
@@ -47894,7 +48047,7 @@
     }
   },
   "rozbor_stav": {
-    "s_rozborem": 336,
-    "bez_rozboru": 412
+    "s_rozborem": 353,
+    "bez_rozboru": 395
   }
 }
