@@ -1,0 +1,56 @@
+{
+  "kus": "06a",
+  "modul": "Pravo.DavkaPomoci.Kus06a",
+  "paragrafy": [
+    "par_17",
+    "par_18"
+  ],
+  "pravidel": 13,
+  "scenaru": 13,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_17-odst_1"
+      ],
+      "nazev": "Počítá se i malý zděděný podíl?",
+      "popis": "Zákon vylučuje toho, kdo má ve vlastnictví nebo podílovém spoluvlastnictví celou stavbu pro bydlení. Jde to číst tak, že stačí jakýkoli podíl, třeba zděděná šestina domu, ale i tak, že se počítá jen stavba, kterou domácnost má celou. Rodina v nájmu se šestinou domu a osminou chaty podle prvního čtení nárok nemá, podle druhého ho má.",
+      "scenar": "vyklad_podil_na_stavbe",
+      "scenar_popis": "Výklad: domácnost bydlí v nájmu a zdědila šestinu domu a osminu chaty. Počítá-li se každý podíl, ochrana kryje jen jeden a nárok zaniká. Počítá-li se jen celá stavba, nárok trvá."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_17-odst_1",
+        "par_17-odst_2"
+      ],
+      "nazev": "Prodaný domov v posledním roce",
+      "popis": "Nárok vylučuje i stavba, kterou domácnost vlastnila během dvanácti měsíců před žádostí. Výjimka pro stavbu, kde lidé bydlí, je ale napsaná v přítomném čase. Není jasné, jestli kryje i byt, který rodina před pár měsíci prodala a ve kterém do prodeje bydlela. Podle jednoho čtení rodina, která přišla o jediný domov a teď platí nájem, nárok rok nemá, podle druhého ho má.",
+      "scenar": "vyklad_prodany_domov",
+      "scenar_popis": "Výklad: rodina 3. 8. 2026 prodala jediný byt, ve kterém bydlela, a teď je v nájmu. Platí-li výjimka jen pro stavby, které stále vlastní, nárok nemá. Platí-li i pro prodané, nárok má."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_17-odst_2"
+      ],
+      "nazev": "Která žádost je ta první",
+      "popis": "Tříletá ochrana stavby, ve které domácnost nebydlí, běží od prvního podání žádosti o dávku. Zákon neříká, jestli jde o první žádost vůbec, i zamítnutou, nebo o první žádost v nové situaci. Kdo jednou neúspěšně požádal a o tři roky později žádá znovu, podle prvního čtení ochranu už vyčerpal, aniž dávku kdy dostal.",
+      "scenar": "vyklad_prvni_zadost",
+      "scenar_popis": "Výklad: domácnost poprvé žádala 15. 1. 2026 a byla zamítnuta, znovu žádá 1. 3. 2029. Vlastní celý zděděný dům, ve kterém nebydlí. Běží-li ochrana od první žádosti vůbec, skončila 15. 1. 2029 a nárok není. Běží-li od nové žádosti, nárok je."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_17-odst_1"
+      ],
+      "nazev": "Exekuce ano, insolvence ne",
+      "popis": "K domu, o který člověk v posledním roce přišel exekucí, se nepřihlíží. Výjimka ale mluví jen o exekuci. Kdo o dům přišel v insolvenci nebo ho sám prodal, aby zaplatil dluhy dřív, než přijde exekutor, je z dávky na rok vyloučen, i když mu z prodeje nic nezbylo. Poškozuje to právě ty, kdo své dluhy řešili zodpovědněji.",
+      "scenar": "failing_insolvence_na_rozdil_od_exekuce",
+      "scenar_popis": "Failing a sviňárna: o domov přišli 3. 8. 2026. Při exekuci se k němu nepřihlíží, při prodeji v insolvenci nebo dobrovolném prodeji na splacení dluhů ano a nárok zaniká."
+    }
+  ],
+  "odkazy_eu": []
+}

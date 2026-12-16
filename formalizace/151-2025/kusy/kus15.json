@@ -1,0 +1,69 @@
+{
+  "kus": "15",
+  "modul": "Pravo.DavkaPomoci.Kus15",
+  "paragrafy": [
+    "par_64",
+    "par_65",
+    "par_66"
+  ],
+  "pravidel": 13,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_65-odst_1",
+        "par_66-odst_1"
+      ],
+      "nazev": "Za chybu člena domácnosti platí příjemce dávky",
+      "popis": "Když přeplatek způsobí člen domácnosti, třeba tím, že neohlásí svůj příjem, vrací peníze vždy příjemce dávky, i když o tom nevěděl. Člen domácnosti sám nevrací nic a regresní náhradu platit nemusí, protože zákon členy domácnosti z ní výslovně vyjímá. Následky tak nese ten, kdo chybu nemohl ovlivnit, a ten, kdo ji způsobil, vyjde bez povinnosti.",
+      "scenar": "svinarna_prijemce_vraci_za_clena",
+      "scenar_popis": "Sviňárna: přeplatek zavinil člen domácnosti, vrací ho příjemce dávky a člen sám neplatí ani regresní náhradu."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_65-odst_2",
+        "par_66-odst_3"
+      ],
+      "nazev": "Hranice 300 Kč měří dvojím metrem",
+      "popis": "U přeplatku zákon říká, že se nevrací, pokud nepřesahuje 300 Kč, takže přesně 300 Kč se nevrací. U regresní náhrady říká, že se neplatí, pokud nedosahuje 300 Kč, takže přesně 300 Kč se platit musí. Stejná částka tak jednou znamená odpuštění a podruhé dluh, což vypadá spíš jako nepozornost zákonodárce než záměr.",
+      "scenar": "svinarna_prah_300_dvoji_metr",
+      "scenar_popis": "Sviňárna: přesně 300 Kč přeplatku se nevrací, ale přesně 300 Kč regresní náhrady se platí."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_65-odst_2"
+      ],
+      "nazev": "300 Kč za celý přeplatek, nebo za každou výplatu",
+      "popis": "Dávka se vyplácí měsíčně, takže přeplatek často vzniká po malých částkách několik měsíců za sebou. Zákon neříká, jestli se hranice 300 Kč posuzuje u celého přeplatku, nebo u každé výplaty zvlášť. Při třech měsících po 200 Kč člověk podle jednoho čtení vrací 600 Kč a podle druhého nic.",
+      "scenar": "vyklad_prah_souhrn_nebo_vyplata",
+      "scenar_popis": "Lemplovina: tři měsíční přeplatky po 200 Kč. Měřeno celkem se vrací 600 Kč, měřeno po výplatách nic."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_65-odst_3"
+      ],
+      "nazev": "Nové rozhodnutí o přeplatku bez časového limitu",
+      "popis": "O vrácení přeplatku má úřad rozhodnout do tří let od výplaty, ale tato lhůta neplatí pro nové rozhodnutí v téže věci. Zákon neříká, jestli jde jen o situaci, kdy bylo původní rozhodnutí zrušeno, nebo jestli úřad smí kdykoli později rozhodnout znovu a jinak. Podle druhého čtení může úřad i po pěti letech přepsat rozhodnutí, na které se člověk spolehl. A i podle užšího čtení platí, že když úřad vydá vadné rozhodnutí a to se zruší, smí rozhodnout třeba po deseti letech, takže vlastní chyba mu lhůtu prodlouží.",
+      "scenar": "vyklad_nove_rozhodnuti_bez_lhuty",
+      "scenar_popis": "Lemplovina: v červnu 2026 úřad rozhodl, nezrušeno. Nové rozhodnutí v březnu 2031 je podle jednoho výkladu vyloučené, podle druhého přípustné bez časového omezení."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_66-odst_4",
+        "par_66-odst_5"
+      ],
+      "nazev": "Zaniká po sedmi letech i už přiznaný dluh",
+      "popis": "Povinnost zaplatit regresní náhradu vzniká až rozhodnutím úřadu a nárok na ni zaniká sedm let od výplaty dávky. Zákon neříká, jestli zánik platí i pro náhradu, o které už úřad rozhodl a kterou člověk třeba splácí. Když úřad rozhodne v šestém roce, podle jednoho čtení dluh po sedmém roce zmizí, podle druhého trvá dál.",
+      "scenar": "vyklad_zanik_regresu_po_rozhodnuti",
+      "scenar_popis": "Lemplovina: vyplaceno 1. 2. 2026, rozhodnutí 1. 6. 2032, dlužník v březnu 2033 ještě dluží. Podle jednoho výkladu nárok zanikl, podle druhého trvá."
+    }
+  ],
+  "odkazy_eu": []
+}

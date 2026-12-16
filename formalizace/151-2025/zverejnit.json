@@ -1,0 +1,1532 @@
+{
+  "predpis": "151/2025 Sb.",
+  "nazev": "Zákon o dávce státní sociální pomoci",
+  "zneni_k": "2026-12-16",
+  "kusu": 24,
+  "paragrafu": 95,
+  "pravidel": 288,
+  "scenaru": 368,
+  "kontrola": {
+    "celkem": 131,
+    "potvrzeno": 69
+  },
+  "nalezy": [
+    {
+      "id": "F50DB0147",
+      "typ": "lemplovina",
+      "nazev": "Čí smlouva o bydlení rozhoduje",
+      "popis": "Náklady na bydlení se počítají buď z průměru tří měsíců před žádostí, nebo jen z měsíce žádosti, podle toho, kdy vznikl „právní titul k bydlení členů domácnosti“. Když má každý člen domácnosti jiný titul, například jeden má nájem roky a druhý se do smlouvy přidal minulý měsíc, text neříká, čí titul se počítá. Podle jednoho čtení úřad vezme jen měsíc žádosti, podle druhého průměr tří měsíců, a dávka vyjde jinak.",
+      "ustanoveni": [
+        {
+          "kotva": "par_3-odst_3-pism_b",
+          "text": "§ 3 odst. 3 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_3-odst_3-pism_b"
+        },
+        {
+          "kotva": "par_3-odst_3-pism_a",
+          "text": "§ 3 odst. 3 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_3-odst_3-pism_a"
+        }
+      ],
+      "overeni": "§ 3 odst. 3 písm. b) mluví o titulu „členů domácnosti“ v množném čísle a neříká, zda rozhoduje nejnovější, nejstarší, nebo všechny tituly. Při rozdílných titulech tak vycházejí různá rozhodná období a odpověď v textu chybí.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus01.vyklad_titul_clenu_domacnosti",
+        "tvrzeni": "Výklad: manžel má nájem od roku 2015, manželka se do nájmu přidala 1. 4. 2027. Podle nejnovějšího titulu se náklady berou jen za květen, podle nejstaršího za únor až duben."
+      }
+    },
+    {
+      "id": "F356E0CCA",
+      "typ": "svinarna",
+      "nazev": "Ztráta příjmu se projeví se zpožděním",
+      "popis": "Příjem pro vznik nároku se bere jako průměr tří měsíců před měsícem žádosti. Kdo přijde o práci a hned požádá, tomu úřad započítá ještě plné výdělky z doby, kdy pracoval, a dávku mu nemusí přiznat. Nulový příjem se poprvé objeví až v dalším tříměsíčním období, takže člověk zůstane bez pomoci právě ve chvíli, kdy ji nejvíc potřebuje, a nemohl to nijak ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_3-odst_2",
+          "text": "§ 3 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_3-odst_2"
+        },
+        {
+          "kotva": "par_3-odst_4",
+          "text": "§ 3 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_3-odst_4"
+        }
+      ],
+      "overeni": "§ 3 odst. 2 výslovně bere příjem za tři měsíce před měsícem žádosti a ostatní ustanovení to nekorigují. Člověk, který přišel o práci, tak nemůže ovlivnit, že se mu započítají zaniklé výdělky, a scénář odpovídá textu.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus01.failing_prijem_pred_ztratou_prace",
+        "tvrzeni": "Failing (sviňárna): člověk přijde 30. 4. 2027 o práci, v květnu nemá žádný příjem, ale pro vznik nároku se počítá 30 000 z února až dubna. Nulový příjem se poprvé projeví až v období květen až červenec."
+      }
+    },
+    {
+      "id": "FB03EC313",
+      "typ": "lemplovina",
+      "nazev": "Do kterého měsíce patří výživné ze zahraničí",
+      "popis": "Odstavec 4 říká, že výživné se počítá do období, na které je stanoveno. Odstavec 5 říká, že každý příjem ze zahraničí se počítá do období, kdy byl vyplacen. Výživné ze zahraničí spadá pod obě pravidla, takže zpožděná platba za říjen může patřit do října i do prosince. Podle toho může rodina dávku v jednom měsíci dostat a v jiném ne.",
+      "ustanoveni": [
+        {
+          "kotva": "par_4-odst_4-pism_b",
+          "text": "§ 4 odst. 4 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_4-pism_b"
+        },
+        {
+          "kotva": "par_4-odst_5",
+          "text": "§ 4 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_5"
+        },
+        {
+          "kotva": "par_4-odst_1-pism_b-bod_1",
+          "text": "§ 4 odst. 1 písm. b) bod 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_1-pism_b-bod_1"
+        }
+      ],
+      "overeni": "§ 4 odst. 1 písm. b) body 1 a 2 výslovně zahrnují obdobná plnění ze zahraničí. Odst. 4 písm. b) je proto řadí do období, na které jsou stanovena, kdežto odst. 5 do období vyplacení, a oba odstavce dávají u zpožděné platby různý měsíc.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus02.vyklad_vyzivne_ze_zahranici",
+        "tvrzeni": "Výklad: výživné ze zahraničí na říjen 2026 vyplacené 15. 12. 2026. Podle odst. 4 písm. b) patří do října, podle odst. 5 do prosince."
+      }
+    },
+    {
+      "id": "F1F408BDE",
+      "typ": "lemplovina",
+      "nazev": "Minimum výživného u více dětí",
+      "popis": "Zákon určuje, že z dohody rodičů se počítá nejméně 2 500 Kč na první a 1 000 Kč na každé další dítě, není-li sjednáno víc. Neříká ale, zda se to porovnává u každého dítěte zvlášť, nebo s celkovou částkou, ani které dítě je první. Při dohodě 3 000 a 500 Kč tak vychází 3 500, 4 000, nebo 5 500 Kč podle toho, jak úředník čte. Vyšší započtený příjem může rodině vzít dávku.",
+      "ustanoveni": [
+        {
+          "kotva": "par_4-odst_1-pism_b-bod_2",
+          "text": "§ 4 odst. 1 písm. b) bod 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_1-pism_b-bod_2"
+        }
+      ],
+      "overeni": "Fráze „není-li tento příjem sjednán ve vyšší výši“ se dá vztáhnout k jednotlivému dítěti i k celkové částce a „první dítě“ není definováno. Čísla ve scénáři (4 000, 3 500 a 5 500 Kč) z textu skutečně vycházejí.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus02.vyklad_minimum_vice_deti",
+        "tvrzeni": "Výklad: dohoda rodičů 3 000 Kč na první a 500 Kč na druhé dítě. Po dětech se počítá 4 000 Kč, při porovnání součtu jen 3 500 Kč. Při opačném pořadí dětí po dětech 5 500 Kč."
+      }
+    },
+    {
+      "id": "F5AC98586",
+      "typ": "svinarna",
+      "nazev": "Výživné z dohody se počítá vyšší, než je",
+      "popis": "Když soud stanoví výživné 1 500 Kč, počítá se 1 500 Kč. Když se rodiče na stejné částce dohodnou sami, počítá se 2 500 Kč. Rodina, která nešla k soudu, má v papírech příjem, který nikdy nedostala, a může kvůli tomu přijít o dávku.",
+      "ustanoveni": [
+        {
+          "kotva": "par_4-odst_1-pism_b-bod_2",
+          "text": "§ 4 odst. 1 písm. b) bod 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_1-pism_b-bod_2"
+        },
+        {
+          "kotva": "par_4-odst_1-pism_b-bod_1",
+          "text": "§ 4 odst. 1 písm. b) bod 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_1-pism_b-bod_1"
+        }
+      ],
+      "overeni": "Podle § 4 odst. 1 písm. b) bodu 2 se u dohody bez soudu počítá minimálně 2 500 Kč na první dítě, i když se rodiče dohodli na méně. U soudem stanoveného výživného se počítá skutečná částka. Rodině se tak započte příjem, který nikdy nedostala, což scénář popisuje správně.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus02.failing_dohoda_vs_soud",
+        "tvrzeni": "Failing: soud stanovil 1 500 Kč a počítá se 1 500 Kč, rodiče se dohodli na stejných 1 500 Kč bez soudu a počítá se 2 500 Kč, které rodina nikdy nedostane."
+      }
+    },
+    {
+      "id": "F7F9361DC",
+      "typ": "svinarna",
+      "nazev": "Zúčtovaná, ale nevyplacená mzda",
+      "popis": "Mzda se počítá v období, kdy ji zaměstnavatel zúčtoval, ne kdy ji vyplatil. Pokud zaměstnavatel mzdu zúčtuje a nezaplatí, má zaměstnanec v příjmu peníze, které nedostal. Mzdové nároky od úřadu práce se mu za tutéž částku nepřičtou, takže zákon s nevyplacenou mzdou výslovně počítá jako s příjmem.",
+      "ustanoveni": [
+        {
+          "kotva": "par_4-odst_1-pism_a-bod_1",
+          "text": "§ 4 odst. 1 písm. a) bod 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_1-pism_a-bod_1"
+        },
+        {
+          "kotva": "par_4-odst_4-pism_a",
+          "text": "§ 4 odst. 4 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_4-pism_a"
+        },
+        {
+          "kotva": "par_4-odst_1-pism_h",
+          "text": "§ 4 odst. 1 písm. h)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_1-pism_h"
+        }
+      ],
+      "overeni": "Podle § 4 odst. 4 písm. a) se mzda počítá v období zúčtování, ne vyplacení. Písm. h) navíc počítá mzdové nároky jen v rozsahu, ve kterém je zaměstnavatel nezúčtoval. Zaměstnanec tak může mít v příjmu peníze, které nedostal, a nemůže to ovlivnit.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus02.failing_zuctovana_nevyplacena_mzda",
+        "tvrzeni": "Failing: zaměstnavatel zúčtoval 30 000 Kč a nic nevyplatil. Do příjmu jde 30 000 Kč a mzdové nároky za tutéž částku se už nepřičtou."
+      }
+    },
+    {
+      "id": "FE5351884",
+      "typ": "svinarna",
+      "nazev": "Daňový přeplatek padne tam, kam ho pošle úřad",
+      "popis": "Vrácený přeplatek na dani se přičte k příjmu v období, kdy ho finanční úřad vrátil, i když se týká celého minulého roku. Kdy to bude, určuje úřad, ne člověk. Roční přeplatek tak může v jediném měsíci zvednout příjem nad hranici a vzít dávku.",
+      "ustanoveni": [
+        {
+          "kotva": "par_4-odst_3",
+          "text": "§ 4 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_4-odst_3"
+        }
+      ],
+      "overeni": "§ 4 odst. 3 upravuje příjem v rozhodném období, v němž byl přeplatek vrácen. Kdy k tomu dojde, určuje finanční úřad, takže jednorázový výkyv příjmu člověk neovlivní.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus02.failing_preplatek_podle_data_uradu",
+        "tvrzeni": "Failing: přeplatek na dani za rok 2025 ve výši 12 000 Kč. Vrátí-li ho finanční úřad 20. 1. 2027, příjem za leden 2027 vyskočí z 8 000 na 20 000 Kč. Vrátí-li ho až 5. 2., leden zůstane 8 000 Kč. O tom, kam příjem padne, rozhoduje úřad, ne člověk."
+      }
+    },
+    {
+      "id": "F3ACC4825",
+      "typ": "lemplovina",
+      "nazev": "Nováček v paušálu, odstavec 3 nebo 4",
+      "popis": "Pro toho, kdo loni nepodnikal, říká odstavec 3 polovinu průměrné mzdy. Pro toho, kdo podniká v paušálním režimu, říká odstavec 4 celou průměrnou mzdu. Začínající živnostník v paušálu splňuje obojí a text neříká, které pravidlo vyhraje. Rozdíl je dvojnásobný, 22 800 Kč proti 45 600 Kč měsíčně.",
+      "ustanoveni": [
+        {
+          "kotva": "par_5-odst_3",
+          "text": "§ 5 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_5-odst_3"
+        },
+        {
+          "kotva": "par_5-odst_4",
+          "text": "§ 5 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_5-odst_4"
+        }
+      ],
+      "overeni": "Nováček v paušálním režimu spadá pod odst. 3 (50 % mzdy) i pod odst. 4 (100 % mzdy) a text nestanoví přednost. Rozdíl je dvojnásobný, takže jde o skutečnou lemplovinu.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus03.vyklad_pausal_novacek",
+        "tvrzeni": "Výklad: nováček s hlavní činností v paušálním pásmu 1. Má-li přednost odst. 4, započte se 45 600 Kč, má-li přednost odst. 3, jen 22 800 Kč."
+      }
+    },
+    {
+      "id": "FDB3A9998",
+      "typ": "svinarna",
+      "nazev": "Zavedený živnostník horší než nováček",
+      "popis": "Kdo loni podnikal jako hlavní činnost a vydělal skoro nic, tomu se počítá nejméně 80 % průměrné mzdy. Kdo začal podnikat až letos, tomu jen 50 %. U vedlejší činnosti je to naopak, zavedený s nulovým příjmem má započteno 0 Kč, nováček 10 % průměrné mzdy. Stejná skutečná situace tak vede k různým výsledkům jen podle toho, zda člověk podnikal i v loňském roce.",
+      "ustanoveni": [
+        {
+          "kotva": "par_5-odst_1",
+          "text": "§ 5 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_5-odst_1"
+        },
+        {
+          "kotva": "par_5-odst_3",
+          "text": "§ 5 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_5-odst_3"
+        }
+      ],
+      "overeni": "Podle § 5 odst. 1 se zavedené hlavní činnosti počítá aspoň 80 % průměrné mzdy, kdežto podle odst. 3 písm. a) nováčkovi 50 %. Čísla ve scénáři sedí a horší zacházení s člověkem, který měl slabý rok, text dokládá.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus03.failing_zavedeny_hlavni_horsi_nez_novacek",
+        "tvrzeni": "Failing: zavedený živnostník s hlavní činností a ročním příjmem 12 000 Kč se počítá s 36 480 Kč měsíčně, nováček ve stejné situaci jen s 22 800 Kč."
+      }
+    },
+    {
+      "id": "F0650AC29",
+      "typ": "svinarna",
+      "nazev": "Paušál počítá celou mzdu bez ohledu na výdělek",
+      "popis": "Kdo podniká v paušálním režimu, tomu se započte nejméně celá průměrná mzda, i když vydělá málo a činnost je jen vedlejší. Stejný člověk mimo paušál by měl započtenu skutečnou dvanáctinu příjmu, třeba 5 000 Kč místo 45 600 Kč. Drobný přivýdělek v paušálu tak může domácnost připravit o dávku, ačkoli skutečně žije z malých peněz.",
+      "ustanoveni": [
+        {
+          "kotva": "par_5-odst_4",
+          "text": "§ 5 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_5-odst_4"
+        }
+      ],
+      "overeni": "§ 5 odst. 4 stanoví pro paušální pásma pevné částky (pásmo 1 je celá průměrná mzda) bez ohledu na skutečný příjem a na to, zda jde o hlavní či vedlejší činnost. Drobný přivýdělek se tak započte řádově výš než skutečný příjem, což scénář s 5 000 Kč proti 45 600 Kč správně ukazuje.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus03.failing_pausal_vedlejsi_cela_mzda",
+        "tvrzeni": "Failing: vedlejší činnost s ročním příjmem 60 000 Kč. Mimo paušál se započte 5 000 Kč, v paušálním pásmu 1 celá průměrná mzda 45 600 Kč."
+      }
+    },
+    {
+      "id": "FD189640E",
+      "typ": "svinarna",
+      "nazev": "Bez dohody pečujících nikdo",
+      "popis": "Když o tutéž závislou osobu pečuje víc lidí a nedohodnou se písemně, nepovažuje se za zranitelnou osobu žádný z nich. Stačí, aby jeden z pečujících dohodu odmítl, třeba rozvedený rodič, a o zvýhodnění přijde i ten, kdo péči skutečně nese. Následky sporu, který neovlivní, nese pečující a nepřímo i závislá osoba.",
+      "ustanoveni": [
+        {
+          "kotva": "par_7-odst_3",
+          "text": "§ 7 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_7-odst_3"
+        }
+      ],
+      "overeni": "§ 7 odst. 3 věta druhá výslovně říká, že bez písemné dohody pečujících nelze za zranitelnou osobu považovat žádnou z nich. Dohodu může zablokovat druhý pečující, třeba rozvedený rodič, takže pečující, který péči skutečně nese, přijde o zvýhodnění bez vlastního zavinění.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus03.failing_pecujici_bez_dohody",
+        "tvrzeni": "Failing: dva pečující se nedohodnou, zranitelný není ani jeden."
+      }
+    },
+    {
+      "id": "F7AA69820",
+      "typ": "lemplovina",
+      "nazev": "Od kdy jde změnit prohlášení rodičů",
+      "popis": "Prohlášení rodičů o tom, ke komu dítě patří, jde změnit nejdříve po uplynutí tří kalendářních měsíců. Není jasné, jestli se počítá ode dne prohlášení, nebo celé měsíce. U prohlášení z 15. ledna to vychází buď na 15. dubna, nebo na 1. května, a rodič, ke kterému se dítě stěhuje, může přijít o dávku na dítě zhruba za půl měsíce.",
+      "ustanoveni": [
+        {
+          "kotva": "par_10-odst_3-pism_b",
+          "text": "§ 10 odst. 3 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_10-odst_3-pism_b"
+        }
+      ],
+      "overeni": "\"Po uplynutí 3 kalendářních měsíců\" jde číst jako tři plné kalendářní měsíce (od 1. 5.) i jako počítání od dne prohlášení (15. 4.). Výsledek se liší a text mezi výklady nerozhoduje.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus04.vyklad_zmena_prohlaseni",
+        "tvrzeni": "Výklad: prohlášení z 15. 1. 2027 jde změnit od 15. 4. 2027, nebo až od 1. 5. 2027."
+      }
+    },
+    {
+      "id": "F2B8E54A8",
+      "typ": "svinarna",
+      "nazev": "Osamělý rodič vždy spolu s prarodiči",
+      "popis": "Osamělý rodič, který s dítětem bydlí u svých rodičů, se s nimi posuzuje vždy, i když s nimi nehospodaří a platí si všechno sám. Vdaná matka nebo jiný dospělý ve stejném bytě se s nimi posuzuje jen při společném hrazení nákladů. Příjem prarodičů tak může osamělému rodiči sebrat dávku jen proto, že je sám.",
+      "ustanoveni": [
+        {
+          "kotva": "par_10-odst_6",
+          "text": "§ 10 odst. 6",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_10-odst_6"
+        }
+      ],
+      "overeni": "§ 10 odst. 6 věta druhá posuzuje osamělého rodiče bydlícího s vlastním rodičem společně bez podmínky společného hrazení nákladů. Jiné osoby se podle odst. 2 písm. e) a f) posuzují jen při společném hrazení. Osamělý rodič tak může přijít o dávku kvůli příjmu prarodičů, i když s nimi nehospodaří.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus04.failing_osamely_rodic_vzdy_s_prarodici",
+        "tvrzeni": "Failing: osamělá matka, která s prarodiči nehradí náklady, se s nimi posuzuje, vdaná matka ve stejné situaci ne."
+      }
+    },
+    {
+      "id": "FB243B78F",
+      "typ": "svinarna",
+      "nazev": "Rozhodnutí soudu přebije skutečnost",
+      "popis": "Dítě svěřené soudem jednomu rodiči se nikdy nepočítá do domácnosti druhého rodiče. Když dítě ve skutečnosti přejde k druhému rodiči a nové rozhodnutí soudu ještě není, tento rodič ho živí, ale do dávky ho započítat nemůže. Na průtahy soudu doplácí rodič, který se o dítě skutečně stará.",
+      "ustanoveni": [
+        {
+          "kotva": "par_10-odst_3-pism_a",
+          "text": "§ 10 odst. 3 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_10-odst_3-pism_a"
+        }
+      ],
+      "overeni": "§ 10 odst. 3 písm. a) výslovně vylučuje dítě svěřené soudem jednomu rodiči z domácnosti druhého, bez ohledu na skutečný stav. Otec, který se o dítě reálně stará, ho do dávky nezapočte, dokud soud nerozhodne, a ten průtah neovlivní.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus04.failing_svereno_matce_bydli_u_otce",
+        "tvrzeni": "Failing: otec, u kterého dítě skutečně bydlí, ho nemůže počítat do domácnosti, když je soudem svěřené matce."
+      }
+    },
+    {
+      "id": "F09416508",
+      "typ": "lemplovina",
+      "nazev": "Sčítají se hodiny z více dohod?",
+      "popis": "Zákon chce pracovní vztah alespoň na 30 hodin měsíčně, ale mluví o vztahu v jednotném čísle. Kdo má dvě dohody po 20 hodinách, odpracuje 40 hodin, a přesto podle doslovného čtení nesplní podmínku u žádné z nich. Pro člověka, který žije sám, to znamená rozdíl mezi dávkou a ničím.",
+      "ustanoveni": [
+        {
+          "kotva": "par_14-odst_1-pism_a",
+          "text": "§ 14 odst. 1 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_14-odst_1-pism_a"
+        },
+        {
+          "kotva": "par_16",
+          "text": "§ 16",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_16"
+        }
+      ],
+      "overeni": "§ 14 odst. 1 písm. a) mluví o jednom vztahu v rozsahu 30 hodin a text nerozhoduje, zda se hodiny z více dohod sčítají. Výsledky obou čtení se liší a u jednočlenné domácnosti rozhodují o nároku podle § 16.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus05.vyklad_dve_dohody_po_20_hodinach",
+        "tvrzeni": "Výklad: dvě dohody po 20 hodinách. Bez sčítání osoba aktivní není, se sčítáním je."
+      }
+    },
+    {
+      "id": "F99F1FC7E",
+      "typ": "lemplovina",
+      "nazev": "Platí dvouletý strop i pro pěstouna s odměnou?",
+      "popis": "Věta vyjmenuje tři skupiny pečujících a na konci připojí podmínku příspěvku pro „toto dítě“ a strop dvou let. U pěstouna s odměnou se žádné dítě předtím nezmiňuje, takže není jasné, jestli se ho podmínka a strop týkají. Podle jednoho čtení je pěstoun s odměnou pracovně aktivní celou dobu péče, podle druhého jen dva roky.",
+      "ustanoveni": [
+        {
+          "kotva": "par_14-odst_1-pism_c",
+          "text": "§ 14 odst. 1 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_14-odst_1-pism_c"
+        }
+      ],
+      "overeni": "Věta za výčtem tří skupin v § 14 odst. 1 písm. c) obsahuje podmínku s „toto dítě“ a dvouletý strop. Z textu nelze poznat, zda se vztahují na všechny tři skupiny, nebo jen na poslední, a pěstoun s odměnou je podle toho aktivní buď trvale, nebo jen dva roky.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus05.vyklad_pestoun_s_odmenou_po_dvou_letech",
+        "tvrzeni": "Výklad: pěstoun s odměnou tři roky po prvním příspěvku. Když se strop týká jen dalších skupin, je aktivní, když všech, není."
+      }
+    },
+    {
+      "id": "F3E4B1403",
+      "typ": "lemplovina",
+      "nazev": "Odkdy běží dva roky, když příspěvek nikdy nebyl?",
+      "popis": "Zákon počítá za splněnou podmínku příspěvku i tehdy, když se nevyplácí kvůli souběhu se soudním výživným nebo s důchodem. Dva roky ale začínají až měsícem, za který příspěvek poprvé náležel, a ten u takového dítěte nikdy nenastane. Buď lhůta nezačne vůbec a pečující je aktivní bez omezení, nebo začne už souběhem a po dvou letech skončí.",
+      "ustanoveni": [
+        {
+          "kotva": "par_14-odst_1-pism_c",
+          "text": "§ 14 odst. 1 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_14-odst_1-pism_c"
+        }
+      ],
+      "overeni": "Druhá část věty fiktivně považuje podmínku nároku za splněnou při souběhu, ale dva roky se počítají od měsíce, za který příspěvek „poprvé náležel“. U dítěte, jehož příspěvek nikdy nenáležel, text neříká, kdy lhůta začne, a obě čtení dávají jiný výsledek.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus05.vyklad_prispevek_nikdy_nenalezel",
+        "tvrzeni": "Výklad: příspěvek od ledna 2023 nikdy nenáležel kvůli soudnímu výživnému. Když lhůta bez prvního příspěvku nezačne, je osoba aktivní bez omezení, když začne souběhem, už není."
+      }
+    },
+    {
+      "id": "F1C8B9CFA",
+      "typ": "svinarna",
+      "nazev": "Exekuce ano, insolvence ne",
+      "popis": "K domu, o který člověk v posledním roce přišel exekucí, se nepřihlíží. Výjimka ale mluví jen o exekuci. Kdo o dům přišel v insolvenci nebo ho sám prodal, aby zaplatil dluhy dřív, než přijde exekutor, je z dávky na rok vyloučen, i když mu z prodeje nic nezbylo. Poškozuje to právě ty, kdo své dluhy řešili zodpovědněji.",
+      "ustanoveni": [
+        {
+          "kotva": "par_17-odst_1",
+          "text": "§ 17 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_17-odst_1"
+        }
+      ],
+      "overeni": "Výjimka v § 17 odst. 1 zmiňuje jen exekuci. Při ztrátě domu v insolvenci nebo prodejem na splacení dluhů se k němu rok přihlíží, a odst. 2 se na bývalé bydlení nevztahuje (užívají, ne užívali). Nárok tak zanikne, i když člověk nemohl výsledek ovlivnit.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus06a.failing_insolvence_na_rozdil_od_exekuce",
+        "tvrzeni": "Failing a sviňárna: o domov přišli 3. 8. 2026. Při exekuci se k němu nepřihlíží, při prodeji v insolvenci nebo dobrovolném prodeji na splacení dluhů ano a nárok zaniká."
+      }
+    },
+    {
+      "id": "FCB743054",
+      "typ": "lemplovina",
+      "nazev": "Nevyhovující byt: přijde člověk o celou dávku, nebo jen o peníze na bydlení?",
+      "popis": "Podle § 19 je byt splňující požadavky § 20 podmínkou jen pro složku na bydlení. Úvodní věta § 20 ale říká, že bez splnění těchto požadavků nevznikne ani netrvá nárok na dávku jako celek. Podle prvního čtení rodina v nevyhovujícím bytě přijde jen o příspěvek na bydlení, podle druhého i o peníze na živobytí. Poškození jsou nejchudší lidé v nejhorších bytech, kteří mohou podle výkladu úřadu zůstat úplně bez podpory.",
+      "ustanoveni": [
+        {
+          "kotva": "par_20",
+          "text": "§ 20",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_20"
+        },
+        {
+          "kotva": "par_19-odst_1-pism_c",
+          "text": "§ 19 odst. 1 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_19-odst_1-pism_c"
+        }
+      ],
+      "overeni": "Úvodní věta § 20 spojuje požadavky se vznikem a trváním nároku na dávku jako celek, kdežto § 19 odst. 1 písm. c) z nich dělá podmínku jen složky na bydlení. Obě čtení vedou k zásadně odlišnému výsledku a text mezi nimi nerozhoduje.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus06b.vyklad_vyklady_se_lisi",
+        "tvrzeni": "Výklad: oba výklady dávají pro stejný byt opačný výsledek."
+      }
+    },
+    {
+      "id": "FD11CFE30",
+      "typ": "svinarna",
+      "nazev": "Nájemník doplácí na chyby pronajímatele",
+      "popis": "Požadavky § 20 se týkají stavu bytu, ne chování domácnosti, a zákon nemá výjimku pro toho, kdo stav bytu nemůže ovlivnit. Když vlastník byt nezkolaudoval nebo neodstranil závadu, přijde nájemník s platnou smlouvou a zaplaceným nájmem o podporu na bydlení. Stejně dopadne domácnost, které dodavatel pro dluh odpojí elektřinu, a ztratí tak podporu právě ve chvíli, kdy na splacení dluhu nemá.",
+      "ustanoveni": [
+        {
+          "kotva": "par_20-pism_a",
+          "text": "§ 20 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_20-pism_a"
+        },
+        {
+          "kotva": "par_20-pism_g",
+          "text": "§ 20 písm. g)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_20-pism_g"
+        },
+        {
+          "kotva": "par_19-odst_1-pism_c",
+          "text": "§ 19 odst. 1 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_19-odst_1-pism_c"
+        }
+      ],
+      "overeni": "Požadavky § 20 (kolaudace, závady) se týkají stavu bytu a § 19 odst. 1 písm. c) na ně váže složku na bydlení. Nájemník, který stav bytu nemůže ovlivnit, o ni přijde, a text výjimku nemá.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus06b.failing_byt_nezkolaudovan_najemnik",
+        "tvrzeni": "Failing: nájemník s platnou smlouvou a placeným nájmem přijde o složku, protože vlastník byt nezkolaudoval. Nic jiného se nezměnilo."
+      }
+    },
+    {
+      "id": "F2830CFB2",
+      "typ": "lemplovina",
+      "nazev": "Příjem přesně na hranici 1,43násobku",
+      "popis": "Písmeno a) platí pro příjem „ve výši 1,43násobku nebo vyšší“, písmeno b) pro příjem „do výše 1,43násobku“. Domácnost s příjmem přesně na hranici splňuje obě písmena. Podle jednoho čtení dostane jen paušál na energie, podle druhého skutečné náklady až do 1,2násobku paušálu, takže v ukázce 3 000 Kč, nebo 3 600 Kč.",
+      "ustanoveni": [
+        {
+          "kotva": "par_23-odst_1-pism_a",
+          "text": "§ 23 odst. 1 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_23-odst_1-pism_a"
+        },
+        {
+          "kotva": "par_23-odst_1-pism_b",
+          "text": "§ 23 odst. 1 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_23-odst_1-pism_b"
+        },
+        {
+          "kotva": "par_23-odst_3-pism_a",
+          "text": "§ 23 odst. 3 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_23-odst_3-pism_a"
+        },
+        {
+          "kotva": "par_23-odst_3-pism_b",
+          "text": "§ 23 odst. 3 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_23-odst_3-pism_b"
+        }
+      ],
+      "overeni": "Písmena a) i b) zahrnují hodnotu přesně 1,43násobku („ve výši … nebo vyšší“ i „do výše“), takže se překrývají a vedou k různé částce. Jde o skutečný překryv hranic, ne o neurčitý pojem.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus07.vyklad_hranice_podle_pism_b",
+        "tvrzeni": "Výklad: tentýž příjem čtený podle písm. b) dává 3 600 Kč."
+      }
+    },
+    {
+      "id": "F50F1DC1B",
+      "typ": "svinarna",
+      "nazev": "Opravu dluží vlastník, následky nese nájemník",
+      "popis": "Lhůtu k nápravě dostane vždy jen příjemce dávky, vlastník bytu se o vadě jen dozví. Stavební nebo hygienické vady, které posuzuje stavební úřad a hygiena, ale nájemník obvykle sám opravit nemůže. Když vlastník opraví až po lhůtě, následky podle § 34 odst. 4 dopadnou na příjemce dávky.",
+      "ustanoveni": [
+        {
+          "kotva": "par_21-odst_2",
+          "text": "§ 21 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_21-odst_2"
+        },
+        {
+          "kotva": "par_21-odst_3-pism_a",
+          "text": "§ 21 odst. 3 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_21-odst_3-pism_a"
+        },
+        {
+          "kotva": "par_21-odst_3-pism_b",
+          "text": "§ 21 odst. 3 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_21-odst_3-pism_b"
+        }
+      ],
+      "overeni": "Lhůtu dostane jen příjemce a podle § 21 odst. 3 písm. a) ho úřad poučí o následcích podle § 34 odst. 4. Vlastník vadu jen oznámí, ale opravu může provést jen on, a když ji udělá po lhůtě, následky nese nájemník.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus07.failing_vlastnik_opravi_pozde_prijemce_nese",
+        "tvrzeni": "Failing: vadu může opravit jen vlastník a udělá to až 15. 1. 2027. Lhůta skončila 31. 12. 2026 a následky nese příjemce."
+      }
+    },
+    {
+      "id": "FFE182B14",
+      "typ": "lemplovina",
+      "nazev": "Čí pobyt musí trvat přes dva měsíce",
+      "popis": "Ubytovna je ubytovacím zařízením, jen když se v ní ubytovává na dobu delší než 2 měsíce v období 6 měsíců. Text neříká, jestli jde o to, jak zařízení obvykle ubytovává, nebo jak dlouho tam bydlí sám žadatel. Člověk, který se nastěhoval před šesti týdny, podle jednoho čtení na dávku na bydlení v ubytovně dosáhne a podle druhého ne.",
+      "ustanoveni": [
+        {
+          "kotva": "par_22-odst_2",
+          "text": "§ 22 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_22-odst_2"
+        }
+      ],
+      "overeni": "Věta „ubytování v něm je poskytováno na dobu delší než 2 měsíce“ se dá číst jako vlastnost zařízení i jako délka pobytu konkrétního člověka. Pro nově nastěhovaného žadatele to dává opačný výsledek a žádné jiné ustanovení to neřeší.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus07.vyklad_ubytovna_podle_osoby",
+        "tvrzeni": "Výklad: měří-li se délka u žadatele, tatáž ubytovna ubytovacím zařízením není."
+      }
+    },
+    {
+      "id": "FE5F6DDF3",
+      "typ": "lemplovina",
+      "nazev": "Příjem přesně na 1,43násobku spadá do obou písmen",
+      "popis": "Písmeno a) platí pro příjmy „ve výši 1,43násobku nebo vyšší“, písmeno b) pro příjmy „do výše 1,43násobku“. Domácnost s příjmem přesně na hranici splňuje obě a zákon neříká, které má přednost. Podle jednoho čtení dostane celý energetický paušál, podle druhého jen skutečné náklady, které můžou být mnohem nižší.",
+      "ustanoveni": [
+        {
+          "kotva": "par_24-odst_1-pism_a",
+          "text": "§ 24 odst. 1 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_24-odst_1-pism_a"
+        },
+        {
+          "kotva": "par_24-odst_1-pism_b",
+          "text": "§ 24 odst. 1 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_24-odst_1-pism_b"
+        },
+        {
+          "kotva": "par_24-odst_2-pism_a",
+          "text": "§ 24 odst. 2 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_24-odst_2-pism_a"
+        },
+        {
+          "kotva": "par_24-odst_2-pism_b",
+          "text": "§ 24 odst. 2 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_24-odst_2-pism_b"
+        },
+        {
+          "kotva": "par_25-pism_a",
+          "text": "§ 25 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_25-pism_a"
+        },
+        {
+          "kotva": "par_25-pism_b",
+          "text": "§ 25 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_25-pism_b"
+        }
+      ],
+      "overeni": "Písmeno a) říká „ve výši 1,43násobku nebo vyšší“ a písmeno b) „do výše 1,43násobku“, takže příjem přesně na hranici spadá do obou. Žádné ustanovení nestanoví přednost a výsledek se liší paušálem oproti skutečným nákladům.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus08.vyklad_hranice_143",
+        "tvrzeni": "Výklad: příjem přesně 14 300 Kč při životním minimu 10 000 Kč splňuje písmeno a) i b). Podle jednoho čtení se započte paušál 3 000 Kč, podle druhého skutečné náklady 1 000 Kč."
+      }
+    },
+    {
+      "id": "F184A292A",
+      "typ": "lemplovina",
+      "nazev": "Částka za tuhá paliva navíc, nebo místo zaplaceného",
+      "popis": "Odstavec 2 počítá tuhá paliva mezi energie a odstavec 3 započítává to, co domácnost skutečně zaplatila. Odstavec 4 k tomu „započítá“ pevnou měsíční částku, ale neříká, jestli se přičte k zaplacenému uhlí, nebo ho nahradí. Podle čtení vyjdou domácnosti, která topí uhlím, různé náklady.",
+      "ustanoveni": [
+        {
+          "kotva": "par_26-odst_2",
+          "text": "§ 26 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_26-odst_2"
+        },
+        {
+          "kotva": "par_26-odst_3",
+          "text": "§ 26 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_26-odst_3"
+        },
+        {
+          "kotva": "par_26-odst_4",
+          "text": "§ 26 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_26-odst_4"
+        }
+      ],
+      "overeni": "Odstavec 4 říká jen, že se pevná částka „započítá do nákladů na energie“, ale neříká, jestli místo zaplaceného za tuhá paliva, nebo navíc. Odstavec 3 přitom počítá skutečné náklady včetně tuhých paliv, takže vychází dvě různé částky.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus08.vyklad_tuha_paliva_navic_nebo_misto",
+        "tvrzeni": "Výklad: domácnost platí 800 Kč za elektřinu a 1 200 Kč měsíčně za uhlí. Když se částka 1 500 Kč přičte k zaplacenému uhlí, vyjde 3 500 Kč, když ho nahradí, 2 300 Kč."
+      }
+    },
+    {
+      "id": "FDDB247D6",
+      "typ": "netahlovina",
+      "nazev": "Chybí začátek prvního rozhodného období",
+      "popis": "Rozhodné období začíná měsícem po konci období „při posledním zvýšení“. Při prvním zvýšení žádné předchozí období není, a zákon tak neříká, od kdy se růst cen měří. Bez toho nejde ověřit podmínku růstu o 5 % ani spočítat strop zvýšení.",
+      "ustanoveni": [
+        {
+          "kotva": "par_27-odst_2",
+          "text": "§ 27 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_27-odst_2"
+        }
+      ],
+      "overeni": "První měsíc rozhodného období se odvozuje od „předchozího rozhodného období při posledním zvýšení“, které při prvním zvýšení neexistuje. Ve vloženém textu proto není určeno, od kdy se růst indexu měří, a nejde ověřit ani podmínku 5 % ani strop.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus08.failing_prvni_rozhodne_obdobi",
+        "tvrzeni": "Failing: při prvním zvýšení předchozí období neexistuje a začátek nového nejde určit."
+      }
+    },
+    {
+      "id": "FEBBB5A61",
+      "typ": "lemplovina",
+      "nazev": "Zvýšený energetický paušál odkazuje na prázdný odstavec",
+      "popis": "Domácnost, ve které jsou všichni zranitelní, má mít 1,4násobek částek „podle odstavce 1“. Odstavec 1 ale jen popisuje, co paušál pokrývá, a žádné částky v něm nejsou. Ty jsou až v odstavci 2. Kdo čte doslova, nemá co násobit, a jednočlenná zranitelná domácnost tak může dostat 2 300 Kč místo 3 220 Kč.",
+      "ustanoveni": [
+        {
+          "kotva": "par_32-odst_3",
+          "text": "§ 32 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_32-odst_3"
+        }
+      ],
+      "overeni": "§ 32 odst. 3 odkazuje na „částky podle odstavce 1“, ale částky jsou jen v odstavci 2. Doslovné čtení tak nedává co násobit a čtení podle smyslu dává 1,4 × 2 300 = 3 220 Kč.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus09.vyklad_energeticky_zranitelni_odkaz",
+        "tvrzeni": "Výklad: doslovně odstavec 1 částky nemá a zranitelná domácnost nedostane nic navíc. Podle smyslu má jednočlenná zranitelná domácnost 3 220 Kč."
+      }
+    },
+    {
+      "id": "F6DB57C97",
+      "typ": "lemplovina",
+      "nazev": "Strop zvýšení „pětinásobek indexu“ nemá jasný význam",
+      "popis": "Zákon říká, že částky lze zvýšit nejvýš o částku odpovídající pětinásobku indexu. Index je ale poměr, třeba 106 %, a ne částka v korunách. Při doslovném čtení je strop u částky 1 310 Kč 530 Kč, při čtení jako pětinásobek růstu cen jen 393 Kč. Na výkladu závisí, o kolik může vláda lidem příspěvek zvednout.",
+      "ustanoveni": [
+        {
+          "kotva": "par_30-odst_1",
+          "text": "§ 30 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_30-odst_1"
+        },
+        {
+          "kotva": "par_33-odst_1",
+          "text": "§ 33 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_33-odst_1"
+        }
+      ],
+      "overeni": "Index je poměr a ne částka v korunách, takže „částka odpovídající pětinásobku indexu“ nemá jednoznačný význam. Čtení 5 × 106 = 530 Kč a čtení 5 × 6 % = 30 % z 1 310 Kč, tedy 393 Kč, dávají různý strop. Totéž platí v § 33 odst. 1.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus09.vyklad_petinasobek_indexu",
+        "tvrzeni": "Výklad: index 106 %, částka 1 310 Kč. Doslovně je strop 530 Kč, při pětinásobku růstu 393 Kč."
+      }
+    },
+    {
+      "id": "FD49A5DF5",
+      "typ": "netahlovina",
+      "nazev": "Chybí začátek prvního rozhodného období",
+      "popis": "Rozhodné období pro zvýšení částek začíná měsícem po konci předchozího rozhodného období. Při prvním zvýšení po účinnosti zákona žádné předchozí období není, takže nelze říct, odkud se růst cen měří. Vláda tak buď nemůže první zvýšení řádně odůvodnit, nebo si začátek zvolí libovolně.",
+      "ustanoveni": [
+        {
+          "kotva": "par_30-odst_2",
+          "text": "§ 30 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_30-odst_2"
+        },
+        {
+          "kotva": "par_33-odst_2",
+          "text": "§ 33 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_33-odst_2"
+        }
+      ],
+      "overeni": "§ 30 odst. 2 určuje začátek rozhodného období jen odkazem na předchozí zvýšení, které při prvním zvýšení neexistuje. V uvedeném textu žádné ustanovení počáteční období nestanoví a první zvýšení nastat musí, takže nejde o hypotetický případ.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus09.failing_prvni_rozhodne_obdobi",
+        "tvrzeni": "Failing: při prvním zvýšení žádné předchozí rozhodné období není a začátek nelze určit."
+      }
+    },
+    {
+      "id": "F5E6578FC",
+      "typ": "lemplovina",
+      "nazev": "Od čeho se odečítá 30 % příjmu",
+      "popis": "Věta „od kterého se odečte 30 % tohoto příjmu“ se dá vztáhnout k příjmu i k celému rozdílu, obě slova jsou mužského rodu. Podle prvního čtení se z příjmu započítá jen 70 %, podle druhého se 30 % odečte navíc od už spočteného rozdílu. Při potřebách 10 000 Kč a příjmu 5 000 Kč vyjde 6 500 Kč, nebo jen 3 500 Kč. Rodina tak může dostat o tři tisíce měsíčně méně podle toho, jak úředník větu přečte.",
+      "ustanoveni": [
+        {
+          "kotva": "par_36-odst_1",
+          "text": "§ 36 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_36-odst_1"
+        }
+      ],
+      "overeni": "Vztažné „od kterého“ se gramaticky dá vztáhnout k příjmu i k rozdílu a dává to 6 500 nebo 3 500 Kč, takže výpočty jsou správné. První čtení je přirozenější, ale druhé není vyloučeno a rozdíl je materiální.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus10.vyklad_zivobyti_tricet_procent",
+        "tvrzeni": "Výklad: částky na potřeby 10 000 Kč a příjem 5 000 Kč dávají podle čtení 6 500 Kč nebo 3 500 Kč."
+      }
+    },
+    {
+      "id": "FC3F33A62",
+      "typ": "lemplovina",
+      "nazev": "Co znamená spočítat bydlení bez osoby",
+      "popis": "Když v domácnosti žije člověk bez nároku, složka na bydlení se má spočítat „bez zohlednění této osoby“. Text neříká, jestli se vynechá jeho podíl na nájmu, jeho příjem, nebo obojí. Ve stejné tříčlenné domácnosti tak vyjde 3 200, 5 000 nebo 9 000 Kč měsíčně. Poškozená je domácnost, u které úřad zvolí nejpřísnější čtení.",
+      "ustanoveni": [
+        {
+          "kotva": "par_34-odst_2",
+          "text": "§ 34 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_34-odst_2"
+        }
+      ],
+      "overeni": "„Bez zohlednění této osoby“ neříká, zda se vynechá podíl na nákladech, příjem, nebo obojí. Ve scénáři to dává 3 200, 5 000 nebo 9 000 Kč, což odpovídá třem čtením textu.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus10.vyklad_bydleni_bez_osoby",
+        "tvrzeni": "Výklad: tříčlenná domácnost, náklady 12 000 Kč, určená část 30 %, ostatní mají příjem 10 000 Kč, osoba bez nároku 6 000 Kč. Podle tří čtení vyjde 3 200, 5 000 nebo 9 000 Kč."
+      }
+    },
+    {
+      "id": "F36904627",
+      "typ": "svinarna",
+      "nazev": "Celá domácnost platí za jednoho člena",
+      "popis": "Když jeden člen domácnosti opakovaně znemožní úřadu posouzení, klesne složka na bydlení na nulu celé domácnosti. Přijdou o ni i partner a děti, kteří to nemohli nijak ovlivnit. Hrozí jim tím ztráta bydlení za cizí jednání.",
+      "ustanoveni": [
+        {
+          "kotva": "par_34-odst_3",
+          "text": "§ 34 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_34-odst_3"
+        }
+      ],
+      "overeni": "§ 34 odst. 3 srazí složku na bydlení na 0 Kč celé domácnosti a nic nevyjímá ostatní členy. Matka s dítětem tak přijdou o bydlení kvůli jednání, které nemohli ovlivnit.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus10.failing_bydleni_cizi_znemozneni",
+        "tvrzeni": "Failing: jeden dospělý dvakrát znemožní posouzení, matka s dítětem, kteří nic neprovedli, přijdou o celou složku na bydlení."
+      }
+    },
+    {
+      "id": "FE954032A",
+      "typ": "svinarna",
+      "nazev": "Dítě přijde o bonus kvůli dospělému",
+      "popis": "Bonus na dítě se dá jen tehdy, když je pracovně aktivní každý dospělý, který není zranitelný. Stačí jeden neaktivní člen domácnosti a bonus ztratí dítě i rodič, který pracuje. Dítě nese následek jednání, které nemůže ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_38-pism_c",
+          "text": "§ 38 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_38-pism_c"
+        }
+      ],
+      "overeni": "§ 38 písm. c) podmiňuje bonus tím, že je pracovně aktivní každý člen domácnosti, který není zranitelný. Bonus tak ztratí dítě i pracující rodič kvůli neaktivitě jiného člena, kterou neovlivní.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus10.failing_bonus_neaktivni_rodic",
+        "tvrzeni": "Failing: jeden rodič není pracovně aktivní, dítě o bonus přijde, i když druhý rodič pracuje."
+      }
+    },
+    {
+      "id": "FBD510A31",
+      "typ": "lemplovina",
+      "nazev": "Pětinásobek indexu jako strop zvýšení",
+      "popis": "Vláda smí zvýšit částky na dítě „maximálně o částku odpovídající pětinásobku příslušného indexu“. Index je číslo kolem 106, nebo podíl 1,06, a pětinásobek z něj žádnou rozumnou částku nedává. Při růstu cen o 6 % vychází strop 5 Kč, 530 Kč, nebo při čtení jako pětinásobek růstu 300 Kč. Rodiny tak nemají jistotu, o kolik smí bonus na dítě vůbec vzrůst.",
+      "ustanoveni": [
+        {
+          "kotva": "par_39-odst_4",
+          "text": "§ 39 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_4"
+        }
+      ],
+      "overeni": "„Pětinásobek příslušného indexu“ nedává jednoznačnou částku a jiné ustanovení to neřeší. Z něj vycházejí zcela odlišné stropy (5 Kč, 530 Kč, 300 Kč), nejde o běžný neurčitý pojem.",
+      "lean": {
+        "veta": ".vyklad_strop_zvyseni",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "FE9DB037B",
+      "typ": "lemplovina",
+      "nazev": "Kolik měsíců rodina přijde o částku na dítě",
+      "popis": "Po přestupku kvůli školní docházce se částka na dítě nezapočítává „po dobu 3 kalendářních měsíců ode dne“ právní moci. Když se to počítá ode dne do dne a rozhodnutí nabude moci uprostřed měsíce, dostane rodina za načatý první i poslední měsíc vyšší částku, protože za část měsíce náleží vyšší dávka. Přijde tak jen o dva měsíce. Když jde o tři celé kalendářní měsíce, přijde o tři.",
+      "ustanoveni": [
+        {
+          "kotva": "par_39-odst_3",
+          "text": "§ 39 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_3"
+        },
+        {
+          "kotva": "par_43-odst_2",
+          "text": "§ 43 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_43-odst_2"
+        }
+      ],
+      "overeni": "Spojení „3 kalendářních měsíců ode dne“ jde číst jako tři celé kalendářní měsíce nebo jako období ode dne ke dni. Podle § 43 odst. 2 se pak za načaté měsíce dá vyšší částka, takže rodina přijde o dva měsíce místo tří.",
+      "lean": {
+        "veta": ".vyklad_tri_mesice_bez_castky",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "F1C627B7D",
+      "typ": "lemplovina",
+      "nazev": "Nemocenské za neúplný měsíc",
+      "popis": "Nemocenské a odměna pěstouna se pro pracovní bonus počítají, „pokud nárok na ně trval v rozhodném období celý kalendářní měsíc“. Nejde poznat, zda se započte jen nemocenské za celé měsíce, nebo stačí jeden celý měsíc a započte se všechno. Kdo byl nemocný od poloviny ledna do konce února, má podle prvního čtení započteno 6 000 Kč, podle druhého 9 000 Kč, a pracovní bonus se mu tím liší o stovky korun.",
+      "ustanoveni": [
+        {
+          "kotva": "par_40-odst_2-pism_c",
+          "text": "§ 40 odst. 2 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_c"
+        },
+        {
+          "kotva": "par_40-odst_2-pism_d",
+          "text": "§ 40 odst. 2 písm. d)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_d"
+        }
+      ],
+      "overeni": "Podmínka „pokud nárok na ně trval celý kalendářní měsíc“ jde vztáhnout na každý měsíc zvlášť, nebo na nemocenské jako celek, když zahrnuje aspoň jeden celý měsíc. Výsledek se liší a text to nerozhoduje.",
+      "lean": {
+        "veta": ".vyklad_nemocenske_cely_mesic",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "F16053F25",
+      "typ": "lemplovina",
+      "nazev": "Od kterého posouzení se čekají tři měsíce",
+      "popis": "Změna příjmu se posoudí „vždy po uplynutí 3 měsíců od předchozího posouzení“. Úřad ale posuzuje nárok znovu i při změně složení domácnosti, třeba když se narodí dítě. Když tři měsíce běží od každého posouzení, odkládá narození dítěte promítnutí poklesu příjmu. Rodina s příjmy posouzenými 1. března a narozeným dítětem 1. května čeká na nový výpočet příjmu do 1. června, nebo až do 1. srpna.",
+      "ustanoveni": [
+        {
+          "kotva": "par_44-odst_1",
+          "text": "§ 44 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_44-odst_1"
+        }
+      ],
+      "overeni": "Text neříká, zda „předchozí posouzení“ znamená jakékoli posouzení, nebo jen posouzení příjmu. Podle prvního čtení se tříměsíční lhůta po posouzení kvůli narození dítěte restartuje, podle druhého ne, takže výsledek je jiný (červen nebo srpen).",
+      "lean": {
+        "veta": ".vyklad_posouzeni_po_zmene_slozeni",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "F1F584621",
+      "typ": "svinarna",
+      "nazev": "Chudší rodina dostane na dítě polovinu",
+      "popis": "Rodina s příjmem do 1,43násobku životního minima dostane na každé dítě 500 Kč, rodina s příjmem o sto korun vyšším dostane 1 000 Kč. Čím je rodina chudší, tím méně jí bonus na dítě dá, pokud nejsou zranitelní úplně všichni její členové. Na samé hranici tak sto korun příjmu navíc přinese rodině se dvěma dětmi tisíc korun bonusu navíc.",
+      "ustanoveni": [
+        {
+          "kotva": "par_39-odst_2-pism_b",
+          "text": "§ 39 odst. 2 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_2-pism_b"
+        },
+        {
+          "kotva": "par_39-odst_2-pism_c",
+          "text": "§ 39 odst. 2 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_2-pism_c"
+        }
+      ],
+      "overeni": "§ 39 odst. 2 písm. c) dává domácnosti do 1,43násobku životního minima 500 Kč na dítě a písm. b) o něco bohatší domácnosti 1 000 Kč. Chudší rodina tak dostane méně, aniž by to zavinila, a výjimka platí jen pro domácnosti složené výhradně ze zranitelných osob. Rozdíl 1 000 Kč u dvou dětí odpovídá textu.",
+      "lean": {
+        "veta": ".failing_bonus_chudsi_dostane_mene",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "F2BF8E9E6",
+      "typ": "svinarna",
+      "nazev": "Rodičovská ze zahraničí se nepočítá",
+      "popis": "Pro pracovní bonus se počítá rodičovský příspěvek navazující na mateřskou i odměna pěstouna. Ze zahraničí se ale počítají jen příjmy obdobné mzdě, podnikání a nemocenským dávkám. Matka, která po mateřské v Německu pobírá tamní rodičovskou dávku, tak o pracovní bonus přijde, ačkoli by ho se stejnou českou dávkou dostala. Poškozené jsou hlavně rodiny pohraničních pracovníků.",
+      "ustanoveni": [
+        {
+          "kotva": "par_40-odst_2-pism_e",
+          "text": "§ 40 odst. 2 písm. e)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_e"
+        },
+        {
+          "kotva": "par_40-odst_2-pism_f",
+          "text": "§ 40 odst. 2 písm. f)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_f"
+        },
+        {
+          "kotva": "par_40-odst_2-pism_d",
+          "text": "§ 40 odst. 2 písm. d)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_d"
+        }
+      ],
+      "overeni": "Písm. e) odkazuje na zahraniční příjmy obdobné jen písm. a) až c). Písm. d) a f), tedy odměna pěstouna a navazující rodičovský příspěvek, ve výčtu zahraničních příjmů chybí. Zahraniční rodičovská dávka se tak nezapočte, ačkoli stejná česká dávka ano, a rodina to nemůže ovlivnit.",
+      "lean": {
+        "veta": ".failing_rodicovska_ze_zahranici",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "FA553E0B0",
+      "typ": "svinarna",
+      "nazev": "Po ztrátě práce tři měsíce na staré dávce",
+      "popis": "Změna příjmu se posuzuje vždy až po uplynutí tří měsíců od předchozího posouzení, a to ani na žádost dříve. Kdo přijde o práci den po posouzení, dostává další tři měsíce dávku spočítanou podle mzdy, kterou už nemá. Rodina tak nese výpadek příjmu sama právě v době, kdy pomoc potřebuje nejvíc.",
+      "ustanoveni": [
+        {
+          "kotva": "par_44-odst_1",
+          "text": "§ 44 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_44-odst_1"
+        }
+      ],
+      "overeni": "§ 44 odst. 1 výslovně posuzuje změny příjmu až po 3 měsících od předchozího posouzení a výjimka pro žádost tam není. Po ztrátě práce tak rodina nějakou dobu pobírá dávku podle příjmu, který už nemá, a ztrátu zaměstnání nezavinila ani neovlivnila.",
+      "lean": {
+        "veta": ".failing_ztrata_prace_ceka",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "F9D123D16",
+      "typ": "netahlovina",
+      "nazev": "Kdy začíná první rozhodné období",
+      "popis": "Rozhodné období pro zvýšení částek na dítě začíná měsícem po konci období „při posledním zvýšení“. Při prvním zvýšení po účinnosti zákona žádné předchozí zvýšení není a začátek období text neurčuje. Není tak jasné, od kdy se růst cen měří a zda vláda vůbec smí částky poprvé zvýšit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_39-odst_5",
+          "text": "§ 39 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_5"
+        }
+      ],
+      "overeni": "§ 39 odst. 5 určuje začátek rozhodného období jen odkazem na předchozí zvýšení. Při prvním zvýšení žádné předchozí není, takže začátek období text neurčuje. Tvrzení, že vláda „vůbec nesmí“ částky zvýšit, je přehnané, ale mezera v určení začátku období je skutečná.",
+      "lean": {
+        "veta": ".failing_prvni_obdobi_neurceno",
+        "tvrzeni": ""
+      }
+    },
+    {
+      "id": "FD037334A",
+      "typ": "svinarna",
+      "nazev": "Skok na hranici 1,43násobku životního minima",
+      "popis": "Domácnost s příjmem přesně 1,43násobku životního minima dostane na každé dítě 500 Kč, domácnost s příjmem o korunu vyšším už 1 000 Kč. U tří dětí tak koruna příjmu navíc přinese 1 500 Kč měsíčně. Nejchudší rodiny, které nejsou celé složené ze zranitelných osob, dostávají na dítě poloviční částku a přechod mezi pásmy není plynulý, i když u hranic trojnásobku a čtyřnásobku zákon plynulý přechod má.",
+      "ustanoveni": [
+        {
+          "kotva": "par_39-odst_2-pism_b",
+          "text": "§ 39 odst. 2 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_2-pism_b"
+        },
+        {
+          "kotva": "par_39-odst_2-pism_c",
+          "text": "§ 39 odst. 2 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_2-pism_c"
+        }
+      ],
+      "overeni": "Při příjmu přesně na hranici 1,43násobku dává písm. c) 500 Kč na dítě a při příjmu o korunu vyšším písm. b) 1 000 Kč, u tří dětí tedy rozdíl 1 500 Kč. Skok je v textu doložen. U hranic 3násobku a 4násobku je přechod naopak plynulý, což finding správně uvádí.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11a.failing_skok_na_hranici_143",
+        "tvrzeni": "Failing (sviňárna): příjem přesně 1,43násobek dává 500 Kč na dítě, o korunu vyšší příjem dává 1 000 Kč. U tří dětí koruna příjmu navíc přinese 1 500 Kč bonusu."
+      }
+    },
+    {
+      "id": "FAD8C57DD",
+      "typ": "lemplovina",
+      "nazev": "Které tři měsíce bez částky na dítě",
+      "popis": "Zákon říká, že částka na dítě se nezapočítává po dobu tří kalendářních měsíců ode dne právní moci rozhodnutí o přestupku. Nabude-li rozhodnutí moci 15. ledna, lze to číst jako leden až březen, únor až duben, nebo 15. ledna až 14. dubna, kdy jsou dotčené čtyři měsíce. Podle čtení rodina přijde o částku v jiných měsících a jednou i o čtyři měsíce místo tří.",
+      "ustanoveni": [
+        {
+          "kotva": "par_39-odst_3",
+          "text": "§ 39 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_3"
+        }
+      ],
+      "overeni": "Výraz „3 kalendářních měsíců ode dne nabytí právní moci“ lze vyložit jako celé kalendářní měsíce (leden až březen, nebo únor až duben) i jako lhůtu od 15. 1. do 14. 4. Podle jednotlivých čtení se vyloučené měsíce liší, takže jde o skutečnou dvojí výkladovou možnost.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11a.vyklad_tri_mesice_ode_dne",
+        "tvrzeni": "Výklad: rozhodnutí nabylo právní moci 15. 1. 2027. Duben 2027 je podle jednoho čtení vyloučený, podle druhého ne, a leden naopak."
+      }
+    },
+    {
+      "id": "FBD510A31",
+      "typ": "lemplovina",
+      "nazev": "Pětinásobek indexu jako strop zvýšení",
+      "popis": "Vláda smí částky na dítě zvýšit nejvýše o částku odpovídající pětinásobku indexu spotřebitelských cen. Index je číslo kolem 106, takže jedno čtení dává strop 530 Kč, druhé čtení bere pětinásobek růstu 6 % a dává 30 % z 1 000 Kč, tedy 300 Kč. Text neříká, v jakých jednotkách se pětinásobek indexu převádí na korunovou částku, a strop se podle výkladu liší skoro o polovinu.",
+      "ustanoveni": [
+        {
+          "kotva": "par_39-odst_4",
+          "text": "§ 39 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_39-odst_4"
+        }
+      ],
+      "overeni": "„Pětinásobek příslušného indexu“ nedává jednoznačnou částku a jiné ustanovení to neřeší. Z něj vycházejí zcela odlišné stropy (5 Kč, 530 Kč, 300 Kč), nejde o běžný neurčitý pojem.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11a.vyklad_strop_zvyseni",
+        "tvrzeni": "Výklad: index vzrostl na 106,0 %. Strop zvýšení částky 1 000 Kč je podle jednoho čtení 530 Kč, podle druhého 300 Kč."
+      }
+    },
+    {
+      "id": "F185DA189",
+      "typ": "lemplovina",
+      "nazev": "Celý měsíc nároku po měsících, nebo za celé období",
+      "popis": "Nemocenská a odměna pěstouna se do příjmu pro pracovní bonus počítají, pokud nárok trval v rozhodném období celý kalendářní měsíc. Kdo byl nemocný celý leden a půl února, dostane podle jednoho čtení započtený jen leden, podle druhého i únor, protože podmínku celého měsíce v období splnil. Pracovní bonus se tím liší o 40 % z únorové nemocenské.",
+      "ustanoveni": [
+        {
+          "kotva": "par_40-odst_2-pism_c",
+          "text": "§ 40 odst. 2 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_c"
+        },
+        {
+          "kotva": "par_40-odst_2-pism_d",
+          "text": "§ 40 odst. 2 písm. d)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_d"
+        }
+      ],
+      "overeni": "Podmínka „nárok trval v rozhodném období celý kalendářní měsíc“ jde číst jako test každého měsíce zvlášť, nebo jako podmínku splněnou jedním celým měsícem v období. Scénář s lednem a půlkou února dává při obou čteních jiný výsledek.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11a.vyklad_nemocenska_cely_mesic",
+        "tvrzeni": "Výklad: nemocenská celý leden 10 000 Kč a půl února 5 000 Kč. Podle jednoho čtení se započte jen leden, podle druhého i únor."
+      }
+    },
+    {
+      "id": "F48AE2F03",
+      "typ": "svinarna",
+      "nazev": "Kratší nemoc snižuje pracovní bonus víc než dlouhá",
+      "popis": "Kdo onemocní v polovině měsíce, má pro pracovní bonus započtenou jen mzdu a nemocenská za druhou půlku měsíce se ztratí. Kdo je nemocný celý měsíc, má započtenou celou nemocenskou. Člověk, který pracoval déle, tak může mít nižší pracovní bonus než ten, kdo byl celý měsíc doma, a termín onemocnění přitom ovlivnit nemohl.",
+      "ustanoveni": [
+        {
+          "kotva": "par_40-odst_2-pism_c",
+          "text": "§ 40 odst. 2 písm. c)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_c"
+        }
+      ],
+      "overeni": "Písm. c) výslovně vyžaduje celý kalendářní měsíc nároku, takže nemocenská za půl měsíce se nezapočte a za celý měsíc ano. Člověk, který onemocněl v půlce měsíce, tak může mít zdroj započtený hůř než ten, kdo byl nemocný celý měsíc, a nemohl to ovlivnit.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11a.failing_kratsi_nemoc_horsi",
+        "tvrzeni": "Failing (sviňárna): kdo onemocní v polovině měsíce (mzda 10 000 Kč a nemocenská 6 000 Kč), má pro bonus jen mzdu. Kdo je nemocný celý měsíc (nemocenská 12 000 Kč), má víc."
+      }
+    },
+    {
+      "id": "F17FCCAD9",
+      "typ": "svinarna",
+      "nazev": "Zahraniční rodičovský příspěvek se nepočítá",
+      "popis": "Český rodičovský příspěvek navazující na peněžitou pomoc v mateřství se do příjmu pro pracovní bonus počítá. Zahraniční příjmy se ale počítají jen tehdy, když jsou obdobou mzdy, podnikání nebo nemocenské, takže obdobná zahraniční rodičovská dávka po zahraniční mateřské se nezapočte. Rodič, který pracoval a byl na mateřské v cizině, má v jinak stejné situaci nižší pracovní bonus než rodič, který to prožil v Česku.",
+      "ustanoveni": [
+        {
+          "kotva": "par_40-odst_2-pism_e",
+          "text": "§ 40 odst. 2 písm. e)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_e"
+        },
+        {
+          "kotva": "par_40-odst_2-pism_f",
+          "text": "§ 40 odst. 2 písm. f)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_40-odst_2-pism_f"
+        }
+      ],
+      "overeni": "Písm. e) odkazuje jen na písm. a) až c), takže zahraniční obdoba rodičovského příspěvku z písm. f) se nezapočte. Český rodič má stejnou situaci započtenou a rodič z ciziny ne, a o místě mateřské nerozhodl.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11a.failing_zahranicni_rodicovsky",
+        "tvrzeni": "Failing (sviňárna): rodičovský příspěvek po peněžité pomoci v mateřství se započte, obdobná zahraniční dávka po zahraniční mateřské ne."
+      }
+    },
+    {
+      "id": "F731E500C",
+      "typ": "svinarna",
+      "nazev": "Pomalý úřad zkrátí zvýšení dávky",
+      "popis": "Když má domácnost dávku 0 Kč, úřad podle zákona sám zjišťuje její nové příjmy a člověk o nic žádat nemusí. Dávka se ale zvýší až ode dne, kdy úřad potřebu zjistí. Když úřad údaje zjistí v dubnu, dostane rodina za duben 3 000 Kč, když až začátkem května, za duben nedostane nic. O výši tak rozhoduje rychlost úřadu, kterou člověk nijak neovlivní.",
+      "ustanoveni": [
+        {
+          "kotva": "par_44-odst_2-pism_a",
+          "text": "§ 44 odst. 2 písm. a)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_44-odst_2-pism_a"
+        },
+        {
+          "kotva": "par_42-odst_2",
+          "text": "§ 42 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_42-odst_2"
+        }
+      ],
+      "overeni": "Podle § 44 odst. 2 písm. a) se dávka zvýší až ode dne, kdy Úřad práce zjistil potřebu přepočtu, a podle § 42 odst. 2 ji u nulové dávky zjišťuje on sám. Člověk tak přijde o peníze za dobu, kterou způsobila pomalost úřadu a on ji neovlivní.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11b.failing_pomaly_urad_zkrati_zvyseni",
+        "tvrzeni": "Failing (sviňárna): stejná domácnost, úřad příjmy z úřední povinnosti zjistí až 3. 5. 2027. Za duben dostane 0 Kč místo 3 000 Kč, ač o žádné zvýšení žádat nemusela."
+      }
+    },
+    {
+      "id": "FBC7251C4",
+      "typ": "lemplovina",
+      "nazev": "Od kterého posouzení běží tři měsíce",
+      "popis": "Změna příjmu se posuzuje vždy po třech měsících od předchozího posouzení. Text neříká, zda tím je jen předchozí posouzení příjmu, nebo každé posouzení, třeba po narození dítěte. Rodině, které v únoru přibude dítě, se snížený příjem podle jednoho čtení zohlední od dubna, podle druhého až od poloviny května.",
+      "ustanoveni": [
+        {
+          "kotva": "par_44-odst_1",
+          "text": "§ 44 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_44-odst_1"
+        }
+      ],
+      "overeni": "§ 44 odst. 1 neříká, zda se tři měsíce počítají od posouzení příjmu, nebo od jakéhokoli posouzení nároku, například kvůli změně složení domácnosti. Obě čtení jsou možná a dávají jiné datum.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus11b.vyklad_predchozi_posouzeni",
+        "tvrzeni": "Výklad: příjem posouzen 1. 1. 2027, 15. 2. se kvůli narození dítěte posoudil nárok znovu. Příjem se znovu posoudí 1. 4., nebo až 15. 5. 2027."
+      }
+    },
+    {
+      "id": "F60862E51",
+      "typ": "lemplovina",
+      "nazev": "Tři roky zpět od žádosti, nebo od zjištění",
+      "popis": "Doplatek se přizná nejvýš tři roky zpět „ode dne, kdy úřad chybu zjistil, nebo ode dne podání žádosti“. Text neříká, co platí, když člověk požádá dřív, než úřad chybu potvrdí. Když úřad žádost vyřizuje rok, přijde člověk podle čtení „od zjištění“ o celý rok doplatku jen kvůli průtahům úřadu.",
+      "ustanoveni": [
+        {
+          "kotva": "par_48",
+          "text": "§ 48",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_48"
+        }
+      ],
+      "overeni": "§ 48 spojuje dvě rozhodné chvíle spojkou „nebo“ a neříká, která platí, když žádost předchází zjištění úřadu. Scénář ukazuje reálný rozdíl o celý rok doplatku.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus12.vyklad_doplatek_zadost_nebo_zjisteni",
+        "tvrzeni": "Výklad: chyba od 1. 1. 2023, žádost 2. 3. 2026, Úřad práce chybu potvrdí až 1. 3. 2027. Podle žádosti se doplácí od 2. 3. 2023, podle zjištění až od 1. 3. 2024."
+      }
+    },
+    {
+      "id": "F5A4CA3CA",
+      "typ": "svinarna",
+      "nazev": "Lékař nemá termín, dávka se přesto zamítne",
+      "popis": "Úřad určí lhůtu na lékařské vyšetření a kdo se mu v ní nepodrobí, tomu dávku zamítne nebo sníží. Zákon nepočítá s tím, že vyšetření nestihne bez vlastní viny, třeba protože lékař nemá volný termín nebo je člověk v nemocnici. Následek tak nese nemocný člověk za něco, co nemohl ovlivnit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_51-odst_5",
+          "text": "§ 51 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_51-odst_5"
+        }
+      ],
+      "overeni": "§ 51 odst. 5 výslovně stanoví zamítnutí, odnětí nebo snížení dávky, když se člen domácnosti v určené lhůtě nepodrobí vyšetření. Výjimku pro překážku bez jeho viny, třeba plně obsazený lékař nebo hospitalizace, text neuvádí. Člověk tak přijde o dávku kvůli něčemu, co neovlivnil.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus12.failing_vysetreni_termin_lekare",
+        "tvrzeni": "Sviňárna: orgán určí na vyšetření lhůtu do 1. 3. 2027, lékař má první volný termín až 15. 3. 2027. Člověk vyšetření nemohl stihnout, a přesto se dávka zamítne."
+      }
+    },
+    {
+      "id": "F912F5067",
+      "typ": "svinarna",
+      "nazev": "Peníze dál chodí na účet bývalého partnera",
+      "popis": "Dávka smí chodit na účet manžela nebo partnera, a zákon přitom zkoumá jen to, zda s ním příjemce mohl disponovat v den, kdy se způsob výplaty určil. Když se pár rozejde a příjemkyně hned požádá o jiný účet, úřad jí vyhoví až od dalšího měsíce. Nejméně jedna výplata dávky státní sociální pomoci tak odejde na účet, ke kterému už nemá přístup, a ona za to nemůže.",
+      "ustanoveni": [
+        {
+          "kotva": "par_46-odst_2",
+          "text": "§ 46 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_46-odst_2"
+        },
+        {
+          "kotva": "par_46-odst_3",
+          "text": "§ 46 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_46-odst_3"
+        }
+      ],
+      "overeni": "Změna účtu platí až od měsíce následujícího po žádosti. Při žádosti v prosinci proto prosincová výplata, která se vyplácí v měsíci po vzniku nároku, jde ještě na účet bývalého partnera, ať se odst. 3 čte jakkoli. Příjemkyně za rozchod nemůže a o peníze za ten měsíc přijde.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus12a.svinarna_vyplata_na_ucet_byvaleho_partnera",
+        "tvrzeni": "Sviňárna: dávka jde na účet partnera, se kterým se příjemkyně rozešla. O změnu účtu požádá 1. 12. 2026, prosincová výplata přesto odejde na starý účet, ať se § 46 odst. 3 čte jakkoli."
+      }
+    },
+    {
+      "id": "F75443DD7",
+      "typ": "svinarna",
+      "nazev": "Za chybu člena domácnosti platí příjemce dávky",
+      "popis": "Když přeplatek způsobí člen domácnosti, třeba tím, že neohlásí svůj příjem, vrací peníze vždy příjemce dávky, i když o tom nevěděl. Člen domácnosti sám nevrací nic a regresní náhradu platit nemusí, protože zákon členy domácnosti z ní výslovně vyjímá. Následky tak nese ten, kdo chybu nemohl ovlivnit, a ten, kdo ji způsobil, vyjde bez povinnosti.",
+      "ustanoveni": [
+        {
+          "kotva": "par_65-odst_1",
+          "text": "§ 65 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_65-odst_1"
+        },
+        {
+          "kotva": "par_66-odst_1",
+          "text": "§ 66 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_66-odst_1"
+        }
+      ],
+      "overeni": "Podle § 65 odst. 1 vrací přeplatek vždy příjemce dávky, i když povinnost porušil jen člen domácnosti. Podle § 66 odst. 1 člen domácnosti regresní náhradu neplatí. Text tedy dokládá, že peníze ztratí ten, kdo chybu nezavinil.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus15.svinarna_prijemce_vraci_za_clena",
+        "tvrzeni": "Sviňárna: přeplatek zavinil člen domácnosti, vrací ho příjemce dávky a člen sám neplatí ani regresní náhradu."
+      }
+    },
+    {
+      "id": "FFB05726F",
+      "typ": "lemplovina",
+      "nazev": "300 Kč za celý přeplatek, nebo za každou výplatu",
+      "popis": "Dávka se vyplácí měsíčně, takže přeplatek často vzniká po malých částkách několik měsíců za sebou. Zákon neříká, jestli se hranice 300 Kč posuzuje u celého přeplatku, nebo u každé výplaty zvlášť. Při třech měsících po 200 Kč člověk podle jednoho čtení vrací 600 Kč a podle druhého nic.",
+      "ustanoveni": [
+        {
+          "kotva": "par_65-odst_2",
+          "text": "§ 65 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_65-odst_2"
+        }
+      ],
+      "overeni": "„Tento přeplatek“ v odst. 2 není vymezen. Dá se číst jako celkový přeplatek z jednoho pochybení, nebo jako přeplatek z jednotlivé výplaty, a odst. 3 navíc počítá lhůtu od každé výplaty. Výsledek (vrací se 600 Kč, nebo nic) se podle čtení liší.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus15.vyklad_prah_souhrn_nebo_vyplata",
+        "tvrzeni": "Lemplovina: tři měsíční přeplatky po 200 Kč. Měřeno celkem se vrací 600 Kč, měřeno po výplatách nic."
+      }
+    },
+    {
+      "id": "F971A200F",
+      "typ": "lemplovina",
+      "nazev": "Nové rozhodnutí o přeplatku bez časového limitu",
+      "popis": "O vrácení přeplatku má úřad rozhodnout do tří let od výplaty, ale tato lhůta neplatí pro nové rozhodnutí v téže věci. Zákon neříká, jestli jde jen o situaci, kdy bylo původní rozhodnutí zrušeno, nebo jestli úřad smí kdykoli později rozhodnout znovu a jinak. Podle druhého čtení může úřad i po pěti letech přepsat rozhodnutí, na které se člověk spolehl. A i podle užšího čtení platí, že když úřad vydá vadné rozhodnutí a to se zruší, smí rozhodnout třeba po deseti letech, takže vlastní chyba mu lhůtu prodlouží.",
+      "ustanoveni": [
+        {
+          "kotva": "par_65-odst_3",
+          "text": "§ 65 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_65-odst_3"
+        }
+      ],
+      "overeni": "Věta „lhůta se nevztahuje na možnost vydání nového rozhodnutí v téže věci“ neříká, zda jde jen o náhradu za zrušené rozhodnutí, nebo o jakékoli další rozhodnutí. Obě čtení vedou k opačnému výsledku u rozhodnutí z roku 2031.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus15.vyklad_nove_rozhodnuti_bez_lhuty",
+        "tvrzeni": "Lemplovina: v červnu 2026 úřad rozhodl, nezrušeno. Nové rozhodnutí v březnu 2031 je podle jednoho výkladu vyloučené, podle druhého přípustné bez časového omezení."
+      }
+    },
+    {
+      "id": "F8E0CB7E2",
+      "typ": "lemplovina",
+      "nazev": "Zaniká po sedmi letech i už přiznaný dluh",
+      "popis": "Povinnost zaplatit regresní náhradu vzniká až rozhodnutím úřadu a nárok na ni zaniká sedm let od výplaty dávky. Zákon neříká, jestli zánik platí i pro náhradu, o které už úřad rozhodl a kterou člověk třeba splácí. Když úřad rozhodne v šestém roce, podle jednoho čtení dluh po sedmém roce zmizí, podle druhého trvá dál.",
+      "ustanoveni": [
+        {
+          "kotva": "par_66-odst_4",
+          "text": "§ 66 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_66-odst_4"
+        },
+        {
+          "kotva": "par_66-odst_5",
+          "text": "§ 66 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_66-odst_5"
+        }
+      ],
+      "overeni": "Odst. 4 odlišuje „povinnost“, která vzniká rozhodnutím, od „nároku“, jehož zánik upravuje odst. 5. Z textu proto nelze poznat, zda sedmiletá lhůta ukončí i už přiznanou povinnost, nebo jen právo úřadu o náhradě rozhodnout.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus15.vyklad_zanik_regresu_po_rozhodnuti",
+        "tvrzeni": "Lemplovina: vyplaceno 1. 2. 2026, rozhodnutí 1. 6. 2032, dlužník v březnu 2033 ještě dluží. Podle jednoho výkladu nárok zanikl, podle druhého trvá."
+      }
+    },
+    {
+      "id": "F6E7D3248",
+      "typ": "lemplovina",
+      "nazev": "Šest měsíců ochrany, ale k jakému dni",
+      "popis": "Uchazeč o zaměstnání je chráněný jen šest měsíců od vzetí do evidence. Zákon ale neříká, jestli se to posuzuje ke dni žádosti, nebo ke dni rozhodnutí. Kdo požádá v pátém měsíci a úřad rozhodne až po šestém měsíci, ochranu ztratí jen proto, že úřad rozhodoval pomalu. Jinde v tomtéž odstavci (písm. d) zákon den zahájení řízení výslovně uvádí.",
+      "ustanoveni": [
+        {
+          "kotva": "par_67-odst_3-pism_g",
+          "text": "§ 67 odst. 3 písm. g)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_3-pism_g"
+        },
+        {
+          "kotva": "par_67-odst_3-pism_h",
+          "text": "§ 67 odst. 3 písm. h)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_3-pism_h"
+        }
+      ],
+      "overeni": "Písm. g) a h) říkají jen „po dobu 6 měsíců od vzetí do evidence“ a nestanoví, ke kterému dni se to posuzuje. Písm. d) přitom výslovně uvádí den zahájení řízení, takže rozhodné datum je skutečně nejasné.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus16.vyklad_sest_mesicu_podani_nebo_rozhodnuti",
+        "tvrzeni": "Výklad: v evidenci od 1. 7. 2026, žádost 1. 12. 2026, rozhodnutí 20. 1. 2027. Ke dni žádosti je chráněn, ke dni rozhodnutí už ne."
+      }
+    },
+    {
+      "id": "FA3110EAE",
+      "typ": "lemplovina",
+      "nazev": "Přesně 3 nebo 6 let pobytu ve dvou pásmech",
+      "popis": "Pásma jsou „od 1 do 3 let“ a „od 3 do 6 let“, takže člověk s pobytem přesně 3 roky patří do obou. Podle toho dostane buď 2, nebo 4 body. Stejné je to u přesně 6 let, kde dostane 4, nebo 6 bodů. Výsledek tak záleží na tom, jak si to úředník vyloží.",
+      "ustanoveni": [
+        {
+          "kotva": "par_67-odst_5-pism_a-bod_1",
+          "text": "§ 67 odst. 5 písm. a) bod 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_a-bod_1"
+        },
+        {
+          "kotva": "par_67-odst_5-pism_a-bod_2",
+          "text": "§ 67 odst. 5 písm. a) bod 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_a-bod_2"
+        },
+        {
+          "kotva": "par_67-odst_5-pism_a-bod_3",
+          "text": "§ 67 odst. 5 písm. a) bod 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_a-bod_3"
+        }
+      ],
+      "overeni": "Pásma „od 1 do 3 let“ a „od 3 do 6 let“ (stejně „od 6 do 8“) se u hraniční hodnoty překrývají. Pobyt přesně 3 roky tak dává podle textu 2 nebo 4 body.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus16.vyklad_presne_tri_roky",
+        "tvrzeni": "Výklad: pobyt přesně 3 roky dá 2, nebo 4 body."
+      }
+    },
+    {
+      "id": "F771D62AE",
+      "typ": "svinarna",
+      "nazev": "Kdo pracoval přes 5 let, dostane 0 bodů",
+      "popis": "Stupnice za dobu placení pojistného končí u 60 měsíců. Kdo platil 61 měsíců a víc, nespadá podle doslovného znění do žádného řádku a dostane 0 bodů, tedy méně než člověk, který pracoval jen rok. Nejvíc tím poškodí právě ty, kdo do systému přispívali nejdéle.",
+      "ustanoveni": [
+        {
+          "kotva": "par_67-odst_5-pism_b",
+          "text": "§ 67 odst. 5 písm. b)",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_b"
+        },
+        {
+          "kotva": "par_67-odst_5-pism_b-bod_4",
+          "text": "§ 67 odst. 5 písm. b) bod 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_b-bod_4"
+        }
+      ],
+      "overeni": "Stupnice v odst. 5 písm. b) končí u 60 měsíců, takže 61 měsíců a víc nespadá do žádného řádku a doslova dává 0 bodů místo 16. Dopad je užší, než nález tvrdí, protože většinu dlouhodobě pojištěných vyjímá odst. 3 písm. d). Pro ty, na koho písm. d) nedopadá, však chyba zůstává.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus16.vyklad_nad_60_mesicu",
+        "tvrzeni": "Výklad: 60 měsíců pojištění dá 16 bodů, 61 měsíců podle doslovného znění 0 bodů."
+      }
+    },
+    {
+      "id": "FBB77D30E",
+      "typ": "netahlovina",
+      "nazev": "Přesné hranice 10 % a 50 % chybí",
+      "popis": "Body se dávají za „více než 10 %“ a „méně než 10 %“, za „vyšší než 50 %“ a „nižší než 50 %“. Okres přesně o 10 % nad průměrem nebo přesně na polovině průměru nespadá do žádného řádku. Zákon neříká, kolik bodů takový člověk dostane.",
+      "ustanoveni": [
+        {
+          "kotva": "par_67-odst_5-pism_e-bod_2",
+          "text": "§ 67 odst. 5 písm. e) bod 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_e-bod_2"
+        },
+        {
+          "kotva": "par_67-odst_5-pism_e-bod_3",
+          "text": "§ 67 odst. 5 písm. e) bod 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_e-bod_3"
+        },
+        {
+          "kotva": "par_67-odst_5-pism_e-bod_4",
+          "text": "§ 67 odst. 5 písm. e) bod 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_67-odst_5-pism_e-bod_4"
+        }
+      ],
+      "overeni": "Řádky 1 a 2 dělí „více než 10 %“ a „méně než 10 %“ a řádky 3 a 4 dělí „vyšší než 50 %“ a „nižší než 50 %“. Okres přesně na 110 % nebo přesně na 50 % průměru proto nespadá do žádného řádku a žádné jiné ustanovení to neřeší.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus16.failing_presne_polovina",
+        "tvrzeni": "Failing: okres přesně na polovině průměru (2,00 % proti 4,00 %) nespadá do žádného bodu."
+      }
+    },
+    {
+      "id": "FA1491F20",
+      "typ": "lemplovina",
+      "nazev": "Výzva jde zástupci, trest za žadatele",
+      "popis": "Výzvu k doložení souhlasů dostává společný zástupce domácnosti a lhůtu má splnit on. Řízení se ale zastaví, když povinnost nesplní žadatel, a poučení mluví také o žadateli. Když zástupce a žadatel nejsou tatáž osoba, dá se číst obojím způsobem: řízení se zastaví, nebo nezastaví, protože žadatel žádnou povinnost nedostal. Doplatit na to může domácnost, která ztratí dávku kvůli tomu, že výzvu dostal a nevyřídil někdo jiný.",
+      "ustanoveni": [
+        {
+          "kotva": "par_76-odst_1",
+          "text": "§ 76 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_76-odst_1"
+        },
+        {
+          "kotva": "par_76-odst_2",
+          "text": "§ 76 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_76-odst_2"
+        },
+        {
+          "kotva": "par_77-odst_2",
+          "text": "§ 77 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_77-odst_2"
+        }
+      ],
+      "overeni": "Výzvu a lhůtu dostává společný zástupce (§ 76 odst. 1), ale poučení (§ 76 odst. 2) i zastavení řízení (§ 77 odst. 2) mluví o žadateli. Zástupce určený Úřadem práce podle § 78 odst. 2 může být někdo jiný než žadatel, takže text dovoluje dva výklady s opačným výsledkem.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus17.vyklad_vyzva_zastupci_zastaveni_zadateli",
+        "tvrzeni": "Vyklad: výzva šla společnému zástupci, který není žadatelem, a souhlasy nikdo nedoložil. Podle jednoho výkladu se řízení zastaví, podle druhého žadatel nic nesplnit neměl a řízení pokračuje."
+      }
+    },
+    {
+      "id": "FD74E2D57",
+      "typ": "svinarna",
+      "nazev": "Jeden člen domácnosti zastaví dávku všem",
+      "popis": "Stačí, aby kterýkoli člen domácnosti kdykoli během řízení řekl, že nesouhlasí, a úřad musí celé řízení zastavit. Platí to i tehdy, když už souhlas předtím dal, a zákon nezná žádnou výjimku. Jediný člověk, třeba násilný partner nebo dospělé dítě v hádce s rodiči, tak může připravit o pomoc všechny ostatní v domácnosti.",
+      "ustanoveni": [
+        {
+          "kotva": "par_77-odst_1",
+          "text": "§ 77 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_77-odst_1"
+        }
+      ],
+      "overeni": "§ 77 odst. 1 nutí Úřad práce zastavit celé řízení, jakmile kterýkoli člen domácnosti sdělí nesouhlas, a výjimku nezná. Ostatní členové tak přijdou o řízení kvůli jednání cizí osoby, kterou nemohou ovlivnit.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus17.failing_jeden_clen_zastavi_vsem",
+        "tvrzeni": "Failing: všichni souhlasy doložili, pak jeden člen domácnosti souhlas vezme zpět a řízení se zastaví celé domácnosti."
+      }
+    },
+    {
+      "id": "FE6BB02A7",
+      "typ": "netahlovina",
+      "nazev": "Ministerstvo se nedozví, že člověk už zátěží není",
+      "popis": "Úřad práce musí Ministerstvu vnitra oznámit jen rozhodnutí, že člověk je neodůvodnitelnou zátěží, a ministerstvo pak řeší ukončení jeho pobytu. Když úřad po změně poměrů člověka posoudí znovu a zjistí, že zátěží už není, zákon mu neukládá dát to ministerstvu vědět. Ministerstvo tak může dál jednat podle staré informace a člověk může přijít o pobyt kvůli stavu, který už neplatí.",
+      "ustanoveni": [
+        {
+          "kotva": "par_68-odst_4",
+          "text": "§ 68 odst. 4",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_68-odst_4"
+        },
+        {
+          "kotva": "par_69-odst_2",
+          "text": "§ 69 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_69-odst_2"
+        },
+        {
+          "kotva": "par_69-odst_3",
+          "text": "§ 69 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_69-odst_3"
+        }
+      ],
+      "overeni": "§ 69 odst. 2 ukládá oznamovat Ministerstvu vnitra jen rozhodnutí, že osoba zátěží je. Opětovné posouzení podle § 68 odst. 4 může ukázat, že zátěží už není, ale oznámení o tom zákon neukládá. Tuto mezeru žádné zobrazené ustanovení nepokrývá.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus17.vyklad_mv_nevi_o_zlepseni",
+        "tvrzeni": "Vyklad: osoba byla zátěží, po změně poměrů má 25 bodů a zátěží není, ale Ministerstvo vnitra se o tom nedozví a dál drží původní informaci."
+      }
+    },
+    {
+      "id": "F541A132B",
+      "typ": "svinarna",
+      "nazev": "Kdo odmítl elektronické doručení, má na odvolání o deset dní méně a snížení dávky mu ani nepřijde",
+      "popis": "Člověk bez datové schránky, který odmítl doručování přes informační systém, nedostane poštou rozhodnutí o přiznání, zvýšení ani snížení dávky. Odvolací lhůta mu přesto běží už ode dne, kdy úřad rozhodnutí vložil do spisu. Tomu, kdo systém používá, běží až od přihlášení nebo po deseti dnech. Typicky starší člověk bez internetu tak může přijít o část dávky i o možnost se bránit, aniž by rozhodnutí kdy viděl.",
+      "ustanoveni": [
+        {
+          "kotva": "par_87-odst_1",
+          "text": "§ 87 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_87-odst_1"
+        },
+        {
+          "kotva": "par_85-odst_2",
+          "text": "§ 85 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_85-odst_2"
+        },
+        {
+          "kotva": "par_85-odst_3",
+          "text": "§ 85 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_85-odst_3"
+        }
+      ],
+      "overeni": "§ 87 odst. 1 pouští lhůtu od vložení do spisu a § 85 odst. 2 snížení dávky mezi poštou doručované písemnosti nezařazuje. Kdo systém vyloučil, přijde o 10 dní oproti uživateli systému a dostane jen oznámení o vložení, nikoli rozhodnutí. Scénář s daty sedí a újma je tím reálná.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus18b.failing_vylouceny_kratsi_lhuta",
+        "tvrzeni": "Failing: rozhodnutí o snížení dávky vložené 6. 1. 2027. Kdo používá systém a nepřihlásí se, může se odvolat do 15. 2. Kdo systém vyloučil, tomu lhůta končí už v pátek 5. 2., takže odvolání 10. 2. má opožděné, přestože mu rozhodnutí poštou vůbec nepřišlo."
+      }
+    },
+    {
+      "id": "FE0C32440",
+      "typ": "svinarna",
+      "nazev": "Doručeno, i když úřad zprávu o písemnosti vůbec neposlal",
+      "popis": "Úřad má adresáta o vložení písemnosti do systému upozornit e-mailem nebo zprávou na telefon. Doručení ale zákon počítá jen od vložení, takže po deseti dnech je písemnost doručena, i když upozornění neodešlo nebo šlo na starý kontakt. Chybu úřadu nebo registru nese člověk, kterému začnou běžet lhůty, o kterých neví.",
+      "ustanoveni": [
+        {
+          "kotva": "par_85-odst_1",
+          "text": "§ 85 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_85-odst_1"
+        },
+        {
+          "kotva": "par_85-odst_3",
+          "text": "§ 85 odst. 3",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_85-odst_3"
+        }
+      ],
+      "overeni": "§ 85 odst. 3 váže fikci doručení jen na vložení a uplynutí 10 dnů a odeslání zprávy podle odst. 1 nepodmiňuje. Chybu úřadu nebo registru tak nese adresát, který o písemnosti ani o běžících lhůtách neví.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus18b.failing_fikce_bez_zpravy",
+        "tvrzeni": "Failing: zpráva o vložení nebyla vůbec odeslána, a přesto je písemnost desátým dnem doručena stejně, jako kdyby zpráva přišla v den vložení."
+      }
+    },
+    {
+      "id": "F205C896C",
+      "typ": "lemplovina",
+      "nazev": "Nelze se odvolat jen proti prominutí, nebo i proti jeho odmítnutí?",
+      "popis": "Zákon říká, že proti rozhodnutí o prominutí podmínky trvalého pobytu se nelze odvolat. Není jasné, jestli to platí i pro rozhodnutí, kterým úřad prominutí odmítl. Proti vyhovění se nikdo odvolávat nebude, takže při širokém výkladu přichází o obranu právě ten, komu úřad nevyhověl.",
+      "ustanoveni": [
+        {
+          "kotva": "par_87-odst_2",
+          "text": "§ 87 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_87-odst_2"
+        }
+      ],
+      "overeni": "Formulace „rozhodnutí o prominutí“ jde přečíst úzce (jen vyhovění) i široce (jakékoli rozhodnutí o prominutí včetně zamítnutí). V § 87 odst. 1 a § 85 odst. 2 se přitom výslovně rozlišuje přiznání a zamítnutí. Od výkladu závisí, zda se žadatel může odvolat, a text to nerozhoduje.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus18b.vyklad_odmitnuti_prominuti",
+        "tvrzeni": "Výklad: proti odmítnutí prominutí se při širokém výkladu odvolat nelze, při úzkém ano."
+      }
+    },
+    {
+      "id": "F091A557B",
+      "typ": "lemplovina",
+      "nazev": "Smíšená domácnost: 90 dní, nebo do konce července?",
+      "popis": "Odstavec 5 dává úřadu 90 dní u domácností, jejichž členové nepobírali staré dávky. Odstavec 8 dává lhůtu do 31. července 2026 domácnostem, jejichž členové je pobírali. Běžná domácnost, kde přídavek na dítě pobírá jen matka, spadá při čtení „stačí jeden člen“ pod obě lhůty zároveň, a při čtení „všichni členové“ pod žádnou. Rodina tak neví, kdy má rozhodnutí dostat, a rozdíl dělá skoro pět měsíců.",
+      "ustanoveni": [
+        {
+          "kotva": "par_91-odst_5",
+          "text": "§ 91 odst. 5",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_91-odst_5"
+        },
+        {
+          "kotva": "par_91-odst_8",
+          "text": "§ 91 odst. 8",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_91-odst_8"
+        }
+      ],
+      "overeni": "§ 91 odst. 5 a 8 pracují s kritériem „domácnosti, jejichž členové pobírali/nepobírali“. U smíšené domácnosti proto při čtení „stačí jeden člen“ platí obě lhůty a při čtení „všichni členové“ žádná. Lhůty se výrazně liší a text mezi výklady nerozhoduje.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus19.vyklad_smisena_domacnost",
+        "tvrzeni": "Výklad: dvoučlenná domácnost, kde k 1. 10. 2025 jen matka pobírala přídavek na dítě. Při čtení „stačí jeden člen“ platí zároveň 90 dní i 31. 7. 2026, při čtení „všichni členové“ neplatí žádná z obou lhůt."
+      }
+    },
+    {
+      "id": "FE609DC0F",
+      "typ": "svinarna",
+      "nazev": "Bývalý příjemce čeká na rozhodnutí do července",
+      "popis": "O lhůtě pro rozhodnutí rozhoduje, zda domácnost pobírala staré dávky k 1. říjnu 2025, kdežto odklad nároku na červenec 2026 se váže na to, zda žadatel staré dávky pobírá. Domácnosti, které přídavek skončil v říjnu a v prosinci požádala, se nárok neodkládá, úřad ale smí rozhodnout až 31. července 2026. Čeká tak o 151 dní déle než sousedé, kteří staré dávky nikdy nepobírali, přestože obě domácnosti jsou na tom stejně.",
+      "ustanoveni": [
+        {
+          "kotva": "par_91-odst_8",
+          "text": "§ 91 odst. 8",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_91-odst_8"
+        },
+        {
+          "kotva": "par_91-odst_1",
+          "text": "§ 91 odst. 1",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_91-odst_1"
+        },
+        {
+          "kotva": "par_91-odst_2",
+          "text": "§ 91 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_91-odst_2"
+        }
+      ],
+      "overeni": "§ 91 odst. 8 se řídí stavem k 1. 10. 2025, zatímco odklad nároku podle odst. 1 a 2 se váže na to, zda je žadatel příjemcem v době žádosti. Domácnost, které dávka v říjnu skončila, tak má nárok hned, ale úřad může rozhodnout až do 31. 7. 2026. Sousední domácnost má lhůtu 90 dní, takže rozdíl je kolem pěti měsíců, který člověk nezavinil.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus19.failing_ukoncena_davka_ceka_do_cervence",
+        "tvrzeni": "Failing: domácnost pobírala přídavek k 1. 10. 2025, ten skončil v říjnu. Žádost z 1. 12. 2025 už není žádostí na červenec a nárok může vzniknout hned, úřad ale smí rozhodnout až do 31. 7. 2026, tedy o 151 dní později než u sousední domácnosti, která staré dávky nepobírala nikdy."
+      }
+    },
+    {
+      "id": "F7625356D",
+      "typ": "svinarna",
+      "nazev": "Ztráta práce se do červencové dávky nepromítne",
+      "popis": "Dávka za červenec 2026 se u žádostí ze závěru roku 2025 počítá z příjmů za tři měsíce před podáním žádosti a ostatní skutečnosti se posuzují ke dni podání. Zohlední se jen změny ve složení domácnosti. Kdo podal žádost v říjnu 2025 a v březnu 2026 přišel o práci, dostane červencovou dávku spočítanou z výdělku z léta 2025, tedy z údajů starých deset měsíců, a změnu nemá ani jak nahlásit.",
+      "ustanoveni": [
+        {
+          "kotva": "par_91-odst_2",
+          "text": "§ 91 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2025/151#par_91-odst_2"
+        }
+      ],
+      "overeni": "Podle § 91 odst. 2 se pro červenec 2026 berou příjmy z tří měsíců před podáním žádosti a hlásit se smějí jen změny v domácnosti. Ztráta práce v březnu 2026 se tedy do červencové dávky nepromítne a člověk to nemůže ovlivnit. Scénář je věrný textu a újmu nepřehání, protože další rozhodné období podle odst. 3 začíná až v červenci 2026.",
+      "lean": {
+        "veta": "Pravo.DavkaPomoci.Kus19.failing_ztrata_prace_nezohlednena",
+        "tvrzeni": "Failing: člověk podal žádost v říjnu 2025 a v březnu 2026 přišel o práci. Dávka za červenec 2026 se počítá z příjmů za červenec až září 2025 a ztráta příjmu se nezohlední, i když od konce rozhodného období uplynulo deset měsíců."
+      }
+    }
+  ]
+}

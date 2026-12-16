@@ -1,0 +1,60 @@
+{
+  "kus": "09",
+  "modul": "Pravo.DavkaPomoci.Kus09",
+  "paragrafy": [
+    "par_29",
+    "par_30",
+    "par_31",
+    "par_32",
+    "par_33"
+  ],
+  "pravidel": 12,
+  "scenaru": 13,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_32-odst_3"
+      ],
+      "nazev": "Zvýšený energetický paušál odkazuje na prázdný odstavec",
+      "popis": "Domácnost, ve které jsou všichni zranitelní, má mít 1,4násobek částek „podle odstavce 1“. Odstavec 1 ale jen popisuje, co paušál pokrývá, a žádné částky v něm nejsou. Ty jsou až v odstavci 2. Kdo čte doslova, nemá co násobit, a jednočlenná zranitelná domácnost tak může dostat 2 300 Kč místo 3 220 Kč.",
+      "scenar": "vyklad_energeticky_zranitelni_odkaz",
+      "scenar_popis": "Výklad: doslovně odstavec 1 částky nemá a zranitelná domácnost nedostane nic navíc. Podle smyslu má jednočlenná zranitelná domácnost 3 220 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_29-odst_2"
+      ],
+      "nazev": "Srovnání s původní, nebo navýšenou částkou menší domácnosti",
+      "popis": "Když větší domácnost vyjde levněji než menší, dostane částku menší domácnosti. Není ale jasné, jestli se srovnává s částkou menší domácnosti před navýšením, nebo po něm. Při prvním čtení může tříčlenná domácnost dostat 9 000 Kč, zatímco dvoučlenná ve stejném okrese 10 000 Kč, takže původní nespravedlnost zůstane. Při druhém čtení dostanou obě 10 000 Kč.",
+      "scenar": "vyklad_vyrovnani_retez",
+      "scenar_popis": "Výklad: jednočlenná 10 000, dvoučlenná 8 000, tříčlenná 9 000 Kč. Při srovnání s původní částkou dostane tříčlenná 9 000 Kč, tedy méně než dvoučlenná po navýšení. Při srovnání s navýšenou částkou dostane 10 000 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_30-odst_1",
+        "par_33-odst_1"
+      ],
+      "nazev": "Strop zvýšení „pětinásobek indexu“ nemá jasný význam",
+      "popis": "Zákon říká, že částky lze zvýšit nejvýš o částku odpovídající pětinásobku indexu. Index je ale poměr, třeba 106 %, a ne částka v korunách. Při doslovném čtení je strop u částky 1 310 Kč 530 Kč, při čtení jako pětinásobek růstu cen jen 393 Kč. Na výkladu závisí, o kolik může vláda lidem příspěvek zvednout.",
+      "scenar": "vyklad_petinasobek_indexu",
+      "scenar_popis": "Výklad: index 106 %, částka 1 310 Kč. Doslovně je strop 530 Kč, při pětinásobku růstu 393 Kč."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_30-odst_2",
+        "par_33-odst_2"
+      ],
+      "nazev": "Chybí začátek prvního rozhodného období",
+      "popis": "Rozhodné období pro zvýšení částek začíná měsícem po konci předchozího rozhodného období. Při prvním zvýšení po účinnosti zákona žádné předchozí období není, takže nelze říct, odkud se růst cen měří. Vláda tak buď nemůže první zvýšení řádně odůvodnit, nebo si začátek zvolí libovolně.",
+      "scenar": "failing_prvni_rozhodne_obdobi",
+      "scenar_popis": "Failing: při prvním zvýšení žádné předchozí rozhodné období není a začátek nelze určit."
+    }
+  ],
+  "odkazy_eu": []
+}

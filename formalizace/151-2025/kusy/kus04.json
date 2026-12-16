@@ -1,0 +1,68 @@
+{
+  "kus": "04",
+  "modul": "Pravo.DavkaPomoci.Kus04",
+  "paragrafy": [
+    "par_10",
+    "par_11",
+    "par_12",
+    "par_13"
+  ],
+  "pravidel": 8,
+  "scenaru": 10,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_10-odst_3-pism_b"
+      ],
+      "nazev": "Střídavá péče bez prohlášení, kdo je první",
+      "popis": "Když se rodiče se střídavou péčí nedohodnou, dítě se počítá tři měsíce k jednomu a tři měsíce k druhému. Zákon ale neříká, kterým rodičem se začíná ani od kterého měsíce se počítá. Podle toho, jak úřad zvolí, dostane dávku v daném měsíci vyšší jeden, nebo druhý rodič.",
+      "scenar": "vyklad_stridava_pece_kdo_prvni",
+      "scenar_popis": "Výklad: bez prohlášení je dítě v lednu u matky, nebo u otce, podle toho, kdo je „první“."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_10-odst_3-pism_b"
+      ],
+      "nazev": "Od kdy jde změnit prohlášení rodičů",
+      "popis": "Prohlášení rodičů o tom, ke komu dítě patří, jde změnit nejdříve po uplynutí tří kalendářních měsíců. Není jasné, jestli se počítá ode dne prohlášení, nebo celé měsíce. U prohlášení z 15. ledna to vychází buď na 15. dubna, nebo na 1. května, a rodič, ke kterému se dítě stěhuje, může přijít o dávku na dítě zhruba za půl měsíce.",
+      "scenar": "vyklad_zmena_prohlaseni",
+      "scenar_popis": "Výklad: prohlášení z 15. 1. 2027 jde změnit od 15. 4. 2027, nebo až od 1. 5. 2027."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_10-odst_6"
+      ],
+      "nazev": "Osamělý rodič vždy spolu s prarodiči",
+      "popis": "Osamělý rodič, který s dítětem bydlí u svých rodičů, se s nimi posuzuje vždy, i když s nimi nehospodaří a platí si všechno sám. Vdaná matka nebo jiný dospělý ve stejném bytě se s nimi posuzuje jen při společném hrazení nákladů. Příjem prarodičů tak může osamělému rodiči sebrat dávku jen proto, že je sám.",
+      "scenar": "failing_osamely_rodic_vzdy_s_prarodici",
+      "scenar_popis": "Failing: osamělá matka, která s prarodiči nehradí náklady, se s nimi posuzuje, vdaná matka ve stejné situaci ne."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_10-odst_3-pism_a"
+      ],
+      "nazev": "Rozhodnutí soudu přebije skutečnost",
+      "popis": "Dítě svěřené soudem jednomu rodiči se nikdy nepočítá do domácnosti druhého rodiče. Když dítě ve skutečnosti přejde k druhému rodiči a nové rozhodnutí soudu ještě není, tento rodič ho živí, ale do dávky ho započítat nemůže. Na průtahy soudu doplácí rodič, který se o dítě skutečně stará.",
+      "scenar": "failing_svereno_matce_bydli_u_otce",
+      "scenar_popis": "Failing: otec, u kterého dítě skutečně bydlí, ho nemůže počítat do domácnosti, když je soudem svěřené matce."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_11-odst_1",
+        "par_11-odst_2-pism_a"
+      ],
+      "nazev": "Dítě, které samo uteklo do zařízení",
+      "popis": "Zákon dává samostatnou domácnost jen nezletilému dítěti, které není nezaopatřené a samo uzavřelo smlouvu se zařízením pro děti v ohrožení. Z domácnosti rodičů vypadne jinak jen dítě umístěné rozhodnutím úřadu nebo dohodou s rodičem. Nezaopatřené dítě, které o pomoc požádalo samo, tak zůstává započítané u rodičů, od kterých uteklo, a zákon pro ně žádné pravidlo nemá.",
+      "scenar": "failing_dite_smlouva_zarizeni",
+      "scenar_popis": "Failing: nezaopatřené dítě, které samo uzavřelo smlouvu se zařízením, z domácnosti rodičů nevypadne."
+    }
+  ],
+  "odkazy_eu": []
+}

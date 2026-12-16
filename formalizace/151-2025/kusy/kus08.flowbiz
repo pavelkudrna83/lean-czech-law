@@ -1,0 +1,61 @@
+// § 24 až § 28 zákona 151/2025 Sb.: náklady na bydlení za užívání jiného prostoru k bydlení.
+FLOW Náklady na bydlení v jiném prostoru ustanoveni..par24 actor..urad
+  STARTS WHEN domácnost žádá o dávku a bydlí v jiném prostoru k bydlení nebo v ubytovacím zařízení.
+  IF domácnost prostor vlastní, užívá ho jako člen bytového družstva nebo ze služebnosti. ustanoveni..par24-odst1
+    Úřad započte za bydlení 80 % vlastnického paušálu. step..bydleniCast
+  ELSE ustanoveni..par24-odst2
+    Úřad přičte k nájemnému nebo ceně ubytování služby kromě dálkového vytápění, pokud v nich nejsou. step..najemneSeSluzbami ustanoveni..par26-odst1
+    RUN FLOW Normativní nájemné ustanoveni..par28-odst1
+    IF domácnost bydlí v ubytovacím zařízení. ustanoveni..par25
+      Úřad započte cenu ubytování nejvýš do 80 % normativního nájemného. step..bydleniCast
+    ELSE
+      Úřad započte uhrazené nájemné nejvýš do 80 % normativního nájemného. step..bydleniCast
+  Úřad ověří, zda příjmy domácnosti dosahují 1,43násobku životního minima. step..aspon143 ustanoveni..par24-odst1-pisma
+  Úřad ověří, zda příjmy domácnosti nepřesahují 1,43násobek životního minima. step..do143 ustanoveni..par24-odst1-pismb
+  // Příjem přesně na 1,43násobku splňuje obě písmena a text neříká, které má přednost.
+  IF příjmy jsou 1,43násobek životního minima nebo vyšší. ustanoveni..par24-odst1-pisma
+    Úřad přičte celý energetický paušál. step..energieCast
+  ELSE ustanoveni..par24-odst1-pismb
+    RUN FLOW Skutečné náklady na energie ustanoveni..par26-odst2
+    Úřad přičte skutečné náklady na energie nejvýš do 1,2násobku energetického paušálu. step..energieCast
+  Úřad sečte část za bydlení a část za energie. step..nakladyJinyProstor
+  FINISH
+
+FLOW Skutečné náklady na energie ustanoveni..par26-odst2 actor..urad
+  STARTS WHEN úřad zjišťuje skutečné náklady na plyn, elektřinu, dálkové vytápění, teplou vodu a tuhá paliva.
+  Úřad sečte zálohy a vyúčtování zaplacené v rozhodném období a odečte vrácené částky. step..zaplacenoZaObdobi ustanoveni..par26-odst3
+  IF domácnost s příjmem do 1,43násobku životního minima topí tuhými palivy. ustanoveni..par26-odst4
+    Úřad určí měsíční částku za tuhá paliva podle počtu členů domácnosti. step..tuhaPalivaCastka
+    IF všichni členové domácnosti jsou zranitelné osoby. ustanoveni..par26-odst5
+      Úřad zvýší částku na 1,4násobek. step..tuhaPalivaCastka
+    // Text neříká, zda se částka přičte k zaplacenému palivu, nebo ho nahradí.
+    Úřad započte částku za tuhá paliva do nákladů na energie. step..skutecneNakladyEnergie
+  FINISH
+
+FLOW Zvýšení částek za tuhá paliva ustanoveni..par27 actor..vlada
+  STARTS WHEN vláda zvažuje zvýšení částek za tuhá paliva.
+  Vláda určí rozhodné období od měsíce po konci předchozího období do měsíce tři měsíce před účinností nařízení. step..rozhodneObdobi ustanoveni..par27-odst2
+  // Pro první zvýšení předchozí rozhodné období neexistuje a začátek text neurčuje.
+  IF index cen tuhých paliv podle Českého statistického úřadu vzrostl od počátku období nejméně o 5 %. step..lzeZvysitTuha ustanoveni..par27-odst1
+    Vláda nařízením zvýší částky nejvýš o pětinásobek příslušného indexu. step..stropZvyseni
+    FINISH
+  ELSE
+    FAIL
+
+FLOW Normativní nájemné ustanoveni..par28 actor..ministerstvo
+  STARTS WHEN ministerstvo připravuje sdělení pro další kalendářní rok. ustanoveni..par28-odst1
+  FOR EACH okres a velikost domácnosti od jednoho do pěti a více členů. ustanoveni..par28-odst1
+    Ministerstvo zjistí pátý decil nájemného uhrazeného příjemci dávky od 1. ledna do 31. srpna. step..decil
+    // Text neříká, co dělat, když v okrese a kategorii nejsou žádné údaje.
+    Ministerstvo určí částku na služby podle počtu členů domácnosti. step..sluzbyNormativ ustanoveni..par28-odst1-pisma
+    Ministerstvo sečte decil a částku na služby. step..normativniNajemne
+  IF vláda nařízením určila čtvrtý nebo šestý decil. ustanoveni..par28-odst3
+    Ministerstvo použije místo pátého decilu ten, který vláda určila. step..decil
+  FOR EACH okres. ustanoveni..par28-odst2
+    Ministerstvo porovná normativ každé velikosti domácnosti s vypočteným normativem bezprostředně menší domácnosti. step..vyrovnejVypoctena
+    // Text nerozhoduje, zda se srovnává s vypočtenou, nebo už vyhlášenou částkou menší domácnosti.
+    IF normativ větší domácnosti je nižší než normativ menší domácnosti.
+      Ministerstvo vyhlásí pro větší domácnost normativ menší domácnosti. step..vyrovnejKaskada
+    Ministerstvo stanoví vyhlášené částky pro všechny velikosti domácnosti v okrese. step..vyrovnej
+  Ministerstvo vyhlásí normativní nájemné sdělením.
+  FINISH

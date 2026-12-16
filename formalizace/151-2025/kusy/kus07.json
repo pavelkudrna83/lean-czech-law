@@ -1,0 +1,84 @@
+{
+  "kus": "07",
+  "modul": "Pravo.DavkaPomoci.Kus07",
+  "paragrafy": [
+    "par_21",
+    "par_22",
+    "par_23"
+  ],
+  "pravidel": 17,
+  "scenaru": 24,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_23-odst_1-pism_a",
+        "par_23-odst_1-pism_b",
+        "par_23-odst_3-pism_a",
+        "par_23-odst_3-pism_b"
+      ],
+      "nazev": "Příjem přesně na hranici 1,43násobku",
+      "popis": "Písmeno a) platí pro příjem „ve výši 1,43násobku nebo vyšší“, písmeno b) pro příjem „do výše 1,43násobku“. Domácnost s příjmem přesně na hranici splňuje obě písmena. Podle jednoho čtení dostane jen paušál na energie, podle druhého skutečné náklady až do 1,2násobku paušálu, takže v ukázce 3 000 Kč, nebo 3 600 Kč.",
+      "scenar": "vyklad_hranice_podle_pism_b",
+      "scenar_popis": "Výklad: tentýž příjem čtený podle písm. b) dává 3 600 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_21-odst_2",
+        "par_21-odst_3"
+      ],
+      "nazev": "Od kdy běží lhůta k nápravě bytu",
+      "popis": "Úřad lhůtu k nápravě stanoví a o ní příjemce „bezodkladně“ informuje, ale zákon neříká, jestli lhůta běží od stanovení, nebo až od informování. Když úřad dá vědět o tři týdny později, příjemci podle prvního čtení zbude deset dní místo třiceti. Zdržení úřadu tak může zkrátit čas na opravu člověku, který za ně nemůže.",
+      "scenar": "vyklad_naprava_od_stanoveni",
+      "scenar_popis": "Výklad: lhůta 30 dnů stanovená 1. 12. 2026 a běžící od stanovení končí 31. 12. 2026. Úřad informoval až 21. 12., příjemci zbývá deset dnů."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_21-odst_2",
+        "par_21-odst_3-pism_a",
+        "par_21-odst_3-pism_b"
+      ],
+      "nazev": "Opravu dluží vlastník, následky nese nájemník",
+      "popis": "Lhůtu k nápravě dostane vždy jen příjemce dávky, vlastník bytu se o vadě jen dozví. Stavební nebo hygienické vady, které posuzuje stavební úřad a hygiena, ale nájemník obvykle sám opravit nemůže. Když vlastník opraví až po lhůtě, následky podle § 34 odst. 4 dopadnou na příjemce dávky.",
+      "scenar": "failing_vlastnik_opravi_pozde_prijemce_nese",
+      "scenar_popis": "Failing: vadu může opravit jen vlastník a udělá to až 15. 1. 2027. Lhůta skončila 31. 12. 2026 a následky nese příjemce."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_22-odst_2"
+      ],
+      "nazev": "Čí pobyt musí trvat přes dva měsíce",
+      "popis": "Ubytovna je ubytovacím zařízením, jen když se v ní ubytovává na dobu delší než 2 měsíce v období 6 měsíců. Text neříká, jestli jde o to, jak zařízení obvykle ubytovává, nebo jak dlouho tam bydlí sám žadatel. Člověk, který se nastěhoval před šesti týdny, podle jednoho čtení na dávku na bydlení v ubytovně dosáhne a podle druhého ne.",
+      "scenar": "vyklad_ubytovna_podle_osoby",
+      "scenar_popis": "Výklad: měří-li se délka u žadatele, tatáž ubytovna ubytovacím zařízením není."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_23-odst_4",
+        "par_23-odst_5"
+      ],
+      "nazev": "Normativ u bytu sdíleného více domácnostmi",
+      "popis": "Při sdíleném bytě se podíl počítá z nákladů za celý byt, jenže strop normativního nájemného se podle odstavce 4 řídí počtem členů jedné domácnosti. Není jasné, jestli se náklady celého bytu omezí normativem domácnosti žadatele, nebo normativem pro všechny osoby v bytě. V ukázce vyjde jednočlenné domácnosti podíl 2 000 Kč, nebo 3 750 Kč.",
+      "scenar": "vyklad_sdileny_byt_normativ_domacnosti",
+      "scenar_popis": "Výklad: byt za 20 000 Kč, jednočlenná domácnost ze čtyř osob. Normativ podle domácnosti žadatele (8 000 Kč) dává podíl 2 000 Kč."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_21-odst_1",
+        "par_21-odst_2"
+      ],
+      "nazev": "Žadatel nedostane šanci byt opravit",
+      "popis": "Úřad šetří byt už při vyhodnocování nároku, tedy u žadatele, ale lhůtu k nápravě dává jen „příjemci dávky“. Pro žadatele, u kterého se vada zjistí před přiznáním dávky, zákon žádnou lhůtu ani postup neupravuje. Takový člověk nemá jak vadu napravit dřív, než se o nároku rozhodne.",
+      "scenar": "failing_zadatel_bez_lhuty",
+      "scenar_popis": "Failing: žadatel, u kterého se vada zjistí už při vyhodnocování nároku, lhůtu nedostane."
+    }
+  ],
+  "odkazy_eu": []
+}

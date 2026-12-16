@@ -1,0 +1,38 @@
+{
+  "kus": "06b",
+  "modul": "Pravo.DavkaPomoci.Kus06b",
+  "paragrafy": [
+    "par_19",
+    "par_20"
+  ],
+  "pravidel": 6,
+  "scenaru": 11,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_20",
+        "par_19-odst_1-pism_c"
+      ],
+      "nazev": "Nevyhovující byt: přijde člověk o celou dávku, nebo jen o peníze na bydlení?",
+      "popis": "Podle § 19 je byt splňující požadavky § 20 podmínkou jen pro složku na bydlení. Úvodní věta § 20 ale říká, že bez splnění těchto požadavků nevznikne ani netrvá nárok na dávku jako celek. Podle prvního čtení rodina v nevyhovujícím bytě přijde jen o příspěvek na bydlení, podle druhého i o peníze na živobytí. Poškození jsou nejchudší lidé v nejhorších bytech, kteří mohou podle výkladu úřadu zůstat úplně bez podpory.",
+      "scenar": "vyklad_vyklady_se_lisi",
+      "scenar_popis": "Výklad: oba výklady dávají pro stejný byt opačný výsledek."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_20-pism_a",
+        "par_20-pism_g",
+        "par_19-odst_1-pism_c"
+      ],
+      "nazev": "Nájemník doplácí na chyby pronajímatele",
+      "popis": "Požadavky § 20 se týkají stavu bytu, ne chování domácnosti, a zákon nemá výjimku pro toho, kdo stav bytu nemůže ovlivnit. Když vlastník byt nezkolaudoval nebo neodstranil závadu, přijde nájemník s platnou smlouvou a zaplaceným nájmem o podporu na bydlení. Stejně dopadne domácnost, které dodavatel pro dluh odpojí elektřinu, a ztratí tak podporu právě ve chvíli, kdy na splacení dluhu nemá.",
+      "scenar": "failing_byt_nezkolaudovan_najemnik",
+      "scenar_popis": "Failing: nájemník s platnou smlouvou a placeným nájmem přijde o složku, protože vlastník byt nezkolaudoval. Nic jiného se nezměnilo."
+    }
+  ],
+  "odkazy_eu": []
+}

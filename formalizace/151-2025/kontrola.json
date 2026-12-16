@@ -1,0 +1,652 @@
+{
+  "F50DB0147": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 3 odst. 3 písm. b) mluví o titulu „členů domácnosti“ v množném čísle a neříká, zda rozhoduje nejnovější, nejstarší, nebo všechny tituly. Při rozdílných titulech tak vycházejí různá rozhodná období a odpověď v textu chybí.",
+    "model": "sonnet"
+  },
+  "F5A17EF1A": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 4 mluví výslovně o „tříměsíčním“ rozhodném období, takže jednoměsíční období nákladů podle písm. b) to být nemůže. Text tím určuje, že se navazuje na tříměsíční období příjmu, a druhé čtení si nález vymýšlí.",
+    "model": "sonnet"
+  },
+  "F356E0CCA": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 3 odst. 2 výslovně bere příjem za tři měsíce před měsícem žádosti a ostatní ustanovení to nekorigují. Člověk, který přišel o práci, tak nemůže ovlivnit, že se mu započítají zaniklé výdělky, a scénář odpovídá textu.",
+    "model": "sonnet"
+  },
+  "FB03EC313": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 4 odst. 1 písm. b) body 1 a 2 výslovně zahrnují obdobná plnění ze zahraničí. Odst. 4 písm. b) je proto řadí do období, na které jsou stanovena, kdežto odst. 5 do období vyplacení, a oba odstavce dávají u zpožděné platby různý měsíc.",
+    "model": "sonnet"
+  },
+  "F1F408BDE": {
+    "verdikt": "potvrzeno",
+    "duvod": "Fráze „není-li tento příjem sjednán ve vyšší výši“ se dá vztáhnout k jednotlivému dítěti i k celkové částce a „první dítě“ není definováno. Čísla ve scénáři (4 000, 3 500 a 5 500 Kč) z textu skutečně vycházejí.",
+    "model": "sonnet"
+  },
+  "F3E363236": {
+    "verdikt": "zamitnuto",
+    "duvod": "Podmínka „přesahuje-li doba… 5 let“ se přirozeně váže na výjimku pro cenný papír. Čtení, že jsou cenné papíry vyjmuty vždy, by tuto podmínku zbavilo smyslu, takže jde o umělý druhý výklad.",
+    "model": "sonnet"
+  },
+  "FB5EECEAC": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 2 stanoví pro všechny příjmy podle odstavce 1, tedy i pro zahraniční příjmy podle písm. e), že se počítají po odpočtu výdajů, pojistného a daně. Rozhodná je proto čistá částka a nález toto ustanovení přehlíží.",
+    "model": "sonnet"
+  },
+  "F5AC98586": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 4 odst. 1 písm. b) bodu 2 se u dohody bez soudu počítá minimálně 2 500 Kč na první dítě, i když se rodiče dohodli na méně. U soudem stanoveného výživného se počítá skutečná částka. Rodině se tak započte příjem, který nikdy nedostala, což scénář popisuje správně.",
+    "model": "sonnet"
+  },
+  "F7F9361DC": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 4 odst. 4 písm. a) se mzda počítá v období zúčtování, ne vyplacení. Písm. h) navíc počítá mzdové nároky jen v rozsahu, ve kterém je zaměstnavatel nezúčtoval. Zaměstnanec tak může mít v příjmu peníze, které nedostal, a nemůže to ovlivnit.",
+    "model": "sonnet"
+  },
+  "FE5351884": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 4 odst. 3 upravuje příjem v rozhodném období, v němž byl přeplatek vrácen. Kdy k tomu dojde, určuje finanční úřad, takže jednorázový výkyv příjmu člověk neovlivní.",
+    "model": "sonnet"
+  },
+  "F42F2405A": {
+    "verdikt": "zamitnuto",
+    "duvod": "Období pro příjmy ze samostatné činnosti, z nájmu a ostatní příjmy řeší § 5 odst. 1 (jedna dvanáctina z přiznání za každý kalendářní měsíc), tedy jiné ustanovení téhož zákona. Mezera tu není.",
+    "model": "sonnet"
+  },
+  "F78F72BAD": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text výslovně váže posouzení na zdaňovací období, ze kterého se příjem bere, a hlavní či vedlejší činnost se posuzuje podle zákona o důchodovém pojištění. Čtení podle stavu v měsíci nemá v textu oporu a jde o běžnou úpravu, ne o skutečnou dvojznačnost.",
+    "model": "sonnet"
+  },
+  "F3ACC4825": {
+    "verdikt": "potvrzeno",
+    "duvod": "Nováček v paušálním režimu spadá pod odst. 3 (50 % mzdy) i pod odst. 4 (100 % mzdy) a text nestanoví přednost. Rozdíl je dvojnásobný, takže jde o skutečnou lemplovinu.",
+    "model": "sonnet"
+  },
+  "FDB3A9998": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 5 odst. 1 se zavedené hlavní činnosti počítá aspoň 80 % průměrné mzdy, kdežto podle odst. 3 písm. a) nováčkovi 50 %. Čísla ve scénáři sedí a horší zacházení s člověkem, který měl slabý rok, text dokládá.",
+    "model": "sonnet"
+  },
+  "F0650AC29": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 5 odst. 4 stanoví pro paušální pásma pevné částky (pásmo 1 je celá průměrná mzda) bez ohledu na skutečný příjem a na to, zda jde o hlavní či vedlejší činnost. Drobný přivýdělek se tak započte řádově výš než skutečný příjem, což scénář s 5 000 Kč proti 45 600 Kč správně ukazuje.",
+    "model": "sonnet"
+  },
+  "F1CB917A3": {
+    "verdikt": "zamitnuto",
+    "duvod": "Scénář mluví o živnosti, která skončila, ale § 5 odst. 2 písm. b) v měsíci s ukončenou činností odst. 1 vůbec nepoužije. Nález tedy přehlíží ustanovení, které věc řeší, a újmu přehání.",
+    "model": "sonnet"
+  },
+  "FD189640E": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 7 odst. 3 věta druhá výslovně říká, že bez písemné dohody pečujících nelze za zranitelnou osobu považovat žádnou z nich. Dohodu může zablokovat druhý pečující, třeba rozvedený rodič, takže pečující, který péči skutečně nese, přijde o zvýhodnění bez vlastního zavinění.",
+    "model": "sonnet"
+  },
+  "F574432CA": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 7 odst. 2 jen omezuje počet zranitelných rodičů na jednoho (\"může být\"). Že mezi nimi volí domácnost, resp. žadatel, je rozumná úprava a text nedokládá, že by vznikal neřešitelný spor.",
+    "model": "sonnet"
+  },
+  "F17265FE0": {
+    "verdikt": "zamitnuto",
+    "duvod": "Když v přiznání žádný příjem není, odstavec 1 dá nulu a u hlavní činnosti nastoupí minimum 80 % průměrné mzdy. Rozhodné období začíná 1. července, takže námitka o neskončené lhůtě je málo reálná. Mezera v textu proto není doložená.",
+    "model": "sonnet"
+  },
+  "FA3E03766": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odstavec 4 se použije jen na toho, kdo paušální činnost \"vykonává\". V měsíci s přerušenou nebo ukončenou činností proto nedopadá, takže mezera není doložená a úprava je rozumná.",
+    "model": "sonnet"
+  },
+  "F932F1B3A": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nejde o dvojí výklad textu, jen o to, kterým rodičem se začíná. To řeší § 10 odst. 6, podle kterého Úřad práce stanoví, ve které domácnosti bude osoba považována za člena.",
+    "model": "sonnet"
+  },
+  "F7AA69820": {
+    "verdikt": "potvrzeno",
+    "duvod": "\"Po uplynutí 3 kalendářních měsíců\" jde číst jako tři plné kalendářní měsíce (od 1. 5.) i jako počítání od dne prohlášení (15. 4.). Výsledek se liší a text mezi výklady nerozhoduje.",
+    "model": "sonnet"
+  },
+  "F2B8E54A8": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 10 odst. 6 věta druhá posuzuje osamělého rodiče bydlícího s vlastním rodičem společně bez podmínky společného hrazení nákladů. Jiné osoby se podle odst. 2 písm. e) a f) posuzují jen při společném hrazení. Osamělý rodič tak může přijít o dávku kvůli příjmu prarodičů, i když s nimi nehospodaří.",
+    "model": "sonnet"
+  },
+  "FB243B78F": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 10 odst. 3 písm. a) výslovně vylučuje dítě svěřené soudem jednomu rodiči z domácnosti druhého, bez ohledu na skutečný stav. Otec, který se o dítě reálně stará, ho do dávky nezapočte, dokud soud nerozhodne, a ten průtah neovlivní.",
+    "model": "sonnet"
+  },
+  "FCA4A1CF0": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález neprokazuje mezeru, protože § 11 řeší jen zvláštní případy a obecné určení členů domácnosti je jinde. Že předpis neupravuje každou situaci nezaopatřeného dítěte, které uteklo, je rozumné vymezení a nález ho přehání.",
+    "model": "sonnet"
+  },
+  "F09416508": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 14 odst. 1 písm. a) mluví o jednom vztahu v rozsahu 30 hodin a text nerozhoduje, zda se hodiny z více dohod sčítají. Výsledky obou čtení se liší a u jednočlenné domácnosti rozhodují o nároku podle § 16.",
+    "model": "sonnet"
+  },
+  "F99F1FC7E": {
+    "verdikt": "potvrzeno",
+    "duvod": "Věta za výčtem tří skupin v § 14 odst. 1 písm. c) obsahuje podmínku s „toto dítě“ a dvouletý strop. Z textu nelze poznat, zda se vztahují na všechny tři skupiny, nebo jen na poslední, a pěstoun s odměnou je podle toho aktivní buď trvale, nebo jen dva roky.",
+    "model": "sonnet"
+  },
+  "FD8948888": {
+    "verdikt": "zamitnuto",
+    "duvod": "Podmínka je vázána na „toto dítě“, takže i „poprvé“ se přirozeně vztahuje k příspěvku na konkrétní dítě. Čtení, že lhůta běží od prvního dítěte, nemá v textu oporu.",
+    "model": "sonnet"
+  },
+  "F3E4B1403": {
+    "verdikt": "potvrzeno",
+    "duvod": "Druhá část věty fiktivně považuje podmínku nároku za splněnou při souběhu, ale dva roky se počítají od měsíce, za který příspěvek „poprvé náležel“. U dítěte, jehož příspěvek nikdy nenáležel, text neříká, kdy lhůta začne, a obě čtení dávají jiný výsledek.",
+    "model": "sonnet"
+  },
+  "F3BF3914E": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text říká „je vyřazen“ v přítomném čase, tedy jde o aktuální stav. Čtení, že trvale postihuje každé dřívější vyřazení, je vykonstruované.",
+    "model": "sonnet"
+  },
+  "F290B1875": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text výslovně zahrnuje „podílové spoluvlastnictví celou stavbu“, takže „celou“ označuje předmět (stavbu jako celek) a podíl stačí. Čtení, že se počítá jen stavba vlastněná celá, odporuje slovům o podílovém spoluvlastnictví.",
+    "model": "sonnet"
+  },
+  "F15CFFA54": {
+    "verdikt": "zamitnuto",
+    "duvod": "Výjimka v odst. 2 je výslovně vázána na stavbu, kterou členové domácnosti užívají. Zákon navíc v odst. 1 vyjmenovává jedinou výjimku pro stavby zaniklé exekucí, takže prodaný byt záměrně kryt není a ambiguita není doložená.",
+    "model": "sonnet"
+  },
+  "FBF67963A": {
+    "verdikt": "zamitnuto",
+    "duvod": "„K prvnímu podání žádosti o dávku“ znamená první podání vůbec. Nové situace (nabytí stavby, nový člen) řeší v § 17 odst. 2 samostatné spouštěče, takže druhé čtení text nepodporuje.",
+    "model": "sonnet"
+  },
+  "F1C8B9CFA": {
+    "verdikt": "potvrzeno",
+    "duvod": "Výjimka v § 17 odst. 1 zmiňuje jen exekuci. Při ztrátě domu v insolvenci nebo prodejem na splacení dluhů se k němu rok přihlíží, a odst. 2 se na bývalé bydlení nevztahuje (užívají, ne užívali). Nárok tak zanikne, i když člověk nemohl výsledek ovlivnit.",
+    "model": "sonnet"
+  },
+  "FCB743054": {
+    "verdikt": "potvrzeno",
+    "duvod": "Úvodní věta § 20 spojuje požadavky se vznikem a trváním nároku na dávku jako celek, kdežto § 19 odst. 1 písm. c) z nich dělá podmínku jen složky na bydlení. Obě čtení vedou k zásadně odlišnému výsledku a text mezi nimi nerozhoduje.",
+    "model": "sonnet"
+  },
+  "FD11CFE30": {
+    "verdikt": "potvrzeno",
+    "duvod": "Požadavky § 20 (kolaudace, závady) se týkají stavu bytu a § 19 odst. 1 písm. c) na ně váže složku na bydlení. Nájemník, který stav bytu nemůže ovlivnit, o ni přijde, a text výjimku nemá.",
+    "model": "sonnet"
+  },
+  "F2830CFB2": {
+    "verdikt": "potvrzeno",
+    "duvod": "Písmena a) i b) zahrnují hodnotu přesně 1,43násobku („ve výši … nebo vyšší“ i „do výše“), takže se překrývají a vedou k různé částce. Jde o skutečný překryv hranic, ne o neurčitý pojem.",
+    "model": "sonnet"
+  },
+  "FB1BDD612": {
+    "verdikt": "zamitnuto",
+    "duvod": "Lhůtu úřad „stanoví příjemci“, takže se vůči němu určuje a oznamuje, a „bezodkladně“ zdržení vylučuje. Scénář stojí na porušení zákona úřadem, ne na dvojím čtení textu.",
+    "model": "sonnet"
+  },
+  "F50F1DC1B": {
+    "verdikt": "potvrzeno",
+    "duvod": "Lhůtu dostane jen příjemce a podle § 21 odst. 3 písm. a) ho úřad poučí o následcích podle § 34 odst. 4. Vlastník vadu jen oznámí, ale opravu může provést jen on, a když ji udělá po lhůtě, následky nese nájemník.",
+    "model": "sonnet"
+  },
+  "FFE182B14": {
+    "verdikt": "potvrzeno",
+    "duvod": "Věta „ubytování v něm je poskytováno na dobu delší než 2 měsíce“ se dá číst jako vlastnost zařízení i jako délka pobytu konkrétního člověka. Pro nově nastěhovaného žadatele to dává opačný výsledek a žádné jiné ustanovení to neřeší.",
+    "model": "sonnet"
+  },
+  "FDD4444F9": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odstavec 4 výslovně váže normativ na počet členů domácnosti, takže strop určuje domácnost žadatele a odstavec 5 z něj jen počítá podíl. Druhé čtení (normativ pro všechny osoby v bytě) s textem nesouhlasí.",
+    "model": "sonnet"
+  },
+  "FD91692AA": {
+    "verdikt": "zamitnuto",
+    "duvod": "Splnění požadavků na byt je podmínka nároku. Co se stane u žadatele, řeší obecná úprava řízení, případně nová žádost po nápravě. Že žadatel nemá jak vadu napravit, text nedokládá, a mlčení k lhůtě je rozumná úprava.",
+    "model": "sonnet"
+  },
+  "FE5F6DDF3": {
+    "verdikt": "potvrzeno",
+    "duvod": "Písmeno a) říká „ve výši 1,43násobku nebo vyšší“ a písmeno b) „do výše 1,43násobku“, takže příjem přesně na hranici spadá do obou. Žádné ustanovení nestanoví přednost a výsledek se liší paušálem oproti skutečným nákladům.",
+    "model": "sonnet"
+  },
+  "F105D04A7": {
+    "verdikt": "zamitnuto",
+    "duvod": "Chudší domácnost dostane započteno to, co skutečně zaplatila, až do 1,2násobku paušálu. O právo ani peníze nepřichází, jen bohatší dostane paušál plošně. Scénář tak přehání újmu a plošný paušál je záměrná konstrukce.",
+    "model": "sonnet"
+  },
+  "F184A292A": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odstavec 4 říká jen, že se pevná částka „započítá do nákladů na energie“, ale neříká, jestli místo zaplaceného za tuhá paliva, nebo navíc. Odstavec 3 přitom počítá skutečné náklady včetně tuhých paliv, takže vychází dvě různé částky.",
+    "model": "sonnet"
+  },
+  "FD4DA3728": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odstavec 1 pracuje s indexem jako s růstem v procentech (podmínka „vzroste o 5 %“), takže pětinásobek se vztahuje k tomuto růstu. Čtení, které sčítá body indexu s korunami, je umělé a v kontextu neobstojí.",
+    "model": "sonnet"
+  },
+  "F4F813743": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odstavec 2 výslovně srovnává částky „vypočtené postupem podle odstavce 1“, takže druhé čtení (srovnání s vyhlášenou částkou) v textu oporu nemá. Nejde o dvojí výklad a případná nežádoucí důsledky by byly jiný druh vady.",
+    "model": "sonnet"
+  },
+  "FDDB247D6": {
+    "verdikt": "potvrzeno",
+    "duvod": "První měsíc rozhodného období se odvozuje od „předchozího rozhodného období při posledním zvýšení“, které při prvním zvýšení neexistuje. Ve vloženém textu proto není určeno, od kdy se růst indexu měří, a nejde ověřit ani podmínku 5 % ani strop.",
+    "model": "sonnet"
+  },
+  "FDB478C63": {
+    "verdikt": "zamitnuto",
+    "duvod": "Okres bez jediné pětičlenné domácnosti s dávkou je jen hypotetický okrajový případ statistického výpočtu a sdělení ministerstva podle § 28 se k němu rozumně vztahuje. Zákon tu navíc k decilu přičítá pevné částky z písm. a) až e), takže jde o běžnou úpravu a ne o skutečnou mezeru.",
+    "model": "sonnet"
+  },
+  "FEBBB5A61": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 32 odst. 3 odkazuje na „částky podle odstavce 1“, ale částky jsou jen v odstavci 2. Doslovné čtení tak nedává co násobit a čtení podle smyslu dává 1,4 × 2 300 = 3 220 Kč.",
+    "model": "sonnet"
+  },
+  "F1BA56F5E": {
+    "verdikt": "zamitnuto",
+    "duvod": "Podmínka v § 29 odst. 2 výslovně porovnává částky „vypočtené postupem podle odstavce 1“, takže druhé čtení (srovnání s navýšenou částkou) nemá v textu oporu. Nesrovnalost ve výsledku je případně jiný problém než dvojí výklad.",
+    "model": "sonnet"
+  },
+  "F6DB57C97": {
+    "verdikt": "potvrzeno",
+    "duvod": "Index je poměr a ne částka v korunách, takže „částka odpovídající pětinásobku indexu“ nemá jednoznačný význam. Čtení 5 × 106 = 530 Kč a čtení 5 × 6 % = 30 % z 1 310 Kč, tedy 393 Kč, dávají různý strop. Totéž platí v § 33 odst. 1.",
+    "model": "sonnet"
+  },
+  "FD49A5DF5": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 30 odst. 2 určuje začátek rozhodného období jen odkazem na předchozí zvýšení, které při prvním zvýšení neexistuje. V uvedeném textu žádné ustanovení počáteční období nestanoví a první zvýšení nastat musí, takže nejde o hypotetický případ.",
+    "model": "sonnet"
+  },
+  "F5E6578FC": {
+    "verdikt": "potvrzeno",
+    "duvod": "Vztažné „od kterého“ se gramaticky dá vztáhnout k příjmu i k rozdílu a dává to 6 500 nebo 3 500 Kč, takže výpočty jsou správné. První čtení je přirozenější, ale druhé není vyloučeno a rozdíl je materiální.",
+    "model": "sonnet"
+  },
+  "FC3F33A62": {
+    "verdikt": "potvrzeno",
+    "duvod": "„Bez zohlednění této osoby“ neříká, zda se vynechá podíl na nákladech, příjem, nebo obojí. Ve scénáři to dává 3 200, 5 000 nebo 9 000 Kč, což odpovídá třem čtením textu.",
+    "model": "sonnet"
+  },
+  "FF9725577": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 37 odst. 3 říká, že částka na životní potřeby „je ve výši existenčního minima“. To je pevná částka a čtení jako strop nemá v textu oporu, takže dvojí výklad není. Skutečný problém, tedy nespolupracující osoba dostane víc než spolupracující, je nesrovnalost pravidla a ne lemplovina.",
+    "model": "sonnet"
+  },
+  "FF0F31BD9": {
+    "verdikt": "zamitnuto",
+    "duvod": "Jde spíš o mezeru než o dvojí čtení. Navíc „plní podpůrný plán“ je neurčitý pojem, jehož začátek patrně určuje úprava podpůrného plánu mimo citovaný text. Nález si domýšlí, že měsíc zpracování plněním být nemůže.",
+    "model": "sonnet"
+  },
+  "F36904627": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 34 odst. 3 srazí složku na bydlení na 0 Kč celé domácnosti a nic nevyjímá ostatní členy. Matka s dítětem tak přijdou o bydlení kvůli jednání, které nemohli ovlivnit.",
+    "model": "sonnet"
+  },
+  "FE954032A": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 38 písm. c) podmiňuje bonus tím, že je pracovně aktivní každý člen domácnosti, který není zranitelný. Bonus tak ztratí dítě i pracující rodič kvůli neaktivitě jiného člena, kterou neovlivní.",
+    "model": "sonnet"
+  },
+  "F4E8BCB98": {
+    "verdikt": "zamitnuto",
+    "duvod": "Konec nulové složky plyne z podmínky „nezjedná-li“ a z čtyřměsíční nuly v § 42 odst. 2, která ukončuje nárok. „Opakovaně“ je běžný neurčitý pojem a scénář „o den pozdě“ neodpovídá textu odstavce 4.",
+    "model": "sonnet"
+  },
+  "FBD510A31": {
+    "verdikt": "potvrzeno",
+    "duvod": "„Pětinásobek příslušného indexu“ nedává jednoznačnou částku a jiné ustanovení to neřeší. Z něj vycházejí zcela odlišné stropy (5 Kč, 530 Kč, 300 Kč), nejde o běžný neurčitý pojem.",
+    "model": "sonnet"
+  },
+  "FE9DB037B": {
+    "verdikt": "potvrzeno",
+    "duvod": "Spojení „3 kalendářních měsíců ode dne“ jde číst jako tři celé kalendářní měsíce nebo jako období ode dne ke dni. Podle § 43 odst. 2 se pak za načaté měsíce dá vyšší částka, takže rodina přijde o dva měsíce místo tří.",
+    "model": "sonnet"
+  },
+  "F1C627B7D": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podmínka „pokud nárok na ně trval celý kalendářní měsíc“ jde vztáhnout na každý měsíc zvlášť, nebo na nemocenské jako celek, když zahrnuje aspoň jeden celý měsíc. Výsledek se liší a text to nerozhoduje.",
+    "model": "sonnet"
+  },
+  "F57B05E41": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Od kalendářního měsíce následujícího“ se přirozeně čte tak, že tento měsíc je první ze tří. Druhé čtení je vykonstruované a jde o běžné počítání lhůty.",
+    "model": "sonnet"
+  },
+  "F16053F25": {
+    "verdikt": "potvrzeno",
+    "duvod": "Text neříká, zda „předchozí posouzení“ znamená jakékoli posouzení, nebo jen posouzení příjmu. Podle prvního čtení se tříměsíční lhůta po posouzení kvůli narození dítěte restartuje, podle druhého ne, takže výsledek je jiný (červen nebo srpen).",
+    "model": "sonnet"
+  },
+  "F1F584621": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 39 odst. 2 písm. c) dává domácnosti do 1,43násobku životního minima 500 Kč na dítě a písm. b) o něco bohatší domácnosti 1 000 Kč. Chudší rodina tak dostane méně, aniž by to zavinila, a výjimka platí jen pro domácnosti složené výhradně ze zranitelných osob. Rozdíl 1 000 Kč u dvou dětí odpovídá textu.",
+    "model": "sonnet"
+  },
+  "F2BF8E9E6": {
+    "verdikt": "potvrzeno",
+    "duvod": "Písm. e) odkazuje na zahraniční příjmy obdobné jen písm. a) až c). Písm. d) a f), tedy odměna pěstouna a navazující rodičovský příspěvek, ve výčtu zahraničních příjmů chybí. Zahraniční rodičovská dávka se tak nezapočte, ačkoli stejná česká dávka ano, a rodina to nemůže ovlivnit.",
+    "model": "sonnet"
+  },
+  "FA553E0B0": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 44 odst. 1 výslovně posuzuje změny příjmu až po 3 měsících od předchozího posouzení a výjimka pro žádost tam není. Po ztrátě práce tak rodina nějakou dobu pobírá dávku podle příjmu, který už nemá, a ztrátu zaměstnání nezavinila ani neovlivnila.",
+    "model": "sonnet"
+  },
+  "FD077D6F7": {
+    "verdikt": "zamitnuto",
+    "duvod": "Zvýšení i snížení působí jen do budoucna. Ztráta za únor a březen ve scénáři vzniká tím, že rodina o novou dávku požádala až po dvou a půl měsících, a to mohla ovlivnit. Úřad navíc může změnu zjistit sám, takže nejde o jasně doložené nespravedlivé dopadání na člověka.",
+    "model": "sonnet"
+  },
+  "F9D123D16": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 39 odst. 5 určuje začátek rozhodného období jen odkazem na předchozí zvýšení. Při prvním zvýšení žádné předchozí není, takže začátek období text neurčuje. Tvrzení, že vláda „vůbec nesmí“ částky zvýšit, je přehnané, ale mezera v určení začátku období je skutečná.",
+    "model": "sonnet"
+  },
+  "FD037334A": {
+    "verdikt": "potvrzeno",
+    "duvod": "Při příjmu přesně na hranici 1,43násobku dává písm. c) 500 Kč na dítě a při příjmu o korunu vyšším písm. b) 1 000 Kč, u tří dětí tedy rozdíl 1 500 Kč. Skok je v textu doložen. U hranic 3násobku a 4násobku je přechod naopak plynulý, což finding správně uvádí.",
+    "model": "sonnet"
+  },
+  "FAD8C57DD": {
+    "verdikt": "potvrzeno",
+    "duvod": "Výraz „3 kalendářních měsíců ode dne nabytí právní moci“ lze vyložit jako celé kalendářní měsíce (leden až březen, nebo únor až duben) i jako lhůtu od 15. 1. do 14. 4. Podle jednotlivých čtení se vyloučené měsíce liší, takže jde o skutečnou dvojí výkladovou možnost.",
+    "model": "sonnet"
+  },
+  "FF85D1522": {
+    "verdikt": "zamitnuto",
+    "duvod": "Vláda zvyšuje částky nařízením podle uvážení (§ 39 odst. 4 říká „může“). Chybějící začátek úplně prvního období je běžná mezera, kterou řeší přechodná a účinnostní ustanovení. Citovaný text nedokládá, že by tu nic takového nebylo.",
+    "model": "sonnet"
+  },
+  "F185DA189": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podmínka „nárok trval v rozhodném období celý kalendářní měsíc“ jde číst jako test každého měsíce zvlášť, nebo jako podmínku splněnou jedním celým měsícem v období. Scénář s lednem a půlkou února dává při obou čteních jiný výsledek.",
+    "model": "sonnet"
+  },
+  "F48AE2F03": {
+    "verdikt": "potvrzeno",
+    "duvod": "Písm. c) výslovně vyžaduje celý kalendářní měsíc nároku, takže nemocenská za půl měsíce se nezapočte a za celý měsíc ano. Člověk, který onemocněl v půlce měsíce, tak může mít zdroj započtený hůř než ten, kdo byl nemocný celý měsíc, a nemohl to ovlivnit.",
+    "model": "sonnet"
+  },
+  "F17FCCAD9": {
+    "verdikt": "potvrzeno",
+    "duvod": "Písm. e) odkazuje jen na písm. a) až c), takže zahraniční obdoba rodičovského příspěvku z písm. f) se nezapočte. Český rodič má stejnou situaci započtenou a rodič z ciziny ne, a o místě mateřské nerozhodl.",
+    "model": "sonnet"
+  },
+  "F731E500C": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 44 odst. 2 písm. a) se dávka zvýší až ode dne, kdy Úřad práce zjistil potřebu přepočtu, a podle § 42 odst. 2 ji u nulové dávky zjišťuje on sám. Člověk tak přijde o peníze za dobu, kterou způsobila pomalost úřadu a on ji neovlivní.",
+    "model": "sonnet"
+  },
+  "FFAC86821": {
+    "verdikt": "zamitnuto",
+    "duvod": "Žádost je v písm. a) samostatná výslovná alternativa („nebo kdy o nové posouzení bylo požádáno“). Při žádosti 6. 4. tedy zvýšení běží od tohoto dne a zjištění úřadu o 11. 5. na tom nic nemění. Dvojí čtení je uměle vytvořené.",
+    "model": "sonnet"
+  },
+  "FE9A66130": {
+    "verdikt": "zamitnuto",
+    "duvod": "Lhůta se počítá „od kalendářního měsíce následujícího“ po měsíci zamítnutí nebo odnětí, tedy od února, a tři kalendářní měsíce skončí dubnem. Jde o běžný výpočet lhůty po kalendářních měsících, ne o skutečnou nejednoznačnost.",
+    "model": "sonnet"
+  },
+  "F7CA88443": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text jasně míří na člena domácnosti, který nemá nárok podle § 17 a sám znovu žádá. Že by mohl žádat jiný člen domácnosti, je spíš případná mezera nebo teleologická úvaha než dvojí čtení textu.",
+    "model": "sonnet"
+  },
+  "FBC7251C4": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 44 odst. 1 neříká, zda se tři měsíce počítají od posouzení příjmu, nebo od jakéhokoli posouzení nároku, například kvůli změně složení domácnosti. Obě čtení jsou možná a dávají jiné datum.",
+    "model": "sonnet"
+  },
+  "FD0B6E10D": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález má prázdný scénář a nerozebírá úpravu domácnosti a příjemce dávky (§ 78 a navazující ustanovení). Věta „pouze v jedné domácnosti“ je výslovné pravidlo a text nedokládá, že zákon dvojí příslušnost, například při střídavé péči, vůbec neřeší.",
+    "model": "sonnet"
+  },
+  "FC8E51680": {
+    "verdikt": "zamitnuto",
+    "duvod": "Formulace „do konce dvanáctého měsíce od měsíce X“ je běžné počítání lhůty, při kterém se výchozí měsíc nezapočítává. Dvojí čtení tu není skutečné, jde o běžný způsob určení lhůty.",
+    "model": "sonnet"
+  },
+  "F8AC29489": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 46 odst. 3 ukládá provést změnu účtu „od kalendářního měsíce následujícího po měsíci žádosti“. Změna se tedy vztahuje na výplaty prováděné od tohoto měsíce. Čtení podle měsíce, za který dávka náleží, je násilné.",
+    "model": "sonnet"
+  },
+  "F60862E51": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 48 spojuje dvě rozhodné chvíle spojkou „nebo“ a neříká, která platí, když žádost předchází zjištění úřadu. Scénář ukazuje reálný rozdíl o celý rok doplatku.",
+    "model": "sonnet"
+  },
+  "F9244E403": {
+    "verdikt": "zamitnuto",
+    "duvod": "Lhůty dokládání příjmů běží v řízení vedeném podle správního řádu, který posun konce lhůty na pracovní den upravuje. Věc tedy řeší jiné ustanovení, takže nejde o skutečnou lemplovinu zákona.",
+    "model": "sonnet"
+  },
+  "F5A4CA3CA": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 51 odst. 5 výslovně stanoví zamítnutí, odnětí nebo snížení dávky, když se člen domácnosti v určené lhůtě nepodrobí vyšetření. Výjimku pro překážku bez jeho viny, třeba plně obsazený lékař nebo hospitalizace, text neuvádí. Člověk tak přijde o dávku kvůli něčemu, co neovlivnil.",
+    "model": "sonnet"
+  },
+  "F079571A6": {
+    "verdikt": "zamitnuto",
+    "duvod": "Zvláštního příjemce ustanovuje rozhodnutí z moci úřední a jeho změnu nebo zrušení řeší obecná pravidla správního řádu o rozhodnutích. Mlčení zákona je tu běžná úprava, ne mezera, a odlišná úprava v § 47 to nemění.",
+    "model": "sonnet"
+  },
+  "FF2459064": {
+    "verdikt": "zamitnuto",
+    "duvod": "Vazba „dvanáctý měsíc od měsíce X“ běžně znamená, že se výchozí měsíc nepočítá. Navíc se běžně počítají lhůty podle obecných pravidel, takže jde o obyčejný výklad, ne o lemplovinu.",
+    "model": "sonnet"
+  },
+  "FAA50DC20": {
+    "verdikt": "zamitnuto",
+    "duvod": "Po vyplacení nastřádané částky se úhrn začíná sčítat znovu, protože věta se vztahuje k aktuálnímu nevyplacenému úhrnu. Čtení, že by se lhůta počítala od ledna už vyplacené řady, je umělé a text ho nepodporuje.",
+    "model": "sonnet"
+  },
+  "F3ECC6235": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Změna způsobu výplaty od měsíce“ přirozeně míří na měsíc, kdy se vyplácí. Odst. 1 měsíc výplaty od měsíce nároku výslovně odlišuje a odst. 3 na měsíc nároku neodkazuje, takže druhé čtení je vykonstruované.",
+    "model": "sonnet"
+  },
+  "F912F5067": {
+    "verdikt": "potvrzeno",
+    "duvod": "Změna účtu platí až od měsíce následujícího po žádosti. Při žádosti v prosinci proto prosincová výplata, která se vyplácí v měsíci po vzniku nároku, jde ještě na účet bývalého partnera, ať se odst. 3 čte jakkoli. Příjemkyně za rozchod nemůže a o peníze za ten měsíc přijde.",
+    "model": "sonnet"
+  },
+  "FB2E2DCD5": {
+    "verdikt": "zamitnuto",
+    "duvod": "Ustanovení zvláštního příjemce je rozhodnutí úřadu z moci úřední, na jehož změnu a zrušení stačí obecná pravidla správního řízení. Tvrzení o výslovné úpravě konce u přímé úhrady bydlení text nedokládá a scénář chybí.",
+    "model": "sonnet"
+  },
+  "FEA8025E6": {
+    "verdikt": "zamitnuto",
+    "duvod": "Lhůta „do 3 pracovních dnů ode dne vydání“ se počítá podle obecných pravidel od dne následujícího, takže se den vydání nezapočítává. Jde o běžnou lhůtu bez skutečné nejednoznačnosti.",
+    "model": "sonnet"
+  },
+  "F83608FA6": {
+    "verdikt": "zamitnuto",
+    "duvod": "380 dní se vztahuje k „trvání skutečností podle § 52“, tedy k délce neschopnosti. Nález § 52 vůbec nezkoumá a nedokládá, že počátek běhu v zákoně chybí. Rozdíl mezi vznikem a doložením je jen domnělé alternativní čtení.",
+    "model": "sonnet"
+  },
+  "F816DFA86": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text říká výslovně „na jednu osobu vykonávající veřejnou službu“, takže strop se váže na osobu, ne na smlouvu. Scénář se dvěma smlouvami téže osoby je vykonstruovaný a běžná úprava stropu není lemplovina.",
+    "model": "sonnet"
+  },
+  "F4A9D3271": {
+    "verdikt": "zamitnuto",
+    "duvod": "Formulace „pokud se nedohodne jinak“ znamená, že pojištění upraví sama dohoda s obcí. Zákon to přenechává smluvní volnosti, takže to není mezera. Na odpovědnost za škodu se navíc podle odst. 2 použijí pracovněprávní předpisy obdobně.",
+    "model": "sonnet"
+  },
+  "F0707D334": {
+    "verdikt": "zamitnuto",
+    "duvod": "Vyšetření podle § 53 odst. 1 slouží výslovně „za účelem vydání potvrzení“. Náklady spojené s vydáním potvrzení hradí podle § 52 odst. 6 Úřad práce, takže nález toto ustanovení přehlíží. Hrozba, že platí člověk, je jen domněnka.",
+    "model": "sonnet"
+  },
+  "FF02D0ED3": {
+    "verdikt": "zamitnuto",
+    "duvod": "Osmidenní lhůta podle § 59 odst. 4 začíná běžet až od doručení, tedy po třech dnech výpadku, kdy už systém podle scénáře funguje. Člověk tedy o čas nepřijde a scénář újmu přehání. Text výpadek systému neřeší, ale nic tu neukazuje, že by člověk na výpadku tratil.",
+    "model": "sonnet"
+  },
+  "FDB0C344F": {
+    "verdikt": "zamitnuto",
+    "duvod": "Věta „Povinná osoba je pak povinna sdělovat … výhradně prostřednictvím informačního systému“ navazuje na uzavřenou smlouvu, ne na způsob doručení výzvy. Druhé čtení je násilné. Výzvu poslanou jinak by úřad učinil v rozporu s dohodnutým režimem.",
+    "model": "sonnet"
+  },
+  "FAB46E8FF": {
+    "verdikt": "zamitnuto",
+    "duvod": "Závazný je normativní text a nadpis má jen orientační charakter, takže dvojí výklad nevzniká. Text navíc omezuje povinnost slovy „při řešení sociální situace domácnosti“, takže nejde o neomezený přístup jakéhokoli úřadu.",
+    "model": "sonnet"
+  },
+  "F30AF1461": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález si vymýšlí, že zaměstnavatel bez smlouvy má osm dnů. Podle § 59 odst. 4 se osmidenní lhůta vztahuje jen na výzvu přes informační systém, který existuje jen se smlouvou. Chybějící lhůtu mimo systém navíc obvykle určí sama výzva úřadu, takže nejde o jasnou netáhlovinu.",
+    "model": "sonnet"
+  },
+  "F75443DD7": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 65 odst. 1 vrací přeplatek vždy příjemce dávky, i když povinnost porušil jen člen domácnosti. Podle § 66 odst. 1 člen domácnosti regresní náhradu neplatí. Text tedy dokládá, že peníze ztratí ten, kdo chybu nezavinil.",
+    "model": "sonnet"
+  },
+  "F32722577": {
+    "verdikt": "zamitnuto",
+    "duvod": "Rozdíl mezi „nepřesahuje“ a „nedosahuje“ v textu opravdu je. Regresní náhradu ale platí ten, kdo sám nepředložil údaje nebo předložil nesprávné, takže nejde o újmu bez zavinění. Dopad je navíc zanedbatelný a vztahuje se jen na částku přesně 300 Kč.",
+    "model": "sonnet"
+  },
+  "FFB05726F": {
+    "verdikt": "potvrzeno",
+    "duvod": "„Tento přeplatek“ v odst. 2 není vymezen. Dá se číst jako celkový přeplatek z jednoho pochybení, nebo jako přeplatek z jednotlivé výplaty, a odst. 3 navíc počítá lhůtu od každé výplaty. Výsledek (vrací se 600 Kč, nebo nic) se podle čtení liší.",
+    "model": "sonnet"
+  },
+  "F971A200F": {
+    "verdikt": "potvrzeno",
+    "duvod": "Věta „lhůta se nevztahuje na možnost vydání nového rozhodnutí v téže věci“ neříká, zda jde jen o náhradu za zrušené rozhodnutí, nebo o jakékoli další rozhodnutí. Obě čtení vedou k opačnému výsledku u rozhodnutí z roku 2031.",
+    "model": "sonnet"
+  },
+  "F8E0CB7E2": {
+    "verdikt": "potvrzeno",
+    "duvod": "Odst. 4 odlišuje „povinnost“, která vzniká rozhodnutím, od „nároku“, jehož zánik upravuje odst. 5. Z textu proto nelze poznat, zda sedmiletá lhůta ukončí i už přiznanou povinnost, nebo jen právo úřadu o náhradě rozhodnout.",
+    "model": "sonnet"
+  },
+  "F6E7D3248": {
+    "verdikt": "potvrzeno",
+    "duvod": "Písm. g) a h) říkají jen „po dobu 6 měsíců od vzetí do evidence“ a nestanoví, ke kterému dni se to posuzuje. Písm. d) přitom výslovně uvádí den zahájení řízení, takže rozhodné datum je skutečně nejasné.",
+    "model": "sonnet"
+  },
+  "FA3110EAE": {
+    "verdikt": "potvrzeno",
+    "duvod": "Pásma „od 1 do 3 let“ a „od 3 do 6 let“ (stejně „od 6 do 8“) se u hraniční hodnoty překrývají. Pobyt přesně 3 roky tak dává podle textu 2 nebo 4 body.",
+    "model": "sonnet"
+  },
+  "F771D62AE": {
+    "verdikt": "potvrzeno",
+    "duvod": "Stupnice v odst. 5 písm. b) končí u 60 měsíců, takže 61 měsíců a víc nespadá do žádného řádku a doslova dává 0 bodů místo 16. Dopad je užší, než nález tvrdí, protože většinu dlouhodobě pojištěných vyjímá odst. 3 písm. d). Pro ty, na koho písm. d) nedopadá, však chyba zůstává.",
+    "model": "sonnet"
+  },
+  "F9D05D8DE": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 5 písm. b) spojuje práci a přípravu spojkou „nebo“ a sčítání nikde nezmiňuje. Doslovné čtení je jediné, sčítání by se do textu muselo dodat. Práce a studium se navíc mohou překrývat, takže součet by byl nejasný. Nejvýš jde o nenapsané pravidlo, ne o dvojí výklad.",
+    "model": "sonnet"
+  },
+  "F857A2B18": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Přesáhla o více než 10 %“ se běžně čte relativně, tedy o desetinu průměru. Procentní body by zákon musel uvést výslovně. Nález sám přiznává, že druhé čtení by bod 1 prakticky vyřadilo, takže jde o nepravděpodobný výklad.",
+    "model": "sonnet"
+  },
+  "FBB77D30E": {
+    "verdikt": "potvrzeno",
+    "duvod": "Řádky 1 a 2 dělí „více než 10 %“ a „méně než 10 %“ a řádky 3 a 4 dělí „vyšší než 50 %“ a „nižší než 50 %“. Okres přesně na 110 % nebo přesně na 50 % průměru proto nespadá do žádného řádku a žádné jiné ustanovení to neřeší.",
+    "model": "sonnet"
+  },
+  "F51AC5D48": {
+    "verdikt": "zamitnuto",
+    "duvod": "Vstup do obydlí je podle § 72 odst. 3 a 4 výslovně podmíněn souhlasem. Odmítnutí souhlasu proto nelze číst jako „znemožnění kontroly“, protože by souhlas ztratil smysl. Navíc je „znemožní“ běžný neurčitý pojem.",
+    "model": "sonnet"
+  },
+  "FA1491F20": {
+    "verdikt": "potvrzeno",
+    "duvod": "Výzvu a lhůtu dostává společný zástupce (§ 76 odst. 1), ale poučení (§ 76 odst. 2) i zastavení řízení (§ 77 odst. 2) mluví o žadateli. Zástupce určený Úřadem práce podle § 78 odst. 2 může být někdo jiný než žadatel, takže text dovoluje dva výklady s opačným výsledkem.",
+    "model": "sonnet"
+  },
+  "FD74E2D57": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 77 odst. 1 nutí Úřad práce zastavit celé řízení, jakmile kterýkoli člen domácnosti sdělí nesouhlas, a výjimku nezná. Ostatní členové tak přijdou o řízení kvůli jednání cizí osoby, kterou nemohou ovlivnit.",
+    "model": "sonnet"
+  },
+  "FE6BB02A7": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 69 odst. 2 ukládá oznamovat Ministerstvu vnitra jen rozhodnutí, že osoba zátěží je. Opětovné posouzení podle § 68 odst. 4 může ukázat, že zátěží už není, ale oznámení o tom zákon neukládá. Tuto mezeru žádné zobrazené ustanovení nepokrývá.",
+    "model": "sonnet"
+  },
+  "FAFEB33E9": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 81 stavění lhůty výslovně upravuje a text nic neříká o doručování ani o uložení zásilky na poště. Scénář s deseti dny na poště a tvrzení, že člověk „nemohl nic udělat“, text nedokládá a přehání, protože nevyzvednutí zásilky člověk ovlivnit mohl.",
+    "model": "sonnet"
+  },
+  "F9294B667": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 82 říká jen, že úřad „nemusí“ umožnit vyjádření, a jen když rozhoduje výhradně z údajů vedených v systému nebo z podkladů předložených účastníky. Text nedokládá, že údaj bude chybný ani že člověk o něco přijde, takže újma je jen domnělá.",
+    "model": "sonnet"
+  },
+  "F623D5C16": {
+    "verdikt": "zamitnuto",
+    "duvod": "„Ten, kdo první podal žádost“ se přirozeně čte chronologicky, takže výklad „podle dnů nikdo“ je násilný. Případný nerozhodný stav navíc řeší § 78 odst. 2, podle kterého zástupce určí Úřad práce.",
+    "model": "sonnet"
+  },
+  "F541A132B": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 87 odst. 1 pouští lhůtu od vložení do spisu a § 85 odst. 2 snížení dávky mezi poštou doručované písemnosti nezařazuje. Kdo systém vyloučil, přijde o 10 dní oproti uživateli systému a dostane jen oznámení o vložení, nikoli rozhodnutí. Scénář s daty sedí a újma je tím reálná.",
+    "model": "sonnet"
+  },
+  "FE0C32440": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 85 odst. 3 váže fikci doručení jen na vložení a uplynutí 10 dnů a odeslání zprávy podle odst. 1 nepodmiňuje. Chybu úřadu nebo registru tak nese adresát, který o písemnosti ani o běžících lhůtách neví.",
+    "model": "sonnet"
+  },
+  "F167CF708": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 85 odst. 3 říká jasně, že písemnost je doručena posledním dnem lhůty. Dvojí čtení z textu nevyplývá, protože posun o víkend by do něj musel být teprve vložen. Jde o fikci doručení a otázku obecných pravidel počítání času, nikoli o dvojznačné ustanovení tohoto zákona.",
+    "model": "sonnet"
+  },
+  "F205C896C": {
+    "verdikt": "potvrzeno",
+    "duvod": "Formulace „rozhodnutí o prominutí“ jde přečíst úzce (jen vyhovění) i široce (jakékoli rozhodnutí o prominutí včetně zamítnutí). V § 87 odst. 1 a § 85 odst. 2 se přitom výslovně rozlišuje přiznání a zamítnutí. Od výkladu závisí, zda se žadatel může odvolat, a text to nerozhoduje.",
+    "model": "sonnet"
+  },
+  "FC54B3B87": {
+    "verdikt": "zamitnuto",
+    "duvod": "Uzavřený výčet písemností doručovaných poštou je záměrná úprava a „nedoručí se nijak“ je jen domněnka nálezu, kterou text nedokládá. Příklady jsou slabé, protože rozhodnutí o odvolání je konečné a scénář je jen abstraktní „výklad“. Zbytek spadá pod obecnou procesní úpravu.",
+    "model": "sonnet"
+  },
+  "FB0577514": {
+    "verdikt": "zamitnuto",
+    "duvod": "Nález nemá konkrétní scénář a jen spekuluje, že úřad nebude mít žádný kontakt. Adresát si navíc může elektronické doručování vyloučit podle § 85 odst. 1 a 2. Zbývající případ je okrajový a překrývá se s nálezem FE0C32440.",
+    "model": "sonnet"
+  },
+  "F091A557B": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 91 odst. 5 a 8 pracují s kritériem „domácnosti, jejichž členové pobírali/nepobírali“. U smíšené domácnosti proto při čtení „stačí jeden člen“ platí obě lhůty a při čtení „všichni členové“ žádná. Lhůty se výrazně liší a text mezi výklady nerozhoduje.",
+    "model": "sonnet"
+  },
+  "FE609DC0F": {
+    "verdikt": "potvrzeno",
+    "duvod": "§ 91 odst. 8 se řídí stavem k 1. 10. 2025, zatímco odklad nároku podle odst. 1 a 2 se váže na to, zda je žadatel příjemcem v době žádosti. Domácnost, které dávka v říjnu skončila, tak má nárok hned, ale úřad může rozhodnout až do 31. 7. 2026. Sousední domácnost má lhůtu 90 dní, takže rozdíl je kolem pěti měsíců, který člověk nezavinil.",
+    "model": "sonnet"
+  },
+  "F7625356D": {
+    "verdikt": "potvrzeno",
+    "duvod": "Podle § 91 odst. 2 se pro červenec 2026 berou příjmy z tří měsíců před podáním žádosti a hlásit se smějí jen změny v domácnosti. Ztráta práce v březnu 2026 se tedy do červencové dávky nepromítne a člověk to nemůže ovlivnit. Scénář je věrný textu a újmu nepřehání, protože další rozhodné období podle odst. 3 začíná až v červenci 2026.",
+    "model": "sonnet"
+  },
+  "F4004AAD6": {
+    "verdikt": "zamitnuto",
+    "duvod": "Odst. 8 stanoví zvláštní lhůtu jen pro nepřerušená řízení. Pro přerušené řízení platí obecná procesní úprava, tedy pokračování po skončení přerušení a obecné lhůty a ochrana proti nečinnosti. Zákon to upravovat nemusí a nález je běžná mezera, kterou řeší obecný předpis, ne skutečná netáhlovina.",
+    "model": "sonnet"
+  }
+}

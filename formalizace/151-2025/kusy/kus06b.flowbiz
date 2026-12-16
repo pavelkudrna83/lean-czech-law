@@ -1,0 +1,37 @@
+// Složka na bydlení a požadavky na byt podle § 19 a § 20 zákona 151/2025 Sb.
+// Pravidla jsou v Lean modulu Pravo.DavkaPomoci.Kus06b.
+FLOW Složka na bydlení ustanoveni..par19 actor..urad
+  STARTS WHEN úřad rozhoduje o dávce domácnosti. ustanoveni..par19-odst1
+  IF žádný člen domácnosti nemá právní titul k bydlení v bytě, ve kterém bydlí ustanoveni..par19-odst1-pisma step..slozkaNaBydleni
+    FINISH Složka na bydlení není součástí dávky.
+  Úřad spočte určenou část rozhodného příjmu jako součin rozhodného příjmu a koeficientu 0,30. ustanoveni..par19-odst2 step..urcenaCast10
+  IF podíl rozhodného příjmu a životního minima domácnosti přesahuje hodnotu 2 ustanoveni..par19-odst3 step..urcenaCast10
+    Úřad k určené části přičte 0,1 z částky, o kterou příjem převyšuje dvojnásobek životního minima.
+  IF náklady na bydlení nepřesahují určenou část rozhodného příjmu ustanoveni..par19-odst1-pismb step..nakladyPrevysuji
+    FINISH Složka na bydlení není součástí dávky.
+  IF určená část je vyšší než rozhodné náklady na bydlení ustanoveni..par19-odst1-pismb step..nakladyPrevysuji
+    FINISH Složka na bydlení není součástí dávky.
+  IF domácnost bydlí v bytě ustanoveni..par20 step..bytSplnuje
+    Úřad ověří, že byt je podle stavebních předpisů zkolaudován jako byt. ustanoveni..par20-pisma
+    Úřad ověří, že byt je uzavíratelný a uzamykatelný a má funkční dveře a okna. ustanoveni..par20-pismb
+    Úřad ověří, že byt má obytnou místnost podle stavebního zákona. ustanoveni..par20-pismc
+    Úřad ověří, že byt má provozuschopný záchod a koupelnu. ustanoveni..par20-pismd
+    Úřad ověří, že byt má prostor na vaření. ustanoveni..par20-pisme
+    Úřad ověří, že byt má přístup k pitné vodě. ustanoveni..par20-pismf
+    Úřad ověří, že byt je připojen k elektřině. ustanoveni..par20-pismg
+    Úřad ověří větrání a vytápění obytných místností. ustanoveni..par20-pismh
+    Úřad ověří, že byt nemá závady ohrožující život nebo zdraví. ustanoveni..par20-pismi
+    Úřad ověří provedení nařízených protiepidemických opatření. ustanoveni..par20-pismj
+    IF byt některý požadavek nesplňuje step..narokNaDavku
+      // Lemplovina: úvodní věta § 20 váže požadavky na nárok na celou dávku.
+      // Podle § 19 odst. 1 písm. c) je to jen podmínka složky na bydlení.
+      IF platí doslovné znění úvodní věty § 20
+        FAIL Nárok na dávku nevznikne nebo zanikne.
+      ELSE ustanoveni..par19-odst1-pismc
+        FINISH Složka na bydlení není součástí dávky.
+  ELSE ustanoveni..par19-odst1-pismc step..prostorSplnuje
+    Úřad ověří podmínky pro jiný prostor k bydlení podle § 22.
+    IF jiný prostor podmínky nesplňuje
+      FINISH Složka na bydlení není součástí dávky.
+  Úřad zařadí složku na bydlení do dávky. ustanoveni..par19-odst1 step..slozkaNaBydleni
+  FINISH Složka na bydlení je součástí dávky.

@@ -1,0 +1,77 @@
+// Zákon 151/2025 Sb., § 39 až 41: bonus na dítě a pracovní bonus.
+FLOW Výpočet bonusu na dítě a pracovního bonusu ustanoveni..par39 actor..urad
+  STARTS WHEN úřad počítá výši dávky pro domácnost. ustanoveni..par39-odst1
+  RUN FLOW Bonus na dítě. ustanoveni..par39
+  RUN FLOW Pracovní bonus. ustanoveni..par40
+  FINISH Dávka obsahuje obě složky v zjištěné výši. ustanoveni..par39-odst1
+
+FLOW Bonus na dítě ustanoveni..par39 actor..urad
+  STARTS WHEN v domácnosti je aspoň jedno nezaopatřené dítě. ustanoveni..par39-odst1
+  // Částka na dítě závisí na rozhodném příjmu a životním minimu domácnosti.
+  IF rozhodný příjem nepřesáhne 1,43násobek životního minima. ustanoveni..par39-odst2-pismc step..castkaNaDite
+    IF všichni členové domácnosti jsou zranitelné osoby. ustanoveni..par39-odst2-pismc
+      Částka na každé dítě je 1 000 Kč. ustanoveni..par39-odst2-pismc
+    ELSE ustanoveni..par39-odst2-pismc
+      Částka na každé dítě je 500 Kč. ustanoveni..par39-odst2-pismc
+  ELSE IF rozhodný příjem je nižší než trojnásobek životního minima. ustanoveni..par39-odst2-pismb step..castkaNaDite
+    Částka na každé dítě je 1 000 Kč. ustanoveni..par39-odst2-pismb
+  ELSE IF rozhodný příjem nepřesáhne čtyřnásobek životního minima. ustanoveni..par39-odst2-pisma step..castkaNaDite
+    Částka je 1 000 Kč krát rozdíl čísla 4 a podílu příjmu a životního minima. ustanoveni..par39-odst2-pisma
+  ELSE ustanoveni..par39-odst2
+    Na dítě nepřipadá žádná částka. ustanoveni..par39-odst2
+  FOR EACH nezaopatřené dítě, které je členem domácnosti ustanoveni..par39-odst1
+    IF pravomocně byla vyslovena vina člena domácnosti za zanedbání školní docházky nebo předškolního vzdělávání tohoto dítěte. ustanoveni..par39-odst3 step..mesicVyloucen
+      Úřad zjistí, zda posuzovaný měsíc spadá do tří kalendářních měsíců od právní moci. ustanoveni..par39-odst3 step..mesicVyloucen
+      // Text neříká, zda se počítá měsíc právní moci, nebo až další měsíce.
+      Částka na toto dítě se do součtu nezapočte. ustanoveni..par39-odst3
+    ELSE ustanoveni..par39-odst1
+      Částka na toto dítě se připočte do součtu. ustanoveni..par39-odst1
+  Bonus na dítě je součet započtených částek. ustanoveni..par39-odst1 step..bonusNaDeti
+  FINISH Bonus na dítě je určen. ustanoveni..par39-odst1
+
+FLOW Zvýšení částek na dítě ustanoveni..par39-odst4 actor..vlada
+  STARTS WHEN vláda zvažuje zvýšení částek nařízením. ustanoveni..par39-odst4
+  Rozhodné období začíná měsícem po konci rozhodného období při posledním zvýšení. ustanoveni..par39-odst5
+  // Pro první zvýšení text začátek rozhodného období neurčuje.
+  Rozhodné období končí měsícem, který o tři měsíce předchází účinnosti nařízení. ustanoveni..par39-odst5
+  Růst indexu spotřebitelských cen se zjistí z údajů Českého statistického úřadu. ustanoveni..par39-odst6 actor..csu
+  IF index vzrostl od počátku rozhodného období aspoň o 5 %. ustanoveni..par39-odst4 step..maxZvyseni
+    Vláda smí částky zvýšit nejvýše o pětinásobek indexu. ustanoveni..par39-odst4 step..maxZvyseni
+    // Text neříká, zda jde o pětinásobek hodnoty indexu, nebo jeho růstu.
+    FINISH Částky lze zvýšit nařízením. ustanoveni..par39-odst4
+  ELSE ustanoveni..par39-odst4
+    FINISH Částky zvýšit nelze. ustanoveni..par39-odst4
+
+FLOW Pracovní bonus ustanoveni..par40 actor..urad
+  STARTS WHEN úřad počítá výši dávky pro domácnost. ustanoveni..par40-odst1
+  FOR EACH příjem člena domácnosti za rozhodné období ustanoveni..par40-odst2 step..zohlednuje
+    IF jde o mzdu ze závislé činnosti. ustanoveni..par40-odst2-pisma
+      Příjem se započte. ustanoveni..par40-odst2-pisma
+    ELSE IF jde o příjem ze samostatné výdělečné činnosti. ustanoveni..par40-odst2-pismb
+      Příjem se započte. ustanoveni..par40-odst2-pismb
+    ELSE IF jde o dávku nemocenského pojištění. ustanoveni..par40-odst2-pismc
+      Příjem se započte, jen trval-li nárok celý kalendářní měsíc. ustanoveni..par40-odst2-pismc
+      // Text neříká, zda se podmínka posuzuje po měsících, nebo za celé období.
+    ELSE IF jde o odměnu pěstouna. ustanoveni..par40-odst2-pismd
+      Příjem se započte, jen trval-li nárok celý kalendářní měsíc. ustanoveni..par40-odst2-pismd
+    ELSE IF jde o zahraniční příjem obdobný mzdě, podnikání nebo nemocenské. ustanoveni..par40-odst2-pisme
+      Příjem se započte. ustanoveni..par40-odst2-pisme
+    ELSE IF jde o rodičovský příspěvek navazující na peněžitou pomoc v mateřství. ustanoveni..par40-odst2-pismf
+      Příjem se započte. ustanoveni..par40-odst2-pismf
+    ELSE ustanoveni..par40-odst2
+      Příjem se pro pracovní bonus nezapočte. ustanoveni..par40-odst2
+  Příjem zohledňovaný pro pracovní bonus je součet započtených příjmů. ustanoveni..par40-odst2 step..prijemProBonus
+  IF domácnost má příjem pro bonus a aspoň jedna jiná částka dávky je vyšší než nula. ustanoveni..par40-odst1 step..jeSoucastiBonusu
+    IF rozhodný příjem nepřesáhne 1,6násobek životního minima. ustanoveni..par41-odst1 step..vysePracovnihoBonusu
+      Bonus je 40 % příjmu pro bonus. ustanoveni..par41-odst1
+    ELSE ustanoveni..par41-odst2 step..vysePracovnihoBonusu
+      Úřad spočítá přesah rozhodného příjmu nad 1,6násobkem životního minima. ustanoveni..par41-odst2
+      Úřad spočítá 40 % z toho, o co příjem pro bonus převyšuje tento přesah. ustanoveni..par41-odst2-pisma
+      Úřad spočítá 30 % z přesahu. ustanoveni..par41-odst2-pismb
+      IF druhá částka převyšuje první. ustanoveni..par41-odst3
+        Bonus je 0 Kč. ustanoveni..par41-odst3
+      ELSE ustanoveni..par41-odst2
+        Bonus je rozdíl první a druhé částky. ustanoveni..par41-odst2
+    FINISH Pracovní bonus je součástí dávky. ustanoveni..par40-odst1
+  ELSE ustanoveni..par40-odst1
+    FINISH Pracovní bonus součástí dávky není. ustanoveni..par40-odst1

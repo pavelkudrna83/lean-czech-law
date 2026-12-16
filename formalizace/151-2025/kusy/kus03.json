@@ -1,0 +1,109 @@
+{
+  "kus": "03",
+  "modul": "Pravo.DavkaPomoci.Kus03",
+  "paragrafy": [
+    "par_5",
+    "par_6",
+    "par_7",
+    "par_8",
+    "par_9"
+  ],
+  "pravidel": 10,
+  "scenaru": 16,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_5-odst_1"
+      ],
+      "nazev": "Hlavní činnost kdy, loni, nebo teď",
+      "popis": "Odstavec 1 nejdřív říká, že nezáleží na tom, zda byla činnost ve zdaňovacím období hlavní nebo vedlejší, a hned potom u hlavní činnosti nařizuje započítat nejméně 80 % průměrné mzdy. Není jasné, jestli se hlavní činnost posuzuje za loňský rok z přiznání, nebo za měsíc, za který se příjem zjišťuje. Člověk, který loni podnikal naplno a letos jen přivydělává vedle zaměstnání, může mít započteno 36 480 Kč, nebo 2 000 Kč měsíčně, a podle toho dávku dostane, nebo nedostane.",
+      "scenar": "vyklad_hlavni_podle_loni_nebo_ted",
+      "scenar_popis": "Výklad: loni hlavní činnost s příjmem 24 000 Kč, letos jen vedlejší vedle zaměstnání. Podle stavu v zdaňovacím období 36 480 Kč, podle stavu v měsíci 2 000 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_5-odst_3",
+        "par_5-odst_4"
+      ],
+      "nazev": "Nováček v paušálu, odstavec 3 nebo 4",
+      "popis": "Pro toho, kdo loni nepodnikal, říká odstavec 3 polovinu průměrné mzdy. Pro toho, kdo podniká v paušálním režimu, říká odstavec 4 celou průměrnou mzdu. Začínající živnostník v paušálu splňuje obojí a text neříká, které pravidlo vyhraje. Rozdíl je dvojnásobný, 22 800 Kč proti 45 600 Kč měsíčně.",
+      "scenar": "vyklad_pausal_novacek",
+      "scenar_popis": "Výklad: nováček s hlavní činností v paušálním pásmu 1. Má-li přednost odst. 4, započte se 45 600 Kč, má-li přednost odst. 3, jen 22 800 Kč."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_5-odst_1",
+        "par_5-odst_3"
+      ],
+      "nazev": "Zavedený živnostník horší než nováček",
+      "popis": "Kdo loni podnikal jako hlavní činnost a vydělal skoro nic, tomu se počítá nejméně 80 % průměrné mzdy. Kdo začal podnikat až letos, tomu jen 50 %. U vedlejší činnosti je to naopak, zavedený s nulovým příjmem má započteno 0 Kč, nováček 10 % průměrné mzdy. Stejná skutečná situace tak vede k různým výsledkům jen podle toho, zda člověk podnikal i v loňském roce.",
+      "scenar": "failing_zavedeny_hlavni_horsi_nez_novacek",
+      "scenar_popis": "Failing: zavedený živnostník s hlavní činností a ročním příjmem 12 000 Kč se počítá s 36 480 Kč měsíčně, nováček ve stejné situaci jen s 22 800 Kč."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_5-odst_4"
+      ],
+      "nazev": "Paušál počítá celou mzdu bez ohledu na výdělek",
+      "popis": "Kdo podniká v paušálním režimu, tomu se započte nejméně celá průměrná mzda, i když vydělá málo a činnost je jen vedlejší. Stejný člověk mimo paušál by měl započtenu skutečnou dvanáctinu příjmu, třeba 5 000 Kč místo 45 600 Kč. Drobný přivýdělek v paušálu tak může domácnost připravit o dávku, ačkoli skutečně žije z malých peněz.",
+      "scenar": "failing_pausal_vedlejsi_cela_mzda",
+      "scenar_popis": "Failing: vedlejší činnost s ročním příjmem 60 000 Kč. Mimo paušál se započte 5 000 Kč, v paušálním pásmu 1 celá průměrná mzda 45 600 Kč."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_5-odst_1"
+      ],
+      "nazev": "Příjem starý až dva a půl roku",
+      "popis": "Příjem se bere z přiznání za rok před začátkem období od července do června. V červnu 2028 se tak pořád počítá s příjmem roku 2026. Živnostníkovi, kterému podnikání v roce 2027 zkrachovalo, se celý další rok započítává dobrý příjem z minulosti, a dávku nedostane přesně ve chvíli, kdy ji potřebuje.",
+      "scenar": "failing_rok_priznani_pul_druheho_roku",
+      "scenar_popis": "Failing: v červnu 2028 se pořád počítá z přiznání za rok 2026. Živnost, která v roce 2027 skončila krachem, se započte plným příjmem z dobrého roku 2026."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_7-odst_3"
+      ],
+      "nazev": "Bez dohody pečujících nikdo",
+      "popis": "Když o tutéž závislou osobu pečuje víc lidí a nedohodnou se písemně, nepovažuje se za zranitelnou osobu žádný z nich. Stačí, aby jeden z pečujících dohodu odmítl, třeba rozvedený rodič, a o zvýhodnění přijde i ten, kdo péči skutečně nese. Následky sporu, který neovlivní, nese pečující a nepřímo i závislá osoba.",
+      "scenar": "failing_pecujici_bez_dohody",
+      "scenar_popis": "Failing: dva pečující se nedohodnou, zranitelný není ani jeden."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_7-odst_2"
+      ],
+      "nazev": "Který z rodičů je zranitelný",
+      "popis": "Zákon říká, že z důvodu péče o děti může být zranitelný jen jeden rodič v domácnosti, ale neříká který ani kdo to určí. U pečujících podle odstavce 3 je aspoň pravidlo dohody, tady žádné. Úřad i rodiče tak nemají podle čeho postupovat, když se to v domácnosti dvou pečujících rodičů rozchází.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_5-odst_1",
+        "par_5-odst_3"
+      ],
+      "nazev": "Činnost loni, ale bez daňového přiznání",
+      "popis": "Odstavec 1 počítá s daňovým přiznáním za předchozí rok a odstavec 3 jen s tím, kdo loni vůbec nepodnikal. Neřeší toho, kdo loni podnikal, ale přiznání podávat nemusel nebo ho ještě nepodal, protože lhůta dosud běží. Pro takového člověka text neříká, z čeho se příjem počítá.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_5-odst_2",
+        "par_5-odst_4"
+      ],
+      "nazev": "Přerušený paušál",
+      "popis": "Výjimka pro měsíce, kdy je činnost přerušená nebo ukončená, se podle textu týká jen odstavce 1. Odstavec 4 o paušálním režimu žádnou takovou výjimku nemá a nemluví ani o kalendářních měsících. Není tedy upraveno, zda se člověku v paušálu, který činnost třeba kvůli nemoci přerušil, za tyto měsíce dál započítává celá průměrná mzda.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

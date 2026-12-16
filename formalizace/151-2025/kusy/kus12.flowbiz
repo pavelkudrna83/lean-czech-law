@@ -1,0 +1,65 @@
+// Zákon 151/2025 Sb., § 45 až 51: komu se dávka vyplácí, jak a kdy, doplatek a povinnosti domácnosti.
+FLOW Výplata dávky ustanoveni..par46
+  STARTS WHEN Úřad práce dávku přizná. ustanoveni..par45-odst1 actor..urad-prace
+  Příjemcem dávky je člen domácnosti určený podle § 78. ustanoveni..par45-odst1
+  IF Výplatou příjemci by se nedosáhlo účelu dávky, poškodila by členy domácnosti, nebo ji příjemce nemůže přijímat. ustanoveni..par45-odst2 actor..urad-prace
+    Úřad práce z moci úřední ustanoví zvláštního příjemce. step..lzeUstanovitZvlastniho
+    Zvláštním příjemcem může být jen fyzická nebo právnická osoba, která s tím souhlasí.
+    Zvláštní příjemce použije dávku ve prospěch členů domácnosti. ustanoveni..par45-odst3 actor..zvlastni-prijemce
+  IF Členům domácnosti hrozí ztráta bydlení. ustanoveni..par47-odst1 actor..urad-prace
+    Úřad práce může z moci úřední rozhodnout o přímé úhradě nákladů na bydlení až do výše dávky. step..primaUhrada
+    Přímou úhradu posílá na účet toho, kdo poskytuje bydlení, služby nebo energie. ustanoveni..par47-odst2
+    Přímá úhrada se stanoví na dobu neurčitou. ustanoveni..par47-odst3
+  FOR EACH kalendářní měsíc, za který dávka náleží ustanoveni..par46-odst1 actor..urad-prace
+    Dávka se vyplatí v měsíci bezprostředně následujícím. step..mesicVyplaty
+    IF Dávka za měsíc nedosahuje 300 Kč.
+      Částky se sčítají a vyplatí se, až součet dosáhne 300 Kč. step..vyplataMalych
+      Nejpozději se vyplatí do konce dvanáctého měsíce od prvního měsíce pod 300 Kč.
+    IF Příjemce v předchozím měsíci požádal o změnu účtu nebo způsobu výplaty. ustanoveni..par46-odst3
+      Úřad práce vyplácí novým způsobem od měsíce po žádosti. step..naNovyUcet
+    IF Příjemce má platební účet nebo může disponovat účtem manžela či partnera. ustanoveni..par46-odst2
+      Dávka jde převodem na tento účet v české měně.
+    ELSE
+      Dávka jde poštovní poukázkou na náklady příjemce.
+    IF Příjemce žije v cizině. ustanoveni..par46-odst4
+      Dávka se nevyplácí, pokud přímo použitelný předpis Evropské unie nestanoví jinak.
+    IF Domácnosti už nehrozí ztráta bydlení. ustanoveni..par47-odst3
+      Úřad práce z moci úřední ukončí přímou úhradu. step..trvaPrimaUhrada
+  // Dávka je chráněna před exekucí i srážkami.
+  Dávku nelze postihnout výkonem rozhodnutí, exekucí ani dohodou o srážkách. ustanoveni..par50
+
+FLOW Oprava výše dávky ustanoveni..par48
+  STARTS WHEN Úřad práce zjistí chybu ve výši dávky nebo člověk požádá o doplacení. actor..urad-prace
+  IF Dávka byla přiznána nebo vyplacena v nižší částce, odepřena nebo přiznána od pozdějšího data.
+    Úřad práce dávku přizná nebo zvýší nejvýše 3 roky nazpět. step..doplatekOd
+    Tři roky se počítají ode dne zjištění nebo ode dne podání žádosti o doplacení.
+  ELSE IF Dávka byla přiznána ve vyšší částce, než náleží. ustanoveni..par49
+    Úřad práce ji odejme nebo sníží od měsíce po měsíci, za který byla vyplacena. step..odejmutiOd
+
+FLOW Povinnosti domácnosti ustanoveni..par51
+  STARTS WHEN Dávka je přiznána. ustanoveni..par51-odst1 actor..clen-domacnosti
+  WAIT UNTIL Člen domácnosti ohlásí změnu doložených nebo uvedených skutečností AT MOST 8 days ustanoveni..par51-odst1
+    Lhůta běží ode dne, kdy ke změně došlo. step..vcasOhlaseni
+  ON TIMEOUT ustanoveni..par51-odst1
+    // Následek opožděného ohlášení tento kus neupravuje.
+    Člen domácnosti porušil oznamovací povinnost.
+  IF Skončilo předchozí rozhodné období. ustanoveni..par51-odst2 actor..prijemce-davky
+    Příjemce nebo jiný člen doloží rozhodné příjmy a náklady na bydlení do konce prvního následujícího měsíce. step..nasledekDolozeni
+    Nedokládají se příjmy, které sdělí zaměstnavatel, příjmy OSVČ, z nájmů a dávky vyplácené Úřadem práce nebo ČSSZ. ustanoveni..par51-odst2-pisma
+    Nedokládají se náklady na bydlení, které sdělí dodavatel energií, u domácností s příjmem do 1,43násobku životního minima. ustanoveni..par51-odst2-pismb
+    IF Doklady nepřišly do konce prvního měsíce. ustanoveni..par51-odst3 actor..urad-prace
+      Úřad práce zastaví výplatu od splátky za tento měsíc.
+    IF Doklady nepřišly ani do konce třetího měsíce. ustanoveni..par51-odst3
+      Nárok na dávku zaniká.
+      FINISH
+  IF Orgán státní sociální pomoci vyzve člena domácnosti k osvědčení rozhodných skutečností. ustanoveni..par51-odst4 actor..organ-ssp
+    WAIT UNTIL Člen domácnosti výzvě vyhoví AT MOST 8 days
+      Lhůta běží ode dne doručení výzvy, pokud orgán neurčil delší. step..lhutaVyzvy
+    ON TIMEOUT
+      IF Člen domácnosti byl ve výzvě na následek upozorněn. step..sankce actor..urad-prace
+        Úřad práce žádost zamítne, dávku odejme nebo sníží.
+  IF Výše dávky závisí na zdravotním stavu a orgán vyzve člena domácnosti k vyšetření. ustanoveni..par51-odst5 actor..organ-ssp
+    Člen domácnosti se podrobí vyšetření ve lhůtě, kterou orgán stanoví. actor..clen-domacnosti
+    Náklady poskytovatele zdravotních služeb hradí Úřad práce. actor..urad-prace
+    IF Člen domácnosti se vyšetření nepodrobil a byl na následek upozorněn. step..sankce actor..urad-prace
+      Úřad práce žádost zamítne, dávku odejme nebo sníží.

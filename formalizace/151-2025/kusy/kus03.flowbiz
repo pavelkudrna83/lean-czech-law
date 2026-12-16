@@ -1,0 +1,53 @@
+FLOW rozhodný příjem ze samostatné činnosti ustanoveni..par5
+  STARTS WHEN úřad zjišťuje rozhodný příjem člena domácnosti. ustanoveni..par5-odst1 actor..urad
+  úřad určí průměrnou hrubou měsíční mzdu pro kalendářní rok. ustanoveni..par6-odst1 step..prumernaMzda actor..urad
+  ministerstvo tuto částku vyhlásí sdělením ve Sbírce zákonů. ustanoveni..par6-odst2 actor..ministerstvo
+  FOR EACH kalendářní měsíc rozhodného období. ustanoveni..par5-odst1
+    IF člen měl v měsíci činnost přerušenou. ustanoveni..par5-odst2-pisma
+      odstavec 1 se nepoužije. ustanoveni..par5-odst2
+    ELSE IF člen měl v měsíci činnost ukončenou. ustanoveni..par5-odst2-pismb
+      odstavec 1 se nepoužije. ustanoveni..par5-odst2
+    ELSE IF člen v měsíci neměl příjmy podle § 4 odst. 1 písm. a) bodu 3 nebo 4. ustanoveni..par5-odst2-pismc
+      odstavec 1 se nepoužije. ustanoveni..par5-odst2
+    ELSE IF člen vykonává činnost v paušálním režimu. ustanoveni..par5-odst4
+      // Text neříká, zda má odstavec 4 přednost před odstavci 1 a 3.
+      v pásmu 1 se započte průměrná mzda. ustanoveni..par5-odst4-pisma step..prijemPausal
+      v pásmu 2 se započte jedenapůlnásobek průměrné mzdy. ustanoveni..par5-odst4-pismb
+      v pásmu 3 se započte dvojnásobek průměrné mzdy. ustanoveni..par5-odst4-pismc
+    ELSE IF člen v předchozím zdaňovacím období činnost ani příjem nemá. ustanoveni..par5-odst3
+      u hlavní činnosti se započte 50 % průměrné mzdy. ustanoveni..par5-odst3-pisma step..prijemNovacek
+      u vedlejší činnosti se započte 10 % průměrné mzdy. ustanoveni..par5-odst3-pismb
+      u příjmů podle § 4 se započte 20 % průměrné mzdy. ustanoveni..par5-odst3-pismc
+    ELSE ustanoveni..par5-odst1
+      úřad vezme přiznání za rok před rokem, v němž začalo období od července do června. step..rokPriznani
+      započte se dvanáctina příjmů z přiznání. step..prijemOdst1
+      u hlavní činnosti se započte nejméně 80 % průměrné mzdy.
+      // Text neříká, zda se hlavní činnost posuzuje za zdaňovací období, nebo za posuzovaný měsíc.
+    úřad zapíše částku započtenou za měsíc. ustanoveni..par5 step..prijemMesic actor..urad
+  FINISH ustanoveni..par5
+
+FLOW zranitelná osoba ustanoveni..par7
+  STARTS WHEN úřad posuzuje, zda je člen domácnosti zranitelnou osobou. ustanoveni..par7-odst1 actor..urad
+  IF člen splní aspoň jeden důvod zranitelnosti. ustanoveni..par7-odst1 step..zranitelna
+    osoba je starší 68 let. ustanoveni..par7-odst1-pisma
+    osoba pobírá starobní důchod. ustanoveni..par7-odst1-pismb
+    osoba je invalidní ve druhém nebo třetím stupni. ustanoveni..par7-odst1-pismc
+    osoba pobírá peněžitou pomoc v mateřství nebo nemocenské v souvislosti s porodem. ustanoveni..par7-odst1-pismd
+    rodič pečuje o dítě mladší 4 let nebo osamělý rodič o dítě mladší 15 let. ustanoveni..par7-odst1-pisme
+    osoba ohlášená jako pečující osobně pečuje o závislé dítě nebo závislou osobu. ustanoveni..par7-odst1-pismf
+    osoba pobírá příspěvek na péči ve stupni II nebo vyšším. ustanoveni..par7-odst1-pismg
+    osoba je nezaopatřené dítě. ustanoveni..par7-odst1-pismh
+    osoba ovdověla a neuplynulo 12 měsíců od měsíce po úmrtí. ustanoveni..par7-odst1-pismi
+  IF důvodem je péče o děti a pečují oba rodiče v jedné domácnosti. ustanoveni..par7-odst2
+    za zranitelnou osobu se považuje jen jeden z rodičů. step..pocetZranitelnychRodicu
+    // Text neříká, kdo z rodičů to bude a kdo o tom rozhodne.
+  IF o tutéž osobu pečuje víc osob podle písmene f). ustanoveni..par7-odst3
+    IF pečující mají písemnou dohodu.
+      zranitelná je jen osoba určená dohodou. step..zranitelnyPecujici
+    ELSE
+      zranitelná není z tohoto důvodu žádná z nich.
+  IF jde o osamělého rodiče. ustanoveni..par8
+    osamělý rodič nemá manžela ani partnera a nežije s druhem. step..osamelyRodic
+  IF jde o nezaopatřené dítě. ustanoveni..par9
+    nezaopatřenost se posoudí podle zákona o státní sociální podpoře.
+  FINISH ustanoveni..par7

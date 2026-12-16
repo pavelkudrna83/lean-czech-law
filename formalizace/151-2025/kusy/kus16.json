@@ -1,0 +1,86 @@
+{
+  "kus": "16",
+  "modul": "Pravo.DavkaPomoci.Kus16",
+  "paragrafy": [
+    "par_67"
+  ],
+  "pravidel": 13,
+  "scenaru": 13,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_67-odst_3-pism_g",
+        "par_67-odst_3-pism_h"
+      ],
+      "nazev": "Šest měsíců ochrany, ale k jakému dni",
+      "popis": "Uchazeč o zaměstnání je chráněný jen šest měsíců od vzetí do evidence. Zákon ale neříká, jestli se to posuzuje ke dni žádosti, nebo ke dni rozhodnutí. Kdo požádá v pátém měsíci a úřad rozhodne až po šestém měsíci, ochranu ztratí jen proto, že úřad rozhodoval pomalu. Jinde v tomtéž odstavci (písm. d) zákon den zahájení řízení výslovně uvádí.",
+      "scenar": "vyklad_sest_mesicu_podani_nebo_rozhodnuti",
+      "scenar_popis": "Výklad: v evidenci od 1. 7. 2026, žádost 1. 12. 2026, rozhodnutí 20. 1. 2027. Ke dni žádosti je chráněn, ke dni rozhodnutí už ne."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_67-odst_5-pism_a-bod_1",
+        "par_67-odst_5-pism_a-bod_2",
+        "par_67-odst_5-pism_a-bod_3"
+      ],
+      "nazev": "Přesně 3 nebo 6 let pobytu ve dvou pásmech",
+      "popis": "Pásma jsou „od 1 do 3 let“ a „od 3 do 6 let“, takže člověk s pobytem přesně 3 roky patří do obou. Podle toho dostane buď 2, nebo 4 body. Stejné je to u přesně 6 let, kde dostane 4, nebo 6 bodů. Výsledek tak záleží na tom, jak si to úředník vyloží.",
+      "scenar": "vyklad_presne_tri_roky",
+      "scenar_popis": "Výklad: pobyt přesně 3 roky dá 2, nebo 4 body."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_67-odst_5-pism_b",
+        "par_67-odst_5-pism_b-bod_4"
+      ],
+      "nazev": "Kdo pracoval přes 5 let, dostane 0 bodů",
+      "popis": "Stupnice za dobu placení pojistného končí u 60 měsíců. Kdo platil 61 měsíců a víc, nespadá podle doslovného znění do žádného řádku a dostane 0 bodů, tedy méně než člověk, který pracoval jen rok. Nejvíc tím poškodí právě ty, kdo do systému přispívali nejdéle.",
+      "scenar": "vyklad_nad_60_mesicu",
+      "scenar_popis": "Výklad: 60 měsíců pojištění dá 16 bodů, 61 měsíců podle doslovného znění 0 bodů."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_67-odst_4-pism_b",
+        "par_67-odst_4-pism_c",
+        "par_67-odst_5-pism_b"
+      ],
+      "nazev": "Práce a studium se sčítají, nebo ne",
+      "popis": "Odstavec 4 hodnotí dobu práce a dobu přípravy na povolání jako dvě samostatné věci, ale odstavec 5 pro ně má jen jednu společnou stupnici. Člověk, který 11 měsíců pracoval a 11 měsíců studoval, dostane po sečtení 4 body. Když se boduje každá doba zvlášť, dostane 0 bodů, protože ani jedna nedosáhne 12 měsíců.",
+      "scenar": "vyklad_prace_a_studium",
+      "scenar_popis": "Výklad: 11 měsíců práce a 11 měsíců studia dá po sečtení 4 body, zvlášť 0 bodů."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_67-odst_5-pism_e-bod_1",
+        "par_67-odst_5-pism_e-bod_2"
+      ],
+      "nazev": "O 10 % víc nebo o 10 bodů víc",
+      "popis": "Zákon dává body podle toho, jestli nezaměstnanost v okrese přesáhla průměr „o více než 10 %“. Nevíme ale, jestli jde o desetinu průměru, nebo o deset procentních bodů. Při průměru 4 % a okrese 4,5 % dostane člověk podle prvního výkladu 0 bodů a podle druhého 2 body. Druhý výklad by prakticky vyřadil bod 1 z použití.",
+      "scenar": "vyklad_deset_procent",
+      "scenar_popis": "Výklad: průměr 4,00 %, okres 4,50 %. Relativně je to o 12,5 % víc a 0 bodů, v procentních bodech o 0,5 bodu víc a 2 body."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_67-odst_5-pism_e-bod_2",
+        "par_67-odst_5-pism_e-bod_3",
+        "par_67-odst_5-pism_e-bod_4"
+      ],
+      "nazev": "Přesné hranice 10 % a 50 % chybí",
+      "popis": "Body se dávají za „více než 10 %“ a „méně než 10 %“, za „vyšší než 50 %“ a „nižší než 50 %“. Okres přesně o 10 % nad průměrem nebo přesně na polovině průměru nespadá do žádného řádku. Zákon neříká, kolik bodů takový člověk dostane.",
+      "scenar": "failing_presne_polovina",
+      "scenar_popis": "Failing: okres přesně na polovině průměru (2,00 % proti 4,00 %) nespadá do žádného bodu."
+    }
+  ],
+  "odkazy_eu": [
+    "par_67-odst_3-pism_c: poznámka pod čarou 2), přímo použitelný předpis EU, ze kterého vyplývá nárok na dávku (text kusu ho nejmenuje, v koordinaci sociálního zabezpečení jde typicky o nařízení (ES) č. 883/2004)",
+    "par_67-odst_3-pism_c: poznámka pod čarou 1), předpis EU o právu na rovné zacházení a o zachování postavení zaměstnané nebo samostatně výdělečně činné osoby (text kusu ho nejmenuje, pojmy odpovídají směrnici 2004/38/ES)"
+  ]
+}

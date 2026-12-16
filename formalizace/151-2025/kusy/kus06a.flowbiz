@@ -1,0 +1,42 @@
+// Zákon 151/2025 Sb., § 17 a § 18. Kdy majetek členů domácnosti vylučuje nárok a jak se skládá výše dávky.
+FLOW Posouzení majetku a výše dávky ustanoveni..par17 actor..urad
+  STARTS WHEN Člen domácnosti podá žádost o dávku. ustanoveni..par17-odst1 actor..zadatel
+  Úřad stanoví začátek období dvanácti měsíců přede dnem podání žádosti. ustanoveni..par17-odst1 step..zacatekObdobi
+  FOR EACH stavba pro bydlení, jednotka s bytem nebo stavba pro rodinnou rekreaci členů domácnosti ustanoveni..par17-odst1
+    Úřad přihlédne ke stavbě, kterou členové vlastní nebo v období vlastnili celou nebo v podílovém spoluvlastnictví. step..stavbaSePosuzuje
+    IF vlastnictví ke stavbě zaniklo v období z důvodu exekuce
+      Úřad ke stavbě nepřihlíží.
+  Úřad nepřihlíží k jedné stavbě, kterou členové domácnosti užívají ke svému bydlení. ustanoveni..par17-odst2 step..vyjimkaBydleni
+  Úřad určí počátek tříleté ochrany stavby, kterou členové neužívají ke svému bydlení. ustanoveni..par17-odst2 step..pocatekOchrany
+    // Počátkem je první podání žádosti, nabytí stavby během poskytování dávky, nebo měsíc zahrnutí nového člena, který stavbu vlastní.
+  IF tříletá ochrana trvá ustanoveni..par17-odst2 step..ochranaTrva
+    Úřad nepřihlíží k jedné stavbě, kterou členové domácnosti neužívají ke svému bydlení. step..vyjimkaNeuzivana
+  IF zbývá stavba, ke které se přihlíží ustanoveni..par17-odst1 step..vyloucenStavbou
+    FAIL Členové domácnosti nemají nárok na dávku.
+  IF členové vlastní nebo spoluvlastní víc osobních automobilů, než je zletilých členů ustanoveni..par17-odst3 step..vyloucenAuty
+    FAIL Členové domácnosti nemají nárok na dávku.
+  Úřad sečte peněžní prostředky všech členů domácnosti včetně prostředků na účtech u bank a jiných obdobných institucí. ustanoveni..par17-odst5 step..souhrnProstredku
+    Úřad nezapočte prostředky na daňově podporovaném spoření na stáří a pojištění dlouhodobé péče. ustanoveni..par17-odst6-pisma step..zapocitatelny
+    Úřad nezapočte prostředky na stavebním spoření se státním příspěvkem. ustanoveni..par17-odst6-pismb
+    Úřad nezapočte prostředky získané z fundace. ustanoveni..par17-odst6-pismc
+    Úřad nezapočte prostředky z veřejných sbírek. ustanoveni..par17-odst6-pismd
+  Úřad určí hranici podle počtu členů domácnosti. ustanoveni..par17-odst4 step..limitProstredku
+    IF domácnost je jednočlenná ustanoveni..par17-odst4-pisma
+      Hranice je 200 000 Kč.
+    ELSE IF domácnost je dvoučlenná ustanoveni..par17-odst4-pismb
+      Hranice je 250 000 Kč.
+    ELSE IF domácnost je tříčlenná ustanoveni..par17-odst4-pismc
+      Hranice je 300 000 Kč.
+    ELSE IF domácnost je čtyřčlenná ustanoveni..par17-odst4-pismd
+      Hranice je 350 000 Kč.
+    ELSE ustanoveni..par17-odst4-pisme
+      Hranice je 400 000 Kč.
+  IF souhrn peněžních prostředků hranici přesahuje ustanoveni..par17-odst4 step..vyloucenProstredky
+    FAIL Členové domácnosti nemají nárok na dávku.
+  Úřad sestaví dávku z jedné až čtyř složek. ustanoveni..par18-odst1
+    Složka na bydlení zohledňuje náklady na bydlení. ustanoveni..par18-odst1-pisma
+    Složka na živobytí zohledňuje náklady na živobytí. ustanoveni..par18-odst1-pismb
+    Bonus na dítě zohledňuje řádnou výchovu nezaopatřeného dítěte. ustanoveni..par18-odst1-pismc
+    Pracovní bonus zohledňuje příjmy z pracovní aktivity. ustanoveni..par18-odst1-pismd
+  Úřad sečte složky dávky a součet zaokrouhlí na celé koruny nahoru. ustanoveni..par18-odst2 step..vyseDavky
+  FINISH Výše dávky na kalendářní měsíc je stanovena. ustanoveni..par18-odst2

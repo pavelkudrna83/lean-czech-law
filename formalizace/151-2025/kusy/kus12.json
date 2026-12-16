@@ -1,0 +1,83 @@
+{
+  "kus": "12",
+  "modul": "Pravo.DavkaPomoci.Kus12",
+  "paragrafy": [
+    "par_45",
+    "par_46",
+    "par_47",
+    "par_48",
+    "par_49",
+    "par_50",
+    "par_51"
+  ],
+  "pravidel": 12,
+  "scenaru": 20,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_46-odst_1"
+      ],
+      "nazev": "Kdy je dvanáctý měsíc pro malé částky",
+      "popis": "Když dávka nedosahuje 300 Kč, peníze se střádají a mají se vyplatit nejpozději do konce dvanáctého měsíce od prvního takového měsíce. Text neříká, jestli se tento první měsíc počítá jako první z dvanácti. Domácnost, které chodí 20 Kč měsíčně od ledna 2027, dostane naspořené peníze podle jednoho čtení v prosinci 2027, podle druhého až v lednu 2028.",
+      "scenar": "vyklad_dvanacty_mesic",
+      "scenar_popis": "Výklad: 20 Kč měsíčně od ledna 2027 nikdy 300 Kč za rok nedá. Podle jednoho čtení se vyplatí v prosinci 2027, podle druhého až v lednu 2028."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_46-odst_3"
+      ],
+      "nazev": "Nový účet od měsíce výplaty, nebo od měsíce nároku",
+      "popis": "Úřad má změnit účet od měsíce po žádosti. Dávka za leden se ale vyplácí až v únoru, takže z textu nejde poznat, jestli se „únor“ myslí jako měsíc výplaty, nebo jako měsíc, za který dávka náleží. Kdo v lednu oznámí nový účet, protože starý ruší, může podle druhého čtení dostat únorovou výplatu ještě na zrušený účet a čekat, až se peníze vrátí.",
+      "scenar": "vyklad_zmena_uctu_unor",
+      "scenar_popis": "Výklad: žádost o nový účet podaná v lednu 2027. Výplata v únoru 2027 (za leden) jde podle jednoho čtení už na nový účet, podle druhého ještě na starý, třeba zrušený."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_48"
+      ],
+      "nazev": "Tři roky zpět od žádosti, nebo od zjištění",
+      "popis": "Doplatek se přizná nejvýš tři roky zpět „ode dne, kdy úřad chybu zjistil, nebo ode dne podání žádosti“. Text neříká, co platí, když člověk požádá dřív, než úřad chybu potvrdí. Když úřad žádost vyřizuje rok, přijde člověk podle čtení „od zjištění“ o celý rok doplatku jen kvůli průtahům úřadu.",
+      "scenar": "vyklad_doplatek_zadost_nebo_zjisteni",
+      "scenar_popis": "Výklad: chyba od 1. 1. 2023, žádost 2. 3. 2026, Úřad práce chybu potvrdí až 1. 3. 2027. Podle žádosti se doplácí od 2. 3. 2023, podle zjištění až od 1. 3. 2024."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_51-odst_2",
+        "par_51-odst_3"
+      ],
+      "nazev": "Konec měsíce o víkendu u dokládání příjmů",
+      "popis": "Doklady se odevzdávají do konce měsíce a po třetím měsíci nárok zaniká. Zákon neříká, jestli se lhůta končící v sobotu nebo v neděli posouvá na pondělí jako lhůty ve správním řízení. Kdo doklady donese v pondělí 2. 8. 2027, protože 31. 7. je sobota, buď o dávku přijde úplně, nebo mu jen dočasně zastaví výplatu.",
+      "scenar": "vyklad_dolozeni_sobota",
+      "scenar_popis": "Výklad: třetí měsíc končí v sobotu 31. 7. 2027. Doložení v pondělí 2. 8. 2027 nárok zachová, jen když se konec měsíce posouvá na pracovní den. Jinak nárok zanikl."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_51-odst_5"
+      ],
+      "nazev": "Lékař nemá termín, dávka se přesto zamítne",
+      "popis": "Úřad určí lhůtu na lékařské vyšetření a kdo se mu v ní nepodrobí, tomu dávku zamítne nebo sníží. Zákon nepočítá s tím, že vyšetření nestihne bez vlastní viny, třeba protože lékař nemá volný termín nebo je člověk v nemocnici. Následek tak nese nemocný člověk za něco, co nemohl ovlivnit.",
+      "scenar": "failing_vysetreni_termin_lekare",
+      "scenar_popis": "Sviňárna: orgán určí na vyšetření lhůtu do 1. 3. 2027, lékař má první volný termín až 15. 3. 2027. Člověk vyšetření nemohl stihnout, a přesto se dávka zamítne."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_45-odst_2",
+        "par_47-odst_3"
+      ],
+      "nazev": "Chybí konec zvláštního příjemce",
+      "popis": "Úřad může místo příjemce ustanovit zvláštního příjemce, ale zákon neříká, kdy a jak to skončí, když důvody pominou nebo když zvláštní příjemce svůj souhlas odvolá. U přímé úhrady bydlení přitom ukončení výslovně upravuje. Domácnost tak nemá v textu oporu, aby si dávku zase brala sama.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": [
+    "par_46-odst_4: přímo použitelný předpis Evropské unie podle poznámky pod čarou 3 (výjimka ze zákazu výplaty do ciziny, text poznámky v kusu není)"
+  ]
+}

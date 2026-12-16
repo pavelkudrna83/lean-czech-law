@@ -1,0 +1,63 @@
+{
+  "kus": "14",
+  "modul": "Pravo.DavkaPomoci.Kus14",
+  "paragrafy": [
+    "par_57",
+    "par_58",
+    "par_59",
+    "par_60",
+    "par_61",
+    "par_62",
+    "par_63"
+  ],
+  "pravidel": 10,
+  "scenaru": 10,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_59-odst_3",
+        "par_57-odst_1"
+      ],
+      "nazev": "Výpadek systému ministerstva nezastaví doručení výzvy",
+      "popis": "Informační systém vede ministerstvo, ale výzva se po třech pracovních dnech považuje za doručenou, i když se do systému celou dobu nedalo přihlásit. Osmidenní lhůta pak běží, jako by systém fungoval. Zaměstnavatel nebo jiná povinná osoba tak přichází o čas kvůli chybě úřadu, kterou nemohla ovlivnit, a žadatel může čekat déle na rozhodnutí.",
+      "scenar": "svinarna_vypadek_systemu_fikce_bezi",
+      "scenar_popis": "Sviňárna: systém, který vede ministerstvo, je mimo provoz celé tři pracovní dny po výzvě. Výzva se přesto považuje za doručenou ve čtvrtek 7. 1. a lhůta skončí 15. 1. stejně, jako kdyby systém běžel."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_59-odst_1"
+      ],
+      "nazev": "Výhradně přes systém, i když výzva přišla jinak?",
+      "popis": "Zákon říká, že kdo má s ministerstvem smlouvu, je pak povinen odpovídat výhradně přes informační systém. Není jasné, jestli to platí vždy, nebo jen když i výzva přišla přes systém. Pokud úřad pošle smluvní firmě výzvu datovou schránkou a ona odpoví datovou schránkou, podle jednoho čtení odpověděla správně, podle druhého povinnost nesplnila.",
+      "scenar": "vyklad_vyhradne_vyzva_mimo_system",
+      "scenar_popis": "Lemplovina: smluvní zaměstnavatel dostal výzvu datovou schránkou a odpověděl datovou schránkou. Podle jednoho čtení § 59 odst. 1 odpověděl správně, podle druhého ne."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_62"
+      ],
+      "nazev": "Nadpis a text § 62 mluví o různých úřadech",
+      "popis": "Nadpis § 62 jmenuje jen úřady sociální pomoci, pověřené obecní úřady, obce s rozšířenou působností a újezdní úřady. Samotný text ale ukládá využívat informační systém všem orgánům veřejné moci. Podle toho, čím se řídíme, buď citlivá data o domácnostech využívá jen pár úřadů, nebo jakýkoli úřad.",
+      "scenar": "vyklad_62_jiny_organ",
+      "scenar_popis": "Lemplovina: podle textu § 62 musí systém využívat každý orgán veřejné moci, podle nadpisu jen vyjmenované úřady."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_58-odst_1",
+        "par_63-odst_2",
+        "par_59-odst_4"
+      ],
+      "nazev": "Banka a další povinné osoby nemají lhůtu",
+      "popis": "Osmidenní lhůtu na odpověď má jen výzva poslaná přes informační systém a zaměstnavatel nebo dodavatel energií bez smlouvy. Banka bez smlouvy, ostatní úřady a firmy, a dokonce i smluvní partner, kterému úřad pošle výzvu mimo systém, žádnou lhůtu v zákoně nemají. Žadatel o dávku pak může čekat neomezeně dlouho, než úřad dostane údaje potřebné k rozhodnutí.",
+      "scenar": "failing_banka_bez_lhuty",
+      "scenar_popis": "Netahlovina: banka bez smlouvy ani smluvní strana, které výzva přišla mimo systém, nemají v zákoně žádnou lhůtu, zatímco zaměstnavatel ve stejné situaci má osm dnů."
+    }
+  ],
+  "odkazy_eu": []
+}

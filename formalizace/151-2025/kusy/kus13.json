@@ -1,0 +1,71 @@
+{
+  "kus": "13",
+  "modul": "Pravo.DavkaPomoci.Kus13",
+  "paragrafy": [
+    "par_52",
+    "par_53",
+    "par_54",
+    "par_55",
+    "par_56"
+  ],
+  "pravidel": 16,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_53-odst_2"
+      ],
+      "nazev": "Počítá se do tří pracovních dnů i den vydání?",
+      "popis": "Člověk musí potvrzení od lékaře odeslat úřadu do tří pracovních dnů ode dne vydání. Text neříká, jestli je prvním z těch tří dnů už den, kdy potvrzení dostal, nebo až den další. Když lékař potvrzení vydá ve středu 23. 12. 2026, podle jednoho čtení stačí odeslat 30. 12., podle druhého je to o den pozdě. Odnese to nemocný člověk, kterému úřad vytkne porušení povinnosti.",
+      "scenar": "vyklad_odeslani_den_vydani",
+      "scenar_popis": "Výklad: potvrzení vydané ve středu 23. 12. 2026 a odeslané ve středu 30. 12. Když se den vydání nepočítá, lhůta končí 30. 12. a je to včas. Když se počítá, končí 29. 12. a je to pozdě."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_54-odst_2"
+      ],
+      "nazev": "380 dní, ale od čeho?",
+      "popis": "Úřad smí poslat dlouhodobě nemocného na kontrolní vyšetření až po uplynutí 380 kalendářních dní. Zákon neříká, odkdy se těch 380 dní počítá, jestli od vzniku nemoci, nebo od chvíle, kdy ji člověk úřadu doložil. Rozdíl může být i několik týdnů, takže jeden úřad člověka na kontrolu pošle a jiný ve stejné situaci ne.",
+      "scenar": "vyklad_380_dni_od_ceho",
+      "scenar_popis": "Výklad: neschopnost vznikla 5. 1. 2026 a úřadu byla doložena 2. 2. 2026. Dne 25. 1. 2027 smí úřad člověka poslat na kontrolu, počítá-li se od vzniku, ale nesmí, počítá-li se od doložení."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_56-odst_6"
+      ],
+      "nazev": "Strop 1 000 Kč jednou, nebo za každou smlouvu?",
+      "popis": "Organizátor veřejné služby dostane na ochranné pomůcky příspěvek nejvýše 1 000 Kč na jednu osobu. Není jasné, jestli je to jednou za celou dobu, nebo za každou novou smlouvu s tímtéž člověkem. U člověka se dvěma smlouvami může organizátor dostat 1 000 Kč, nebo 1 800 Kč, a když dostane méně, může šetřit na pomůckách pro samotného pracujícího.",
+      "scenar": "vyklad_prispevek_dve_smlouvy",
+      "scenar_popis": "Výklad: tentýž člověk má dvě smlouvy po 900 Kč nákladů. Strop jednou na osobu dá organizátorovi 1 000 Kč, strop za každou smlouvu 1 800 Kč."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_56-odst_3",
+        "par_56-odst_4-pism_d",
+        "par_56-odst_5"
+      ],
+      "nazev": "Po dohodě s obcí nemusí člověka pojistit nikdo",
+      "popis": "Pojištění pro případ, že člověk při veřejné službě něco poškodí nebo se zraní, uzavírá Úřad práce, pokud se s obcí nedohodne jinak. Pro případ takové dohody ale zákon neříká, kdo pojištění uzavře, a ve výčtu toho, co musí smlouva s obcí obsahovat, pojištění chybí. Člověk tak může pracovat bez pojištění a škodu nebo úraz pak nese sám.",
+      "scenar": "vyklad_pojisteni_po_dohode",
+      "scenar_popis": "Výklad: když se úřad s obcí dohodne jinak, zákon neurčí nikoho, kdo člověka pojistí."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_53-odst_1",
+        "par_52-odst_6",
+        "par_54-odst_2"
+      ],
+      "nazev": "Kdo zaplatí vyšetření, na které člověka poslal úřad?",
+      "popis": "Člověk se musí na výzvu úřadu podrobit vyšetření u lékaře, kterého mu úřad určí. U potvrzení od vlastního lékaře a u kontroly po 380 dnech zákon výslovně říká, že náklady platí Úřad práce, u tohoto vyšetření to neříká. Není tak jasné, jestli lékař nemůže chtít zaplatit po člověku, který na to jako příjemce sociální pomoci obvykle nemá.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

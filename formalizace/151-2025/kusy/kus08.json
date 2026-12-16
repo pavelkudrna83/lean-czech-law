@@ -1,0 +1,98 @@
+{
+  "kus": "08",
+  "modul": "Pravo.DavkaPomoci.Kus08",
+  "paragrafy": [
+    "par_24",
+    "par_25",
+    "par_26",
+    "par_27",
+    "par_28"
+  ],
+  "pravidel": 18,
+  "scenaru": 15,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_24-odst_1-pism_a",
+        "par_24-odst_1-pism_b",
+        "par_24-odst_2-pism_a",
+        "par_24-odst_2-pism_b",
+        "par_25-pism_a",
+        "par_25-pism_b"
+      ],
+      "nazev": "Příjem přesně na 1,43násobku spadá do obou písmen",
+      "popis": "Písmeno a) platí pro příjmy „ve výši 1,43násobku nebo vyšší“, písmeno b) pro příjmy „do výše 1,43násobku“. Domácnost s příjmem přesně na hranici splňuje obě a zákon neříká, které má přednost. Podle jednoho čtení dostane celý energetický paušál, podle druhého jen skutečné náklady, které můžou být mnohem nižší.",
+      "scenar": "vyklad_hranice_143",
+      "scenar_popis": "Výklad: příjem přesně 14 300 Kč při životním minimu 10 000 Kč splňuje písmeno a) i b). Podle jednoho čtení se započte paušál 3 000 Kč, podle druhého skutečné náklady 1 000 Kč."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_24-odst_1-pism_a",
+        "par_24-odst_1-pism_b",
+        "par_24-odst_2-pism_b",
+        "par_25-pism_b"
+      ],
+      "nazev": "Chudší domácnost dostane za energie započteno méně než bohatší",
+      "popis": "Domácnost nad hranicí 1,43násobku dostane vždy celý energetický paušál, i když skoro nic neplatí. Domácnost pod hranicí dostane jen to, co skutečně zaplatila. Chudší rodina, která na energiích šetří, tak má započteno méně než o něco bohatší rodina se stejnými účty, a o rozdílu rozhoduje jen to, na které straně hranice leží.",
+      "scenar": "failing_chudsi_dostane_mene",
+      "scenar_popis": "Sviňárna: chudší domácnost s příjmem 14 000 Kč, která šetří a za energie platí 1 000 Kč, dostane započteno 1 000 Kč. Bohatší domácnost s příjmem 15 000 Kč a stejnými náklady dostane celý paušál 3 000 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_26-odst_2",
+        "par_26-odst_3",
+        "par_26-odst_4"
+      ],
+      "nazev": "Částka za tuhá paliva navíc, nebo místo zaplaceného",
+      "popis": "Odstavec 2 počítá tuhá paliva mezi energie a odstavec 3 započítává to, co domácnost skutečně zaplatila. Odstavec 4 k tomu „započítá“ pevnou měsíční částku, ale neříká, jestli se přičte k zaplacenému uhlí, nebo ho nahradí. Podle čtení vyjdou domácnosti, která topí uhlím, různé náklady.",
+      "scenar": "vyklad_tuha_paliva_navic_nebo_misto",
+      "scenar_popis": "Výklad: domácnost platí 800 Kč za elektřinu a 1 200 Kč měsíčně za uhlí. Když se částka 1 500 Kč přičte k zaplacenému uhlí, vyjde 3 500 Kč, když ho nahradí, 2 300 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_27-odst_1"
+      ],
+      "nazev": "Co je pětinásobek indexu",
+      "popis": "Vláda smí částky za tuhá paliva zvýšit nejvýš „o částku odpovídající pětinásobku příslušného indexu“. Index je číslo bez jednotky, takže jde číst jako pětinásobek bodů v korunách, nebo jako pětinásobek procentního růstu z dosavadní částky. Strop zvýšení se pak podle čtení liší o stovky korun měsíčně.",
+      "scenar": "vyklad_petinasobek_indexu",
+      "scenar_popis": "Výklad: index vzrostl na 110. Pětinásobek indexu v bodech dává strop 550 Kč, pětinásobek růstu o 10 % dává u částky 1 500 Kč strop 750 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_28-odst_2"
+      ],
+      "nazev": "Vyrovnání normativu se srovnává s vypočtenou, nebo vyhlášenou částkou",
+      "popis": "Odstavec 2 má zabránit tomu, aby větší domácnost měla nižší normativní nájemné než menší. Srovnává ale s částkou „vypočtenou“ podle odstavce 1, ne s už upravenou. Když se srovná s vypočtenou, může čtyřčlenná rodina skončit s nižším normativem než tříčlenná, a tedy s nižším stropem nájemného. Když se srovnává s vyhlášenou, k tomu nedojde.",
+      "scenar": "vyklad_vyrovnani_normativu",
+      "scenar_popis": "Výklad: vypočtené normativy pro jednu až pět osob 9 000, 10 000, 8 000, 9 000 a 9 500 Kč. Při srovnání s vypočtenou částkou zůstane čtyřčlenné domácnosti 9 000 Kč, méně než tříčlenné s 10 000 Kč. Při srovnání s vyhlášenou částkou dostanou větší domácnosti 10 000 Kč."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_27-odst_2"
+      ],
+      "nazev": "Chybí začátek prvního rozhodného období",
+      "popis": "Rozhodné období začíná měsícem po konci období „při posledním zvýšení“. Při prvním zvýšení žádné předchozí období není, a zákon tak neříká, od kdy se růst cen měří. Bez toho nejde ověřit podmínku růstu o 5 % ani spočítat strop zvýšení.",
+      "scenar": "failing_prvni_rozhodne_obdobi",
+      "scenar_popis": "Failing: při prvním zvýšení předchozí období neexistuje a začátek nového nejde určit."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_28-odst_1"
+      ],
+      "nazev": "Normativ pro okres bez údajů",
+      "popis": "Normativní nájemné se počítá z nájemného, které platili příjemci dávky v daném okrese a velikosti domácnosti. Zákon neříká, co dělat, když v některém okrese třeba žádná pětičlenná rodina s dávkou nájem neplatila nebo jich bylo jen pár. Pro takovou domácnost pak strop nájemného chybí nebo stojí na jednom dvou případech.",
+      "scenar": "failing_normativ_bez_dat",
+      "scenar_popis": "Failing: v okrese, kde žádná pětičlenná domácnost s dávkou nájem neplatila, normativ nevyjde."
+    }
+  ],
+  "odkazy_eu": []
+}

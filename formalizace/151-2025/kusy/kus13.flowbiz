@@ -1,0 +1,54 @@
+// Zákon 151/2025 Sb., § 52 až § 56: pracovní neschopnost pro účely dávky a veřejná služba.
+FLOW pracovni-neschopnost-pro-davku ustanoveni..par52
+  STARTS WHEN člen domácnosti pro nemoc nebo úraz nemůže vykonávat pracovní aktivitu. ustanoveni..par52-odst1 actor..clen-domacnosti
+  IF člen domácnosti není uchazečem o zaměstnání a o potvrzení požádá. ustanoveni..par52-odst1 step..narokNaPotvrzeniPN
+    registrující nebo ošetřující poskytovatel vydá potvrzení o pracovní neschopnosti pro účely dávky. ustanoveni..par52-odst1 actor..poskytovatel
+    potvrzení uvede místo pobytu, vycházky a údaje o vzniku a trvání neschopnosti. ustanoveni..par52-odst2 step..uplnePotvrzeni
+    rozsah a dobu vycházek lékař určí obdobně podle § 56 odst. 6 zákona o nemocenském pojištění. ustanoveni..par52-odst3
+    potvrzení se vydá na formuláři podle vyhlášky č. 346/2017 Sb. ustanoveni..par52-odst5
+    náklady poskytovatele za vydání potvrzení uhradí Úřad práce. ustanoveni..par52-odst6 actor..urad-prace
+  ELSE
+    FINISH potvrzení pro účely dávky se nevydá. ustanoveni..par52-odst1
+  IF člen domácnosti byl ošetřen nebo vyšetřen a o potvrzení požádá. ustanoveni..par52-odst4 step..narokNaPotvrzeniOsetreni
+    poskytovatel, který ošetření provedl, vydá potvrzení o ošetření nebo vyšetření. ustanoveni..par52-odst4 actor..poskytovatel
+  // Lhůta tří pracovních dnů, sporné je, zda se počítá i den vydání.
+  WAIT UNTIL člen domácnosti odešle potvrzení Úřadu práce AT MOST 3 days ustanoveni..par53-odst2 actor..clen-domacnosti
+    počítají se pracovní dny po vydání potvrzení. ustanoveni..par53-odst2 step..pridejPracovni
+    poslední den lhůty se určí podle dne vydání. ustanoveni..par53-odst2 step..konecOdeslani
+    odeslání se posoudí podle posledního dne lhůty. ustanoveni..par53-odst2 step..vcasOdeslani
+  ON TIMEOUT
+    člen domácnosti povinnost odeslat potvrzení porušil. ustanoveni..par53-odst2
+  WHILE pracovní neschopnost pro účely dávky trvá ustanoveni..par53-odst3
+    člen domácnosti se zdržuje v místě pobytu a dodržuje povolené vycházky. ustanoveni..par53-odst3 step..dodrzujeRezim actor..clen-domacnosti
+    IF Úřad práce vyzve člena domácnosti k vyšetření u určeného poskytovatele. ustanoveni..par53-odst1 step..musiNaVysetreni actor..urad-prace
+      člen domácnosti se vyšetření podrobí. ustanoveni..par53-odst1 actor..clen-domacnosti
+    IF Úřad práce při kontrole zjistí porušení povinnosti. ustanoveni..par54-odst1 actor..urad-prace
+      úřad vyhotoví písemný záznam o porušení. ustanoveni..par54-odst1
+      stejnopis záznamu doručí členu domácnosti a jeho poskytovateli zdravotních služeb. ustanoveni..par54-odst1 step..adresatiZaznamu
+    IF uplynulo 380 kalendářních dní. ustanoveni..par54-odst2 step..muzeOveritTrvani
+      úřad může člena domácnosti vyzvat k vyšetření lékařem Institutu posuzování zdravotního stavu nebo jiným určeným poskytovatelem. ustanoveni..par54-odst2 actor..urad-prace
+      náklady posouzení a vydání potvrzení uhradí Úřad práce. ustanoveni..par54-odst2
+
+FLOW verejna-sluzba ustanoveni..par55
+  STARTS WHEN člen domácnosti má problémy s nalezením odpovídajícího zaměstnání. ustanoveni..par55-odst1 actor..clen-domacnosti
+  IF jde o uchazeče bez podpory v nezaměstnanosti nebo o nezranitelnou osobu z domácnosti s nárokem na složku na živobytí. ustanoveni..par55-odst1 step..muzeVykonavatVS
+    veřejná služba může být součástí individuálního akčního plánu. ustanoveni..par55-odst2 actor..urad-prace
+  ELSE
+    FINISH veřejnou službu vykonávat nemůže. ustanoveni..par55-odst1
+  písemnou smlouvu s identifikací osoby, místem, předmětem a dobou výkonu uzavře Úřad práce. ustanoveni..par56-odst1 step..uplnaSmlouva actor..urad-prace
+  smlouvu uzavře s přihlédnutím ke vzdělání a praxi. ustanoveni..par56-odst4-pismc
+  pracovní dobu, odpočinek a bezpečnost práce upraví obdobně podle pracovněprávních předpisů. ustanoveni..par56-odst2
+  IF úřad se s obcí nebo další osobou dohodne jinak. ustanoveni..par56-odst4
+    organizaci upraví písemná smlouva s obcí nebo další osobou. ustanoveni..par56-odst5 actor..obec
+    smlouva upraví evidenci, pokyny, kontrolu a ochranné prostředky. ustanoveni..par56-odst5
+    // Mezi povinnými náležitostmi smlouvy chybí pojištění.
+    kdo osobu pojistí, zákon pro tento případ neurčuje. ustanoveni..par56-odst3 step..kdoPojisti
+  ELSE
+    evidenci osob vykonávajících veřejnou službu vede Úřad práce. ustanoveni..par56-odst4-pisma actor..urad-prace
+    závazné pokyny a kontrolu výkonu zajišťuje Úřad práce. ustanoveni..par56-odst4-pismb
+    pojistnou smlouvu na škodu na majetku nebo zdraví uzavře Úřad práce. ustanoveni..par56-odst4-pismd
+  člen domácnosti vykonává veřejnou službu bez odměny. ustanoveni..par55-odst3 step..odmenaZaVS actor..clen-domacnosti
+  organizátor dostane od Úřadu práce příspěvek na ochranné pomůcky ve výši nákladů, nejvýše 1 000 Kč. ustanoveni..par56-odst6 step..prispevek actor..urad-prace
+  // Sporné je, zda strop platí jednou na osobu, nebo za každou smlouvu.
+  příspěvek se posoudí za všechny smlouvy téže osoby. ustanoveni..par56-odst6 step..prispevekNaOsobu
+  FINISH veřejná služba skončí a úřad ji zapíše do evidence. ustanoveni..par56-odst4-pisma

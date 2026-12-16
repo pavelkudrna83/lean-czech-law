@@ -1,0 +1,52 @@
+{
+  "kus": "01",
+  "modul": "Pravo.DavkaPomoci.Kus01",
+  "paragrafy": [
+    "par_1",
+    "par_2",
+    "par_3"
+  ],
+  "pravidel": 11,
+  "scenaru": 11,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_3-odst_3-pism_b",
+        "par_3-odst_3-pism_a"
+      ],
+      "nazev": "Čí smlouva o bydlení rozhoduje",
+      "popis": "Náklady na bydlení se počítají buď z průměru tří měsíců před žádostí, nebo jen z měsíce žádosti, podle toho, kdy vznikl „právní titul k bydlení členů domácnosti“. Když má každý člen domácnosti jiný titul, například jeden má nájem roky a druhý se do smlouvy přidal minulý měsíc, text neříká, čí titul se počítá. Podle jednoho čtení úřad vezme jen měsíc žádosti, podle druhého průměr tří měsíců, a dávka vyjde jinak.",
+      "scenar": "vyklad_titul_clenu_domacnosti",
+      "scenar_popis": "Výklad: manžel má nájem od roku 2015, manželka se do nájmu přidala 1. 4. 2027. Podle nejnovějšího titulu se náklady berou jen za květen, podle nejstaršího za únor až duben."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_3-odst_4",
+        "par_3-odst_3-pism_b"
+      ],
+      "nazev": "Na co navazuje první období pro trvání nároku",
+      "popis": "Další rozhodné období má začít po „bezprostředně předchozím tříměsíčním rozhodném období“. Když ale domácnost bydlí na novou smlouvu, náklady se při žádosti posuzují jen za jeden měsíc, takže tříměsíční období nákladů vůbec není. Navážeme-li na období příjmu, další období začne v měsíci žádosti, navážeme-li na měsíc nákladů, začne o měsíc později. Trvání nároku a výše dávky se pak posuzují z jiných měsíců podle toho, jak to úřad pochopí.",
+      "scenar": "vyklad_navaznost_trvani",
+      "scenar_popis": "Výklad: nájem od 1. 4. 2027, žádost 3. 5. 2027. Navazuje-li první období trvání na příjem, začíná v květnu, navazuje-li na jednoměsíční období nákladů, začíná až v červnu."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_3-odst_2",
+        "par_3-odst_4"
+      ],
+      "nazev": "Ztráta příjmu se projeví se zpožděním",
+      "popis": "Příjem pro vznik nároku se bere jako průměr tří měsíců před měsícem žádosti. Kdo přijde o práci a hned požádá, tomu úřad započítá ještě plné výdělky z doby, kdy pracoval, a dávku mu nemusí přiznat. Nulový příjem se poprvé objeví až v dalším tříměsíčním období, takže člověk zůstane bez pomoci právě ve chvíli, kdy ji nejvíc potřebuje, a nemohl to nijak ovlivnit.",
+      "scenar": "failing_prijem_pred_ztratou_prace",
+      "scenar_popis": "Failing (sviňárna): člověk přijde 30. 4. 2027 o práci, v květnu nemá žádný příjem, ale pro vznik nároku se počítá 30 000 z února až dubna. Nulový příjem se poprvé projeví až v období květen až červenec."
+    }
+  ],
+  "odkazy_eu": [
+    "par_1: poznámka pod čarou 1) uvádí předpisy Evropské unie, které zákon zapracovává (text kusu je nejmenuje)",
+    "par_1: poznámka pod čarou 2) uvádí přímo použitelné předpisy Evropské unie, na které zákon navazuje (text kusu je nejmenuje)"
+  ]
+}

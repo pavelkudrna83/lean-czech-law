@@ -1,0 +1,76 @@
+{
+  "kus": "05",
+  "modul": "Pravo.DavkaPomoci.Kus05",
+  "paragrafy": [
+    "par_14",
+    "par_15",
+    "par_16"
+  ],
+  "pravidel": 10,
+  "scenaru": 18,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_14-odst_1-pism_a",
+        "par_16"
+      ],
+      "nazev": "Sčítají se hodiny z více dohod?",
+      "popis": "Zákon chce pracovní vztah alespoň na 30 hodin měsíčně, ale mluví o vztahu v jednotném čísle. Kdo má dvě dohody po 20 hodinách, odpracuje 40 hodin, a přesto podle doslovného čtení nesplní podmínku u žádné z nich. Pro člověka, který žije sám, to znamená rozdíl mezi dávkou a ničím.",
+      "scenar": "vyklad_dve_dohody_po_20_hodinach",
+      "scenar_popis": "Výklad: dvě dohody po 20 hodinách. Bez sčítání osoba aktivní není, se sčítáním je."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_14-odst_1-pism_c"
+      ],
+      "nazev": "Platí dvouletý strop i pro pěstouna s odměnou?",
+      "popis": "Věta vyjmenuje tři skupiny pečujících a na konci připojí podmínku příspěvku pro „toto dítě“ a strop dvou let. U pěstouna s odměnou se žádné dítě předtím nezmiňuje, takže není jasné, jestli se ho podmínka a strop týkají. Podle jednoho čtení je pěstoun s odměnou pracovně aktivní celou dobu péče, podle druhého jen dva roky.",
+      "scenar": "vyklad_pestoun_s_odmenou_po_dvou_letech",
+      "scenar_popis": "Výklad: pěstoun s odměnou tři roky po prvním příspěvku. Když se strop týká jen dalších skupin, je aktivní, když všech, není."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_14-odst_1-pism_c"
+      ],
+      "nazev": "Dva roky od prvního dítěte, nebo od každého?",
+      "popis": "Dva roky se počítají od měsíce, za který příspěvek „poprvé“ náležel. Když člověk po letech převezme do péče další dítě, nejde poznat, jestli se lhůta počítá znovu, nebo už dávno uplynula. Pěstoun, který si vezme malé dítě, tak může, ale nemusí být pracovně aktivní.",
+      "scenar": "vyklad_druhe_dite",
+      "scenar_popis": "Výklad: první svěřené dítě od března 2023, druhé od září 2026. Počítá-li se „poprvé“ od prvního dítěte, osoba v prosinci 2026 aktivní není, počítá-li se každé dítě zvlášť, je."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_14-odst_1-pism_c"
+      ],
+      "nazev": "Odkdy běží dva roky, když příspěvek nikdy nebyl?",
+      "popis": "Zákon počítá za splněnou podmínku příspěvku i tehdy, když se nevyplácí kvůli souběhu se soudním výživným nebo s důchodem. Dva roky ale začínají až měsícem, za který příspěvek poprvé náležel, a ten u takového dítěte nikdy nenastane. Buď lhůta nezačne vůbec a pečující je aktivní bez omezení, nebo začne už souběhem a po dvou letech skončí.",
+      "scenar": "vyklad_prispevek_nikdy_nenalezel",
+      "scenar_popis": "Výklad: příspěvek od ledna 2023 nikdy nenáležel kvůli soudnímu výživnému. Když lhůta bez prvního příspěvku nezačne, je osoba aktivní bez omezení, když začne souběhem, už není."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_14-odst_2-pism_b",
+        "par_16"
+      ],
+      "nazev": "Jak dlouho platí trest za vyřazení z evidence?",
+      "popis": "Nemocný člověk se nepovažuje za pracovně aktivního, pokud „je vyřazen“ z evidence úřadu práce třeba za nesplnění oznamovací povinnosti. Zákon neříká, jestli jde jen o vyřazení během současné nemoci, nebo o jakékoli vyřazení v minulosti. Kdo žije sám a byl vyřazen před dvěma lety, by podle přísnějšího čtení dnes v nemoci nedostal nic.",
+      "scenar": "vyklad_vyrazeni_pred_lety",
+      "scenar_popis": "Výklad: člověk vyřazený v květnu 2024 za nesplnění oznamovací povinnosti onemocní v listopadu 2026. Podle čtení „kdykoli“ není aktivní a jako jednočlenná domácnost dávku nedostane, podle čtení „jen během nemoci“ je aktivní a nárok má."
+    }
+  ],
+  "odkazy_eu": [
+    "par_15-odst_1-pism_c: pobytová karta rodinného příslušníka občana EU (režim volného pohybu, směrnice 2004/38/ES)",
+    "par_15-odst_1-pism_e: přímo použitelné předpisy EU podle poznámky 2) a předpisy EU o rovném zacházení podle poznámky 1), postavení podle poznámky 4). Znění poznámek kus neobsahuje",
+    "par_15-odst_1-pism_f: pobyt občana jiného členského státu EU hlášený podle jiného právního předpisu",
+    "par_15-odst_1-pism_g: právo na rovné zacházení podle předpisů EU u rodinných příslušníků",
+    "par_15-odst_1-pism_i: právní postavení dlouhodobě pobývajícího rezidenta v EU (směrnice 2003/109/ES)",
+    "par_15-odst_1-pism_j: mezinárodní smlouva, která je součástí právního řádu",
+    "par_15-odst_4-pism_c: karta vnitropodnikově převedeného zaměstnance, i jiného členského státu EU (směrnice 2014/66/EU)"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "kus": "17",
+  "modul": "Pravo.DavkaPomoci.Kus17",
+  "paragrafy": [
+    "par_68",
+    "par_69",
+    "par_70",
+    "par_71",
+    "par_72",
+    "par_73",
+    "par_74",
+    "par_75",
+    "par_76",
+    "par_77"
+  ],
+  "pravidel": 18,
+  "scenaru": 20,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_72-odst_3",
+        "par_72-odst_5"
+      ],
+      "nazev": "Je odmítnutí návštěvy bytu maření kontroly?",
+      "popis": "Zákon říká, že úředník smí vstoupit do bytu jen se souhlasem žadatele. O kus dál ale říká, že kdo kontrolu znemožní, přijde o dávku nebo mu ji sníží. Není jasné, jestli odmítnout návštěvu je svobodné právo, nebo maření kontroly. Člověk, který úředníka do bytu nepustí, tak neví, jestli tím přijde o dávku.",
+      "scenar": "vyklad_odmitnuti_vstupu_dva_vyklady",
+      "scenar_popis": "Vyklad: žadatel odmítne souhlas se vstupem do bytu a jinak kontrolu nemaří. Podle jednoho výkladu přijde o dávku, podle druhého se mu nestane nic."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_76-odst_1",
+        "par_76-odst_2",
+        "par_77-odst_2"
+      ],
+      "nazev": "Výzva jde zástupci, trest za žadatele",
+      "popis": "Výzvu k doložení souhlasů dostává společný zástupce domácnosti a lhůtu má splnit on. Řízení se ale zastaví, když povinnost nesplní žadatel, a poučení mluví také o žadateli. Když zástupce a žadatel nejsou tatáž osoba, dá se číst obojím způsobem: řízení se zastaví, nebo nezastaví, protože žadatel žádnou povinnost nedostal. Doplatit na to může domácnost, která ztratí dávku kvůli tomu, že výzvu dostal a nevyřídil někdo jiný.",
+      "scenar": "vyklad_vyzva_zastupci_zastaveni_zadateli",
+      "scenar_popis": "Vyklad: výzva šla společnému zástupci, který není žadatelem, a souhlasy nikdo nedoložil. Podle jednoho výkladu se řízení zastaví, podle druhého žadatel nic nesplnit neměl a řízení pokračuje."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_77-odst_1"
+      ],
+      "nazev": "Jeden člen domácnosti zastaví dávku všem",
+      "popis": "Stačí, aby kterýkoli člen domácnosti kdykoli během řízení řekl, že nesouhlasí, a úřad musí celé řízení zastavit. Platí to i tehdy, když už souhlas předtím dal, a zákon nezná žádnou výjimku. Jediný člověk, třeba násilný partner nebo dospělé dítě v hádce s rodiči, tak může připravit o pomoc všechny ostatní v domácnosti.",
+      "scenar": "failing_jeden_clen_zastavi_vsem",
+      "scenar_popis": "Failing: všichni souhlasy doložili, pak jeden člen domácnosti souhlas vezme zpět a řízení se zastaví celé domácnosti."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_68-odst_4",
+        "par_69-odst_2",
+        "par_69-odst_3"
+      ],
+      "nazev": "Ministerstvo se nedozví, že člověk už zátěží není",
+      "popis": "Úřad práce musí Ministerstvu vnitra oznámit jen rozhodnutí, že člověk je neodůvodnitelnou zátěží, a ministerstvo pak řeší ukončení jeho pobytu. Když úřad po změně poměrů člověka posoudí znovu a zjistí, že zátěží už není, zákon mu neukládá dát to ministerstvu vědět. Ministerstvo tak může dál jednat podle staré informace a člověk může přijít o pobyt kvůli stavu, který už neplatí.",
+      "scenar": "vyklad_mv_nevi_o_zlepseni",
+      "scenar_popis": "Vyklad: osoba byla zátěží, po změně poměrů má 25 bodů a zátěží není, ale Ministerstvo vnitra se o tom nedozví a dál drží původní informaci."
+    }
+  ],
+  "odkazy_eu": [
+    "par_68: pojem neodůvodnitelná zátěž systému pro osoby s přechodným pobytem přebírá směrnici 2004/38/ES o právu občanů Unie a jejich rodinných příslušníků svobodně se pohybovat a pobývat (čl. 7 a čl. 14). Text kusu směrnici výslovně necituje."
+  ]
+}

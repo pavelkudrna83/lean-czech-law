@@ -1,0 +1,60 @@
+{
+  "kus": "19",
+  "modul": "Pravo.DavkaPomoci.Kus19",
+  "paragrafy": [
+    "par_89",
+    "par_90",
+    "par_91",
+    "par_92"
+  ],
+  "pravidel": 17,
+  "scenaru": 19,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_91-odst_5",
+        "par_91-odst_8"
+      ],
+      "nazev": "Smíšená domácnost: 90 dní, nebo do konce července?",
+      "popis": "Odstavec 5 dává úřadu 90 dní u domácností, jejichž členové nepobírali staré dávky. Odstavec 8 dává lhůtu do 31. července 2026 domácnostem, jejichž členové je pobírali. Běžná domácnost, kde přídavek na dítě pobírá jen matka, spadá při čtení „stačí jeden člen“ pod obě lhůty zároveň, a při čtení „všichni členové“ pod žádnou. Rodina tak neví, kdy má rozhodnutí dostat, a rozdíl dělá skoro pět měsíců.",
+      "scenar": "vyklad_smisena_domacnost",
+      "scenar_popis": "Výklad: dvoučlenná domácnost, kde k 1. 10. 2025 jen matka pobírala přídavek na dítě. Při čtení „stačí jeden člen“ platí zároveň 90 dní i 31. 7. 2026, při čtení „všichni členové“ neplatí žádná z obou lhůt."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_91-odst_8",
+        "par_91-odst_1",
+        "par_91-odst_2"
+      ],
+      "nazev": "Bývalý příjemce čeká na rozhodnutí do července",
+      "popis": "O lhůtě pro rozhodnutí rozhoduje, zda domácnost pobírala staré dávky k 1. říjnu 2025, kdežto odklad nároku na červenec 2026 se váže na to, zda žadatel staré dávky pobírá. Domácnosti, které přídavek skončil v říjnu a v prosinci požádala, se nárok neodkládá, úřad ale smí rozhodnout až 31. července 2026. Čeká tak o 151 dní déle než sousedé, kteří staré dávky nikdy nepobírali, přestože obě domácnosti jsou na tom stejně.",
+      "scenar": "failing_ukoncena_davka_ceka_do_cervence",
+      "scenar_popis": "Failing: domácnost pobírala přídavek k 1. 10. 2025, ten skončil v říjnu. Žádost z 1. 12. 2025 už není žádostí na červenec a nárok může vzniknout hned, úřad ale smí rozhodnout až do 31. 7. 2026, tedy o 151 dní později než u sousední domácnosti, která staré dávky nepobírala nikdy."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_91-odst_2"
+      ],
+      "nazev": "Ztráta práce se do červencové dávky nepromítne",
+      "popis": "Dávka za červenec 2026 se u žádostí ze závěru roku 2025 počítá z příjmů za tři měsíce před podáním žádosti a ostatní skutečnosti se posuzují ke dni podání. Zohlední se jen změny ve složení domácnosti. Kdo podal žádost v říjnu 2025 a v březnu 2026 přišel o práci, dostane červencovou dávku spočítanou z výdělku z léta 2025, tedy z údajů starých deset měsíců, a změnu nemá ani jak nahlásit.",
+      "scenar": "failing_ztrata_prace_nezohlednena",
+      "scenar_popis": "Failing: člověk podal žádost v říjnu 2025 a v březnu 2026 přišel o práci. Dávka za červenec 2026 se počítá z příjmů za červenec až září 2025 a ztráta příjmu se nezohlední, i když od konce rozhodného období uplynulo deset měsíců."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_91-odst_8"
+      ],
+      "nazev": "Po přerušení řízení žádná lhůta",
+      "popis": "Lhůta do 31. července 2026 neplatí, je-li řízení k tomu dni přerušeno. Text ale neříká, jaká lhůta platí potom, ani zda se po skončení přerušení použije obecná lhůta. Žadatel se pak nemá čeho dovolat, když úřad s rozhodnutím otálí.",
+      "scenar": "vyklad_preruseni_bez_lhuty",
+      "scenar_popis": "Výklad: je-li řízení k 31. 7. 2026 přerušeno, lhůta podle odstavce 8 odpadá a text žádnou náhradní lhůtu nedává."
+    }
+  ],
+  "odkazy_eu": []
+}

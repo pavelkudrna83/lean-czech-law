@@ -1,0 +1,68 @@
+{
+  "kus": "12a",
+  "modul": "Pravo.DavkaPomoci.Kus12a",
+  "paragrafy": [
+    "par_45",
+    "par_46",
+    "par_47"
+  ],
+  "pravidel": 10,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_46-odst_1"
+      ],
+      "nazev": "Kdy vyprší dvanáct měsíců u malých částek",
+      "popis": "Když dávka vychází pod 300 Kč měsíčně, úřad ji střádá a musí ji vyplatit nejpozději do konce dvanáctého měsíce od prvního takového měsíce. Z textu není jasné, jestli se ten první měsíc počítá jako první z dvanácti, nebo se začíná počítat až od dalšího. Člověk tak může dostat peníze o celý měsíc později, než by měl, a nemá jak to rozporovat.",
+      "scenar": "vyklad_dvanacty_mesic",
+      "scenar_popis": "Výklad: týž případ, 20 Kč měsíčně od ledna 2027. Podle toho, zda se leden počítá jako první z dvanácti měsíců, musí být peníze venku do konce prosince 2027, nebo až do konce ledna 2028."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_46-odst_1"
+      ],
+      "nazev": "Který měsíc je ten „první“ po další výplatě",
+      "popis": "Lhůta dvanácti měsíců se počítá od měsíce, který byl prvním s dávkou pod 300 Kč. Text neříká, jestli se po vyplacení nastřádané částky začíná počítat znovu, nebo pořád od úplně prvního takového měsíce. Ve vzorovém případě je rozdíl mezi oběma čteními pět měsíců čekání na peníze.",
+      "scenar": "vyklad_prvni_mesic_po_vyplate",
+      "scenar_popis": "Výklad: od ledna do března 2027 po 100 Kč, v dubnu výplata 300 Kč. Od června 2027 zase 20 Kč měsíčně. Když je „prvním\" měsícem leden (první vůbec), strop je prosinec 2027. Když je to červen (první nové řady), strop je květen 2028."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_46-odst_3"
+      ],
+      "nazev": "Od kterého měsíce platí nový účet",
+      "popis": "Změnu účtu úřad provede od měsíce následujícího po žádosti. Dávka se ale vyplácí vždy o měsíc později, než za který náleží, takže „od měsíce“ může znamenat měsíc výplaty i měsíc nároku. Podle toho jde jedna výplata navíc ještě na starý účet, nebo už na nový.",
+      "scenar": "vyklad_zmena_uctu_leden",
+      "scenar_popis": "Výklad: táž žádost z prosince 2026. Lednová výplata 2027 jde na nový účet, pokud „měsíc\" znamená měsíc výplaty, a ještě na starý, pokud znamená měsíc, za který dávka náleží."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_46-odst_2",
+        "par_46-odst_3"
+      ],
+      "nazev": "Peníze dál chodí na účet bývalého partnera",
+      "popis": "Dávka smí chodit na účet manžela nebo partnera, a zákon přitom zkoumá jen to, zda s ním příjemce mohl disponovat v den, kdy se způsob výplaty určil. Když se pár rozejde a příjemkyně hned požádá o jiný účet, úřad jí vyhoví až od dalšího měsíce. Nejméně jedna výplata dávky státní sociální pomoci tak odejde na účet, ke kterému už nemá přístup, a ona za to nemůže.",
+      "scenar": "svinarna_vyplata_na_ucet_byvaleho_partnera",
+      "scenar_popis": "Sviňárna: dávka jde na účet partnera, se kterým se příjemkyně rozešla. O změnu účtu požádá 1. 12. 2026, prosincová výplata přesto odejde na starý účet, ať se § 46 odst. 3 čte jakkoli."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_45-odst_2"
+      ],
+      "nazev": "Zvláštní příjemce nemá konec",
+      "popis": "Zákon říká, kdy úřad může ustanovit zvláštního příjemce a že k tomu potřebuje jeho souhlas. Neříká ale, co se stane, když zvláštní příjemce souhlas vezme zpět, ani že úřad musí ustanovení zrušit, když důvody pominou. U přímé úhrady bydlení o kus dál zákon konec výslovně upravuje, tady chybí, a domácnost může zůstat bez peněz v ruce déle, než je nutné.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": [
+    "par_46-odst_4: přímo použitelný předpis Evropské unie podle poznámky pod čarou 3 (znění poznámky není součástí kusu)"
+  ]
+}

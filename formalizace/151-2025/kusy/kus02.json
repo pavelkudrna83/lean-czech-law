@@ -1,0 +1,104 @@
+{
+  "kus": "02",
+  "modul": "Pravo.DavkaPomoci.Kus02",
+  "paragrafy": [
+    "par_4"
+  ],
+  "pravidel": 12,
+  "scenaru": 14,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_4-odst_4-pism_b",
+        "par_4-odst_5",
+        "par_4-odst_1-pism_b-bod_1"
+      ],
+      "nazev": "Do kterého měsíce patří výživné ze zahraničí",
+      "popis": "Odstavec 4 říká, že výživné se počítá do období, na které je stanoveno. Odstavec 5 říká, že každý příjem ze zahraničí se počítá do období, kdy byl vyplacen. Výživné ze zahraničí spadá pod obě pravidla, takže zpožděná platba za říjen může patřit do října i do prosince. Podle toho může rodina dávku v jednom měsíci dostat a v jiném ne.",
+      "scenar": "vyklad_vyzivne_ze_zahranici",
+      "scenar_popis": "Výklad: výživné ze zahraničí na říjen 2026 vyplacené 15. 12. 2026. Podle odst. 4 písm. b) patří do října, podle odst. 5 do prosince."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_4-odst_1-pism_b-bod_2"
+      ],
+      "nazev": "Minimum výživného u více dětí",
+      "popis": "Zákon určuje, že z dohody rodičů se počítá nejméně 2 500 Kč na první a 1 000 Kč na každé další dítě, není-li sjednáno víc. Neříká ale, zda se to porovnává u každého dítěte zvlášť, nebo s celkovou částkou, ani které dítě je první. Při dohodě 3 000 a 500 Kč tak vychází 3 500, 4 000, nebo 5 500 Kč podle toho, jak úředník čte. Vyšší započtený příjem může rodině vzít dávku.",
+      "scenar": "vyklad_minimum_vice_deti",
+      "scenar_popis": "Výklad: dohoda rodičů 3 000 Kč na první a 500 Kč na druhé dítě. Po dětech se počítá 4 000 Kč, při porovnání součtu jen 3 500 Kč. Při opačném pořadí dětí po dětech 5 500 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_4-odst_1-pism_b-bod_4"
+      ],
+      "nazev": "Pět let u cenných papírů",
+      "popis": "Věta o převodu podílu má výjimku pro cenný papír a za ní podmínku pěti let. Jde ji číst tak, že se nepočítá jen cenný papír držený přes pět let, ale i tak, že cenné papíry jsou vyjmuté vždy. U papíru drženého čtyři roky se příjem podle prvního čtení započte a podle druhého ne.",
+      "scenar": "vyklad_cenny_papir_ctyri_roky",
+      "scenar_popis": "Výklad: cenný papír držený čtyři roky. Když se pět let váže jen na výjimku, příjem se počítá, když jsou cenné papíry vyjmuty vždy, nepočítá se."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_4-odst_1-pism_e"
+      ],
+      "nazev": "Zahraniční příjem hrubý, nebo čistý",
+      "popis": "Příjem ze zahraničí se počítá v částce, jak byl vyplacen, a jen „popřípadě“ po odpočtu výdajů, daní a pojistného. Kdy se odečítá a kdy ne, text neříká. Navíc odkazuje na pojistné „podle písmen a) a b)“, kde o pojistném nic není. Člověk se zahraničním důchodem tak může mít započtenou hrubou i čistou částku.",
+      "scenar": "vyklad_zahranicni_popripade",
+      "scenar_popis": "Výklad: důchod ze zahraničí 20 000 Kč s daní 3 000 Kč. Podle čtení „v částce, jak byl vyplacen“ se počítá 20 000 Kč, po odpočtu 17 000 Kč."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_4-odst_1-pism_b-bod_2",
+        "par_4-odst_1-pism_b-bod_1"
+      ],
+      "nazev": "Výživné z dohody se počítá vyšší, než je",
+      "popis": "Když soud stanoví výživné 1 500 Kč, počítá se 1 500 Kč. Když se rodiče na stejné částce dohodnou sami, počítá se 2 500 Kč. Rodina, která nešla k soudu, má v papírech příjem, který nikdy nedostala, a může kvůli tomu přijít o dávku.",
+      "scenar": "failing_dohoda_vs_soud",
+      "scenar_popis": "Failing: soud stanovil 1 500 Kč a počítá se 1 500 Kč, rodiče se dohodli na stejných 1 500 Kč bez soudu a počítá se 2 500 Kč, které rodina nikdy nedostane."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_4-odst_1-pism_a-bod_1",
+        "par_4-odst_4-pism_a",
+        "par_4-odst_1-pism_h"
+      ],
+      "nazev": "Zúčtovaná, ale nevyplacená mzda",
+      "popis": "Mzda se počítá v období, kdy ji zaměstnavatel zúčtoval, ne kdy ji vyplatil. Pokud zaměstnavatel mzdu zúčtuje a nezaplatí, má zaměstnanec v příjmu peníze, které nedostal. Mzdové nároky od úřadu práce se mu za tutéž částku nepřičtou, takže zákon s nevyplacenou mzdou výslovně počítá jako s příjmem.",
+      "scenar": "failing_zuctovana_nevyplacena_mzda",
+      "scenar_popis": "Failing: zaměstnavatel zúčtoval 30 000 Kč a nic nevyplatil. Do příjmu jde 30 000 Kč a mzdové nároky za tutéž částku se už nepřičtou."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_4-odst_3"
+      ],
+      "nazev": "Daňový přeplatek padne tam, kam ho pošle úřad",
+      "popis": "Vrácený přeplatek na dani se přičte k příjmu v období, kdy ho finanční úřad vrátil, i když se týká celého minulého roku. Kdy to bude, určuje úřad, ne člověk. Roční přeplatek tak může v jediném měsíci zvednout příjem nad hranici a vzít dávku.",
+      "scenar": "failing_preplatek_podle_data_uradu",
+      "scenar_popis": "Failing: přeplatek na dani za rok 2025 ve výši 12 000 Kč. Vrátí-li ho finanční úřad 20. 1. 2027, příjem za leden 2027 vyskočí z 8 000 na 20 000 Kč. Vrátí-li ho až 5. 2., leden zůstane 8 000 Kč. O tom, kam příjem padne, rozhoduje úřad, ne člověk."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_4-odst_4",
+        "par_4-odst_1-pism_a-bod_2",
+        "par_4-odst_1-pism_a-bod_3",
+        "par_4-odst_1-pism_a-bod_4"
+      ],
+      "nazev": "Chybí období pro podnikání, nájem a ostatní příjmy",
+      "popis": "Odstavec 4 pro každý druh příjmu určuje, do kterého období patří, ale příjmy z podnikání, z nájmu a ostatní příjmy vynechává. Odstavec 5 platí jen pro zahraniční příjmy. Pro živnostníka nebo pronajímatele tak tento paragraf neříká, kdy se jeho příjem započte.",
+      "scenar": "failing_osvc_bez_obdobi",
+      "scenar_popis": "Netahlovina: pro příjem ze samostatné činnosti odst. 4 období neurčuje."
+    }
+  ],
+  "odkazy_eu": [
+    "par_4-odst_1-pism_b-bod_7: plnění poslancům a bývalým poslancům Evropského parlamentu a jejich pozůstalým z rozpočtu Evropské unie (text konkrétní předpis EU nejmenuje)"
+  ]
+}

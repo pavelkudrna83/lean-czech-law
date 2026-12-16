@@ -1,0 +1,77 @@
+{
+  "kus": "11b",
+  "modul": "Pravo.DavkaPomoci.Kus11b",
+  "paragrafy": [
+    "par_42",
+    "par_43",
+    "par_44"
+  ],
+  "pravidel": 12,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_44-odst_2-pism_a",
+        "par_42-odst_2"
+      ],
+      "nazev": "Pomalý úřad zkrátí zvýšení dávky",
+      "popis": "Když má domácnost dávku 0 Kč, úřad podle zákona sám zjišťuje její nové příjmy a člověk o nic žádat nemusí. Dávka se ale zvýší až ode dne, kdy úřad potřebu zjistí. Když úřad údaje zjistí v dubnu, dostane rodina za duben 3 000 Kč, když až začátkem května, za duben nedostane nic. O výši tak rozhoduje rychlost úřadu, kterou člověk nijak neovlivní.",
+      "scenar": "failing_pomaly_urad_zkrati_zvyseni",
+      "scenar_popis": "Failing (sviňárna): stejná domácnost, úřad příjmy z úřední povinnosti zjistí až 3. 5. 2027. Za duben dostane 0 Kč místo 3 000 Kč, ač o žádné zvýšení žádat nemusela."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_44-odst_2-pism_a"
+      ],
+      "nazev": "Den zjištění, nebo den žádosti",
+      "popis": "Dávka se zvýší ode dne, kdy úřad zjistil, že je třeba ji přepočítat, nebo kdy o to někdo požádal. Když člověk požádá 6. dubna a úřad žádost vyřídí a potřebu zjistí 11. května, text neříká, který den platí. Podle jednoho čtení dostane za duben vyšší dávku, podle druhého ne.",
+      "scenar": "vyklad_den_zvyseni",
+      "scenar_popis": "Výklad: člověk požádal o nové posouzení 6. 4. 2027, úřad potřebu zjistil při vyřízení 11. 5. Zvýšení platí od 6. 4., nebo od 11. 5., a dávka za duben je jednou vyšší, jednou nižší."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_42-odst_3"
+      ],
+      "nazev": "Jak dlouho trvají tři měsíce zákazu",
+      "popis": "Kdo neměl nárok podle § 17, nemůže znovu uspět, když požádá do tří měsíců od měsíce následujícího po zamítnutí. Text neříká, zda se ten následující měsíc do tří měsíců počítá. Při odnětí od ledna je žádost v květnu podle jednoho čtení v pořádku a podle druhého marná.",
+      "scenar": "vyklad_tri_mesice_od_nasledujiciho",
+      "scenar_popis": "Výklad: odnětí od ledna 2027, žádost v květnu. Podle jednoho čtení tři měsíce skončily dubnem a nárok vznikne, podle druhého trvají do května a nevznikne."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_42-odst_3",
+        "par_42-odst_1"
+      ],
+      "nazev": "Platí zákaz, když žádá jiný člen domácnosti?",
+      "popis": "Zákaz opakované žádosti míří na člena, který neměl nárok a znovu požádá. Dávka ale patří celé domácnosti společně, takže požádat může i manželka nebo jiný člen. Podle doslovného čtení pak nárok vznikne, podle účelu ne, a rodiny se stejnou situací tak dopadnou různě.",
+      "scenar": "vyklad_zada_jiny_clen",
+      "scenar_popis": "Výklad: v lhůtě nepožádá vyloučený člen, ale jiný člen téže domácnosti. Podle jednoho čtení nárok vznikne, podle druhého ne."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_44-odst_1"
+      ],
+      "nazev": "Od kterého posouzení běží tři měsíce",
+      "popis": "Změna příjmu se posuzuje vždy po třech měsících od předchozího posouzení. Text neříká, zda tím je jen předchozí posouzení příjmu, nebo každé posouzení, třeba po narození dítěte. Rodině, které v únoru přibude dítě, se snížený příjem podle jednoho čtení zohlední od dubna, podle druhého až od poloviny května.",
+      "scenar": "vyklad_predchozi_posouzeni",
+      "scenar_popis": "Výklad: příjem posouzen 1. 1. 2027, 15. 2. se kvůli narození dítěte posoudil nárok znovu. Příjem se znovu posoudí 1. 4., nebo až 15. 5. 2027."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_42-odst_1"
+      ],
+      "nazev": "Ve které domácnosti, když patří do dvou",
+      "popis": "Zákon říká, že osoba má nárok na dávku jen v jedné domácnosti, ale neříká, ve které, když patří do dvou, například dítě ve střídavé péči. Obě domácnosti pak nevědí, zda je mohou započítat, a úřad nemá podle čeho rozhodnout.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

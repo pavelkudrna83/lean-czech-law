@@ -1,0 +1,61 @@
+// Zákon 151/2025 Sb., § 21 až 23: posuzování bytu, jiný prostor k bydlení a náklady na bydlení.
+FLOW Posouzení bydlení pro dávku ustanoveni..par21
+  STARTS WHEN Úřad práce vyhodnocuje nárok na dávku nebo dávku vyplácí. ustanoveni..par21-odst1 actor..urad-prace
+  IF Úřad práce má pochybnost, zda byt splňuje požadavky podle § 20. ustanoveni..par21-odst1 step..setreniNaMiste actor..urad-prace
+    Úřad práce provede šetření na místě. ustanoveni..par21-odst1
+    Úřad práce určí, kdo sporný požadavek posoudí. ustanoveni..par21-odst1 step..kdoPosuzuje
+    IF Sporný je požadavek podle § 20 písm. i). ustanoveni..par21-odst1
+      Obecní stavební úřad byt posoudí na dožádání Úřadu práce. actor..stavebni-urad
+      Stavební úřad postupuje podle kontrolního řádu.
+    ELSE IF Sporný je požadavek podle § 20 písm. j). ustanoveni..par21-odst1
+      Orgán ochrany veřejného zdraví byt posoudí na dožádání Úřadu práce. actor..ochrana-zdravi
+      Orgán ochrany veřejného zdraví postupuje podle kontrolního řádu.
+  IF Byt nesplňuje některý z požadavků podle § 20. ustanoveni..par21-odst2
+    IF Člověk je příjemcem dávky a náprava je možná. ustanoveni..par21-odst2 step..stanovitLhutu actor..urad-prace
+      Úřad práce stanoví příjemci lhůtu k nápravě. ustanoveni..par21-odst2
+      // Text neříká, od kdy lhůta běží, proto výpočet konce zná oba výklady.
+      Úřad práce spočítá konec lhůty k nápravě. ustanoveni..par21-odst2 step..konecNapravy
+      Úřad práce zjistí, kolik dní příjemci po informování zbývá. ustanoveni..par21-odst3 step..zbyvaDni
+    ELSE
+      // Žadatel lhůtu k nápravě nedostane, text pro něj postup neuvádí.
+      FINISH Lhůta k nápravě se nestanoví. ustanoveni..par21-odst2
+    Úřad práce bezodkladně určí, koho o vadě bytu informuje. ustanoveni..par21-odst3 step..adresati actor..urad-prace
+    IN PARALLEL ustanoveni..par21-odst3
+      Úřad práce informuje příjemce o vadě, lhůtě a následcích. ustanoveni..par21-odst3-pisma
+      Úřad práce informuje vlastníka bytu. ustanoveni..par21-odst3-pismb
+      Úřad práce podá obecnímu úřadu podnět k sociální práci. ustanoveni..par21-odst3-pismc
+      IF Členem domácnosti je nezletilé dítě. ustanoveni..par21-odst3-pismd
+        Úřad práce informuje orgán sociálně-právní ochrany dětí.
+    WAIT UNTIL náprava je zjednána AT MOST 30 days ustanoveni..par21-odst2 actor..prijemce
+    ON TIMEOUT ustanoveni..par21-odst3-pisma
+      // Délku lhůty stanoví Úřad práce, třicet dní je jen příklad.
+      Úřad práce posoudí, zda příjemce nese následky. step..ohrozenPrijemce
+      FAIL Příjemce nese následky podle § 34 odst. 4.
+
+FLOW Jiný prostor k bydlení ustanoveni..par22
+  STARTS WHEN Člen domácnosti bydlí v jiném prostoru k bydlení. ustanoveni..par22-odst1
+  IF Prostor je ubytovací zařízení. ustanoveni..par22-odst2
+    Úřad práce ověří, že ubytování trvá déle než dva měsíce v šesti měsících. ustanoveni..par22-odst2 step..delsiNezDvaMesice
+    // Text neříká, zda se délka měří u zařízení, nebo u žadatele.
+    Úřad práce ověří schválený provozní řád a délku ubytování. ustanoveni..par22-odst2 step..ubytovaciZarizeni
+  ELSE IF Prostor je rekreační stavba nebo jiný než obytný prostor. ustanoveni..par22-odst3
+    Úřad práce určí, kdo prostor posoudí. ustanoveni..par22-odst5 step..posuzovatelProstoru
+    Obecní stavební úřad prostor posoudí na dožádání Úřadu práce. ustanoveni..par22-odst5 actor..stavebni-urad
+    Stavební úřad postupuje podle kontrolního řádu. ustanoveni..par22-odst5
+    Stavební úřad ověří uzamykatelnost, obytnou místnost, technické požadavky, vodu a záchod. ustanoveni..par22-odst4 step..splnujePozadavky
+  IF O dávku požádal člen domácnosti v jiném než obytném prostoru nebo v ubytovacím zařízení. ustanoveni..par22-odst6 step..podnetSocialniPrace
+    Úřad práce bezodkladně podá obecnímu úřadu podnět k sociální práci. ustanoveni..par22-odst6 actor..urad-prace
+
+FLOW Náklady na bydlení za užívání bytu ustanoveni..par23
+  STARTS WHEN Úřad práce počítá náklady na bydlení domácnosti. ustanoveni..par23-odst1 actor..urad-prace
+  // Příjem rovný 1,43násobku životního minima splňuje text obou písmen.
+  Úřad práce určí uznatelné náklady na energie. ustanoveni..par23-odst1-pisma step..energie
+  IF Byt je ve vlastnictví, v družstvu nebo ve služebnosti člena domácnosti. ustanoveni..par23-odst1
+    Úřad práce sečte vlastnický paušál a energie. ustanoveni..par23-odst1 step..nakladyVlastni
+  ELSE ustanoveni..par23-odst3
+    Úřad práce sečte uhrazené nájemné nejvýš do normativu a energie. step..nakladyNajem
+  IF V bytě bydlí členové více domácností. ustanoveni..par23-odst5
+    Úřad práce spočítá podíl domácnosti podle počtu osob. ustanoveni..par23-odst5 step..podil
+    // Text neříká, podle kolika osob se určí normativ pro celý byt.
+    Úřad práce omezí nájemné celého bytu normativem a rozdělí ho. ustanoveni..par23-odst4 step..sdileneNajemne
+  FINISH Náklady na bydlení jsou určeny. ustanoveni..par23

@@ -1,0 +1,51 @@
+{
+  "kus": "18a",
+  "modul": "Pravo.DavkaPomoci.Kus18a",
+  "paragrafy": [
+    "par_78",
+    "par_79",
+    "par_80",
+    "par_81",
+    "par_82"
+  ],
+  "pravidel": 11,
+  "scenaru": 16,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_81"
+      ],
+      "nazev": "Lhůta úřadu stojí, i když výzva ještě leží na poště",
+      "popis": "Úřadu se lhůta pro rozhodnutí zastaví už v den, kdy výzvu odešle, ne až když ji člověk dostane. Člověku přitom lhůta na splnění začne běžet až od doručení. Když výzva leží deset dní na poště, prodlouží se úřadu lhůta o tyto dny a člověk čeká na dávku déle, i když o výzvě vůbec nevěděl a nemohl nic udělat.",
+      "scenar": "failing_stavi_se_i_doba_na_poste",
+      "scenar_popis": "Failing: výzva odeslána v úterý 1. 12. 2026, uložena na poště 2. 12. a nevyzvednuta, takže doručena až 12. 12. Člověk má na splnění osm dní, tedy do pondělí 21. 12. Lhůta úřadu přitom stojí 21 dní, z toho jedenáct dní, kdy výzva ležela na cestě a člověk o ní nevěděl. Kdyby se stavěla od doručení, stála by jen deset dní."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_82"
+      ],
+      "nazev": "Bez možnosti vyjádřit se k údajům ze systému",
+      "popis": "Úřad nemusí člověku před rozhodnutím ukázat podklady, když pocházejí z informačního systému dávky nebo je předložil kterýkoli účastník řízení. Údaj v systému ale člověk sám nedodal a může být chybný, stejně jako podklad od jiného člena domácnosti. Na chybu tak přijde až z hotového rozhodnutí a musí se odvolat, zatímco dávka je nižší nebo žádná.",
+      "scenar": "failing_bez_vyjadreni_k_udajum_systemu",
+      "scenar_popis": "Failing: rozhodnutí stojí jen na údaji z informačního systému, který člověk nedodal a nikdy neviděl, a úřad mu přesto nemusí dát možnost se k němu vyjádřit. Totéž platí pro podklad, který předložil jiný člen domácnosti."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_78-odst_1",
+        "par_78-odst_3"
+      ],
+      "nazev": "Kdo podal žádost první, když ji dva podali týž den",
+      "popis": "Společným zástupcem, a tedy i tím, komu chodí peníze za celou domácnost, je ten, kdo podal žádost první. Zákon neříká, jestli se pořadí určuje po dnech, nebo podle hodiny podání. Když dva členové podají žádost týž den, podle jednoho výkladu je zástupcem ten, kdo byl o pár hodin rychlejší, podle druhého nikdo. Na výkladu tak závisí, kdo bude s penězi domácnosti nakládat.",
+      "scenar": "vyklad_zastupce_stejny_den",
+      "scenar_popis": "Výklad: Jana podala žádost 1. 12. 2026 v 10:00 na pobočce, Petr týž den v 8:00 elektronicky. Podle času je zástupcem Petr, podle dnů nikdo, a kdo dostane peníze, záleží na výkladu."
+    }
+  ],
+  "odkazy_eu": [
+    "par_79-odst_2: kvalifikovaná elektronická pečeť a kvalifikované elektronické časové razítko jsou pojmy z nařízení (EU) č. 910/2014 (eIDAS), zákon toto nařízení výslovně necituje"
+  ]
+}

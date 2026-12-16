@@ -1,0 +1,90 @@
+{
+  "kus": "10",
+  "modul": "Pravo.DavkaPomoci.Kus10",
+  "paragrafy": [
+    "par_34",
+    "par_35",
+    "par_36",
+    "par_37",
+    "par_38"
+  ],
+  "pravidel": 18,
+  "scenaru": 22,
+  "model": "opus",
+  "datum": "2026-12-15",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_36-odst_1"
+      ],
+      "nazev": "Od čeho se odečítá 30 % příjmu",
+      "popis": "Věta „od kterého se odečte 30 % tohoto příjmu“ se dá vztáhnout k příjmu i k celému rozdílu, obě slova jsou mužského rodu. Podle prvního čtení se z příjmu započítá jen 70 %, podle druhého se 30 % odečte navíc od už spočteného rozdílu. Při potřebách 10 000 Kč a příjmu 5 000 Kč vyjde 6 500 Kč, nebo jen 3 500 Kč. Rodina tak může dostat o tři tisíce měsíčně méně podle toho, jak úředník větu přečte.",
+      "scenar": "vyklad_zivobyti_tricet_procent",
+      "scenar_popis": "Výklad: částky na potřeby 10 000 Kč a příjem 5 000 Kč dávají podle čtení 6 500 Kč nebo 3 500 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_34-odst_2"
+      ],
+      "nazev": "Co znamená spočítat bydlení bez osoby",
+      "popis": "Když v domácnosti žije člověk bez nároku, složka na bydlení se má spočítat „bez zohlednění této osoby“. Text neříká, jestli se vynechá jeho podíl na nájmu, jeho příjem, nebo obojí. Ve stejné tříčlenné domácnosti tak vyjde 3 200, 5 000 nebo 9 000 Kč měsíčně. Poškozená je domácnost, u které úřad zvolí nejpřísnější čtení.",
+      "scenar": "vyklad_bydleni_bez_osoby",
+      "scenar_popis": "Výklad: tříčlenná domácnost, náklady 12 000 Kč, určená část 30 %, ostatní mají příjem 10 000 Kč, osoba bez nároku 6 000 Kč. Podle tří čtení vyjde 3 200, 5 000 nebo 9 000 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_37-odst_3",
+        "par_36-odst_2-pism_c"
+      ],
+      "nazev": "Nespolupráce na plánu může přidat peníze",
+      "popis": "Kdo není pracovně aktivní ani zranitelný, má podle § 36 částku na živobytí 0 Kč. Podpůrný plán se ale dělá i s ním a za nespolupráci mu § 37 odst. 3 „určí“ částku ve výši existenčního minima. Doslovně tedy ten, kdo odmítne spolupracovat, dostane víc než ten, kdo spolupracuje. Buď jde o strop, nebo o pevnou částku, a text to nerozhoduje.",
+      "scenar": "vyklad_nespolupracujici_neaktivni",
+      "scenar_popis": "Výklad: osoba bez nároku má podle § 36 odst. 2 písm. c) 0 Kč. Když nespolupracuje na plánu, dostane podle doslovného čtení § 37 odst. 3 existenční minimum 3 000 Kč, spolupráce by jí dala 0 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_36-odst_3"
+      ],
+      "nazev": "Měsíc, kdy vznikne podpůrný plán",
+      "popis": "Navýšení se dává v měsících před zpracováním plánu a v měsících, kdy člověk plán plní. Měsíc, ve kterém úřad plán teprve sepíše, není „před zpracováním“ a člověk v něm plán ještě nemohl splnit. Podle jednoho čtení za ten měsíc navýšení dostane, podle druhého o ně přijde, i když nic nezanedbal.",
+      "scenar": "vyklad_mesic_zpracovani_planu",
+      "scenar_popis": "Výklad: plán zpracován v březnu 2027 a plnění v březnu ještě nebylo vyhodnoceno. Podle jednoho čtení se za březen navyšuje, podle druhého ne."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_34-odst_3"
+      ],
+      "nazev": "Celá domácnost platí za jednoho člena",
+      "popis": "Když jeden člen domácnosti opakovaně znemožní úřadu posouzení, klesne složka na bydlení na nulu celé domácnosti. Přijdou o ni i partner a děti, kteří to nemohli nijak ovlivnit. Hrozí jim tím ztráta bydlení za cizí jednání.",
+      "scenar": "failing_bydleni_cizi_znemozneni",
+      "scenar_popis": "Failing: jeden dospělý dvakrát znemožní posouzení, matka s dítětem, kteří nic neprovedli, přijdou o celou složku na bydlení."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_38-pism_c"
+      ],
+      "nazev": "Dítě přijde o bonus kvůli dospělému",
+      "popis": "Bonus na dítě se dá jen tehdy, když je pracovně aktivní každý dospělý, který není zranitelný. Stačí jeden neaktivní člen domácnosti a bonus ztratí dítě i rodič, který pracuje. Dítě nese následek jednání, které nemůže ovlivnit.",
+      "scenar": "failing_bonus_neaktivni_rodic",
+      "scenar_popis": "Failing: jeden rodič není pracovně aktivní, dítě o bonus přijde, i když druhý rodič pracuje."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_34-odst_3",
+        "par_34-odst_4"
+      ],
+      "nazev": "Nula na bydlení nemá konec",
+      "popis": "Odstavec 4 říká, od kdy je složka na bydlení nulová, ale ne dokdy. Kdo nápravu zjedná o den později, nedozví se, kdy mu příspěvek na bydlení zase poběží. U odstavce 3 chybí začátek i konec nulové složky a není ani řečeno, kolikrát je „opakovaně“.",
+      "scenar": "failing_naprava_o_den_pozde",
+      "scenar_popis": "Failing: náprava 1. 7. 2027 je o den pozdě a text neříká, kdy nula skončí."
+    }
+  ],
+  "odkazy_eu": []
+}

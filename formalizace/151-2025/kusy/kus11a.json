@@ -1,0 +1,88 @@
+{
+  "kus": "11a",
+  "modul": "Pravo.DavkaPomoci.Kus11a",
+  "paragrafy": [
+    "par_39",
+    "par_40",
+    "par_41"
+  ],
+  "pravidel": 8,
+  "scenaru": 18,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_39-odst_2-pism_b",
+        "par_39-odst_2-pism_c"
+      ],
+      "nazev": "Skok na hranici 1,43násobku životního minima",
+      "popis": "Domácnost s příjmem přesně 1,43násobku životního minima dostane na každé dítě 500 Kč, domácnost s příjmem o korunu vyšším už 1 000 Kč. U tří dětí tak koruna příjmu navíc přinese 1 500 Kč měsíčně. Nejchudší rodiny, které nejsou celé složené ze zranitelných osob, dostávají na dítě poloviční částku a přechod mezi pásmy není plynulý, i když u hranic trojnásobku a čtyřnásobku zákon plynulý přechod má.",
+      "scenar": "failing_skok_na_hranici_143",
+      "scenar_popis": "Failing (sviňárna): příjem přesně 1,43násobek dává 500 Kč na dítě, o korunu vyšší příjem dává 1 000 Kč. U tří dětí koruna příjmu navíc přinese 1 500 Kč bonusu."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_39-odst_3"
+      ],
+      "nazev": "Které tři měsíce bez částky na dítě",
+      "popis": "Zákon říká, že částka na dítě se nezapočítává po dobu tří kalendářních měsíců ode dne právní moci rozhodnutí o přestupku. Nabude-li rozhodnutí moci 15. ledna, lze to číst jako leden až březen, únor až duben, nebo 15. ledna až 14. dubna, kdy jsou dotčené čtyři měsíce. Podle čtení rodina přijde o částku v jiných měsících a jednou i o čtyři měsíce místo tří.",
+      "scenar": "vyklad_tri_mesice_ode_dne",
+      "scenar_popis": "Výklad: rozhodnutí nabylo právní moci 15. 1. 2027. Duben 2027 je podle jednoho čtení vyloučený, podle druhého ne, a leden naopak."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_39-odst_4"
+      ],
+      "nazev": "Pětinásobek indexu jako strop zvýšení",
+      "popis": "Vláda smí částky na dítě zvýšit nejvýše o částku odpovídající pětinásobku indexu spotřebitelských cen. Index je číslo kolem 106, takže jedno čtení dává strop 530 Kč, druhé čtení bere pětinásobek růstu 6 % a dává 30 % z 1 000 Kč, tedy 300 Kč. Text neříká, v jakých jednotkách se pětinásobek indexu převádí na korunovou částku, a strop se podle výkladu liší skoro o polovinu.",
+      "scenar": "vyklad_strop_zvyseni",
+      "scenar_popis": "Výklad: index vzrostl na 106,0 %. Strop zvýšení částky 1 000 Kč je podle jednoho čtení 530 Kč, podle druhého 300 Kč."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_39-odst_5"
+      ],
+      "nazev": "Chybí začátek prvního rozhodného období",
+      "popis": "Rozhodné období pro zvýšení částek začíná měsícem po konci rozhodného období při posledním zvýšení. Při prvním zvýšení žádné předchozí období neexistuje a zákon neříká, odkdy se růst cen měří. Není tak jasné, kdy poprvé vznikne nárok na valorizaci ani o kolik ceny musely vzrůst.",
+      "scenar": null
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_40-odst_2-pism_c",
+        "par_40-odst_2-pism_d"
+      ],
+      "nazev": "Celý měsíc nároku po měsících, nebo za celé období",
+      "popis": "Nemocenská a odměna pěstouna se do příjmu pro pracovní bonus počítají, pokud nárok trval v rozhodném období celý kalendářní měsíc. Kdo byl nemocný celý leden a půl února, dostane podle jednoho čtení započtený jen leden, podle druhého i únor, protože podmínku celého měsíce v období splnil. Pracovní bonus se tím liší o 40 % z únorové nemocenské.",
+      "scenar": "vyklad_nemocenska_cely_mesic",
+      "scenar_popis": "Výklad: nemocenská celý leden 10 000 Kč a půl února 5 000 Kč. Podle jednoho čtení se započte jen leden, podle druhého i únor."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_40-odst_2-pism_c"
+      ],
+      "nazev": "Kratší nemoc snižuje pracovní bonus víc než dlouhá",
+      "popis": "Kdo onemocní v polovině měsíce, má pro pracovní bonus započtenou jen mzdu a nemocenská za druhou půlku měsíce se ztratí. Kdo je nemocný celý měsíc, má započtenou celou nemocenskou. Člověk, který pracoval déle, tak může mít nižší pracovní bonus než ten, kdo byl celý měsíc doma, a termín onemocnění přitom ovlivnit nemohl.",
+      "scenar": "failing_kratsi_nemoc_horsi",
+      "scenar_popis": "Failing (sviňárna): kdo onemocní v polovině měsíce (mzda 10 000 Kč a nemocenská 6 000 Kč), má pro bonus jen mzdu. Kdo je nemocný celý měsíc (nemocenská 12 000 Kč), má víc."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_40-odst_2-pism_e",
+        "par_40-odst_2-pism_f"
+      ],
+      "nazev": "Zahraniční rodičovský příspěvek se nepočítá",
+      "popis": "Český rodičovský příspěvek navazující na peněžitou pomoc v mateřství se do příjmu pro pracovní bonus počítá. Zahraniční příjmy se ale počítají jen tehdy, když jsou obdobou mzdy, podnikání nebo nemocenské, takže obdobná zahraniční rodičovská dávka po zahraniční mateřské se nezapočte. Rodič, který pracoval a byl na mateřské v cizině, má v jinak stejné situaci nižší pracovní bonus než rodič, který to prožil v Česku.",
+      "scenar": "failing_zahranicni_rodicovsky",
+      "scenar_popis": "Failing (sviňárna): rodičovský příspěvek po peněžité pomoci v mateřství se započte, obdobná zahraniční dávka po zahraniční mateřské ne."
+    }
+  ],
+  "odkazy_eu": []
+}

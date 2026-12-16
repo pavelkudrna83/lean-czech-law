@@ -1,0 +1,78 @@
+// Zákon 151/2025 Sb., § 83 až 88: rozhodnutí, doručování, spis, odvolání a přestupky.
+FLOW Rozhodnutí o dávce ustanoveni..par84 actor..urad
+  STARTS WHEN orgán státní sociální pomoci zahájí řízení o dávce.
+  IF rozhodnutí vychází jen z podkladů účastníků, z údajů informačního systému dávky nebo jde o situaci podle § 51 odst. 4. step..muzeBytPrvnimUkonem
+    orgán smí jako první úkon rovnou vydat rozhodnutí ve věci.
+  ELSE IF jde o ustanovení zvláštního příjemce nebo o přímou úhradu nákladů na bydlení.
+    orgán smí jako první úkon vydat toto rozhodnutí.
+  ELSE
+    orgán nejdřív provede jiné úkony řízení.
+  IF rozhodnutí vydává elektronicky informační systém dávky. ustanoveni..par83 step..platnaFormaRozhodnuti
+    rozhodnutí nemusí mít podpis úřední osoby ani otisk úředního razítka.
+    rozhodnutí bez podpisu musí mít kvalifikovanou elektronickou pečeť.
+    pečeť musí mít kvalifikované elektronické časové razítko.
+  ELSE
+    rozhodnutí podepisuje úřední osoba. ustanoveni..par83
+  orgán vede spis jen elektronicky v informačním systému dávky. ustanoveni..par86-odst1
+  IF podání bylo učiněno ústně jako asistované podání na poště. ustanoveni..par86-odst2 step..zaznamUplny actor..posta
+    do spisu se zaznamená zaměstnanec pošty, který podání zadal.
+  RUN FLOW Doručení písemnosti
+  RUN FLOW Odvolání
+  FINISH
+
+FLOW Doručení písemnosti ustanoveni..par85 actor..urad
+  STARTS WHEN orgán má doručit písemnost ve věci dávky členu domácnosti.
+  IF adresát má zpřístupněnu datovou schránku. ustanoveni..par85-odst1 step..kanal
+    písemnost se doručuje do datové schránky.
+    FINISH
+  ELSE IF adresát nevyloučil doručování přes informační systém dávky. ustanoveni..par85-odst1
+    orgán vloží písemnost do informačního systému dávky.
+    orgán pošle adresátovi zprávu na e-mail nebo telefonní číslo z registru obyvatel nebo sdělené Úřadu práce.
+    WAIT UNTIL adresát se přihlásí do informačního systému dávky AT MOST 10 days ustanoveni..par85-odst3 step..denDoruceniIS actor..adresat
+      písemnost je doručena okamžikem přihlášení.
+    ON TIMEOUT
+      písemnost je doručena posledním dnem desetidenní lhůty. ustanoveni..par85-odst3
+      // Text neříká, zda se desetidenní lhůta posouvá na pracovní den.
+  ELSE IF písemnost je výzva nebo rozhodnutí z výčtu. ustanoveni..par85-odst2 step..postou
+    orgán doručí písemnost prostřednictvím držitele poštovní licence.
+    poštou jde výzva ke splnění povinnosti v průběhu řízení. ustanoveni..par85-odst2-pisma
+    poštou jde stejnopis rozhodnutí v těchto případech. ustanoveni..par85-odst2-pismb
+    žádost o dávku byla zamítnuta. ustanoveni..par85-odst2-pismb-bod1
+    dávka byla odejmuta. ustanoveni..par85-odst2-pismb-bod2
+    výše dávky klesla na nulu. ustanoveni..par85-odst2-pismb-bod3
+    bylo rozhodnuto o přeplatku na dávce. ustanoveni..par85-odst2-pismb-bod4
+    jde o prominutí podmínky trvalého pobytu. ustanoveni..par85-odst2-pismb-bod5
+    osoba byla shledána neodůvodnitelnou zátěží systému. ustanoveni..par85-odst2-pismb-bod6
+    byl ustanoven zvláštní příjemce. ustanoveni..par85-odst2-pismb-bod7
+    bylo rozhodnuto o přímé úhradě nákladů na bydlení. ustanoveni..par85-odst2-pismb-bod8
+  ELSE
+    orgán písemnost nedoručuje. ustanoveni..par85-odst2
+    // U přiznání, zvýšení a snížení dávky běží odvolací lhůta od vložení do spisu.
+  FINISH
+
+FLOW Odvolání ustanoveni..par87 actor..ucastnik
+  STARTS WHEN účastníkovi bylo oznámeno rozhodnutí o dávce.
+  IF jde o rozhodnutí o prominutí podmínky trvalého pobytu. ustanoveni..par87-odst2 step..odvolatelne
+    odvolání není přípustné.
+    text nerozhoduje, zda to platí i pro odmítnutí prominutí. step..odvolatelneProminuti
+    FAIL
+  IF adresát vyloučil informační systém dávky a jde o přiznání, zvýšení nebo snížení dávky. ustanoveni..par87-odst1 step..pocatekOdvolani
+    odvolací lhůta začne běžet vložením rozhodnutí do spisu. step..konecOdvolaniVyloucen
+    orgán adresáta o vložení informuje zprávou na e-mail nebo telefon.
+  ELSE
+    odvolací lhůta začne běžet doručením rozhodnutí. ustanoveni..par87-odst1 step..konecOdvolaniIS
+  WAIT UNTIL účastník podá odvolání AT MOST 30 days ustanoveni..par87-odst1
+    odvolání nemá odkladný účinek a rozhodnutí platí dál.
+  ON TIMEOUT
+    FAIL
+  FINISH
+
+FLOW Přestupek jiné osoby ustanoveni..par88 actor..urad
+  STARTS WHEN osoba mimo žadatele, příjemce a členy jejich domácnosti má povinnost sdělit údaje nebo doručit potvrzení. ustanoveni..par88-odst1
+  IF osoba nesdělila rozhodné údaje nebo nedoručila potvrzení včas předepsaným způsobem. ustanoveni..par88-odst1 step..prestupek88
+    potvrzení se doručuje do určené datové schránky nebo přes informační systém dávky. ustanoveni..par88-odst1-pisma
+    potvrzení musí odpovídat specifikaci komunikace a formátu, obsahu a struktuře datové zprávy. ustanoveni..par88-odst1-pismb
+    osoba se dopustila přestupku.
+    orgán může uložit pokutu nejvýše 100 000 Kč. ustanoveni..par88-odst2 step..pokutaPripustna
+  ELSE
+    FINISH

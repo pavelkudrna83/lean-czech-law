@@ -1,0 +1,85 @@
+{
+  "kus": "18b",
+  "modul": "Pravo.DavkaPomoci.Kus18b",
+  "paragrafy": [
+    "par_83",
+    "par_84",
+    "par_85",
+    "par_86",
+    "par_87",
+    "par_88"
+  ],
+  "pravidel": 13,
+  "scenaru": 17,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_87-odst_1",
+        "par_85-odst_2",
+        "par_85-odst_3"
+      ],
+      "nazev": "Kdo odmítl elektronické doručení, má na odvolání o deset dní méně a snížení dávky mu ani nepřijde",
+      "popis": "Člověk bez datové schránky, který odmítl doručování přes informační systém, nedostane poštou rozhodnutí o přiznání, zvýšení ani snížení dávky. Odvolací lhůta mu přesto běží už ode dne, kdy úřad rozhodnutí vložil do spisu. Tomu, kdo systém používá, běží až od přihlášení nebo po deseti dnech. Typicky starší člověk bez internetu tak může přijít o část dávky i o možnost se bránit, aniž by rozhodnutí kdy viděl.",
+      "scenar": "failing_vylouceny_kratsi_lhuta",
+      "scenar_popis": "Failing: rozhodnutí o snížení dávky vložené 6. 1. 2027. Kdo používá systém a nepřihlásí se, může se odvolat do 15. 2. Kdo systém vyloučil, tomu lhůta končí už v pátek 5. 2., takže odvolání 10. 2. má opožděné, přestože mu rozhodnutí poštou vůbec nepřišlo."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_85-odst_1",
+        "par_85-odst_3"
+      ],
+      "nazev": "Doručeno, i když úřad zprávu o písemnosti vůbec neposlal",
+      "popis": "Úřad má adresáta o vložení písemnosti do systému upozornit e-mailem nebo zprávou na telefon. Doručení ale zákon počítá jen od vložení, takže po deseti dnech je písemnost doručena, i když upozornění neodešlo nebo šlo na starý kontakt. Chybu úřadu nebo registru nese člověk, kterému začnou běžet lhůty, o kterých neví.",
+      "scenar": "failing_fikce_bez_zpravy",
+      "scenar_popis": "Failing: zpráva o vložení nebyla vůbec odeslána, a přesto je písemnost desátým dnem doručena stejně, jako kdyby zpráva přišla v den vložení."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_85-odst_3"
+      ],
+      "nazev": "Posouvá se desetidenní lhůta doručení, když skončí o víkendu?",
+      "popis": "Písemnost je doručena posledním dnem desetidenní lhůty. Text ale neříká, jestli se tento den posouvá na pracovní den, když vyjde na sobotu, neděli nebo svátek. Podle toho se až o několik dní liší den doručení a s ním i konec odvolací lhůty. Odvolání, které je podle jednoho výkladu včas, je podle druhého opožděné.",
+      "scenar": "vyklad_fikce_posun_na_pracovni_den",
+      "scenar_popis": "Výklad: vloženo 6. 1. 2027, desátý den je sobota 16. 1. Bez posunu je doručeno v sobotu a odvolání v úterý 16. 2. je opožděné, s posunem je doručeno v pondělí 18. 1. a stejné odvolání je včas."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_87-odst_2"
+      ],
+      "nazev": "Nelze se odvolat jen proti prominutí, nebo i proti jeho odmítnutí?",
+      "popis": "Zákon říká, že proti rozhodnutí o prominutí podmínky trvalého pobytu se nelze odvolat. Není jasné, jestli to platí i pro rozhodnutí, kterým úřad prominutí odmítl. Proti vyhovění se nikdo odvolávat nebude, takže při širokém výkladu přichází o obranu právě ten, komu úřad nevyhověl.",
+      "scenar": "vyklad_odmitnuti_prominuti",
+      "scenar_popis": "Výklad: proti odmítnutí prominutí se při širokém výkladu odvolat nelze, při úzkém ano."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_85-odst_2",
+        "par_87-odst_1"
+      ],
+      "nazev": "Jiná rozhodnutí a usnesení se člověku bez elektronického doručení nedoručují vůbec",
+      "popis": "Kdo vyloučil doručování přes systém a nemá datovou schránku, dostane poštou jen výzvy a vyjmenovaná rozhodnutí. Jiná rozhodnutí a usnesení, třeba o zastavení řízení nebo rozhodnutí o odvolání, se mu nedoručí nijak. Zákon pro ně neurčuje ani den, od kterého běží odvolací lhůta. Není tak jasné, zda a kdy se o nich dozví a kdy se proti nim může bránit.",
+      "scenar": "vyklad_ostatni_bez_pocatku_lhuty",
+      "scenar_popis": "Výklad: usnesení nebo jiné rozhodnutí mimo výčet adresátovi, který vyloučil systém, nikdo nedoručí a § 87 pro ně počátek odvolací lhůty neurčuje."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_85-odst_1",
+        "par_87-odst_1"
+      ],
+      "nazev": "Co když úřad nemá na člověka e-mail ani telefon",
+      "popis": "Upozornění o vložení písemnosti jde jen na e-mail nebo telefon z registru obyvatel, případně na kontakt sdělený Úřadu práce. Zákon neřeší, co dělat, když úřad žádný takový kontakt nemá. Doručování i odvolací lhůty přesto běží, takže člověk bez kontaktu se o rozhodnutí nemusí dozvědět vůbec.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": [
+    "par_83: kvalifikovaná elektronická pečeť a kvalifikované elektronické časové razítko jsou pojmy nařízení (EU) č. 910/2014 (eIDAS), text nařízení výslovně necituje"
+  ]
+}

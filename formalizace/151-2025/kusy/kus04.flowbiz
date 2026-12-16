@@ -1,0 +1,35 @@
+// Zákon 151/2025 Sb., § 10 až 13: kdo tvoří domácnost a jaké životní minimum se jí počítá.
+FLOW urceniDomacnosti ustanoveni..par10 actor..urad-prace
+  STARTS WHEN žadatel požádá o dávku a úřad posuzuje jeho domácnost. ustanoveni..par10-odst1
+  FOR EACH osoba, která s žadatelem bydlí nebo je jeho dítětem ustanoveni..par10-odst2
+    IF osoba je rodič, nezaopatřené dítě, manžel nebo partner žadatele ustanoveni..par10-odst2-pisma
+      úřad ji předběžně počítá za člena domácnosti. ustanoveni..par10-odst2-pismb
+    ELSE IF osoba je zletilé dítě, které s rodiči bydlí ustanoveni..par10-odst2-pismd
+      úřad ji počítá za člena, pokud nemá vlastní domácnost s manželem, partnerem nebo jinou osobou.
+    ELSE IF osoba s žadatelem bydlí a hradí s ním náklady ustanoveni..par10-odst2-pisme
+      úřad ji počítá za člena domácnosti. ustanoveni..par10-odst2-pismf
+    IF osoba je přechodně mimo byt kvůli studiu, zdraví, práci nebo dobrovolnictví ustanoveni..par10-odst7
+      úřad ji dál bere jako společně bydlící.
+    IF osoba je nezletilé dítě svěřené soudem jednomu z rodičů ustanoveni..par10-odst3-pisma step..clenemURodiceSverene
+      do domácnosti druhého rodiče se nepočítá.
+    ELSE IF dítě je ve společné nebo střídavé péči ustanoveni..par10-odst3-pismb step..domacnostStridave
+      patří k rodiči z jejich souhlasného prohlášení.
+      bez prohlášení se rodiče střídají po třech kalendářních měsících.
+      // Kterým rodičem se začíná, zákon neříká.
+      prohlášení lze změnit nejdříve po třech kalendářních měsících. step..zmenaProhlaseniOdData
+      podle druhého čtení se počítají tři celé kalendářní měsíce po měsíci prohlášení. step..zmenaProhlaseniCeleMesice
+    IF osoba pečuje o dítě na základě rozhodnutí soudu nebo vyjádření úřadu ustanoveni..par10-odst4
+      úřad ji bere jako rodiče. ustanoveni..par10-odst5
+    IF osoba je osamělý rodič s nezaopatřeným dítětem a bydlí se svým rodičem ustanoveni..par10-odst6 step..posuzujeSeSRodicem
+      úřad ji posoudí společně s jejím rodičem.
+    IF osoba je dítě v zařízení pro péči o děti ustanoveni..par11-odst2-pisma step..ditevZarizeniMimoDomacnostRodicu
+      do domácnosti se nepočítá, jen když jde o plné zaopatření z rozhodnutí orgánu nebo dohody s rodičem.
+      nezletilé dítě, které není nezaopatřené a samo uzavřelo smlouvu se zařízením, tvoří jednočlennou domácnost. ustanoveni..par11-odst1
+    IF osoba je ve vazbě, detenci, výkonu trestu nebo ústavním ochranném léčení ustanoveni..par11-odst2-pismb step..clenDomacnosti
+      úřad ji počítá do domácnosti ještě do konce následujícího měsíce. ustanoveni..par11-odst3 step..konecClenstvi
+  IF některou osobu lze počítat do dvou domácností ustanoveni..par10-odst6
+    úřad určí, do které patří, podle vyživovací povinnosti, bydlení a společných nákladů.
+  úřad sečte částky životního minima všech členů domácnosti. ustanoveni..par12-odst1
+  při společném posouzení použije pravidlo zákona o životním a existenčním minimu obdobně. ustanoveni..par12-odst2
+  // Veřejná služba je pomoc úřadu, obcím a dalším osobám, která udržuje pracovní návyky. ustanoveni..par13
+  FINISH úřad zná členy domácnosti a jejich životní minimum. ustanoveni..par12

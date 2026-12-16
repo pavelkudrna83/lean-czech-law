@@ -1,0 +1,41 @@
+// Zákon 151/2025 Sb., § 57 až 63: výzvy povinným osobám ke sdělení rozhodných údajů.
+FLOW Výzva povinné osobě ke sdělení údajů ustanoveni..par58-odst1
+  STARTS WHEN orgán státní sociální pomoci potřebuje údaj rozhodný pro nárok na dávku. actor..organ-ssp
+  // Povinnou osobou je kdokoli kromě členů domácnosti.
+  Orgán vyzve povinnou osobu, aby údaje sdělila bezplatně. actor..organ-ssp
+  Správce daně z příjmů tím neporušuje mlčenlivost. ustanoveni..par58-odst2
+  Držitel licence podle energetického zákona tím neporušuje mlčenlivost. ustanoveni..par58-odst3
+  IF ministerstvo má s povinnou osobou písemnou smlouvu. ustanoveni..par59-odst1 step..smiVyzvatPresSystem
+    Orgán pošle výzvu přes informační systém dávky. actor..organ-ssp
+    Systém vede ministerstvo a ve dnech výpadku se do něj nelze přihlásit. ustanoveni..par57-odst1 step..lzePrihlasit
+    Způsob přihlašování a formát výzev určuje smlouva. ustanoveni..par59-odst5
+    // Lhůta se počítá v pracovních dnech.
+    WAIT UNTIL povinná osoba se přihlásí do systému AT MOST 3 days ustanoveni..par59-odst2
+    ON TIMEOUT ustanoveni..par59-odst3
+      Výzva se považuje za doručenou posledním pracovním dnem lhůty. step..konecPracovnich
+    Dnem doručení je den přihlášení, nejpozději den fikce. ustanoveni..par59-odst3 step..denDoruceniPresSystem
+    Lhůta je osm dnů, orgán smí určit delší. ustanoveni..par59-odst4 step..delkaLhuty
+    Konec lhůty se počítá ode dne doručení. ustanoveni..par59-odst4 step..konecLhutyPresSystem
+    Povinná osoba odpoví výhradně přes systém. ustanoveni..par59-odst1 step..odpovedSpravnymKanalem actor..povinna-osoba
+  ELSE IF povinnou osobou je zaměstnavatel bez smlouvy. ustanoveni..par60-odst1
+    Zaměstnavatel pošle potvrzení o příjmu do osmi dnů od doručení výzvy. step..konecLhuty actor..zamestnavatel
+    IF zaměstnavatel má zpřístupněnou datovou schránku. ustanoveni..par60-odst2
+      Potvrzení pošle do datové schránky určené orgánem nebo přes systém. actor..zamestnavatel
+      Formát, obsah a strukturu zprávy stanoví vyhláška ministerstva. ustanoveni..par60-odst3
+  ELSE IF povinnou osobou je dodavatel elektřiny, plynu nebo tepla bez smlouvy. ustanoveni..par61
+    Na potvrzení o nákladech nebo přeplatku platí stejná lhůta jako u zaměstnavatele. step..konecLhuty actor..dodavatel
+  ELSE IF povinnou osobou je banka bez smlouvy. ustanoveni..par63-odst2
+    Banka sdělí čísla a stav účtů žadatele, příjemce a členů domácnosti. ustanoveni..par63-odst1 actor..banka
+    Výzva i odpověď jdou elektronicky datovým souborem podle vyhlášky. actor..banka
+    // Lhůtu pro banku text nestanoví.
+  ELSE
+    Povinná osoba sdělí údaje, zákon jí ale lhůtu nestanoví. step..konecLhuty actor..povinna-osoba
+  Orgán ověří, zda sdělení přišlo včas. ustanoveni..par59-odst4 step..vcasSdeleni actor..organ-ssp
+  FINISH
+
+FLOW Řešení sociální situace domácnosti ustanoveni..par62
+  STARTS WHEN orgán veřejné moci řeší sociální situaci domácnosti. actor..organ-verejne-moci
+  // Součástí systému jsou datové zdroje a komunikační infrastruktura.
+  Orgán využije informační systém dávky. step..vyuzivaSystem actor..organ-verejne-moci
+  Informační systém je součástí jednotného systému práce a sociálních věcí. ustanoveni..par57-odst2
+  FINISH

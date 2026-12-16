@@ -1,0 +1,67 @@
+FLOW Výše složky na bydlení, složka na živobytí, podpůrný plán a bonus na dítě ustanoveni..par34
+  // Kus pokrývá § 34 až § 38.
+  STARTS WHEN Úřad práce počítá výši dávky domácnosti na kalendářní měsíc. actor..urad-prace ustanoveni..par34-odst1
+  IN PARALLEL ustanoveni..par34
+    BRANCH Složka na bydlení ustanoveni..par34
+      Úřad práce odečte od rozhodných nákladů na bydlení určenou část rozhodného příjmu domácnosti. step..slozkaBydleni actor..urad-prace ustanoveni..par34-odst1
+      FOR EACH člen domácnosti ustanoveni..par34-odst2
+        IF člen nemá nárok, protože není pracovně aktivní ani zranitelný step..bezNaroku
+          Úřad práce spočítá složku na bydlení bez zohlednění tohoto člena. step..bydleniBezOsoby
+          // Text neříká, zda se vynechá podíl člena na nákladech, jeho příjem, nebo obojí.
+      IF některý člen opakovaně znemožnil posouzení skutečností podle § 20 nebo 22 ustanoveni..par34-odst3
+        Složka na bydlení celé domácnosti je 0 Kč. step..bydleniPoZnemozneni
+        // Text neříká, od kdy a do kdy nula platí, ani kolik znemožnění je opakovaně.
+      IF příjemce měl zjednat nápravu podle § 21 odst. 2 ustanoveni..par34-odst4
+        IF příjemce zjednal nápravu nejpozději poslední den třetího měsíce po měsíci, ve kterém lhůta uplynula step..napravaVcas
+          Řízení o snížení nebo odejmutí dávky z tohoto důvodu se nezahájí. actor..urad-prace
+          Již zahájené řízení se zastaví. actor..urad-prace
+        ELSE
+          Od prvního dne čtvrtého měsíce po uplynutí lhůty je složka na bydlení 0 Kč. step..nulaBydleniOd
+          Výše složky v daném dni se určí podle toho, zda a kdy přišla náprava. step..bydleniPoLhute
+          // Text neříká, kdy nulová složka skončí po pozdní nápravě.
+    BRANCH Složka na živobytí ustanoveni..par35
+      IF rozhodný příjem domácnosti nepřevyšuje 1,43násobek životního minima domácnosti step..maSlozkuZivobyti
+        FOR EACH člen domácnosti ustanoveni..par36-odst2
+          Úřad práce určí částku na životní potřeby člena. step..castkaPotreby actor..urad-prace
+          // Nezaopatřené dítě má životní minimum. ustanoveni..par36-odst2-pisma
+          // Pracovně aktivní nebo zranitelná osoba má existenční minimum. ustanoveni..par36-odst2-pismb
+          // Ostatní osoby mají 0 Kč. ustanoveni..par36-odst2-pismc
+          IF člen je pracovně aktivní nebo zranitelný ustanoveni..par36-odst2-pismb
+            Částka se navýší o rozdíl životního a existenčního minima v měsících před zpracováním plánu a v měsících, kdy člen plán plní. step..navyseniZaPlan ustanoveni..par36-odst3
+            // Text neříká, jak je to v měsíci, kdy byl plán zpracován.
+            Částka se navýší o polovinu rozdílu životního a existenčního minima jednotlivce, pokud člen v předchozím měsíci odpracoval aspoň 30 hodin veřejné služby. step..navyseniVerejnaSluzba ustanoveni..par36-odst5
+            Částka na potřeby se sečte se všemi navýšeními. step..potrebyAktivni ustanoveni..par36-odst3
+          IF člen je dítě, aktivní nebo zranitelný a lékař potvrdí potřebu dietního stravování ustanoveni..par36-odst4
+            Částka se navýší o částku pro daný typ diety z vyhlášky ministerstva. actor..ministerstvo
+            Vyhláška určí také odbornost lékaře, který dietu potvrzuje.
+        Složka na živobytí je rozdíl součtu částek na životní potřeby a rozhodného příjmu sníženého o 30 %. step..slozkaZivobyti ustanoveni..par36-odst1
+        // Text lze číst i tak, že se 30 % příjmu odečte ještě od celého rozdílu.
+      ELSE
+        Složka na živobytí není součástí dávky.
+    BRANCH Bonus na dítě ustanoveni..par38
+      IF v domácnosti je nezaopatřené dítě, příjem nepřesahuje čtyřnásobek životního minima a každý nezranitelný člen je pracovně aktivní step..maBonus
+        Bonus na dítě je součástí dávky. ustanoveni..par38-pisma
+      ELSE
+        Bonus na dítě není součástí dávky. ustanoveni..par38-pismc
+        // Stačí jeden neaktivní dospělý a bonus ztratí celá domácnost včetně dětí.
+  IF součástí přiznané dávky je složka na živobytí ustanoveni..par37-odst1
+    FOR EACH člen domácnosti kromě nezaopatřeného dítěte
+      Úřad práce zpracuje s členem podpůrný plán nejpozději do 3 měsíců od právní moci rozhodnutí o přiznání dávky. step..planVcas actor..urad-prace
+      // Text neurčuje následek, když Úřad práce lhůtu nedodrží.
+      Úřad práce vyhodnotí sociální, majetkové a příjmové poměry, schopnosti a dovednosti člena. ustanoveni..par37-odst2
+      IF člen nesdělí nezbytné údaje nebo nespolupracuje ustanoveni..par37-odst3
+        Částka člena na životní potřeby je ve výši existenčního minima. step..potrebyNespolupracujici
+        // Doslovně to zvýší částku i osobě, která by měla 0 Kč.
+      Úřad práce stanoví opatření ke zlepšení poměrů člena. ustanoveni..par37-odst1
+      IF nejde stanovit žádné opatření
+        Na plán se hledí, jako by byl plněn. step..planPlnen
+      IF člen má individuální akční plán podle zákona o zaměstnanosti ustanoveni..par37-odst6
+        Opatření z akčního plánu jsou součástí podpůrného plánu.
+      IF je to účelné a nic tomu nebrání ustanoveni..par37-odst4
+        Úřad práce smí zpracovat jeden plán pro více členů domácnosti.
+      Úřad práce smí při zpracování plánu využít metody sociální práce. ustanoveni..par37-odst7
+      Úřad práce spolupracuje s poskytovateli sociálních služeb a poradenství. ustanoveni..par37-odst7
+      WHILE dávka trvá ustanoveni..par37-odst5
+        Úřad práce vyhodnotí plnění plánu nejméně jednou za 3 měsíce. step..vyhodnoceniVcas actor..urad-prace
+        Podle vyhodnocení navrhne aktualizaci plánu.
+  FINISH
