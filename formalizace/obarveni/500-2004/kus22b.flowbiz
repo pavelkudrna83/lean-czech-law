@@ -1,0 +1,55 @@
+// Kus 22b: spory o příslušnost (§ 133) a rozhodování kolegiálního orgánu (§ 134).
+FLOW Určení příslušnosti ustanoveni..par133
+  STARTS WHEN úřad zjistí, že příslušnost k řízení není jasná.
+  IF zvláštní zákon věcnou příslušnost neurčuje ustanoveni..par133-odst1
+    Řízení v prvním stupni vede ústřední úřad, do jehož působnosti věc patří. actor..ustredniUrad kdo..ustredni-spravni-urad ukon..zahajit-rizeni predmet..spis modalita..musi
+    Když takový úřad není, vede řízení ústřední úřad s nejbližší působností. kdo..ustredni-spravni-urad ukon..zahajit-rizeni predmet..spis modalita..musi
+  IF se za příslušné považuje více orgánů ustanoveni..par133-odst2
+    Orgány to bezodkladně oznámí nejblíže společně nadřízenému orgánu. actor..spravniOrgan kdo..spravni-organ ukon..postoupit predmet..spis modalita..musi
+    Kdo spor řeší, určí pravidlo o řešiteli sporu. step..resitelSporu kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    IF jde o spor samospráv v samostatné působnosti ustanoveni..par133-odst5
+      FINISH tento postup se na spor nepoužije.
+    ELSE IF orgány mají společně nadřízený orgán a nejsou ústředními úřady
+      Spor rozhodne nejblíže společně nadřízený orgán. actor..nadrizenyOrgan kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..musi
+      // Zákon nadřízenému orgánu pro rozhodnutí sporu nedává žádnou lhůtu.
+    ELSE ustanoveni..par133-odst3
+      RUN FLOW Dohodovací řízení
+  ELSE IF se žádný orgán nepovažuje za příslušný ustanoveni..par133-odst4
+    Účastník nebo správní orgán může podat žalobu k soudu. actor..ucastnik ukon..podat-zalobu predmet..podani modalita..smi
+  Po dobu určování příslušnosti a trvání sporu neběží lhůty pro úkony v řízení. step..lhutaBezi ustanoveni..par133-odst6 kdo..spravni-organ ukon..zachovat-lhutu predmet..lhuta modalita..nesmi
+  Lhůta se prodlouží o dny, kdy kvůli sporu neběžela. step..konecLhutySeSporem ustanoveni..par133-odst6 kdo..spravni-organ ukon..prodlouzit-lhutu predmet..lhuta modalita..musi
+
+FLOW Dohodovací řízení ustanoveni..par133-odst3
+  STARTS WHEN návrh prvního ústředního úřadu dojde poslednímu z ostatních. step..zahajeniDohody
+  Na dohodu mají úřady patnáct dnů od zahájení. step..konecDohody kdo..ustredni-spravni-urad ukon..zachovat-lhutu predmet..lhuta modalita..musi
+  WAIT UNTIL se úřady dohodnou AT MOST 15 days
+  ON TIMEOUT
+    Vznikne kompetenční spor. step..vznikaKompetencniSpor
+    Úřady bezodkladně podají žalobu k Nejvyššímu správnímu soudu. actor..ustredniUrad kdo..ustredni-spravni-urad ukon..podat-zalobu predmet..podani modalita..musi
+  FINISH spor je vyřešen dohodou.
+
+FLOW Rozhodování kolegiálního orgánu ustanoveni..par134
+  STARTS WHEN kolegiální orgán vede řízení. ustanoveni..par134-odst1
+  Řízení vede předseda, předsedající nebo člen, na němž se orgán usnese. actor..predseda ustanoveni..par134-odst1 kdo..predseda ukon..zahajit-rizeni predmet..spis modalita..musi
+  IF úkon smí předseda provést sám step..predsedaSamostatne ustanoveni..par134-odst1
+    Předseda úkon provede bez hlasování. actor..predseda kdo..predseda ukon..rozhodnout predmet..usneseni modalita..smi
+  ELSE ustanoveni..par134-odst1
+    Orgán se nejdřív poradí. actor..kolegialniOrgan kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    Při poradě a hlasování smějí být jen členové a zapisovatel. kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..smi
+    Každý člen smí před hlasováním navrhnout usnesení. actor..clen kdo..clen-kolegialniho-organu ukon..rozhodnout predmet..usneseni modalita..smi
+    IF je přítomna nadpoloviční většina všech členů step..zpusobily ustanoveni..par134-odst2
+      Hlasování řídí předseda. actor..predseda ustanoveni..par134-odst3 kdo..predseda ukon..rozhodnout predmet..usneseni modalita..musi
+      Členové hlasují jednotlivě a předseda hlasuje poslední. ustanoveni..par134-odst3 kdo..predseda ukon..rozhodnout predmet..usneseni modalita..musi
+      Při více než sedmi hlasujících smějí členové hlasovat současně. step..soucasneHlasovani ustanoveni..par134-odst3 kdo..clen-kolegialniho-organu ukon..rozhodnout predmet..usneseni modalita..smi
+      Usnesení je přijato nadpoloviční většinou hlasů přítomných členů. step..prijato ustanoveni..par134-odst2 kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+      Protokol o hlasování podepíšou všichni přítomní členové a zapisovatel. ustanoveni..par134-odst3 kdo..clen-kolegialniho-organu ukon..podepsat predmet..protokol modalita..musi
+      Do protokolu o hlasování nesmí nikdo nahlížet při nahlížení do spisu. ustanoveni..par134-odst3 kdo..osoba ukon..nahlizet-do-spisu predmet..protokol modalita..nesmi
+    ELSE
+      FAIL orgán není způsobilý se usnášet. ustanoveni..par134-odst2 kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..nesmi
+  IF účastník vznesl námitku podjatosti člena ustanoveni..par134-odst4
+    O námitce rozhoduje usnesením orgán jako celek. step..namitkaPrijata actor..kolegialniOrgan kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    Člen, proti němuž námitka směřuje, hlasovat nesmí. kdo..clen-kolegialniho-organu ukon..rozhodnout predmet..usneseni modalita..nesmi
+    // Text neříká, zda se napadený člen počítá mezi přítomné členy.
+    IF orgán není způsobilý se usnést
+      Postupuje se obdobně podle pravidla o podjatosti mimo tento kus. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  Podrobnosti jednání stanoví jednací řád orgánu. ustanoveni..par134-odst5 kdo..spravni-organ ukon..stanovit-podminku predmet..pravni-predpis modalita..musi

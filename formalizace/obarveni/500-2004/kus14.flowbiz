@@ -1,0 +1,70 @@
+// Kus 14 správního řádu: ochrana proti nečinnosti a odvolání.
+FLOW opatření proti nečinnosti ustanoveni..par80
+  STARTS WHEN nadřízený orgán se dozví, že podřízený orgán nekoná. ustanoveni..par80-odst1 actor..nadrizeny-organ
+  IF orgán nevydal rozhodnutí v zákonné lhůtě. ustanoveni..par80-odst1 step..necinnostRozhodnuti
+    Nadřízený orgán učiní opatření z moci úřední. actor..nadrizeny-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  ELSE IF orgán nezahájil řízení z moci úřední do třiceti dnů ode dne, kdy se o důvodech dozvěděl. ustanoveni..par80-odst2 step..necinnostZahajeni
+    Nadřízený orgán učiní opatření z moci úřední. actor..nadrizeny-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  ELSE IF z okolností je zjevné, že orgán lhůtu nedodrží nebo v řízení řádně nepokračuje. ustanoveni..par80-odst3
+    Nadřízený orgán smí opatření učinit předem. actor..nadrizeny-organ ukon..rozhodnout predmet..rozhodnuti modalita..smi
+  IF lhůta pro vydání rozhodnutí uplynula a účastník podá žádost. ustanoveni..par80-odst3 step..muzeZadatUcastnik actor..ucastnik
+    Nadřízený orgán žádost posoudí. actor..nadrizeny-organ ukon..zjistit-stav-veci predmet..zadost modalita..musi
+    IF nadřízený orgán žádosti nevyhoví. ustanoveni..par80-odst6
+      Vydá o tom usnesení. actor..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..musi
+      Usnesení oznámí jen tomuto účastníkovi. actor..nadrizeny-organ ukon..vyrozumet predmet..usneseni modalita..musi
+      Proti usnesení se nelze odvolat. kdo..ucastnik ukon..podat-odvolani predmet..usneseni modalita..nesmi
+  // Nadřízený orgán vybere jedno z opatření. Převzetí a pověření nejdou proti samosprávě v samostatné působnosti.
+  IF opatření je přípustné vůči nečinnému orgánu. ustanoveni..par80-odst5 step..lzeOpatreni
+    Nadřízený orgán přikáže nečinnému orgánu, aby ve stanovené lhůtě zjednal nápravu nebo rozhodl. ustanoveni..par80-odst4-pisma actor..nadrizeny-organ ukon..ulozit-povinnost predmet..rozhodnuti modalita..smi
+    Nebo usnesením převezme věc a rozhodne sám. ustanoveni..par80-odst4-pismb actor..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..smi
+    Nebo usnesením pověří vedením řízení jiný orgán ve svém obvodu. ustanoveni..par80-odst4-pismc actor..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..smi
+  IF lze čekat rozhodnutí v prodloužené lhůtě a je to pro účastníky výhodnější. ustanoveni..par80-odst4-pismd step..lzeProdlouzit
+    Nadřízený orgán usnesením přiměřeně prodlouží lhůtu. actor..nadrizeny-organ ukon..prodlouzit-lhutu predmet..lhuta modalita..smi
+    Přihlíží přitom k lhůtám podle § 71 odst. 3. kdo..nadrizeny-organ ukon..prodlouzit-lhutu predmet..lhuta modalita..musi
+  Usnesení oznámí dotčeným orgánům a účastníkům podle § 27 odst. 1. ustanoveni..par80-odst6 actor..nadrizeny-organ ukon..vyrozumet predmet..usneseni modalita..musi
+  Ostatní účastníky vyrozumí veřejnou vyhláškou. ustanoveni..par80-odst6 actor..nadrizeny-organ ukon..dorucit-verejnou-vyhlaskou predmet..usneseni modalita..musi
+  FINISH ustanoveni..par80
+
+FLOW odvolání ustanoveni..par81
+  STARTS WHEN účastníkovi je oznámeno rozhodnutí. ustanoveni..par81-odst1 actor..ucastnik
+  IF zákon odvolání vylučuje nebo se ho účastník vzdal nebo odvolání už vzal zpět. ustanoveni..par81-odst1 step..maPravoOdvolani
+    FAIL ustanoveni..par81-odst3
+  // Statutární orgán se smí odvolat i proti předběžně vykonatelnému omezení způsobilosti právnické osoby.
+  IF odvolání směřuje jen proti odůvodnění. ustanoveni..par82-odst1 step..pripustnyRozsah
+    FAIL ustanoveni..par82-odst1
+  Účastník uvede, proti čemu odvolání směřuje, v jakém rozsahu a v čem vidí vadu. ustanoveni..par82-odst2 actor..ucastnik ukon..podat-odvolani predmet..odvolani modalita..musi
+  IF rozsah není uveden. ustanoveni..par82-odst2 step..napadenyRozsah
+    Platí, že odvolání napadá celé rozhodnutí. kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..musi
+  IF účastník nepřiložil dost stejnopisů. ustanoveni..par82-odst2
+    Orgán je vyhotoví na náklady účastníka. actor..spravni-organ ukon..vydat-rozhodnuti predmet..odvolani modalita..musi
+  IF účastník namítá, že mu v prvním stupni nebylo umožněno učinit úkon. ustanoveni..par82-odst4 step..ukonSpoluSOdvolanim
+    Účastník úkon učiní spolu s odvoláním. actor..ucastnik ukon..podat-odvolani predmet..odvolani modalita..musi
+  Účastník podá odvolání u orgánu, který rozhodnutí vydal. ustanoveni..par86-odst1 actor..ucastnik ukon..podat-odvolani predmet..odvolani modalita..musi
+  RUN FLOW odkladný účinek ustanoveni..par85
+  IF odvolání napadá jen samostatnou část výroku a nikomu tím nevznikne újma. ustanoveni..par82-odst3 step..zbytekNabyvaPravniMoci
+    Zbytek výroku nabývá právní moci, dovoluje-li to povaha věci. kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..smi
+  IF odvolání je včas a přípustné. ustanoveni..par86-odst2 step..vyzvaKVyjadreni
+    Orgán zašle stejnopis všem účastníkům, kteří se mohli odvolat. actor..organ-prvniho-stupne ukon..dorucit predmet..odvolani modalita..musi
+    Vyzve je k vyjádření ve lhůtě nejméně pěti dnů. actor..organ-prvniho-stupne ukon..vyzadat-podklad predmet..vyzva modalita..musi
+    Podle okolností doplní řízení. actor..organ-prvniho-stupne ukon..zjistit-stav-veci predmet..udaj modalita..smi
+    WAIT UNTIL účastníci se vyjádří AT MOST 5 days ustanoveni..par86-odst3
+    ON TIMEOUT ustanoveni..par86-odst3
+      K vyjádřením po lhůtě orgán přihlížet nemusí. kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..smi
+  // Nové skutečnosti v odvolání i ve vyjádřeních se berou jen tehdy, když je účastník nemohl uplatnit dříve.
+  IF jde o nové skutečnosti nebo důkazy, které účastník nemohl uplatnit dříve. ustanoveni..par82-odst4 step..prihlednoutKNovemu
+    Orgán k nim přihlédne. actor..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF orgán prvního stupně může odvolání plně vyhovět a nikomu tím nevznikne újma nebo všichni dotčení souhlasí. ustanoveni..par87 step..autoremedura
+    Orgán rozhodnutí sám zruší nebo změní. actor..organ-prvniho-stupne ukon..rozhodnout predmet..rozhodnuti modalita..smi
+    Proti novému rozhodnutí lze podat odvolání. kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..smi
+    FINISH ustanoveni..par87
+  FINISH ustanoveni..par86
+
+FLOW odkladný účinek ustanoveni..par85
+  STARTS WHEN je podáno odvolání. ustanoveni..par85-odst1
+  IF orgán ve výroku rozhodnutí odkladný účinek vyloučil z důvodu podle zákona. ustanoveni..par85-odst2 step..lzeVyloucitOdkladny actor..spravni-organ
+    Vyloučení musí být odůvodněno. ustanoveni..par85-odst4 kdo..spravni-organ ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+    Proti tomuto výroku se nelze odvolat. ustanoveni..par85-odst4 kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  // U prominutého zmeškání lze odkladný účinek vyloučit i k ochraně práv nabytých v dobré víře.
+  IF odvolání je včas, přípustné a odkladný účinek nebyl vyloučen. ustanoveni..par85-odst1 step..odkladnyUcinek
+    Rozhodnutí nenabývá právní moci, vykonatelnosti ani jiných účinků. kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+  FINISH ustanoveni..par85

@@ -1,0 +1,30 @@
+// Kus 18a: § 78 až 82 zákona 151/2025 Sb., společný zástupce, ověřování údajů, účastníci a lhůty řízení.
+FLOW Řízení o dávce státní sociální pomoci ustanoveni..par78
+  STARTS WHEN člen domácnosti podá žádost o přiznání dávky. ustanoveni..par78-odst1 actor..clen-domacnosti ukon..podat-zadost predmet..zadost modalita..smi
+  IF Úřad práce v zájmu členů domácnosti určí společného zástupce sám. ustanoveni..par78-odst2 actor..urad-prace step..urceniZastupce
+    Společným zástupcem je člen, kterého určil Úřad práce. ustanoveni..par78-odst2 ukon..stanovit-podminku predmet..rozhodnuti modalita..musi
+  ELSE
+    Společným zástupcem je člen, který podal žádost jako první. ustanoveni..par78-odst1 step..spolecnyZastupce kdo..urad-prace ukon..stanovit-podminku predmet..rozhodnuti modalita..musi
+  Společný zástupce zastupuje všechny členy domácnosti v řízeních o dávce. ustanoveni..par78-odst1 actor..spolecny-zastupce ukon..zastupovat predmet..zadost modalita..musi
+  Úřad práce určí účastníky řízení podle druhu řízení. ustanoveni..par80 actor..urad-prace step..ucastnik ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  FOR EACH člena domácnosti ustanoveni..par79-odst1 actor..urad-prace
+    IF člen doložil souhlas s pokračováním řízení.
+      Od následujícího dne Úřad práce zjišťuje a ověřuje údaje, které se týkají jen tohoto člena. step..muzeOverovat ukon..zjistit-stav-veci predmet..udaj modalita..smi
+    ELSE
+      Úřad práce smí zjišťovat jen to, kdo je členem domácnosti. ukon..zjistit-stav-veci predmet..udaj modalita..smi
+  IF Úřad práce potřebuje od účastníka další údaje. ustanoveni..par81 actor..urad-prace
+    Úřad práce odešle výzvu. ustanoveni..par79-odst2 ukon..vyzadat-podklad predmet..vyzva modalita..musi
+    IF výzva je vydána elektronicky v informačním systému dávky. ustanoveni..par79-odst2 step..platnaElektronickaVyzva
+      Výzva nese kvalifikovanou elektronickou pečeť s kvalifikovaným časovým razítkem místo podpisu a razítka. kdo..urad-prace ukon..dorucit-elektronicky predmet..vyzva modalita..musi
+    Ode dne odeslání výzvy lhůta pro vydání rozhodnutí neběží. step..stojiDny kdo..urad-prace ukon..zachovat-lhutu predmet..lhuta modalita..musi
+    Stavění končí dnem splnění výzvy, nebo marným uplynutím lhůty k jejímu splnění. step..konecVyzvy kdo..urad-prace ukon..zachovat-lhutu predmet..lhuta modalita..musi
+  Úřad práce spočítá konec lhůty pro vydání rozhodnutí včetně dnů stavění. ustanoveni..par81 actor..urad-prace step..konecRozhodnuti ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+  IF všechny podklady předložili účastníci nebo jsou vedeny v informačním systému dávky. ustanoveni..par82 actor..urad-prace step..musiDatVyjadreni
+    Úřad práce nemusí dát účastníkovi možnost vyjádřit se k podkladům. ukon..vyjadrit-se predmet..spis modalita..nesmi
+  ELSE IF jde o situaci podle § 51 odst. 4. ustanoveni..par82
+    Úřad práce nemusí dát účastníkovi možnost vyjádřit se k podkladům. kdo..urad-prace ukon..vyjadrit-se predmet..spis modalita..nesmi
+  ELSE
+    Úřad práce dá účastníkovi možnost vyjádřit se k podkladům. ustanoveni..par82 kdo..urad-prace ukon..vyjadrit-se predmet..spis modalita..musi
+  Úřad práce vydá rozhodnutí v lhůtě prodloužené o stavění. ustanoveni..par81 actor..urad-prace step..vcasRozhodnuti ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  Dávku dostává společný zástupce. ustanoveni..par78-odst3 actor..spolecny-zastupce step..prijemceDavky ukon..plnit predmet..davka-ssp modalita..musi
+  FINISH

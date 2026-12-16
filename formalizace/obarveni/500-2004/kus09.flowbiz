@@ -1,0 +1,92 @@
+// Ústní jednání, podklady pro rozhodnutí a dokazování podle § 49 až 55 správního řádu.
+FLOW Ústní jednání ustanoveni..par49
+  STARTS WHEN úřad zvažuje, zda nařídí ústní jednání. actor..urad ustanoveni..par49-odst1
+  IF zákon jednání stanoví nebo je nezbytné pro účel řízení a práva účastníků. ustanoveni..par49-odst1 step..naridit
+    úřad ústní jednání nařídí. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  ELSE ustanoveni..par49-odst1
+    FINISH jednání se nekoná.
+  FOR EACH účastník řízení ustanoveni..par49-odst1
+    IF hrozí nebezpečí z prodlení nebo se účastník práva účasti vzdal. step..vcasUvedomen
+      úřad ho uvědomovat nemusí. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..smi
+    ELSE
+      úřad ho o jednání uvědomí nejméně pět dní předem. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+      // Text neříká, zda se pět dní počítá od odeslání pozvánky, nebo od jejího doručení.
+  IF zákon nebo úřad určí, že jednání je veřejné. ustanoveni..par49-odst2 step..verejne
+    úřad přitom chrání utajované skutečnosti, osobnost účastníků a mravnost. actor..urad kdo..spravni-organ ukon..zarucit-pravo predmet..pravo-na-soukromi modalita..musi
+    z důvodu mravnosti může vyloučit nezletilé. actor..urad kdo..spravni-organ ukon..omezit-pravo predmet..pravo-na-spravedlivy-proces modalita..smi
+  ELSE ustanoveni..par49-odst2
+    jednání je neveřejné. kdo..spravni-organ ukon..omezit-pravo predmet..pravo-na-spravedlivy-proces modalita..musi
+  IF účastník podle § 27 odst. 1 navrhne veřejné jednání. ustanoveni..par49-odst3 actor..ucastnik
+    IF ostatním účastníkům tím nemůže vzniknout újma a nebrání tomu ochrana podle odstavce 2. step..vyhovetNavrhuNaVerejnost
+      úřad návrhu vyhoví. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    ELSE
+      úřad návrh zamítne. actor..urad kdo..spravni-organ ukon..zamitnout predmet..usneseni modalita..musi
+    úřad o návrhu rozhodne usnesením, které jen poznamená do spisu. ustanoveni..par49-odst4 step..navrhovatelSeDozvi actor..urad kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    // Navrhovatel se výsledek dozví, jen když sám nahlédne do spisu.
+  FINISH jednání proběhne. ustanoveni..par49-odst1
+
+FLOW Opatření podkladů ustanoveni..par50
+  STARTS WHEN úřad potřebuje podklady pro rozhodnutí. actor..urad ustanoveni..par50-odst1
+  podklady opatřuje úřad. ustanoveni..par50-odst2 actor..urad kdo..spravni-organ ukon..vyzadat-podklad predmet..udaj modalita..musi
+  IF účastník požádá, že podklady opatří sám, a účel řízení tím nemůže být ohrožen. ustanoveni..par50-odst2 step..opatriUcastnik actor..ucastnik
+    úřad mu to může dovolit. actor..urad kdo..spravni-organ ukon..vyzadat-podklad predmet..udaj modalita..smi
+  účastníci úřadu poskytují potřebnou součinnost. ustanoveni..par50-odst2 actor..ucastnik ukon..dolozit predmet..udaj modalita..musi
+  úřad zjistí všechny okolnosti důležité pro veřejný zájem. ustanoveni..par50-odst3 actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF úřad z moci úřední ukládá povinnost. ustanoveni..par50-odst3 step..zjistovatIVProspech
+    úřad i bez návrhu zjistí okolnosti ve prospěch i v neprospěch dotčeného. actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  úřad hodnotí podklady podle své úvahy, pokud některý není ze zákona závazný. ustanoveni..par50-odst4 actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  FINISH podklady jsou shromážděny. ustanoveni..par50-odst4
+
+FLOW Dokazování ustanoveni..par51
+  STARTS WHEN je třeba zjistit stav věci. ustanoveni..par51-odst1
+  účastníci označí důkazy na podporu svých tvrzení. ustanoveni..par52 actor..ucastnik ukon..dolozit predmet..udaj modalita..musi
+  FOR EACH důkaz potřebný ke zjištění stavu věci ustanoveni..par52
+    úřad důkaz provede, i když ho nikdo nenavrhl. step..provestDukaz actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    IF důkazní prostředek není vhodný nebo byl získán protiprávně. ustanoveni..par51-odst1 step..pripustnyDukaz
+      úřad ho nepoužije. actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+    IF důkaz se provádí mimo ústní jednání. ustanoveni..par51-odst2 step..vcasVyrozumen
+      úřad účastníky včas vyrozumí, ledaže hrozí nebezpečí z prodlení nebo se práva účasti vzdali. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+      // Text neuvádí, kolik dní předem je včas.
+    IF se zjistí skutečnost, která znemožňuje žádosti vyhovět. ustanoveni..par51-odst3 step..dalsiDokazovani
+      úřad dál nedokazuje. actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+      FINISH úřad žádost zamítne. kdo..spravni-organ ukon..zamitnout predmet..zadost modalita..musi
+  FINISH stav věci je zjištěn. ustanoveni..par51-odst1
+
+FLOW Důkaz listinou ustanoveni..par53
+  STARTS WHEN úřad potřebuje listinu, kterou má někdo jiný. ustanoveni..par53-odst1 actor..urad
+  úřad usnesením uloží listinu předložit a oznámí je jen tomu, kdo ji má. ustanoveni..par53-odst1 actor..urad kdo..spravni-organ ukon..vyzadat-podklad predmet..usneseni modalita..musi
+  IF předložení brání důvody, pro které nesmí nebo nemusí vypovídat svědek. ustanoveni..par53-odst2 step..musiPredlozitListinu
+    FINISH listinu nelze žádat nebo ji lze odepřít. kdo..spravni-organ ukon..vyzadat-podklad predmet..pisemnost modalita..nesmi
+  IF jde o veřejnou listinu a nikdo neprokáže opak. ustanoveni..par53-odst3 step..listinaPlatiZaPravdivou
+    listina potvrzuje pravdivost svého obsahu. kdo..spravni-organ ukon..zjistit-stav-veci predmet..pisemnost modalita..musi
+  IF jde o veřejnou listinu cizího státu. ustanoveni..par53-odst4 step..ciziListinaPouzitelna
+    razítka a podpisy musí být ověřeny, ledaže mezinárodní smlouva stanoví jinak. kdo..osoba ukon..dolozit predmet..pisemnost modalita..musi
+  zvláštní zákon může dovolit nahradit listinu čestným prohlášením nebo svědeckou výpovědí. ustanoveni..par53-odst5 kdo..zakonodarce ukon..upravit-pravo predmet..pravni-predpis modalita..smi
+  úřad učiní o důkazu záznam do spisu. ustanoveni..par53-odst6 actor..urad kdo..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  IF jsou přítomni účastníci, zúčastněné osoby nebo veřejnost. ustanoveni..par53-odst6 step..precistListinu
+    úřad listinu přečte nebo sdělí její obsah. actor..urad kdo..spravni-organ ukon..sdelit-udaj predmet..pisemnost modalita..musi
+  FINISH důkaz listinou je proveden. ustanoveni..par53-odst6
+
+FLOW Důkaz ohledáním ustanoveni..par54
+  STARTS WHEN úřad potřebuje ohledat věc. ustanoveni..par54-odst1 actor..urad
+  úřad usnesením uloží vlastníku, uživateli nebo držiteli věc předložit nebo strpět ohledání na místě. ustanoveni..par54-odst1 actor..urad kdo..spravni-organ ukon..vyzadat-podklad predmet..usneseni modalita..musi
+  IF hrozí nebezpečí z prodlení. ustanoveni..par54-odst1
+    úřad postupuje podle § 138. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..ustanoveni-zakona modalita..musi
+  IF ohledání brání důvody, pro které nesmí nebo nemusí vypovídat svědek. ustanoveni..par54-odst2 step..musiStrpetOhledani
+    FINISH ohledání nelze provést nebo je lze odepřít. kdo..spravni-organ ukon..vyzadat-podklad predmet..usneseni modalita..nesmi
+  IF s věcí smí nakládat někdo jiný než adresát usnesení. ustanoveni..par54-odst3 step..vyrozumetOpravneneho
+    úřad ho o ohledání na místě vyrozumí. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+  úřad může přizvat nestranné osoby, které nemají práva účastníků. ustanoveni..par54-odst4 actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..smi
+  FINISH ohledání je provedeno. ustanoveni..par54-odst1
+
+FLOW Svědecká výpověď ustanoveni..par55
+  STARTS WHEN úřad chce vyslechnout svědka. ustanoveni..par55-odst1 actor..urad
+  úřad svědka předem poučí o zákazech výslechu, o právu odepřít výpověď a o následcích nepravdivé výpovědi. ustanoveni..par55-odst5 actor..urad kdo..spravni-organ ukon..poucit predmet..pouceni modalita..musi
+  IF výpověď se týká utajovaných skutečností nebo mlčenlivosti a svědek nebyl zproštěn. ustanoveni..par55-odst2 step..smiVyslechnout
+    // Totéž platí pro státem uloženou nebo uznanou mlčenlivost podle odstavce 3.
+    FINISH svědek se o tom nevyslýchá. kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+  IF výpověď by přivodila stíhání svědkovi nebo osobě blízké. ustanoveni..par55-odst4 step..smiOdeprit actor..svedek
+    svědek smí výpověď odepřít. kdo..svedek ukon..vyjadrit-se predmet..udaj modalita..smi
+  IF svědek není účastníkem a výpověď neodepřel. ustanoveni..par55-odst1 step..musiVypovidat actor..svedek
+    svědek vypovídá pravdivě a nic nezamlčí. kdo..svedek ukon..vyjadrit-se predmet..udaj modalita..musi
+  FINISH výslech je skončen. ustanoveni..par55-odst1

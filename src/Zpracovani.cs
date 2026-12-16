@@ -692,7 +692,7 @@ public static class Zpracovani
         foreach (var radky in Bloky(soubor, popis, predfiltr)) yield return new Polozka(radky);
     }
 
-    static IEnumerable<string> PolozkyRadky(string soubor, string popis, Func<string, bool> predfiltr)
+    internal static IEnumerable<string> PolozkyRadky(string soubor, string popis, Func<string, bool> predfiltr)
     {
         foreach (var radky in Bloky(soubor, popis, predfiltr)) yield return string.Join('\n', radky).TrimEnd(',');
     }

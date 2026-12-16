@@ -1,0 +1,42 @@
+// Zákon 151/2025 Sb., § 45 až 47: příjemce dávky, zvláštní příjemce, výplata a přímá úhrada nákladů na bydlení.
+FLOW Příjemce a zvláštní příjemce ustanoveni..par45 actor..urad-prace
+  STARTS WHEN dávka náleží domácnosti a příjemcem je člen domácnosti určený podle § 78. ustanoveni..par45-odst1
+  IF výplatou příjemci by se zřejmě nedosáhlo účelu dávky, byly by poškozeny zájmy členů domácnosti nebo příjemce nemůže výplatu přijímat. ustanoveni..par45-odst2
+    IF ustanovovaná fyzická nebo právnická osoba s ustanovením souhlasí. step..lzeUstanovitZvlastnihoPrijemce
+      Úřad práce rozhodnutím z moci úřední ustanoví zvláštního příjemce. ukon..zahajit-z-moci-uredni predmet..rozhodnuti modalita..smi
+      Zvláštní příjemce použije dávku ve prospěch členů domácnosti. ustanoveni..par45-odst3 actor..zvlastni-prijemce ukon..plnit predmet..davka-ssp modalita..musi
+    ELSE
+      Úřad práce zvláštního příjemce neustanoví. ukon..zahajit-z-moci-uredni predmet..rozhodnuti modalita..nesmi
+  ELSE
+    Dávka se vyplácí příjemci dávky. ustanoveni..par45-odst1 ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  // Kdy a jak ustanovení zvláštního příjemce skončí, text neupravuje.
+
+FLOW Výplata dávky ustanoveni..par46 actor..urad-prace
+  STARTS WHEN skončí kalendářní měsíc, za který dávka náležela. ustanoveni..par46-odst1
+  IF příjemce žije v cizině a přímo použitelný předpis Evropské unie výplatu nestanoví. ustanoveni..par46-odst4 step..vyplatitDoCiziny
+    FINISH dávka se do ciziny nevyplácí. ukon..vyplatit-davku predmet..davka-ssp modalita..nesmi
+  IF dávka za kalendářní měsíc dosahuje nejméně 300 Kč. ustanoveni..par46-odst1
+    Úřad práce dávku vyplatí v kalendářním měsíci bezprostředně následujícím. step..mesicRadneVyplaty ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  ELSE
+    WHILE součet nevyplacených částek nedosáhl 300 Kč a neuplynul dvanáctý měsíc od prvního měsíce pod 300 Kč. ustanoveni..par46-odst1 step..stropMalych
+      Úřad práce přičte částku za další měsíc k nevyplaceným částkám. ukon..zjistit-stav-veci predmet..davka-ssp modalita..musi
+    Úřad práce nevyplacené částky vyplatí. ustanoveni..par46-odst1 step..mesicVyplatyMalych ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  IF příjemce má v době určení způsobu výplaty právo disponovat se svým účtem nebo s účtem manžela či partnera. ustanoveni..par46-odst2 step..pripustnyZpusob
+    Úřad práce pošle dávku v české měně převodem na tento účet. ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  ELSE
+    Úřad práce pošle dávku poštovním poukazem na jméno příjemce. ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+    Náklady poštovního poukazu nese příjemce dávky. kdo..prijemce-davky ukon..zaplatit predmet..poplatek modalita..musi
+
+FLOW Změna způsobu výplaty ustanoveni..par46-odst3
+  STARTS WHEN příjemce dávky požádá o změnu způsobu výplaty nebo účtu. actor..prijemce kdo..prijemce-davky ukon..podat-zadost predmet..zadost modalita..smi
+  Úřad práce provede změnu od kalendářního měsíce následujícího po měsíci žádosti. step..naNovyUcet actor..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+  // Zda se tím myslí měsíc výplaty, nebo měsíc, za který dávka náleží, text neříká.
+
+FLOW Přímá úhrada nákladů na bydlení ustanoveni..par47 actor..urad-prace
+  STARTS WHEN Úřad práce zjistí, že členům domácnosti s nárokem na dávku hrozí ztráta bydlení. ustanoveni..par47-odst1 step..lzePrimaUhrada ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  Úřad práce z moci úřední rozhodne o přímé úhradě nákladů na bydlení. ustanoveni..par47-odst1 ukon..vydat-rozhodnuti predmet..naklady-na-bydleni modalita..smi
+  Přímá úhrada je nejvýš ve výši dávky. ustanoveni..par47-odst1 step..vysePrimeUhrady ukon..vyplatit-davku predmet..naklady-na-bydleni modalita..nesmi
+  Úřad práce stanoví přímou úhradu na dobu neurčitou. ustanoveni..par47-odst3 ukon..vyplatit-davku predmet..naklady-na-bydleni modalita..musi
+  WHILE členům domácnosti stále hrozí ztráta bydlení. ustanoveni..par47-odst3 step..trvaPrimaUhrada
+    Úřad práce poukazuje přímou úhradu na účet osoby poskytující bydlení, služby související s bydlením nebo energie. ustanoveni..par47-odst2 ukon..vyplatit-davku predmet..naklady-na-bydleni modalita..musi
+  Úřad práce z moci úřední rozhodne o skončení přímé úhrady. ustanoveni..par47-odst3 ukon..vydat-rozhodnuti predmet..naklady-na-bydleni modalita..musi

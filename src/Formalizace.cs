@@ -41,14 +41,17 @@ public static partial class Formalizace
 
     public static string Paragraf(string kotva) => ParagrafRe().Match(kotva) is { Success: true } m ? m.Groups[1].Value : kotva.Split('-')[0];
 
-    /// <summary>Rozdělí řádky textu (kotva, tabulátor, text) na kusy celých paragrafů do zhruba daného počtu znaků.</summary>
+    /// <summary>Rozdělí řádky textu (kotva, tabulátor, text) na kusy celých paragrafů do zhruba daného počtu znaků.
+    /// Dokument bez paragrafů (mezinárodní smlouva, nález) se dělí stejně po článcích, částech a bodech.</summary>
     public static List<Kus> Kusy(IEnumerable<string> radky, int maxZnaku, IReadOnlySet<string> hotove)
     {
+        var seznam = radky.ToList();
+        var maParagrafy = seznam.Any(r => Paragraf(r.Split('\t')[0]).StartsWith("par_"));
         var podleParagrafu = new List<(string Par, List<string> Radky)>();
-        foreach (var r in radky)
+        foreach (var r in seznam)
         {
             var par = Paragraf(r.Split('\t')[0]);
-            if (!par.StartsWith("par_")) continue;
+            if (maParagrafy ? !par.StartsWith("par_") : par.Contains("esel-esb:")) continue;
             if (podleParagrafu.Count == 0 || podleParagrafu[^1].Par != par) podleParagrafu.Add((par, []));
             podleParagrafu[^1].Radky.Add(r);
         }
@@ -225,6 +228,13 @@ public static partial class Formalizace
 
     static readonly JsonSerializerOptions Zapis =new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
+    const string BezParagrafu = """
+        Dokument není členěný na paragrafy. Kotvy jsou články (cl_), části (cast_) a body (bod_), uvod je text před nimi.
+        U mezinárodní smlouvy formalizuj práva a povinnosti stran a lhůty. U rozhodnutí soudu formalizuj výrok a pravidlo,
+        které soud z vykládaného ustanovení dovodil, jako vyčíslitelnou funkci, a ve scénáři ukaž případ, který rozhodl.
+
+        """;
+
     public static string Prompt(PredpisFormalizace predpis, string modul, Kus kus, string vzorKalendar, string vzorKroky, string vzorScenare) => $$"""
         Formalizuješ český předpis {{predpis.Citace}} ({{predpis.Nazev}}) do Lean 4 a do popisu ve FlowBizSpec.
         Cílem je najít v textu tři typy problémů:
@@ -235,7 +245,7 @@ public static partial class Formalizace
         Hlásit jen to, co doložíš textem kusu. Nevymýšlej. Raději žádný nález než slabý. U lemploviny a sviňárny musí být
         scénář v Lean, který problém ukazuje.
 
-        TEXT KUSU (kotva, tabulátor, text):
+        {{(kus.Paragrafy.All(p => p.StartsWith("par_")) ? "" : BezParagrafu)}}TEXT KUSU (kotva, tabulátor, text):
         {{string.Join("\n", kus.Radky)}}
 
         FLOWBIZSPEC: klíčová slova FLOW, STARTS WHEN, IF, ELSE IF, ELSE, WAIT UNTIL … AT MOST <n> days, ON TIMEOUT, TRY,
@@ -334,12 +344,15 @@ public static partial class Formalizace
         return 0;
     }
 
-    /// <summary>formalizuj &lt;text.tsv&gt; &lt;složka výstupu&gt; [--max N]: projde kusy, které ještě nemají přijatý výstup.</summary>
+    /// <summary>formalizuj &lt;text.tsv&gt; &lt;složka výstupu&gt; [--max N] [--kusy 01,02]: projde kusy, které ještě nemají přijatý výstup.
+    /// S PRAVO_LLM=claude se ptá Claude Code dobrovolníka místo ClaudePoolu.</summary>
     public static int Spust(string[] args)
     {
         var text = args[0];
         var slozka = args[1];
-        var max = args.Length > 3 && args[2] == "--max" ? int.Parse(args[3]) : int.MaxValue;
+        string? Volba(string jmeno) => Array.IndexOf(args, jmeno) is var i && i >= 2 && i + 1 < args.Length ? args[i + 1] : null;
+        var max = Volba("--max") is { } m ? int.Parse(m) : int.MaxValue;
+        var jenKusy = Volba("--kusy")?.Split(',').ToHashSet();
         var koren = Directory.GetCurrentDirectory();
         var lake = Environment.GetEnvironmentVariable("LAKE") ?? "/opt/homebrew/bin/lake";
         var url = Environment.GetEnvironmentVariable("CLAUDEPOOL") ?? "http://127.0.0.1:8765";
@@ -367,7 +380,7 @@ public static partial class Formalizace
             if (File.Exists(Zaznam(cislo))) { Doplnit(Zaznam(cislo), Path.Combine(lean, $"Kus{cislo}.lean")); return true; }
             var modul = $"Pravo.{predpis.Modul}.Kus{cislo}";
             var jmeno = $"pravo-formalizace-{cislo}";
-            var paragrafy = string.Join(", ", kus.Paragrafy.Select(p => "§ " + p[4..]));
+            var paragrafy = string.Join(", ", kus.Paragrafy.Select(p => p.StartsWith("par_") ? "§ " + p[4..] : p));
             Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] kus {popisPoradi}: {paragrafy}");
             Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
             var dotaz = Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare);
@@ -378,16 +391,15 @@ public static partial class Formalizace
             {
                 for (var pokus = 1; pokus <= pokusu && prijaty is null; pokus++)
                 {
-                    var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = dotaz, ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
-                    var telo = odp.Content.ReadAsStringAsync().Result;
-                    if (!odp.IsSuccessStatusCode)
+                    var odp = Llm.Zeptej(http, url, jmeno, dotaz, model);
+                    if (odp.Status != 200)
                     {
-                        Console.WriteLine($"  ClaudePool {(int)odp.StatusCode}: {telo[..Math.Min(200, telo.Length)]}");
-                        timeout = (int)odp.StatusCode == 504;
-                        posledniChyby = [$"ClaudePool {(int)odp.StatusCode}"];
+                        Console.WriteLine($"  model {odp.Status}: {odp.Text[..Math.Min(200, odp.Text.Length)]}");
+                        timeout = odp.Status == 504;
+                        posledniChyby = [$"model {odp.Status}"];
                         break;
                     }
-                    var vysledek = JsonNode.Parse(telo)?["result"]?.GetValue<string>() ?? "";
+                    var vysledek = odp.Text;
                     var v = ParseOdpoved(vysledek);
                     posledniChyby = v is null ? ["odpověď není objekt JSON s poli flowbiz a lean"] : Brana(v, kus, modul, koren, lake);
                     Console.WriteLine($"  pokus {pokus}: {(posledniChyby.Count == 0 ? "přijato" : $"{posledniChyby.Count} chyb")}");
@@ -399,7 +411,7 @@ public static partial class Formalizace
             catch (Exception e) { Console.WriteLine($"  selhalo: {e.GetBaseException().Message}"); posledniChyby = [e.GetBaseException().Message]; }
             finally
             {
-                try { http.PostAsync(url + "/stop", new StringContent(new JsonObject { ["name"] = jmeno }.ToJsonString(), Encoding.UTF8, "application/json")).Wait(); } catch { }
+                Llm.Konec(http, url, jmeno);
             }
             var chybySoubor = Path.Combine(slozka, "kusy", $"kus{cislo}.chyby.txt");
             if (prijaty is null)
@@ -448,6 +460,7 @@ public static partial class Formalizace
         for (var i = 0; i < kusy.Count && zpracovano < max; i++)
         {
             var cislo = (i + 1).ToString("00");
+            if (jenKusy is not null && !jenKusy.Contains(cislo)) continue;
             if (Hotovy(cislo))
             {
                 foreach (var c in new[] { cislo, cislo + "a", cislo + "b" })

@@ -1,0 +1,89 @@
+// Obecná ustanovení, základní zásady a příslušnost podle § 1 až 12 správního řádu.
+FLOW Obecná ustanovení správního řádu ustanoveni..par1
+  STARTS WHEN podání dojde správnímu orgánu nebo orgán zahájí postup z moci úřední. ustanoveni..par1-odst1 actor..spravni-organ
+  IF orgán nevykonává působnost ve veřejné správě nebo jde o soukromoprávní úkon či vztah uvnitř samosprávného celku. ustanoveni..par1-odst3 step..pouzijeSe
+    FINISH správní řád se nepoužije. ustanoveni..par1-odst3
+  IF zvláštní zákon stanoví jiný postup. ustanoveni..par1-odst2 step..pouzijeSe
+    FINISH postupuje se podle zvláštního zákona. ustanoveni..par1-odst2
+  // Zásady platí po celou dobu postupu.
+  orgán postupuje podle zákonů a mezinárodních smluv, které jsou součástí právního řádu. ustanoveni..par2-odst1 actor..spravni-organ ukon..postupovat-podle-zakona predmet..pravni-predpis modalita..musi
+  orgán uplatňuje pravomoc jen k účelům a v rozsahu, v jakém mu byla svěřena. ustanoveni..par2-odst2 actor..spravni-organ ukon..vykonavat-pravomoc predmet..pravomoc modalita..smi
+  orgán šetří práva nabytá v dobré víře a zasahuje do nich jen podle zákona a v nezbytném rozsahu. ustanoveni..par2-odst3 actor..spravni-organ ukon..zarucit-pravo predmet..zakladni-pravo modalita..musi
+  orgán dbá, aby shodné nebo podobné případy nedopadaly nedůvodně rozdílně. ustanoveni..par2-odst4 actor..spravni-organ ukon..zarucit-pravo predmet..rovnost modalita..musi
+  orgán zjistí stav věci, o němž nejsou důvodné pochybnosti, v nezbytném rozsahu. ustanoveni..par3 actor..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  orgán se k dotčeným osobám chová zdvořile a podle možností jim vychází vstříc. ustanoveni..par4-odst1 actor..spravni-organ ukon..jednat-vstricne predmet..zpusob-jednani modalita..musi
+  IF poučení je vzhledem k povaze úkonu a poměrům osoby potřebné. ustanoveni..par4-odst2
+    orgán poskytne dotčené osobě přiměřené poučení o jejích právech a povinnostech. ustanoveni..par4-odst2 actor..spravni-organ ukon..poucit predmet..pouceni modalita..musi
+  IF uvědomění je potřebné k hájení práv a neohrozí účel úkonu. ustanoveni..par4-odst3
+    orgán s dostatečným předstihem uvědomí dotčené osoby o úkonu. ustanoveni..par4-odst3 actor..spravni-organ ukon..vyrozumet predmet..informace-o-ukonu modalita..musi
+  orgán umožní dotčeným osobám uplatňovat jejich práva a oprávněné zájmy. ustanoveni..par4-odst4 actor..spravni-organ ukon..zarucit-pravo predmet..pravo-na-spravedlivy-proces modalita..musi
+  IF povaha věci to umožňuje. ustanoveni..par5
+    orgán se pokusí o smírné odstranění rozporů. ustanoveni..par5 actor..spravni-organ ukon..smirit-ucastniky predmet..rozpor modalita..musi
+  orgán vyřizuje věc bez zbytečných průtahů. ustanoveni..par6-odst1 actor..spravni-organ ukon..vyridit-vec predmet..spis modalita..musi
+  IF orgán nečiní úkony v zákonné lhůtě, nebo není-li stanovena, v přiměřené lhůtě. ustanoveni..par6-odst1
+    dotčená osoba se může domáhat nápravy podle ustanovení o ochraně před nečinností. ustanoveni..par6-odst1 actor..dotcena-osoba ukon..podat-stiznost predmet..necinnost modalita..smi
+  IF právní předpis vyžaduje podklad od dotčené osoby. ustanoveni..par6-odst2 step..musiDolozitSam
+    IF údaj je v evidenci, kterou orgán sám vede, a osoba o jeho obstarání požádá. ustanoveni..par6-odst2
+      orgán údaj obstará sám. ustanoveni..par6-odst2 actor..spravni-organ ukon..vyzadat-podklad predmet..udaj-z-evidence modalita..musi
+    ELSE
+      dotčená osoba podklad dodá sama. ustanoveni..par6-odst2 actor..dotcena-osoba ukon..dolozit predmet..podklad modalita..musi
+  orgán postupuje nestranně a vyžaduje procesní povinnosti od všech dotčených osob rovnou měrou. ustanoveni..par7-odst1 actor..spravni-organ ukon..zarucit-pravo predmet..rovnost modalita..musi
+  IF rovnost dotčených osob může být ohrožena. ustanoveni..par7-odst2
+    orgán učiní opatření potřebná k jejímu zajištění. ustanoveni..par7-odst2 actor..spravni-organ ukon..zarucit-pravo predmet..rovnost modalita..musi
+  IF současně probíhá více souvisejících postupů u různých orgánů. ustanoveni..par8-odst1
+    dotčená osoba na to orgány bezodkladně upozorní. ustanoveni..par8-odst1 actor..dotcena-osoba ukon..sdelit-udaj predmet..udaj modalita..musi
+    orgány dbají vzájemného souladu těchto postupů. ustanoveni..par8-odst1 actor..spravni-organ ukon..spolupracovat predmet..rizeni modalita..musi
+  orgány vzájemně spolupracují v zájmu dobré správy. ustanoveni..par8-odst2 actor..spravni-organ ukon..spolupracovat predmet..rizeni modalita..musi
+  IF postup směřuje k rozhodnutí o právech nebo povinnostech jmenovitě určené osoby. ustanoveni..par9 step..jeSpravniRizeni
+    jde o správní řízení. ustanoveni..par9
+  RUN FLOW Příslušnost. ustanoveni..par10
+
+FLOW Příslušnost ustanoveni..par10
+  orgán ověří, že mu věc byla svěřena zákonem nebo na základě zákona. ustanoveni..par10 actor..spravni-organ ukon..zjistit-stav-veci predmet..prislusnost modalita..musi
+  // Místní příslušnost podle předmětu řízení.
+  IF řízení se týká činnosti účastníka. ustanoveni..par11-odst1-pisma step..urciMisto
+    příslušnost se určí podle místa činnosti. ustanoveni..par11-odst1-pisma
+  ELSE IF řízení se týká nemovitosti. ustanoveni..par11-odst1-pismb step..urciMisto
+    příslušnost se určí podle místa, kde se nemovitost nachází. ustanoveni..par11-odst1-pismb
+  ELSE IF řízení se týká podnikatelské činnosti fyzické osoby. ustanoveni..par11-odst1-pismc step..urciMisto
+    příslušnost se určí podle místa podnikání. ustanoveni..par11-odst1-pismc
+  ELSE IF řízení se týká fyzické osoby. ustanoveni..par11-odst1-pismd step..urciMisto
+    IF osoba má místo trvalého pobytu v České republice. ustanoveni..par11-odst1-pismd
+      příslušnost se určí podle místa trvalého pobytu. ustanoveni..par11-odst1-pismd
+    ELSE IF je znám poslední pobyt osoby v České republice. ustanoveni..par11-odst1-pismd
+      příslušnost se určí podle posledního známého místa pobytu. ustanoveni..par11-odst1-pismd
+    ELSE
+      RUN FLOW Určení příslušnosti nadřízeným. ustanoveni..par11-odst2
+  ELSE IF řízení se týká právnické osoby. ustanoveni..par11-odst1-pisme step..urciMisto
+    IF jde o tuzemskou právnickou osobu. ustanoveni..par11-odst1-pisme
+      příslušnost se určí podle sídla osoby nebo její organizační složky. ustanoveni..par11-odst1-pisme
+    ELSE IF zahraniční osoba má v České republice organizační složku. ustanoveni..par11-odst1-pisme
+      příslušnost se určí podle sídla této složky. ustanoveni..par11-odst1-pisme
+    ELSE IF organizační složka byla zrušena. ustanoveni..par11-odst1-pisme
+      příslušnost se určí podle posledního sídla složky v České republice. ustanoveni..par11-odst1-pisme
+    ELSE
+      RUN FLOW Určení příslušnosti nadřízeným. ustanoveni..par11-odst2
+  IF je místně příslušných více orgánů. ustanoveni..par11-odst2 step..provede
+    IF orgány se dohodnou. ustanoveni..par11-odst2
+      řízení provede orgán podle dohody. ustanoveni..par11-odst2
+    ELSE IF u jednoho z nich byla jako prvního podána žádost nebo jako první učinil úkon z moci úřední. ustanoveni..par11-odst2
+      řízení provede tento orgán. ustanoveni..par11-odst2
+    ELSE
+      RUN FLOW Určení příslušnosti nadřízeným. ustanoveni..par11-odst2
+  IF orgán, kterému podání došlo, není věcně nebo místně příslušný. ustanoveni..par12 step..postoupitPovinne
+    orgán podání bezodkladně usnesením postoupí příslušnému orgánu. ustanoveni..par12 actor..spravni-organ ukon..postoupit predmet..podani modalita..musi
+    orgán o tom současně uvědomí podatele. ustanoveni..par12 step..uvedomitPodatele actor..spravni-organ ukon..vyrozumet predmet..informace-o-ukonu modalita..musi
+    IF orgán, kterému bylo podání postoupeno, se má také za nepříslušný. ustanoveni..par12 step..smiJednat
+      // Text neříká jednoznačně, zda souhlas nadřízeného potřebuje i další postoupení, nebo jen vrácení.
+      IF nadřízený orgán souhlasí. ustanoveni..par12
+        orgán podání postoupí dalšímu orgánu nebo je vrátí. ustanoveni..par12 actor..spravni-organ ukon..postoupit predmet..podani modalita..smi
+      ELSE
+        orgán podání nevrátí. ustanoveni..par12 actor..spravni-organ ukon..postoupit predmet..podani modalita..nesmi
+    usnesení o postoupení se pouze poznamenají do spisu. ustanoveni..par12 kdo..spravni-organ ukon..zapsat-do-spisu predmet..usneseni modalita..musi
+
+FLOW Určení příslušnosti nadřízeným ustanoveni..par11-odst2
+  IF existuje nejblíže společně nadřízený správní orgán. ustanoveni..par11-odst2
+    nadřízený orgán určí místní příslušnost usnesením. ustanoveni..par11-odst2 actor..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  ELSE
+    ústřední správní úřad, do jehož působnosti věc náleží, určí místní příslušnost usnesením. ustanoveni..par11-odst2 actor..ustredni-urad kdo..ustredni-spravni-urad ukon..rozhodnout predmet..usneseni modalita..musi
+  FINISH příslušný orgán je určen. ustanoveni..par11-odst2

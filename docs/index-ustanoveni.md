@@ -46,7 +46,7 @@ Obarvení není samostatný průchod modelem nad textem. Spočítá se z převod
 
 Úprava převodu (`src/Formalizace.cs`, prompt převodu) je samostatný krok po schválení. Hotové zákony (500/2004 Sb., 151/2025 Sb.) dostanou tagy doplňkovým průchodem nad svým FlowBizSpec, ne novým převodem.
 
-**Záchranná síť.** Co převod vynechá, v obarvení chybí. Proto vedle indexu atomů poběží lokální vícejazyčný embeddingový model nad původním textem (bez API, na Macu). Doplní kandidáty, kteří nesdílí atomy, ale znějí podobně. Zavede se, až měření ukáže, že bez něj index propouští.
+**Záchranná síť.** Co převod vynechá, v obarvení chybí. Proto vedle indexu atomů poběží lokální vícejazyčný embeddingový model nad původním textem (bez API, na GPU herního PC, viz „Záchranná síť v praxi“ níže). Doplní kandidáty, kteří nesdílí atomy, ale znějí podobně. Zavede se, až měření ukáže, že bez něj index propouští.
 
 ## 4. Od kandidátů k ověření
 
@@ -176,9 +176,80 @@ Veřejnost řeší zavedený vzor. Veřejné repo pod `personix-org` vznikne bez
 6. Veřejné repo, generátor úkolů, GitHub Actions pro přidělování, šifrování a příjem.
 7. Pilot s pár dobrovolníky na 100% vzorku.
 
+## Stav k 16. 12. 2026
+
+Rozjeté jsou kroky 1 a 2 z pořadí práce.
+
+- **Slovník** `formalizace/slovnik.json` má čtyři osy (kdo, ukon, predmet, modalita). První ruční návrh vznikl ze Správního řádu a 151/2025 Sb. Po prvním obarvení přibyly atomy, které model navrhl aspoň třikrát (lhůta, zapsat do spisu, sepsat protokol, smlouva a další). Otisk je teď `3f01bea97ed0`.
+- **Obarvení** `pravo.cs -- obarvi <složka>` posílá kusy FlowBizSpec přes ClaudePool. Model smí jen přidat značky `ukon..`, `predmet..`, `modalita..` a `kdo..`. Kontrola `JenPridaneZnacky` odmítne každou jinou změnu textu. Výstup je ve `formalizace/obarveni/<složka>/` a původní kusy zůstávají beze změny. Atomy, které slovník nezná, se zapisují do `obarveni.json` jako návrhy na doplnění slovníku.
+- **Index** `pravo.cs -- index [známé dvojice.tsv]` počítá po hloubkách slovníku dvojice ve skupinách, po sítu a záchyt známých dvojic a zapisuje `formalizace/obarveni/index.json`.
+- **První měření** (Správní řád a 151/2025 Sb., 61 kusů, 1 734 situací, 262 paragrafů). Všech dvojic situací je zhruba 1,5 milionu. Na hloubce 2 jich po sítu zbývá 3 103, z toho 173 napříč předpisy, tedy 12 na paragraf. To je pod N·log N. Kandidáti napříč předpisy jsou zatím hlavně „žadatel smí podat žádost“ proti „nesmí“, tedy situace bez podmínky. Přesnost doladí až druhá fáze.
+- **Známé dvojice** `formalizace/obarveni/zname-odkazy.tsv` jsou odkazy mezi paragrafy předpisů vzorku z e-Sbírky. Jsou jen čtyři a všechny vedou do 359/2025 Sb. nebo 175/2025 Sb., takže záchyt se dá měřit až po jejich převodu. Silnější sada vznikne z potvrzených nálezů napříč zákony.
+- **Převod** `server/formalizace.sh` nově bere první předpis s `formalizovat: true` bez `formalizace_do`, takže fronta v `predpisy.json` jde postupně. Po kontrole nálezů každý nový předpis rovnou obarví a přepočítá index. Test je `tests/test-formalizace-vyber.sh`.
+- **Text dokumentů bez paragrafů.** `pravo.cs -- text` bere u dokumentu, jehož norma nemá paragrafy ani články, články z přílohy (smlouva vyhlášená sdělením, Listina). Nález dostane kotvy podle částí a bodů (`cast_7-bod_3`) a text před nimi je `uvod`.
+
+### Vzorek napříč vrstvami
+
+| Vrstva | Dokument | Stav |
+|---|---|---|
+| Ústavní pořádek ČR | Listina 2/1993 Sb., 44 článků | ve frontě |
+| Ostatní mezinárodní smlouvy | 10/2023 Sb. m. s., smlouva s Mongolskem o sociálním zabezpečení, 30 článků | ve frontě |
+| Zákony | 500/2004 Sb., 151/2025 Sb., 175/2025 Sb. | dva převedené a obarvené, třetí ve frontě |
+| Nařízení vlády | 53/2023 Sb. o včelařství | ve frontě |
+| Vyhlášky | 359/2025 Sb., 520/2005 Sb. (náklady řízení podle § 79 správního řádu), 189/2013 Sb. (kácení dřevin) | ve frontě |
+| Nálezy Ústavního soudu | 14/2026 Sb. (Pl. ÚS 38/24) | ve frontě |
+| NSS, Nejvyšší soud, ESLP, SDEU | | data nemáme, e-Sbírka je nenese |
+| Nařízení a směrnice EU | | data z EUR-Lexu nemáme |
+| Předpisy krajů a obcí | | v e-Sbírce nejsou |
+| Technické normy | | ČSN jsou placené |
+
+Dělení na kusy po článcích, částech a bodech je v `Formalizace.Kusy` a zadání pro model to u dokumentu bez paragrafů říká (u smlouvy práva a povinnosti stran, u rozhodnutí výrok a pravidlo, které soud dovodil).
+
+### Zkouška delegování
+
+- `pravo.cs -- ukol` zadá úkol s otiskem vstupu každého kusu a verzí slovníku. `kontrola-odevzdavky` je jeden příkaz, stejný u dobrovolníka i u nás (otisky, pokrytí paragrafů, popis, statický filtr Leanu). `porovnej-odevzdavky` porovná fakta dvou převodů po paragrafech.
+- Převod umí místo ClaudePoolu volat Claude Code dobrovolníka (`PRAVO_LLM=claude`, `claude -p` bez nástrojů) a vzít jen vybrané kusy (`--kusy`).
+- `server/dobrovolnik.sh` je práce dobrovolníka, `server/prijem.sh` příjem u nás s buildem v kontejneru bez sítě. Herní PC hraje dobrovolníka přes `server/dobrovolnik-pc.sh`, postup v `docs/herni-pc.md`.
+- Na vlastním převodu ověřeno: poctivá odevzdávka projde, lež v Leanu, `sorry`, `#eval`, vynechaný paragraf, cizí klíč a podstrčený soubor neprojdou.
+- Ostrý běh 16. 12. na herním PC: kusy 1 až 16 správního řádu ve čtyřech úkolech, tři souběžně. Všechny prošly příjmem
+  (Lean v kontejneru, audit axiomů). Pokrytí sedí 93 z 94 paragrafů, lhůty 87 z 94. Jediný rozdíl v pokrytí (§ 93) je
+  chyba srovnávače, oba převody ho mají jen jako komentář, jednou odsazený a jednou ne.
+- **Aktéři nejsou srovnatelní** (16 z 94): převod pojmenovává aktéry volně (`spravni-organ` proti `urad`). Než se
+  delegování pustí naostro, musí převod brát aktéry z osy `kdo` slovníku, jinak srovnání faktů nemá oporu.
+
+### Záchranná síť v praxi
+
+- `pravo.cs -- ustanoveni` vypíše všechny paragrafy a články platných zákonů, ústavních zákonů, nařízení vlády a vyhlášek
+  bez čistých novel (16. 12. 2026: 75 676 z 3 056 předpisů). `embeduj` je převede na vektory přes Ollamu, `blizke` hrubou
+  silou najde nejbližší paragrafy z jiných předpisů.
+- `odkazy` vytáhne z e-Sbírky dvojice paragrafů různých předpisů spojené odkazem na konkrétní ustanovení (9 941). Na nich
+  `zachyt` měří, kolik souvisejících dvojic model najde. `posud` dá vzorek nalezených dvojic naslepo posoudit Opusovi
+  (stejná situace, jen formální podoba, nesouvisí).
+- Embeddingy běží na GPU herního PC (Ollama ve WSL, `docs/herni-pc.md`).
+- **Měření 16. 12., bge-m3:** 75 676 vektorů za 22 minut, 2,86 miliardy srovnání na CPU za 11 minut, 294 078 dvojic
+  (pět nejbližších sousedů z jiného předpisu, podobnost aspoň 0,6). Záchyt dvojic spojených odkazem 32 % (náhoda by
+  dala asi 0,01 %). Opus naslepo, 40 dvojic na pásmo:
+
+  | Podobnost | Stejná situace | Jen formálně | Nesouvisí |
+  |---|---|---|---|
+  | 0,6–0,7 | 6 | 5 | 29 |
+  | 0,7–0,8 | 13 | 6 | 21 |
+  | 0,8–0,9 | 16 | 18 | 6 |
+  | nad 0,9 | 17 | 23 | 0 |
+
+  Užitečné pásmo začíná u 0,7. Nad 0,9 jsou hlavně sesterské předpisy se stejným textem a formální ustanovení.
+  Srovnání s qwen3-embedding:0.6b nedoběhlo (70 %), herní PC uprostřed usnulo.
+- **Obarvení není stabilní ani u Sonnetu.** Stejný model v jiném formátu se sám se sebou shoduje v úkonu přesně v 67 %
+  řádků a na kořeni slovníku v 79 %, v předmětu v 72 a 82 %, v modalitě v 96 %. Index na kořenech tedy ztrácí asi pětinu
+  shod jen šumem obarvení. Pro index to mluví pro mělké úrovně a pro záchrannou síť embeddingů.
+- **Lokální Gemma 4 12B na obarvení nestačí:** proti Sonnetu na stejných 21 kusech úkon 31 / 40 % (přesně / kořen),
+  předmět 41 / 53 %, kdo 16 / 20 %, modalita 88 %. Modalitu zvládá, slovník úkonů a předmětů trefuje zhruba o polovinu
+  hůř než Sonnet sám se sebou. Řádkový formát obarvení (`OBARVENI_FORMAT=radky`, model vrací jen značky k číslům řádků)
+  zůstává, Sonnetu prošel na 61 z 61 kusů bez chyby a text popisu změnit nemůže.
+
 ## Otevřené otázky
 
-- Zdroj rozsudků Nejvyššího a Nejvyššího správního soudu a jejich otevřená data.
+- Zdroj rozsudků Nejvyššího a Nejvyššího správního soudu a jejich otevřená data. e-Sbírka nese jen nálezy Ústavního soudu.
 - Jestli klíčenka (`security`) jde číst z procesu na pozadí bez dialogu, jako alternativa k `~/n8n/secrets/`.
 - Konkrétní prahy skóre důvěry a podíl pastí.
 - Do znalostní báze chybí pravidlo pro spouštění cizího kódu (sandbox, síť, kde běží) a přehled, kde držíme tajemství.

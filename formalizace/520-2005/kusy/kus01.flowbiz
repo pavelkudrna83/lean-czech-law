@@ -1,0 +1,49 @@
+// Vyhláška 520/2005 Sb., § 1 až 7: náhrady jiné osobě a paušální částka nákladů řízení.
+FLOW Náhrady jiné osobě za účast na úkonu ustanoveni..par1 actor..spravniorgan
+  STARTS WHEN jiná osoba se zúčastní úkonu a požádá o náhradu. actor..jinaosoba
+  IF jiná osoba je v pracovním poměru nebo jiném pracovněprávním vztahu ustanoveni..par1-odst1
+    Správní orgán si vyžádá potvrzení zaměstnavatele o snížení výdělku. actor..zamestnavatel
+    // Text neříká, co dělat, když zaměstnavatel potvrzení nevydá.
+    Správní orgán vynásobí průměrný hodinový výdělek hodinami nepřítomnosti v práci. step..hodiny
+    Správní orgán určí maximální částku podle odstavce 2. step..maximum
+    // Text neříká, jak maximum z odstavce 2 spočítat pro zaměstnance, které odstavec 2 vylučuje.
+    Správní orgán přizná náhradu nejvýše do maximální částky. step..usleZamestnanec
+  ELSE IF jiná osoba je výdělečně činná mimo pracovní poměr ustanoveni..par1-odst2
+    IF je známa poslední daňová povinnost
+      Správní orgán omezí základ daně na nejvýše 486 000 Kč. step..stropZakladu
+      Správní orgán vydělí základ daně pracovními hodinami připadajícími na kalendářní rok. step..hodinovyZDane
+    ELSE
+      Správní orgán vydělí průměrnou mzdu pracovními hodinami připadajícími na měsíc náhrady. step..hodinovyZMzdy
+      Správní orgán započte nejvýše osm hodin za den. step..hodiny
+    Správní orgán vynásobí hodinový podklad hodinami nepřítomnosti. step..usleOsvc
+  ELSE ustanoveni..par1
+    Správní orgán náhradu ušlého výdělku nepřizná. step..usleVydelek
+  IF jiná osoba použila místní hromadnou dopravu ustanoveni..par3
+    Správní orgán uhradí jízdné i místní osobě. ustanoveni..par3-odst2 step..cestovniVydaje
+  IF jiná osoba nemá místo pobytu, nezdržuje se nebo nepracuje v obci úkonu ustanoveni..par2-odst1 step..hradiCestovne
+    IF jiná osoba cestovala veřejným hromadným dopravním prostředkem ustanoveni..par2-odst2
+      Správní orgán uhradí jízdenku ve druhé vozové třídě a místenku z místa pobytu a zpět. step..cestovniVydaje
+      IF lůžkový nebo lehátkový vůz byl nezbytný
+        Správní orgán uhradí i výdaje za lůžko nebo lehátko.
+    ELSE IF jiná osoba použila silniční motorové vozidlo ustanoveni..par2-odst3
+      Správní orgán vypočte náhradu podle zákona o cestovních náhradách. step..cestovniVydaje
+  // Text neříká, zda podmínka § 2 odst. 1 platí i pro stravné a ubytování.
+  Správní orgán přizná stravné v nejvyšší sazbě podle zákona o cestovních náhradách. ustanoveni..par4 step..stravne
+  Správní orgán uhradí skutečné, účelné a hospodárné výdaje za ubytování. ustanoveni..par5 step..ubytovani
+  FINISH Jiná osoba dostane náhradu. ustanoveni..par1
+
+FLOW Paušální částka nákladů řízení ustanoveni..par6 actor..spravniorgan
+  STARTS WHEN účastník vyvolá řízení porušením své právní povinnosti. ustanoveni..par6-odst1 actor..ucastnik
+  Správní orgán vezme základní paušální částku 1 000 Kč. ustanoveni..par6-odst1 step..pausal
+  IF případ je zvláště složitý ustanoveni..par6-odst2
+    Správní orgán zvýší částku o 1 500 Kč.
+  FOR EACH přibraný znalec ustanoveni..par6-odst2
+    IF znalec je z oboru psychiatrie
+      Správní orgán zvýší částku o 2 500 Kč. step..zaZnalce
+    ELSE
+      Správní orgán zvýší částku o 1 500 Kč. step..zaZnalce
+  // Text neříká, zda se složitost a znalec jiného oboru sčítají, nebo jde o jedno zvýšení.
+  Správní orgán omezí částku na nejvýše 6 000 Kč. step..pausal
+  FINISH Účastník nahradí paušální částku nákladů řízení. ustanoveni..par6
+
+// § 7: vyhláška je účinná od 1. ledna 2006. ustanoveni..par7

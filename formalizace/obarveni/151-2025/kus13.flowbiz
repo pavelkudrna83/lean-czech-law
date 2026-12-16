@@ -1,0 +1,54 @@
+// Zákon 151/2025 Sb., § 52 až § 56: pracovní neschopnost pro účely dávky a veřejná služba.
+FLOW pracovni-neschopnost-pro-davku ustanoveni..par52
+  STARTS WHEN člen domácnosti pro nemoc nebo úraz nemůže vykonávat pracovní aktivitu. ustanoveni..par52-odst1 actor..clen-domacnosti
+  IF člen domácnosti není uchazečem o zaměstnání a o potvrzení požádá. ustanoveni..par52-odst1 step..narokNaPotvrzeniPN
+    registrující nebo ošetřující poskytovatel vydá potvrzení o pracovní neschopnosti pro účely dávky. ustanoveni..par52-odst1 actor..poskytovatel kdo..poskytovatel-sluzby ukon..vydat-rozhodnuti predmet..potvrzeni modalita..musi
+    potvrzení uvede místo pobytu, vycházky a údaje o vzniku a trvání neschopnosti. ustanoveni..par52-odst2 step..uplnePotvrzeni kdo..poskytovatel-sluzby ukon..sdelit-udaj predmet..potvrzeni modalita..musi
+    rozsah a dobu vycházek lékař určí obdobně podle § 56 odst. 6 zákona o nemocenském pojištění. ustanoveni..par52-odst3 kdo..poskytovatel-sluzby ukon..stanovit-podminku predmet..potvrzeni modalita..musi
+    potvrzení se vydá na formuláři podle vyhlášky č. 346/2017 Sb. ustanoveni..par52-odst5 kdo..poskytovatel-sluzby ukon..vydat-rozhodnuti predmet..potvrzeni modalita..musi
+    náklady poskytovatele za vydání potvrzení uhradí Úřad práce. ustanoveni..par52-odst6 actor..urad-prace ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  ELSE
+    FINISH potvrzení pro účely dávky se nevydá. ustanoveni..par52-odst1 kdo..poskytovatel-sluzby ukon..vydat-rozhodnuti predmet..potvrzeni modalita..nesmi
+  IF člen domácnosti byl ošetřen nebo vyšetřen a o potvrzení požádá. ustanoveni..par52-odst4 step..narokNaPotvrzeniOsetreni
+    poskytovatel, který ošetření provedl, vydá potvrzení o ošetření nebo vyšetření. ustanoveni..par52-odst4 actor..poskytovatel kdo..poskytovatel-sluzby ukon..vydat-rozhodnuti predmet..potvrzeni modalita..musi
+  // Lhůta tří pracovních dnů, sporné je, zda se počítá i den vydání.
+  WAIT UNTIL člen domácnosti odešle potvrzení Úřadu práce AT MOST 3 days ustanoveni..par53-odst2 actor..clen-domacnosti ukon..dolozit predmet..potvrzeni modalita..musi
+    počítají se pracovní dny po vydání potvrzení. ustanoveni..par53-odst2 step..pridejPracovni kdo..clen-domacnosti ukon..zachovat-lhutu predmet..lhuta modalita..musi
+    poslední den lhůty se určí podle dne vydání. ustanoveni..par53-odst2 step..konecOdeslani kdo..clen-domacnosti ukon..zachovat-lhutu predmet..lhuta modalita..musi
+    odeslání se posoudí podle posledního dne lhůty. ustanoveni..par53-odst2 step..vcasOdeslani kdo..urad-prace ukon..zachovat-lhutu predmet..lhuta modalita..musi
+  ON TIMEOUT
+    člen domácnosti povinnost odeslat potvrzení porušil. ustanoveni..par53-odst2 kdo..clen-domacnosti ukon..dolozit predmet..potvrzeni modalita..nesmi
+  WHILE pracovní neschopnost pro účely dávky trvá ustanoveni..par53-odst3
+    člen domácnosti se zdržuje v místě pobytu a dodržuje povolené vycházky. ustanoveni..par53-odst3 step..dodrzujeRezim actor..clen-domacnosti ukon..ohlasit-zmenu predmet..udaj modalita..musi
+    IF Úřad práce vyzve člena domácnosti k vyšetření u určeného poskytovatele. ustanoveni..par53-odst1 step..musiNaVysetreni actor..urad-prace
+      člen domácnosti se vyšetření podrobí. ustanoveni..par53-odst1 actor..clen-domacnosti ukon..dolozit predmet..udaj modalita..musi
+    IF Úřad práce při kontrole zjistí porušení povinnosti. ustanoveni..par54-odst1 actor..urad-prace
+      úřad vyhotoví písemný záznam o porušení. ustanoveni..par54-odst1 ukon..sepsat-protokol predmet..zaznam modalita..musi
+      stejnopis záznamu doručí členu domácnosti a jeho poskytovateli zdravotních služeb. ustanoveni..par54-odst1 step..adresatiZaznamu ukon..dorucit predmet..zaznam modalita..musi
+    IF uplynulo 380 kalendářních dní. ustanoveni..par54-odst2 step..muzeOveritTrvani
+      úřad může člena domácnosti vyzvat k vyšetření lékařem Institutu posuzování zdravotního stavu nebo jiným určeným poskytovatelem. ustanoveni..par54-odst2 actor..urad-prace ukon..vyzadat-podklad predmet..vyzva modalita..smi
+      náklady posouzení a vydání potvrzení uhradí Úřad práce. ustanoveni..par54-odst2 kdo..urad-prace ukon..zaplatit predmet..naklady-rizeni modalita..musi
+
+FLOW verejna-sluzba ustanoveni..par55
+  STARTS WHEN člen domácnosti má problémy s nalezením odpovídajícího zaměstnání. ustanoveni..par55-odst1 actor..clen-domacnosti
+  IF jde o uchazeče bez podpory v nezaměstnanosti nebo o nezranitelnou osobu z domácnosti s nárokem na složku na živobytí. ustanoveni..par55-odst1 step..muzeVykonavatVS
+    veřejná služba může být součástí individuálního akčního plánu. ustanoveni..par55-odst2 actor..urad-prace ukon..stanovit-podminku predmet..podpurny-plan modalita..smi
+  ELSE
+    FINISH veřejnou službu vykonávat nemůže. ustanoveni..par55-odst1 kdo..clen-domacnosti ukon..vykonat-verejnou-sluzbu predmet..verejna-sluzba modalita..nesmi
+  písemnou smlouvu s identifikací osoby, místem, předmětem a dobou výkonu uzavře Úřad práce. ustanoveni..par56-odst1 step..uplnaSmlouva actor..urad-prace ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+  smlouvu uzavře s přihlédnutím ke vzdělání a praxi. ustanoveni..par56-odst4-pismc kdo..urad-prace ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+  pracovní dobu, odpočinek a bezpečnost práce upraví obdobně podle pracovněprávních předpisů. ustanoveni..par56-odst2 kdo..urad-prace ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  IF úřad se s obcí nebo další osobou dohodne jinak. ustanoveni..par56-odst4
+    organizaci upraví písemná smlouva s obcí nebo další osobou. ustanoveni..par56-odst5 actor..obec kdo..obecni-urad ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+    smlouva upraví evidenci, pokyny, kontrolu a ochranné prostředky. ustanoveni..par56-odst5 kdo..obecni-urad ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+    // Mezi povinnými náležitostmi smlouvy chybí pojištění.
+    kdo osobu pojistí, zákon pro tento případ neurčuje. ustanoveni..par56-odst3 step..kdoPojisti
+  ELSE
+    evidenci osob vykonávajících veřejnou službu vede Úřad práce. ustanoveni..par56-odst4-pisma actor..urad-prace ukon..zapsat-do-spisu predmet..zaznam modalita..musi
+    závazné pokyny a kontrolu výkonu zajišťuje Úřad práce. ustanoveni..par56-odst4-pismb ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    pojistnou smlouvu na škodu na majetku nebo zdraví uzavře Úřad práce. ustanoveni..par56-odst4-pismd ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+  člen domácnosti vykonává veřejnou službu bez odměny. ustanoveni..par55-odst3 step..odmenaZaVS actor..clen-domacnosti ukon..vykonat-verejnou-sluzbu predmet..verejna-sluzba modalita..musi
+  organizátor dostane od Úřadu práce příspěvek na ochranné pomůcky ve výši nákladů, nejvýše 1 000 Kč. ustanoveni..par56-odst6 step..prispevek actor..urad-prace ukon..plnit predmet..penezni-plneni modalita..musi
+  // Sporné je, zda strop platí jednou na osobu, nebo za každou smlouvu.
+  příspěvek se posoudí za všechny smlouvy téže osoby. ustanoveni..par56-odst6 step..prispevekNaOsobu kdo..urad-prace ukon..zjistit-stav-veci predmet..penezni-plneni modalita..musi
+  FINISH veřejná služba skončí a úřad ji zapíše do evidence. ustanoveni..par56-odst4-pisma kdo..urad-prace ukon..zapsat-do-spisu predmet..zaznam modalita..musi

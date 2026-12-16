@@ -1,0 +1,56 @@
+// Zákon 151/2025 Sb., § 4: co je příjem pro rozhodný příjem a jak se počítá.
+FLOW Zjištění příjmu podle § 4 ustanoveni..par4 actor..urad
+  STARTS WHEN úřad zjišťuje rozhodný příjem za rozhodné období. ustanoveni..par4-odst1 kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  FOR EACH příjem každého člena domácnosti ustanoveni..par4-odst1
+    IF příjem není vyjmenován v odstavci 1. ustanoveni..par4-odst1
+      FINISH Příjem se do rozhodného příjmu nepočítá. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..nesmi
+    IF jde o mzdu nebo podnikání nezaopatřeného dítěte. ustanoveni..par4-odst1-pisma-bod1 step..zapocitatDruh
+      FINISH Příjem se nepočítá. ustanoveni..par4-odst1-pisma-bod2 kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..nesmi
+    IF jde o převod podílu v obchodní korporaci. ustanoveni..par4-odst1-pismb-bod4 step..zapocitatPrevod
+      // Nejasné je, zda pět let platí jen pro výjimku u cenného papíru.
+      IF jde o cenný papír držený déle než pět let.
+        FINISH Příjem se nepočítá. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..nesmi
+    IF jde o výživné stanovené soudem. ustanoveni..par4-odst1-pismb-bod1 step..vyzivneSoudem
+      Počítá se částka, kterou stanovil soud. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    ELSE IF jde o výživné z dohody rodičů bez soudu. ustanoveni..par4-odst1-pismb-bod2 step..vyzivneDohodou
+      Počítá se dohodnutá částka. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+      Na první dítě se počítá nejméně 2 500 Kč. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+      Na každé další dítě se počítá nejméně 1 000 Kč. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+      // Nejasné je, zda se minimum porovnává s každým dítětem zvlášť, nebo se součtem.
+    IF jde o příjem ze zahraničí obdobný písmenům a) až d). ustanoveni..par4-odst1-pisme step..zahranicniPrijem
+      Počítá se částka, jak byla vyplacena. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+      Popřípadě se odečtou výdaje, daně a pojistné. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..smi
+    IF jde o mzdu ze závislé činnosti. ustanoveni..par4-odst1-pisma-bod1 step..zapoctenaMzda
+      Počítá se zúčtovaná mzda, i když nebyla vyplacena. ustanoveni..par4-odst4-pisma kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    IF jde o mzdové nároky při platební neschopnosti zaměstnavatele. ustanoveni..par4-odst1-pismh step..mzdoveNaroky
+      Počítají se jen v rozsahu, který zaměstnavatel nezúčtoval. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    IF příjem byl vyplacen v cizí měně. ustanoveni..par4-odst6 step..prepocetMeny
+      IF příjem je předmětem daně z příjmů.
+        Přepočte se způsobem pro daň z příjmů. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+      ELSE
+        Přepočte se kurzem ČNB platným k prvnímu dni rozhodného období. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    Od příjmu se odečtou výdaje na jeho dosažení. ustanoveni..par4-odst2 step..cistyPrijem kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    Odečte se pojistné na sociální a zdravotní pojištění. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    Odečte se daň z příjmů připadající na tento příjem. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    RUN FLOW Určení rozhodného období ustanoveni..par4-odst4
+  Každý příjem se započte samostatně. ustanoveni..par4-odst3 step..soucetSamostatne kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  Ztráta z jednoho příjmu se od jiného příjmu neodečte. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..nesmi
+  IF v tomto období byla doměřena daň nebo vrácen přeplatek. ustanoveni..par4-odst3 step..upravaVObdobi
+    Příjem se o tuto změnu upraví v tomto období. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    // Stejně se postupuje u přeplatků a nedoplatků na pojistném.
+  FINISH Rozhodný příjem je zjištěn.
+
+FLOW Určení rozhodného období ustanoveni..par4-odst4 actor..urad step..denZapocteni
+  STARTS WHEN je potřeba určit období, do kterého příjem patří.
+  IF příjem je ze zahraničí. ustanoveni..par4-odst5
+    // U výživného ze zahraničí odstavec 5 míří jinam než odstavec 4 písm. b).
+    FINISH Příjem patří do období, kdy byl vyplacen. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  IF jde o mzdu, náhradu mzdy nebo příjmy podle bodů 6 až 9 písmene b). ustanoveni..par4-odst4-pisma
+    FINISH Příjem patří do období, kdy byl zúčtován. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  ELSE IF jde o výživné. ustanoveni..par4-odst4-pismb
+    FINISH Příjem patří do období, na které je výživné stanoveno. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  ELSE IF jde o výsluhy, převod podílu, služebnost, dávky, podporu, příjem za péči nebo mzdové nároky. ustanoveni..par4-odst4-pismc
+    FINISH Příjem patří do období, kdy byl vyplacen. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  ELSE ustanoveni..par4-odst4
+    // Pro podnikání, nájem a ostatní příjmy odstavec 4 období neurčuje.
+    FAIL Období nelze z textu určit.

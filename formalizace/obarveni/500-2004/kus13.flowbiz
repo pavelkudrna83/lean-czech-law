@@ -1,0 +1,72 @@
+// Kus 13 správního řádu: doložka právní moci, usnesení, nicotnost a náklady řízení.
+FLOW doložka právní moci a vykonatelnosti ustanoveni..par75
+  STARTS WHEN rozhodnutí nabude právní moci nebo vykonatelnosti. ustanoveni..par75-odst1
+  Orgán, který rozhodl v posledním stupni, vyznačí právní moc nebo vykonatelnost na vyhotovení ve spisu. ustanoveni..par75-odst1 actor..organ-posledniho-stupne kdo..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  Zároveň vyznačí den vyhlášení nebo den předání písemnosti k doručení. ustanoveni..par75-odst1 actor..organ-posledniho-stupne kdo..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  IF účastník požádá o doložku na doručeném stejnopisu. ustanoveni..par75-odst2 actor..ucastnik
+    Orgán prvního stupně opatří doručený stejnopis doložkou. actor..organ-prvniho-stupne ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF účastník požádá o stejnopis výroku. ustanoveni..par75-odst2 actor..ucastnik
+    Orgán vyhotoví stejnopis výroku s doložkou. actor..organ-prvniho-stupne ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF vyznačení bylo chybné nebo rozhodnutí pozbylo právní moci či vykonatelnosti. ustanoveni..par75-odst3
+    Orgán to sdělí osobám, kterým údaje vyznačil. actor..spravni-organ ukon..vyrozumet predmet..rozhodnuti modalita..musi
+    Orgán o tom vyvěsí veřejnou vyhlášku. actor..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+  FINISH ustanoveni..par75
+
+FLOW usnesení ustanoveni..par76
+  STARTS WHEN zákon stanoví, že se rozhoduje usnesením. ustanoveni..par76-odst1
+  IF usnesení patří mezi vyjmenovaná a obdobné bylo vydáno podle ustálené praxe. ustanoveni..par76-odst2 step..lzeBezRizeni
+    Orgán vydá usnesení bez předchozího řízení. actor..spravni-organ ukon..vydat-rozhodnuti predmet..usneseni modalita..smi
+    Účinky nastávají vydáním, ještě před oznámením. step..ucinkyOd kdo..spravni-organ ukon..vydat-rozhodnuti predmet..usneseni modalita..musi
+  IF zákon stanoví, že se usnesení jen poznamená do spisu. ustanoveni..par76-odst3
+    Orgán poznamená usnesení do spisu. actor..spravni-organ ukon..zapsat-do-spisu predmet..usneseni modalita..musi
+    Účastníky vyrozumí vhodným způsobem. actor..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    Usnesení nabývá právní moci poznamenáním. step..nabyvaPravniMoci kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..usneseni modalita..musi
+    Orgán ho smí v průběhu řízení změnit novým poznamenaným usnesením. actor..spravni-organ ukon..vydat-rozhodnuti predmet..usneseni modalita..smi
+  ELSE ustanoveni..par76-odst3
+    Orgán usnesení oznámí. actor..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    Usnesení nabývá právní moci oznámením, jakmile proti němu nelze podat odvolání. step..nabyvaPravniMoci kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..usneseni modalita..musi
+  IF usnesení se týká příslušnosti. ustanoveni..par76-odst4
+    Orgán ho oznámí i všem dotčeným správním orgánům. actor..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+  IF usnesení se oznamuje a zákon odvolání nevylučuje. ustanoveni..par76-odst5 step..lzeOdvolatUsneseni
+    Účastník, kterému se usnesení oznamuje, se může odvolat. actor..ucastnik ukon..podat-odvolani predmet..odvolani modalita..smi
+    Odvolání nemá odkladný účinek. kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  ELSE ustanoveni..par76-odst5
+    Odvolání není přípustné. kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  FINISH ustanoveni..par76
+
+FLOW nicotnost rozhodnutí ustanoveni..par78
+  STARTS WHEN je dán důvod nicotnosti nebo přijde podnět. ustanoveni..par78-odst1
+  IF podnět podala oprávněná osoba. ustanoveni..par78-odst1 step..muzeDatPodnet actor..podatel
+    Orgán podnět posoudí. actor..spravni-organ ukon..zjistit-stav-veci predmet..podani modalita..musi
+    IF orgán neshledá důvody k zahájení řízení.
+      Sdělí to s odůvodněním podateli do 30 dnů. step..sdeleniVcas actor..spravni-organ ukon..sdelit-udaj predmet..udaj modalita..musi
+  IF důvodem je věcná nepříslušnost a rozhodnutí nevydal nadřízený orgán. ustanoveni..par77-odst1 step..kdoProhlasuje
+    Nadřízený orgán nicotnost kdykoli zjistí a prohlásí z moci úřední. actor..nadrizeny-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+    Proti tomuto rozhodnutí nelze podat odvolání. ustanoveni..par78-odst2 kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  ELSE IF rozhodnutí je zjevně vnitřně rozporné, neuskutečnitelné nebo jinak vůbec není rozhodnutím. ustanoveni..par77-odst2 step..kdoProhlasuje
+    Nicotnost vyslovuje soud. actor..soud ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  IF důvod se týká jen oddělitelné části. ustanoveni..par77-odst3 step..rozsahNicotnosti
+    Nicotná je jen tato část. kdo..soud ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  IF jiný orgán zjistí, že úkon je nicotným rozhodnutím. ustanoveni..par78-odst3 step..existujePrislusnyOrgan actor..jiny-organ
+    Dá podnět orgánu příslušnému k prohlášení nicotnosti. kdo..spravni-organ ukon..zahajit-z-moci-uredni predmet..podani modalita..musi
+  FINISH ustanoveni..par78
+
+FLOW náklady řízení ustanoveni..par79
+  STARTS WHEN v řízení vzniknou náklady. ustanoveni..par79-odst1
+  O nákladech lze rozhodnout ve výroku jiného rozhodnutí nebo samostatně. ustanoveni..par79-odst2 actor..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..smi
+  Rozhodnutí o nákladech se oznamuje jen osobám, kterých se týká. ustanoveni..par79-odst2 actor..spravni-organ ukon..vyrozumet predmet..rozhodnuti modalita..musi
+  Každý nese své náklady, nestanoví-li zákon jinak. ustanoveni..par79-odst3 kdo..osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  IF jiná osoba žádá náhradu hotových výdajů nebo ušlého výdělku. ustanoveni..par79-odst4 actor..jina-osoba
+    Den vzniku průběžných nákladů text neurčuje. step..vznikNakladu
+    WAIT UNTIL osoba uplatní nárok AT MOST 8 days step..nahradaVcas
+    ON TIMEOUT
+      Nárok zaniká. kdo..osoba ukon..zaplatit predmet..naklady-rizeni modalita..nesmi
+  IF účastník vyvolal řízení porušením své právní povinnosti. ustanoveni..par79-odst5 step..ulozitPausal actor..ucastnik
+    Orgán mu uloží paušální náhradu nákladů. actor..spravni-organ ukon..ulozit-povinnost predmet..naklady-rizeni modalita..musi
+    V případech hodných zvláštního zřetele ji lze na požádání snížit. kdo..spravni-organ ukon..rozhodnout predmet..naklady-rizeni modalita..smi
+  IF někdo porušením povinnosti způsobil náklady, které by jinak nevznikly. ustanoveni..par79-odst6
+    Orgán mu může uložit jejich náhradu. actor..spravni-organ ukon..ulozit-povinnost predmet..naklady-rizeni modalita..smi
+  IF dotčená osoba požádala o opatření údajů. ustanoveni..par79-odst7 actor..dotcena-osoba
+    Hradí hotové výdaje orgánu zvýšené o ušetřené správní poplatky. ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  Náhradu vybírá orgán, který ji uložil. ustanoveni..par79-odst8 actor..spravni-organ ukon..vykonat-rozhodnuti predmet..naklady-rizeni modalita..musi
+  FINISH ustanoveni..par79

@@ -1,0 +1,71 @@
+// Správní řád § 151 až 154: doklad místo rozhodnutí, rozklad a uspokojení žalobce.
+
+FLOW Vydání dokladu místo písemného rozhodnutí ustanoveni..par151 actor..spravni-organ
+  STARTS WHEN Správní orgán rozhoduje o žádosti o přiznání práva, které osvědčuje zákonem stanovený doklad. ustanoveni..par151-odst1
+  IF Správní orgán žádosti zcela vyhoví a zákon pro to právo stanoví doklad. ustanoveni..par151-odst1 step..lzeVydatDoklad
+    Správní orgán místo písemného vyhotovení rozhodnutí vydá jen doklad. ustanoveni..par151-odst1 ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+    Do spisu zapíše záznam s náležitostmi rozhodnutí a místo odůvodnění se seznamem podkladů. ustanoveni..par151-odst2 step..zaznamUplny ukon..zapsat-do-spisu predmet..zaznam modalita..musi
+    IF Účastník doklad převezme. ustanoveni..par151-odst3 step..pravniMocDokladu
+      Rozhodnutí nabývá právní moci a právních účinků dnem převzetí. ustanoveni..par151-odst3 ukon..dorucit predmet..rozhodnuti modalita..musi
+      // Ostatní účastníci rozhodnutí nedostanou a jejich odvolání přijde až po právní moci.
+      FINISH Odvolání podané po dni převzetí míří proti pravomocnému rozhodnutí. ustanoveni..par151-odst3 step..odvolaniPredPravniMoci
+    ELSE
+      // Text neurčuje, kdy rozhodnutí nabude právní moci, když doklad nikdo nepřevezme.
+      FAIL Rozhodnutí bez převzetí dokladu nemá den právní moci. ustanoveni..par151-odst3
+  ELSE
+    FINISH Správní orgán vydá písemné vyhotovení rozhodnutí. ustanoveni..par151-odst1 ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+
+FLOW Platnost vydaného dokladu ustanoveni..par151-odst4 actor..spravni-organ
+  STARTS WHEN Pravomocné rozhodnutí, na jehož základě byl vydán doklad, je dotčeno dalším rozhodnutím.
+  IF Rozhodnutí bylo po nabytí právní moci zrušeno. step..dokladPlatny
+    FINISH Doklad pozbývá platnost. ukon..zrusit-ustanoveni predmet..rozhodnuti modalita..musi
+  ELSE
+    // Změnu rozhodnutí ani vyslovení nicotnosti text neřeší.
+    FINISH Doklad zůstává platný.
+
+FLOW Rozklad proti rozhodnutí ústředního správního úřadu ustanoveni..par152 actor..ucastnik
+  STARTS WHEN Ústřední správní úřad, ministr, státní tajemník nebo vedoucí jiného ústředního úřadu vydá rozhodnutí v prvním stupni. ustanoveni..par152-odst1 step..lzeRozklad
+  Účastník podá rozklad. ustanoveni..par152-odst1 ukon..podat-rozklad predmet..odvolani modalita..smi
+  O rozkladu rozhoduje ministr nebo vedoucí jiného ústředního úřadu. ustanoveni..par152-odst2 step..oRozkladuRozhoduje kdo..ministerstvo ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  // Vydal-li napadené rozhodnutí sám ministr, rozhoduje o rozkladu znovu on.
+  Rozhodující osoba zjistí, zda rozhoduje o vlastním rozhodnutí. ustanoveni..par152-odst1 step..rozhodujeOVlastnim kdo..ministerstvo ukon..zjistit-stav-veci predmet..rozhodnuti modalita..musi
+  RUN FLOW Návrh rozkladové komise ustanoveni..par152-odst3
+  Pro řízení o rozkladu platí ustanovení o odvolání, pokud to nevylučuje povaha věci. ustanoveni..par152-odst4 kdo..odvolaci-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  IF Zrušením nebo změnou se plně vyhoví rozkladu a nikomu nevznikne újma, nebo dotčení souhlasí. ustanoveni..par152-odst5-pisma step..vysledekRozkladu
+    FINISH Rozhodnutí se zruší nebo změní. ustanoveni..par152-odst5-pisma ukon..zrusit-ustanoveni predmet..rozhodnuti modalita..musi
+  ELSE
+    // Zda je výčet úplný, nebo platí i postup podle odvolání, text nerozhoduje.
+    FINISH Rozklad se zamítne. ustanoveni..par152-odst5-pismb ukon..zamitnout predmet..odvolani modalita..musi
+
+FLOW Návrh rozkladové komise ustanoveni..par152-odst3 actor..rozkladova-komise
+  STARTS WHEN Ministr nebo vedoucí ústředního úřadu potřebuje návrh rozhodnutí o rozkladu.
+  Ministr nebo vedoucí jmenuje předsedu a ostatní členy komise. kdo..ministerstvo ukon..vydat-rozhodnuti predmet..usneseni modalita..musi
+  IF Komise má nejméně pět členů a většinu tvoří odborníci, kteří nejsou zaměstnanci úřadu. step..komisePlatna
+    IF Senát má nejméně pět členů a většina přítomných jsou odborníci zvenčí. step..senatMuzeJednat
+      FINISH Komise předloží návrh rozhodnutí ministrovi nebo vedoucímu úřadu. kdo..komise ukon..postoupit predmet..rozhodnuti modalita..musi
+    ELSE
+      FAIL Senát nemůže jednat ani přijímat usnesení. kdo..komise ukon..rozhodnout predmet..usneseni modalita..nesmi
+  ELSE
+    FAIL Komise není složena podle zákona.
+
+FLOW Uspokojení žalobce po podání správní žaloby ustanoveni..par153 actor..zalovany-spravni-organ
+  STARTS WHEN Žalobce se ve správním soudnictví domáhá zrušení rozhodnutí, vyslovení nicotnosti nebo zmírnění trestu. ustanoveni..par153-odst1
+  Žalovaný správní orgán podle obsahu žaloby určí, čím může žalobce uspokojit. ustanoveni..par153-odst1 step..zpusobUspokojeni kdo..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  IF Má souhlas nadřízeného orgánu, a je-li třeba doplnit řízení, už k jeho zahájení. ustanoveni..par153-odst2 step..lzeVydatUspokojeni
+    IF Rozhodnutí by měnilo práva nebo povinnosti ostatních účastníků a ti nesouhlasí. ustanoveni..par153-odst2
+      FAIL Takové rozhodnutí vydat nesmí. ustanoveni..par153-odst2 kdo..spravni-organ ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+    Žalovaný orgán vydá rozhodnutí, kterým žalobce uspokojí. ustanoveni..par153-odst2 kdo..spravni-organ ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..smi
+    IF Žalobce sdělí soudu, že je uspokojen. ustanoveni..par153-odst2 step..prostredkyOstatnich
+      Žalobce ani ostatní účastníci nemají odvolání ani rozklad a přezkumné řízení není přípustné. ustanoveni..par153-odst2 kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..nesmi
+    IF Soud řízení o žalobě zastaví a jeho rozhodnutí nabude právní moci. ustanoveni..par153-odst2 step..pravniMocUspokojeni
+      FINISH Rozhodnutí žalovaného orgánu nabývá právní moci týž den. ustanoveni..par153-odst2
+    ELSE
+      // Text neurčuje, kdy rozhodnutí nabude právní moci, když soud řízení nezastaví.
+      FAIL Rozhodnutí žalovaného orgánu nemá den právní moci. ustanoveni..par153-odst2
+  ELSE
+    FAIL Bez souhlasu nadřízeného orgánu rozhodnutí vydat nelze. ustanoveni..par153-odst2 kdo..spravni-organ ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+
+FLOW Vyjádření, osvědčení, ověření a sdělení ustanoveni..par154 actor..spravni-organ
+  STARTS WHEN Správní orgán vydává vyjádření, osvědčení, provádí ověření nebo činí sdělení týkající se dotčených osob.
+  Postupuje podle části čtvrté, podle části první a obdobně podle vyjmenovaných ustanovení částí druhé a třetí. ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  FINISH Další ustanovení zákona použije přiměřeně, pokud jsou potřebná. ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi

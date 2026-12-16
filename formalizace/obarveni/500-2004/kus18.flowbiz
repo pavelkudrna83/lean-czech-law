@@ -1,0 +1,47 @@
+// Exekuce podle správního řádu, § 103 až § 112.
+FLOW exekuce ustanoveni..par103 actor..exekucniOrgan
+  STARTS WHEN povinný v určené lhůtě dobrovolně nesplní povinnost z exekučního titulu. ustanoveni..par103-odst1 step..zahajitExekuci
+  exekučním orgánem je orgán, který je podle zákona oprávněn k exekuci. ustanoveni..par103-odst2 kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF titulem není vykonatelné rozhodnutí ani vykonatelný smír. ustanoveni..par104
+    FAIL exekuci nelze vést. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+  titul u exekučního orgánu uplatní orgán, který rozhodl v prvním stupni nebo schválil smír. ustanoveni..par105-odst1-pisma actor..titulovyOrgan kdo..organ-prvniho-stupne ukon..podat-zadost predmet..zadost modalita..musi
+  titul může uplatnit také osoba oprávněná z exekučního titulu. ustanoveni..par105-odst1-pismb actor..opravneny kdo..osoba ukon..podat-zadost predmet..zadost modalita..smi
+  oba mohou o provedení exekuce požádat i soud nebo soudního exekutora. ustanoveni..par105-odst2 kdo..osoba ukon..podat-zadost predmet..zadost modalita..smi
+  IF jde o peněžité plnění. ustanoveni..par106-odst1 step..exekutorPenezite
+    exekuci vede obecný správce daně, pokud zákon neurčí titulový orgán. actor..spravceDane kdo..spravce-dane ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+    obecní nebo krajský úřad vede exekuci sám, je-li titulovým orgánem on nebo jiný orgán samosprávy. ustanoveni..par106-odst2 kdo..obecni-urad ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+    na žádost obecního úřadu provede exekuci obecný správce daně. ustanoveni..par106-odst2 actor..spravceDane kdo..spravce-dane ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+    postupuje se podle pravidel pro správu daní. ustanoveni..par106-odst3 kdo..exekucni-organ ukon..postupovat-podle-zakona predmet..pravni-predpis modalita..musi
+  ELSE ustanoveni..par107-odst1 step..exekutorNepenezite
+    exekuci vede titulový orgán moci výkonné nebo úřad samosprávy. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+    jinak exekuci provede obecní úřad obce s rozšířenou působností podle sídla titulového orgánu. ustanoveni..par107-odst2 actor..orp kdo..obecni-urad ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF exekuce míří na jiného než povinného uvedeného v titulu. ustanoveni..par108-odst1 step..lzeVymahatVuci
+    IF přechod povinnosti není doložen listinou úřadu, soudu nebo notáře a nevyplývá ze zákona. ustanoveni..par108-odst2
+      FAIL vůči této osobě exekuci vést nelze. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+  IF povinnost je nepeněžitá a nehrozí zmaření účelu exekuce. ustanoveni..par109-odst1 step..lzeVyzvat
+    exekuční orgán může vydat exekuční výzvu s náhradní lhůtou. kdo..exekucni-organ ukon..ulozit-povinnost predmet..vyzva modalita..smi
+    výzva uvede titul, povinnost, původní lhůtu, náhradní lhůtu a upozornění na nařízení exekuce. ustanoveni..par109-odst2 kdo..exekucni-organ ukon..ulozit-povinnost predmet..vyzva modalita..musi
+    proti výzvě se nelze odvolat. ustanoveni..par109-odst3 step..lzeOdvolat kdo..povinna-osoba ukon..podat-odvolani predmet..odvolani modalita..nesmi
+    IF povinný v náhradní lhůtě povinnost splní.
+      FINISH povinnost je splněna.
+  IF od dne, kdy měla být povinnost splněna dobrovolně, uplynulo pět let. ustanoveni..par108-odst4 step..vcasNarizeni
+    FAIL exekuci už nelze nařídit. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+  // Text neříká, zda po výzvě běží pět let od původní, nebo od náhradní lhůty.
+  počátek pětileté lhůty po výzvě je sporný. ustanoveni..par108-odst4 step..vcasNarizeniPoVyzve
+  IF orgán jedná z moci úřední a není příslušný. ustanoveni..par110-pisma step..lzeNaridit
+    FAIL z moci úřední nařídí exekuci jen příslušný exekuční orgán. kdo..exekucni-organ ukon..zahajit-z-moci-uredni predmet..rozhodnuti modalita..nesmi
+  exekuční orgán nařídí exekuci exekučním příkazem z moci úřední nebo na žádost. ustanoveni..par110 kdo..exekucni-organ ukon..zahajit-z-moci-uredni predmet..rozhodnuti modalita..smi
+  příkaz uvede titul, povinnost, způsob provedení a postižené věci a práva. ustanoveni..par111-odst1 kdo..exekucni-organ ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  příkaz se oznamuje povinnému a dalším osobám, kterým z něj plynou práva nebo povinnosti. ustanoveni..par111-odst2 kdo..exekucni-organ ukon..vyrozumet predmet..rozhodnuti modalita..musi
+  proti exekučnímu příkazu se nelze odvolat. ustanoveni..par111-odst3 step..lzeOdvolat kdo..povinna-osoba ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  způsob provedení exekuce se řídí povahou uložené povinnosti. ustanoveni..par112 step..pripustnyZpusob kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF povinnost je zastupitelná. ustanoveni..par112-pisma
+    exekuce se provede náhradním výkonem. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  ELSE ustanoveni..par112-pismb
+    exekuce se provede přímým vynucením, zejména vyklizením, odebráním věci a předvedením. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  donucovací pokuty lze uložit u obou druhů plnění. ustanoveni..par112-pismc kdo..exekucni-organ ukon..ulozit-pokutu predmet..pokuta modalita..smi
+  IF povinný po nařízení exekuce zemřel nebo zanikl. ustanoveni..par108-odst3
+    exekuce pokračuje proti dědici, jeho zákonnému zástupci, správci dědictví nebo právnímu nástupci. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF od dne, kdy měla být povinnost splněna dobrovolně, uplynulo deset let. ustanoveni..par108-odst4 step..vcasProvadeni
+    FAIL v provádění exekuce už nelze pokračovat. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+  FINISH exekuce je provedena. ustanoveni..par112

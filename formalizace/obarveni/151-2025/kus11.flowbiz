@@ -1,0 +1,70 @@
+FLOW Výše bonusu na dítě, pracovní bonus, nárok na dávku a změny po přiznání ustanoveni..par39
+  // Kus pokrývá § 39 až § 44.
+  STARTS WHEN Úřad práce počítá výši dávky domácnosti na kalendářní měsíc. actor..urad-prace ustanoveni..par39-odst1 ukon..zjistit-stav-veci predmet..davka-ssp modalita..musi
+  IF osoba má nárok na dávku ve více než jedné domácnosti step..narokJenVJedne ustanoveni..par42-odst1
+    FAIL Osoba má nárok na dávku pouze v jedné domácnosti. kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..nesmi
+  Členové domácnosti, kteří splní podmínky, mají společně nárok na jednu dávku. ustanoveni..par42-odst1 kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..musi
+  IF člen domácnosti nemá nárok podle § 17 a znovu požádal ustanoveni..par42-odst3
+    IF žádost přišla před uplynutím 3 měsíců od měsíce následujícího po měsíci zamítnutí nebo odejmutí step..zadostZablokovana
+      FAIL Nárok na dávku nevznikne. kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..nesmi
+      // Text nerozhoduje, zda je následující měsíc prvním ze tří měsíců, nebo se tři měsíce počítají až po něm.
+  IN PARALLEL ustanoveni..par39
+    BRANCH Bonus na dítě ustanoveni..par39
+      FOR EACH nezaopatřené dítě, které je členem domácnosti ustanoveni..par39-odst1
+        Úřad práce určí částku na dítě podle rozhodného příjmu a životního minima domácnosti. step..castkaNaDite actor..urad-prace ustanoveni..par39-odst2 ukon..priznat-davku predmet..bonus-na-dite modalita..musi
+        // Do 1,43násobku životního minima 500 Kč, a jsou-li všichni členové zranitelní, 1 000 Kč. ustanoveni..par39-odst2-pismc
+        // Nad 1,43násobek a pod trojnásobek 1 000 Kč. ustanoveni..par39-odst2-pismb
+        // Od trojnásobku do čtyřnásobku 1 000 Kč krát rozdíl čísla 4 a podílu příjmu a životního minima. ustanoveni..par39-odst2-pisma
+        IF člen domácnosti byl pravomocně uznán vinným ze zanedbání péče o školní docházku nebo předškolní vzdělávání tohoto dítěte ustanoveni..par39-odst3
+          Částka na toto dítě se po dobu 3 kalendářních měsíců od právní moci nezapočítá. step..mesicVyloucen kdo..urad-prace ukon..priznat-davku predmet..bonus-na-dite modalita..nesmi
+          Úřad práce spočítá, za kolik měsíců domácnost částku na dítě nedostane. step..mesicuBezCastky actor..urad-prace ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+          // Text nerozhoduje, zda jde o tři měsíce ode dne do dne, nebo o tři celé kalendářní měsíce.
+      Bonus na dítě je součet částek na započítané děti. step..bonusNaDite ustanoveni..par39-odst1 kdo..urad-prace ukon..priznat-davku predmet..bonus-na-dite modalita..musi
+    BRANCH Pracovní bonus ustanoveni..par40
+      Úřad práce sečte příjmy zohledňované pro pracovní bonus. step..zohlednenyPrijem actor..urad-prace ustanoveni..par40-odst2 ukon..zjistit-stav-veci predmet..prijem modalita..musi
+      FOR EACH příjem člena domácnosti ustanoveni..par40-odst2
+        IF příjem je ze závislé činnosti, ze samostatné výdělečné činnosti, z dávek nemocenského pojištění, z odměny pěstouna nebo z rodičovského příspěvku navazujícího na mateřskou step..zohlednuje
+          Příjem se zohlední. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+        ELSE IF příjem je ze zahraničí a je obdobný mzdě, příjmu ze samostatné činnosti nebo nemocenským dávkám ustanoveni..par40-odst2-pisme
+          Příjem se zohlední. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+          // Zahraniční obdoba odměny pěstouna ani rodičovského příspěvku se nezohlední.
+        ELSE
+          Příjem se nezohlední. kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..nesmi
+        IF jde o nemocenské nebo odměnu pěstouna ustanoveni..par40-odst2-pismc
+          Příjem se zohlední, pokud nárok trval v rozhodném období celý kalendářní měsíc. step..nemocenskeZapocteno ustanoveni..par40-odst2-pismd kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+          // Text nerozhoduje, zda se počítají jen celé měsíce, nebo stačí jeden celý měsíc pro celé období.
+      IF někdo má zohledňovaný příjem a aspoň jedna jiná částka dávky je vyšší než 0 Kč step..pracovniBonusSoucasti ustanoveni..par40-odst1
+        IF rozhodný příjem nepřesahuje 1,6násobek životního minima domácnosti ustanoveni..par41-odst1
+          Pracovní bonus je 40 % zohledňovaného příjmu. step..pracovniBonus kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..musi
+        ELSE
+          Pracovní bonus je 40 % ze zohledňovaného příjmu sníženého o přesah nad 1,6násobek, minus 30 % přesahu. ustanoveni..par41-odst2 kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..musi
+          IF odečítaná částka je vyšší ustanoveni..par41-odst3
+            Pracovní bonus je 0 Kč. kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..nesmi
+      ELSE
+        Pracovní bonus není součástí dávky. kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..nesmi
+  Dávka za kalendářní měsíc náleží celá, i když byly podmínky splněny jen po část měsíce. ustanoveni..par43-odst1 kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  Měnila-li se v měsíci výše dávky, náleží vyšší částka. step..davkaZaMesic ustanoveni..par43-odst2 kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  IF po vzniku nároku je dávka kvůli změně příjmů stanovena na 0 Kč ustanoveni..par42-odst2
+    Úřad práce sám zjišťuje příjmy pro další rozhodné období. actor..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+    IF dávka je 0 Kč ve 4 po sobě jdoucích měsících step..zanikPoNulach
+      FINISH Nárok zaniká k poslednímu dni třetího nulového měsíce. kdo..urad-prace ukon..odejmout-davku predmet..davka-ssp modalita..musi
+  WHILE nárok na dávku trvá ustanoveni..par44
+    IF se změnilo složení domácnosti nebo jiná rozhodná skutečnost ustanoveni..par44-odst1
+      Úřad práce posoudí nárok a výši dávky znovu ke dni změny. actor..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+    IF se změnil rozhodný příjem nebo náklady na bydlení ustanoveni..par44-odst1
+      Úřad práce změnu posoudí až po uplynutí 3 měsíců od předchozího posouzení. step..dalsiPosouzeniPrijmu actor..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+      // Text nerozhoduje, zda tři měsíce běží znovu i od posouzení kvůli změně složení domácnosti.
+    IF nové posouzení vede k vyšší dávce ustanoveni..par44-odst2-pisma
+      Úřad práce dávku zvýší ode dne, kdy potřebu posouzení zjistil, nebo kdy o ně bylo požádáno. step..zvyseniOd actor..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+      // Posouzení je ke dni změny, ale vyšší dávka náleží až od zjištění nebo žádosti.
+    ELSE IF nové posouzení vede k nižší dávce nebo k zániku nároku ustanoveni..par44-odst2-pismb
+      Úřad práce dávku sníží, odejme nebo zastaví její výplatu ode dne po konci již vyplaceného období. step..snizeniOd actor..urad-prace ukon..odejmout-davku predmet..davka-ssp modalita..musi
+  // Zvýšení částek bonusu na dítě nařízením vlády. ustanoveni..par39-odst4
+  IF index spotřebitelských cen vzrostl od začátku rozhodného období aspoň o 5 % step..zvyseniPripustne ustanoveni..par39-odst4
+    Vláda smí nařízením zvýšit částky na dítě. actor..vlada ukon..zmenit-davku predmet..bonus-na-dite modalita..smi
+    Zvýšení smí být nejvýš pětinásobek příslušného indexu. step..stropZvyseni kdo..vlada ukon..zmenit-davku predmet..bonus-na-dite modalita..nesmi
+    // Text nerozhoduje, zda jde o pětinásobek indexu v korunách, nebo pětinásobek růstu cen.
+    Rozhodné období začíná měsícem po konci období při posledním zvýšení. step..prvniMesicObdobi ustanoveni..par39-odst5 kdo..vlada ukon..stanovit-podminku predmet..lhuta modalita..musi
+    // Pro první zvýšení text začátek rozhodného období neurčuje.
+    Rozhodné období končí 3 měsíce před měsícem účinnosti nařízení. step..posledniMesicObdobi kdo..vlada ukon..stanovit-podminku predmet..lhuta modalita..musi
+    Růst indexu se zjišťuje z údajů Českého statistického úřadu. actor..csu ustanoveni..par39-odst6 kdo..ustredni-spravni-urad ukon..zjistit-stav-veci predmet..udaj-z-evidence modalita..musi

@@ -5,14 +5,20 @@
 # Průběh je ve formalizace/prubeh.html (obnovuje se každou minutu) a formalizace/prubeh.json.
 #
 # Vypíše jeden JSON objekt {notify, text, duvod}. Hotovou formalizaci hlásí jednou, selhání nejvýš jednou za den.
-# Log: ~/Library/Logs/pravo-lean-formalizace.log. Proměnné: PREDPIS (složka ve formalizace/, výchozí je první
+# Log: ~/Library/Logs/pravo-lean-formalizace.log. Proměnné: PREDPIS (složka ve formalizace/, výchozí je první nedokončený
 # předpis s formalizovat: true ve formalizace/predpisy.json), DOTNET.
 set -uo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-PREDPIS="${PREDPIS:-$(jq -r '[.[] | select(.formalizovat == true)][0].slozka // "500-2004"' "$REPO/formalizace/predpisy.json")}"
-NAZEV="$(jq -r --arg s "$PREDPIS" '.[] | select(.slozka == $s) | .nazev' "$REPO/formalizace/predpisy.json")"
+PREDPISY="${PREDPISY_SOUBOR:-$REPO/formalizace/predpisy.json}"
+# Na řadě je první předpis s formalizovat: true bez formalizace_do (ten zapisuje zverejni). Když je hotové všechno,
+# zůstává poslední dokončený, aby se jeho hotovo hlásilo jen jednou.
+PREDPIS="${PREDPIS:-$(jq -r '[.[] | select(.formalizovat == true)] as $f
+    | ([$f[] | select(.formalizace_do == null)][0] // $f[-1] // {slozka: "500-2004"}).slozka' "$PREDPISY")}"
+# Režim dalsi jen vypíše, který předpis je na řadě, a nic nespouští.
+if [ "${1:-}" = "dalsi" ]; then echo "$PREDPIS"; exit 0; fi
+NAZEV="$(jq -r --arg s "$PREDPIS" '.[] | select(.slozka == $s) | .nazev' "$PREDPISY")"
 SLOZKA="formalizace/$PREDPIS"
 STAV="$HOME/.local/state/pravo-lean/formalizace-$PREDPIS.json"
 PID="$HOME/.local/state/pravo-lean/formalizace-$PREDPIS.pid"
@@ -45,6 +51,9 @@ if [ "$prijato" = "$celkem" ]; then
     # Nálezy projdou kontrolou druhým modelem (zverejnit.json) a přijaté kusy jdou na server, kde je denní běh předá webu.
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- zverejni "$SLOZKA/text.tsv" "$SLOZKA" "$DNES") >> "$LOG" 2>&1 || selhani "kontrola nálezů druhým modelem selhala"
     "$REPO/server/nasad.sh" --jen-kod >> "$LOG" 2>&1 || selhani "kód se nepodařilo nahrát na server"
+    # Obarvení slovníkem a index kandidátů na konflikt (docs/index-ustanoveni.md). Selhání převod neshodí, jen se zaloguje.
+    (cd "$REPO" && "$DOTNET" run src/pravo.cs -- obarvi "$PREDPIS" && "$DOTNET" run src/pravo.cs -- index formalizace/obarveni/zname-odkazy.tsv) >> "$LOG" 2>&1 \
+        || log "obarvení $PREDPIS nedoběhlo celé, chybějící kusy doplní další běh obarvi"
     potvrzeno="$(jq -r .kontrola.potvrzeno "$REPO/$SLOZKA/zverejnit.json")"
     jq --arg d "$DNES" '.hotovo = $d' "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"
     log "hotovo: $prijato kusů, $nalezu nálezů, potvrzeno $potvrzeno"

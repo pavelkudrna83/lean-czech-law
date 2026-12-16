@@ -1,0 +1,27 @@
+Odevzdávka 500-2004-05-08, přijato 2026-12-16 12:07:58
+Deník: model opus, nástroje 142d5e5ecd17, od 2026-12-16T11:42:03+01:00 do 2026-12-16T12:05:40+01:00
+Odevzdávka prošla kontrolou.
+OK 4 modulů, 70 vět
+  par25: aktéři, větvení
+  par26: aktéři
+  par28: lhůty, aktéři, větvení
+  par29: aktéři, větvení
+  par30: větvení
+  par31: aktéři
+  par32: aktéři, větvení
+  par33: aktéři, větvení
+  par34: aktéři, větvení
+  par35: aktéři
+  par36: aktéři, větvení
+  par37: aktéři, větvení
+  par38: aktéři, větvení
+  par39: aktéři, větvení
+  par41: aktéři, větvení
+  par42: aktéři
+  par43: aktéři, větvení
+  par44: aktéři
+  par45: aktéři, větvení
+  par46: aktéři, větvení
+  par47: aktéři, větvení
+Paragrafů 23: pokrytí 23, lhůty 22, aktéři 3, větvení 7
+PŘIJATO

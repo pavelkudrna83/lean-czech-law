@@ -1,0 +1,113 @@
+// Znalecký posudek, předběžná otázka a zajišťovací prostředky podle § 56 až 62 správního řádu.
+FLOW Znalecký posudek ustanoveni..par56
+  STARTS WHEN rozhodnutí závisí na posouzení, ke kterému je třeba odborných znalostí. actor..urad
+  IF úřední osoby znalosti nemají a jiný správní orgán posouzení opatřit nemůže. step..ustanovitZnalce
+    úřad usnesením ustanoví znalce. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    usnesení se oznamuje pouze znalci. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    úřad účastníky vhodným způsobem vyrozumí o zamýšleném nebo už provedeném ustanovení. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    úřad znalci uloží vypracovat písemný posudek a určí mu lhůtu. actor..urad kdo..spravni-organ ukon..ulozit-povinnost predmet..pisemnost modalita..musi
+    WAIT UNTIL znalec předloží posudek AT MOST 30 days
+      // Délku lhůty určuje úřad, třicet dní je jen příklad.
+    ON TIMEOUT
+      úřad znalce upomene nebo postupuje dál podle své úvahy. actor..urad kdo..spravni-organ ukon..vyzadat-podklad predmet..vyzva modalita..smi
+    úřad může znalce také vyslechnout. actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..smi
+    FINISH posudek je podkladem rozhodnutí.
+  ELSE
+    FINISH úřad posoudí věc sám nebo si posudek vyžádá od jiného orgánu. kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..smi
+
+FLOW Předběžná otázka ustanoveni..par57
+  STARTS WHEN vydání rozhodnutí závisí na otázce, o které úřadu nepřísluší rozhodnout a dosud o ní nebylo pravomocně rozhodnuto. actor..urad ustanoveni..par57-odst1
+  // Úřad zvolí jednu ze tří cest.
+  IF úřad dá podnět k zahájení řízení u příslušného orgánu. ustanoveni..par57-odst1-pisma actor..urad
+    v případech stanovených zákonem je úřad povinen podnět dát. kdo..spravni-organ ukon..zahajit-z-moci-uredni predmet..podani modalita..musi
+    úřad postupuje podle § 64. ustanoveni..par57-odst2 kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+    // Pro podnět text neurčuje žádnou lhůtu, po které by bylo jasné, že řízení zahájeno nebude.
+  ELSE IF úřad vyzve účastníka nebo jinou osobu, aby v určené lhůtě podala žádost. ustanoveni..par57-odst1-pismb actor..urad
+    úřad postupuje podle § 64. ustanoveni..par57-odst2 kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+    IF žádost nebyla v určené lhůtě podána. ustanoveni..par57-odst2 step..pokracovatPoVyzve
+      úřad v řízení pokračuje. actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  ELSE ustanoveni..par57-odst1-pismc
+    IF otázka se netýká trestného činu, přestupku, jiného správního deliktu ani osobního stavu. step..smiUsudek
+      úřad si o ní učiní úsudek sám. actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..smi
+    ELSE
+      FAIL úsudek o takové otázce si úřad učinit nesmí. kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+  rozhodnutím příslušného orgánu, které je pravomocné nebo předběžně vykonatelné, je úřad vázán. ustanoveni..par57-odst3 actor..urad kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF úřad je k otázce příslušný, ale nelze o ní rozhodnout ve společném řízení. ustanoveni..par57-odst4
+    úřad nejprve provede řízení o předběžné otázce, smí-li je zahájit z moci úřední. actor..urad kdo..spravni-organ ukon..zahajit-z-moci-uredni predmet..rozhodnuti modalita..smi
+    jinak vyzve oprávněného, aby podal žádost. actor..urad kdo..spravni-organ ukon..vyzadat-podklad predmet..vyzva modalita..musi
+  FINISH předběžná otázka je vyřešena. ustanoveni..par57-odst3
+
+FLOW Zajišťovací prostředky ustanoveni..par58
+  STARTS WHEN úřad zvažuje předvolání, předvedení, předběžné opatření nebo pořádkovou pokutu. actor..urad
+  IF to vyžaduje zajištění průběhu a účelu řízení a jen v potřebném rozsahu. step..pouzitZajisteni
+    RUN FLOW Předvolání
+    RUN FLOW Předběžné opatření
+    RUN FLOW Pořádková pokuta
+  ELSE
+    FINISH zajišťovací prostředek se nepoužije.
+
+FLOW Předvolání ustanoveni..par59
+  STARTS WHEN osobní účast osoby je k provedení úkonu nutná. actor..urad
+  úřad vydá písemné předvolání s údaji kdo, kdy, kam, v jaké věci, proč a co hrozí při nedostavení. actor..urad kdo..spravni-organ ukon..vydat-rozhodnuti predmet..vyzva modalita..musi
+  předvolání se doručuje do vlastních rukou s dostatečným, zpravidla nejméně pětidenním předstihem. step..vcasPredvolani actor..urad kdo..spravni-organ ukon..dorucit-do-vlastnich-rukou predmet..vyzva modalita..musi
+  // Text neříká, zda se předstih měří od odeslání, nebo od doručení, a nevyzvednuté předvolání bývá doručeno fikcí až po jednání.
+  IF předvolaný se ze závažných důvodů nemůže dostavit. actor..ucastnik
+    předvolaný se bezodkladně omluví a uvede důvody. actor..ucastnik ukon..vyjadrit-se predmet..udaj modalita..musi
+  ELSE IF předvolaný se dostaví včas na určené místo. actor..ucastnik
+    FINISH úkon se provede.
+  ELSE ustanoveni..par60-odst1
+    IF předvolaný se nedostavil bez náležité omluvy nebo bez dostatečných důvodů. step..predvestLze
+      úřad může usnesením nařídit předvedení. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..smi
+      usnesení se doručí orgánu, který předvedení provede, a ten je doručí předváděnému. actor..urad kdo..spravni-organ ukon..dorucit predmet..usneseni modalita..musi
+      předvedení zajistí policie, jiný ozbrojený sbor nebo u obcí obecní policie. ustanoveni..par60-odst2 actor..policie kdo..policie ukon..vykonat-rozhodnuti predmet..usneseni modalita..musi
+    FINISH úřad rozhodne o dalším postupu. kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+
+FLOW Předběžné opatření ustanoveni..par61
+  STARTS WHEN je třeba zatímně upravit poměry účastníků nebo hrozí ohrožení exekuce. ustanoveni..par61-odst1
+  IF účastník o opatření požádal. ustanoveni..par61-odst2 actor..ucastnik
+    WAIT UNTIL úřad o žádosti rozhodne AT MOST 10 days step..vcasRozhodnutiPO
+    ON TIMEOUT
+      // Text neříká, co nastane, když úřad v deseti dnech nerozhodne.
+      úřad je v prodlení. actor..urad
+  ELSE ustanoveni..par61-odst1
+    úřad může opatření nařídit z moci úřední. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..smi
+  opatřením lze účastníkovi nebo jiné osobě přikázat něco vykonat, zdržet se nebo strpět, anebo zajistit věc. ustanoveni..par61-odst1 actor..urad kdo..spravni-organ ukon..ulozit-povinnost predmet..rozhodnuti modalita..smi
+  rozhodnutí se oznamuje jen tomu, koho se týká, případně i účastníkovi, který o ně požádal. ustanoveni..par61-odst2 actor..urad kdo..spravni-organ ukon..vyrozumet predmet..rozhodnuti modalita..musi
+  IF odvolává se účastník, kterému se rozhodnutí oznamuje. ustanoveni..par61-odst2 step..muzeOdvolatPO
+    odvolání nemá odkladný účinek. kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  ELSE ustanoveni..par61-odst2
+    // Jiná osoba, které opatření něco přikazuje, se odvolat nemůže.
+    FAIL odvolání podat nelze. kdo..osoba ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  IF opatření zajišťuje věc. ustanoveni..par61-odst4
+    osoba, které bylo rozhodnutí oznámeno, věc vydá. actor..ucastnik ukon..vykonat-rozhodnuti predmet..majetek modalita..musi
+    IF věc nebyla v určené lhůtě vydána.
+      věc může být tomu, kdo ji má, odňata. actor..urad kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..majetek modalita..smi
+    úřad sepíše protokol s popisem věci a vystaví potvrzení. actor..urad kdo..spravni-organ ukon..sepsat-protokol predmet..protokol modalita..musi
+  WHILE opatření trvá ustanoveni..par61-odst3
+    IF důvod, pro který bylo nařízeno, pominul. step..konecPO
+      úřad opatření bezodkladně zruší rozhodnutím. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+      // Když to úřad neudělá, opatření platí až do vykonatelnosti rozhodnutí ve věci.
+  IF opatření pozbylo účinnosti a zajištěná věc nemůže být předmětem exekuce. ustanoveni..par61-odst4
+    úřad věc vrátí osobě, které byla zajištěna. actor..urad kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..majetek modalita..musi
+  FINISH opatření skončilo. ustanoveni..par61-odst3
+
+FLOW Pořádková pokuta ustanoveni..par62
+  STARTS WHEN někdo v řízení závažně ztěžuje postup úřadu. ustanoveni..par62-odst1
+  IF nedostavil se bez omluvy na předvolání. ustanoveni..par62-odst1-pisma step..pokutaZaNedostaveni
+    // Text § 62 říká jen bez omluvy, kdežto § 60 bez náležité omluvy.
+    úřad může uložit pokutu. actor..urad kdo..spravni-organ ukon..ulozit-pokutu predmet..pokuta modalita..smi
+  ELSE IF navzdory napomenutí ruší pořádek. ustanoveni..par62-odst1-pismb
+    úřad může uložit pokutu. actor..urad kdo..spravni-organ ukon..ulozit-pokutu predmet..pokuta modalita..smi
+  ELSE IF neuposlechne pokynu úřední osoby. ustanoveni..par62-odst1-pismc
+    úřad může uložit pokutu. actor..urad kdo..spravni-organ ukon..ulozit-pokutu predmet..pokuta modalita..smi
+  ELSE IF učinil hrubě urážlivé podání. ustanoveni..par62-odst2
+    úřad může uložit pokutu. actor..urad kdo..spravni-organ ukon..ulozit-pokutu predmet..pokuta modalita..smi
+  prvním úkonem řízení o pokutě je rovnou vydání rozhodnutí. ustanoveni..par62-odst5 actor..urad kdo..spravni-organ ukon..ulozit-pokutu predmet..rozhodnuti modalita..musi
+  účastníkem je jen ten, komu má být pokuta uložena. ustanoveni..par62-odst5 kdo..spravni-organ ukon..zarucit-pravo predmet..pravo-na-spravedlivy-proces modalita..musi
+  pokuta je nejvýše 50 000 Kč a nesmí být v hrubém nepoměru k závažnosti a významu věci. ustanoveni..par62-odst3 step..pokutaVyse kdo..spravni-organ ukon..ulozit-pokutu predmet..pokuta modalita..nesmi
+  pokutu lze ukládat i opakovaně. ustanoveni..par62-odst3 kdo..spravni-organ ukon..ulozit-pokutu predmet..pokuta modalita..smi
+  odvolání proti pokutě má vždy odkladný účinek. ustanoveni..par62-odst5 kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..smi
+  pokutu vybírá úřad, který ji uložil, a příjem jde do jeho rozpočtu. ustanoveni..par62-odst4 actor..urad kdo..spravni-organ ukon..vykonat-rozhodnuti predmet..pokuta modalita..musi
+  IF pokuta je pravomocná a osoba dále plní procesní povinnosti. ustanoveni..par62-odst6
+    úřad může pokutu novým rozhodnutím prominout nebo snížit. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..pokuta modalita..smi
+  FINISH řízení o pokutě skončilo. ustanoveni..par62-odst5

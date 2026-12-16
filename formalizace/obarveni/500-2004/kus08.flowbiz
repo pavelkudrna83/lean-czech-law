@@ -1,0 +1,89 @@
+// Navrácení v předešlý stav, podněty a zahájení řízení podle § 41 až 48 správního řádu.
+FLOW Prominutí zmeškání úkonu ustanoveni..par41
+  STARTS WHEN účastník zmešká úkon, který měl udělat při ústním jednání nebo v určité lhůtě. ustanoveni..par41-odst1 actor..ucastnik
+  WAIT UNTIL pomine překážka, která účastníkovi bránila úkon udělat. ustanoveni..par41-odst2 actor..ucastnik
+  WAIT UNTIL účastník požádá o prominutí AT MOST 15 days ustanoveni..par41-odst2 step..vcasZadostOProminuti actor..ucastnik ukon..prominout-zmeskani predmet..zadost modalita..smi
+  ON TIMEOUT ustanoveni..par41-odst2
+    FAIL zmeškání už prominout nelze. kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+  IF k žádosti není připojen zmeškaný úkon. ustanoveni..par41-odst2 step..zabyvaSeZadosti
+    FINISH úřad se žádostí nezabývá. kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+  IF ode dne, kdy měl být úkon učiněn, uplynul rok. ustanoveni..par41-odst2 step..vRamciRoku
+    // Text neříká, zda rok hlídá den žádosti, nebo den rozhodnutí úřadu.
+    FAIL zmeškání nelze prominout. kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+  IF podateli hrozí vážná újma. ustanoveni..par41-odst3 step..odkladnyUcinek actor..urad
+    úřad může žádosti přiznat odkladný účinek. kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..smi
+    úřad ho nepřizná, když by újma jiných nebo veřejného zájmu byla větší. kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+  úřad, který v době žádosti vede řízení, rozhodne usnesením. ustanoveni..par41-odst6 actor..urad kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  IF podatel prokáže závažné důvody, které nastaly bez jeho viny. ustanoveni..par41-odst4 step..prominuti actor..podatel
+    IF je zjevné, že újma jiných nebo veřejného zájmu by převážila. ustanoveni..par41-odst5
+      úřad zmeškání nepromine. kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+      úřad usnesení oznámí jen podateli. ustanoveni..par41-odst7 actor..urad kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+      FAIL zmeškání zůstává.
+    úřad zmeškání promine. actor..urad kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..musi
+    úřad doplní řízení o prominutý úkon. ustanoveni..par41-odst6 actor..urad kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..musi
+    FINISH úkon platí, jako by byl učiněn včas.
+  ELSE ustanoveni..par41-odst4
+    úřad zmeškání nepromine. actor..urad kdo..spravni-organ ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+    úřad usnesení oznámí jen podateli. ustanoveni..par41-odst7 actor..urad kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    FAIL zmeškání zůstává.
+
+FLOW Povolení zpětvzetí nebo změny podání ustanoveni..par41-odst8
+  STARTS WHEN účastník chce vzít podání zpět nebo změnit jeho obsah. actor..ucastnik
+  IF účastník žádá o změnu obsahu až po vydání rozhodnutí. step..lzeZadatOZmenu
+    // U zpětvzetí text časovou hranici výslovně neuvádí.
+    FAIL o povolení už požádat nelze. kdo..ucastnik ukon..podat-zadost predmet..zadost modalita..nesmi
+  IF podateli hrozí vážná újma. step..povoleniZmeny actor..urad
+    úřad může zpětvzetí nebo změnu povolit. kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..smi
+    o žádosti se postupuje obdobně jako u prominutí zmeškání úkonu. kdo..spravni-organ ukon..rozhodnout predmet..zadost modalita..musi
+  ELSE
+    FAIL úřad povolení nedá. kdo..spravni-organ ukon..zamitnout predmet..zadost modalita..musi
+
+FLOW Vyřízení podnětu ustanoveni..par42
+  STARTS WHEN někdo podá podnět, aby úřad zahájil řízení z moci úřední. actor..podatel
+  úřad podnět přijme. actor..urad kdo..spravni-organ ukon..zjistit-stav-veci predmet..podani modalita..musi
+  IF podatel požádal o sdělení a úřad vůči němu nepostupuje podle § 46 nebo § 47. step..zasilaSdeleni
+    úřad mu do 30 dnů od obdržení podnětu sdělí, jak s ním naložil. step..sdeleniVcas actor..urad kdo..spravni-organ ukon..sdelit-udaj predmet..udaj modalita..musi
+  FINISH podnět je vyřízen.
+
+FLOW Řízení o žádosti ustanoveni..par44
+  STARTS WHEN někdo učiní úkon vůči úřadu. actor..zadatel
+  IF úkon zjevně není žádostí, nebo nejde zjistit, kdo ho učinil. ustanoveni..par43-odst1-pisma step..odlozit
+    úřad věc usnesením odloží. ustanoveni..par43-odst1 actor..urad kdo..spravni-organ ukon..zastavit-rizeni predmet..usneseni modalita..musi
+    úřad usnesení oznámí dotčené osobě, je-li známa, a podateli. ustanoveni..par43-odst2 actor..urad kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    FINISH řízení nebylo zahájeno. ustanoveni..par43-odst1
+  IF k vyřízení podání není věcně příslušný žádný úřad. ustanoveni..par43-odst1-pismb step..odlozit
+    úřad věc usnesením odloží. ustanoveni..par43-odst1 actor..urad kdo..spravni-organ ukon..zastavit-rizeni predmet..usneseni modalita..musi
+    úřad usnesení oznámí dotčené osobě, je-li známa, a podateli. ustanoveni..par43-odst2 actor..urad kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    FINISH řízení nebylo zahájeno. ustanoveni..par43-odst1
+  řízení je zahájeno dnem, kdy žádost dojde věcně a místně příslušnému úřadu. ustanoveni..par44-odst1 step..zahajenoZadosti ukon..podat-zadost predmet..zadost modalita..musi
+  IF žádost mohou podat jen více žadatelů společně. ustanoveni..par44-odst2 step..zahajeniSpolecne
+    řízení je zahájeno dnem podání posledního z nich. ukon..podat-zadost predmet..zadost modalita..musi
+    úřad o zahájení vyrozumí ostatní žadatele. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..zadost modalita..musi
+  žadatel v žádosti označí další jemu známé účastníky. ustanoveni..par45-odst1 actor..zadatel ukon..sdelit-udaj predmet..udaj modalita..musi
+  IF žádost nemá předepsané náležitosti nebo má jiné vady. ustanoveni..par45-odst2 actor..urad
+    úřad pomůže vady odstranit na místě, nebo vyzve k jejich odstranění v přiměřené lhůtě. kdo..spravni-organ ukon..vyzadat-podklad predmet..vyzva modalita..musi
+    úřad poučí žadatele, co se stane, když vady neodstraní. kdo..spravni-organ ukon..poucit predmet..zadost modalita..musi
+    úřad může řízení přerušit. kdo..spravni-organ ukon..prerusit-rizeni predmet..zadost modalita..smi
+  IF žádost je zjevně právně nepřípustná. ustanoveni..par45-odst3 step..zastavitNepripustnou
+    úřad usnesení oznámí účastníkům, kteří o zahájení věděli. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    FINISH úřad řízení zastaví. kdo..spravni-organ ukon..zastavit-rizeni predmet..zadost modalita..musi
+  IF žadatel chce žádost zúžit nebo vzít zpět. ustanoveni..par45-odst4 step..lzeVzitZpet actor..zadatel
+    žadatel to nemůže udělat od vydání rozhodnutí prvního stupně do zahájení odvolacího řízení. ukon..omezit-pravo predmet..zadost modalita..nesmi
+
+FLOW Řízení z moci úřední ustanoveni..par46
+  STARTS WHEN úřad chce zahájit řízení z moci úřední. ustanoveni..par46-odst1 actor..urad
+  IF o téže věci z téhož důvodu už běží řízení u jiného úřadu. ustanoveni..par48-odst1 step..prekazkaRizeni
+    FAIL řízení zahájit nelze. kdo..spravni-organ ukon..zahajit-z-moci-uredni predmet..pisemnost modalita..nesmi
+  IF totéž právo nebo tutéž povinnost už úřad téže osobě z téhož důvodu přiznal nebo uložil. ustanoveni..par48-odst2 step..lzePriznatZnovu
+    FAIL znovu to nelze. kdo..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..nesmi
+  úřad oznámí zahájení hlavnímu účastníkovi, a když žádného nezná, jinému účastníkovi. ustanoveni..par46-odst1 step..zahajeniZMoci actor..urad kdo..spravni-organ ukon..zahajit-z-moci-uredni predmet..pisemnost modalita..musi
+  řízení je zahájeno dnem prvního takového oznámení. ustanoveni..par46-odst2 step..zahajeniZMoci kdo..spravni-organ ukon..zahajit-z-moci-uredni predmet..pisemnost modalita..musi
+  oznámení může úřad spojit s jiným úkonem. ustanoveni..par46-odst3 actor..urad kdo..spravni-organ ukon..zahajit-z-moci-uredni predmet..pisemnost modalita..smi
+  FOR EACH hlavní účastník, kterému se zahájení oznámit nepodařilo. ustanoveni..par46-odst2
+    úřad mu ustanoví opatrovníka. actor..urad kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    usnesení o opatrovníkovi úřad doručí veřejnou vyhláškou. actor..urad kdo..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..usneseni modalita..musi
+  FOR EACH známý účastník. ustanoveni..par47-odst1
+    úřad ho bez zbytečného odkladu uvědomí o zahájení. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+  FOR EACH kdo se stal účastníkem až později a sám se nepřihlásil. ustanoveni..par47-odst2
+    úřad ho bezodkladně uvědomí, že řízení probíhá. actor..urad kdo..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+  úřad může oznámení zveřejnit i na úřední desce. ustanoveni..par47-odst3 actor..urad kdo..spravni-organ ukon..zverejnit predmet..pisemnost modalita..smi

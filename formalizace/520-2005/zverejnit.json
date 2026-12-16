@@ -1,0 +1,33 @@
+{
+  "predpis": "520/2005 Sb.",
+  "nazev": "Vyhláška o rozsahu hotových výdajů a ušlého výdělku, které správní orgán hradí jiným osobám, a o výši paušální částky nákladů řízení",
+  "zneni_k": "2026-12-16",
+  "kusu": 1,
+  "paragrafu": 7,
+  "pravidel": 14,
+  "scenaru": 14,
+  "kontrola": {
+    "celkem": 9,
+    "potvrzeno": 1
+  },
+  "nalezy": [
+    {
+      "id": "F753C3F0D",
+      "typ": "svinarna",
+      "nazev": "Nulový základ daně dopadne hůř než žádný",
+      "popis": "Živnostník se základem daně nula nebo velmi nízkým dostane náhradu ze svého přiznání, tedy nic nebo skoro nic. Kdo žádnou daňovou povinnost známou nemá, dostane náhradu z průměrné mzdy v zemi. Poctivě přiznaný slabý rok tak člověka trestá víc než chybějící přiznání.",
+      "ustanoveni": [
+        {
+          "kotva": "par_1-odst_2",
+          "text": "§ 1 odst. 2",
+          "url": "https://e-sbirka.gov.cz/sb/2005/520#par_1-odst_2"
+        }
+      ],
+      "overeni": "Při nulovém nebo nízkém základu daně vyjde náhrada nulová nebo nízká. Kdo daňovou povinnost známou nemá, dostane náhradní výpočet z průměrné mzdy. Slabý rok si člověk nezavinil a pravidlo ho přitom znevýhodní oproti tomu, kdo žádné přiznání nemá.",
+      "lean": {
+        "veta": "Pravo.NakladyRizeniVyhlaska.Kus01.failing_osvc_nulovy_zaklad",
+        "tvrzeni": "Sviňárna: živnostník s nulovým základem daně dostane za osm hodin nic, kdo žádné daňové přiznání nemá, dostane 2 136 Kč z průměrné mzdy."
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+// Zástupce účastníka a opatrovník podle § 31 a § 32 správního řádu.
+FLOW Zastoupení účastníka a opatrovník ustanoveni..par31
+  STARTS WHEN v řízení vystupuje účastník, který potřebuje zástupce. actor..ucastnik
+  // Zástupcem je zákonný zástupce, opatrovník nebo zmocněnec.
+  IF účastník nemá procesní způsobilost. step..musiZakonnyZastupce ustanoveni..par32-odst1
+    IF účastník nemá zákonného zástupce, nebo ho zástupce nemůže zastupovat, a nemá opatrovníka podle zvláštního zákona. step..duvodPismA ustanoveni..par32-odst2-pisma
+      RUN FLOW Ustanovení opatrovníka
+    ELSE
+      Účastníka zastupuje zákonný zástupce. actor..zakonny-zastupce kdo..zastupce ukon..zastupovat predmet..pravo-na-spravedlivy-proces modalita..musi
+      FINISH
+  ELSE IF účastník spadá pod některý další důvod z písmen b) až i). ustanoveni..par32-odst2
+    RUN FLOW Ustanovení opatrovníka
+  ELSE
+    Účastník jedná sám nebo přes zmocněnce. actor..ucastnik ukon..vyjadrit-se predmet..podani modalita..smi
+    FINISH
+
+FLOW Ustanovení opatrovníka ustanoveni..par32-odst2
+  STARTS WHEN správní orgán zjistí důvod podle § 32 odst. 2. actor..spravni-organ
+  IF jde o osobu neznámého pobytu, osobu, které se nedaří doručovat, nebo osobu neznámou. ustanoveni..par32-odst3
+    Správní orgán posoudí, zda se účastníkovi ukládá povinnost nebo odnímá právo. step..zatezujici kdo..spravni-organ ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    // Zda sem patří i pouhé omezení práva, text nerozhoduje.
+    IF rozhodnutí na účastníka takto nedopadá. step..doruceniVyhlaskou
+      Správní orgán doručuje veřejnou vyhláškou. actor..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+      FINISH
+  Správní orgán rozhodne, že opatrovníka ustanoví. step..ustanovitOpatrovnika kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  Správní orgán vybere osobu, která o opatrovance pečuje, nebo jinou vhodnou osobu. ustanoveni..par32-odst4 kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  IF lze mít důvodně za to, že vybraná osoba má zájem na výsledku řízení. step..lzeUstanovit ustanoveni..par32-odst4
+    Správní orgán vybere jinou osobu. kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  IF vybrané osobě brání v přijetí závažné důvody. step..musiPrijmout ustanoveni..par32-odst4
+    Správní orgán vybere jinou osobu. kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  ELSE
+    Vybraná osoba musí funkci přijmout. actor..opatrovnik kdo..opatrovnik ukon..prijmout-funkci predmet..funkce-opatrovnika modalita..musi
+  Správní orgán vydá usnesení o ustanovení opatrovníka. actor..spravni-organ ustanoveni..par32-odst5 ukon..vydat-rozhodnuti predmet..usneseni modalita..musi
+  IN PARALLEL ustanoveni..par32-odst6
+    BRANCH
+      Usnesení se oznámí opatrovníkovi. actor..opatrovnik kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+    BRANCH
+      IF povaha věci ani stav opatrovance oznámení nevylučují. step..oznamitOpatrovanci
+        Usnesení se oznámí opatrovanci. actor..opatrovanec kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+  WHILE funkce opatrovníka trvá. step..opatrovnikTrva ustanoveni..par32-odst8
+    // Text nerozhoduje, zda funkce končí už pominutím důvodu, nebo až poznámkou ve spisu.
+    Písemnosti pro opatrovance se doručují opatrovníkovi. step..vcasOdvolaniPresOpatrovnika kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+    IF opatrovník nedbá o zájmy opatrovance nebo má zájem na výsledku řízení. step..vymenitOpatrovnika ustanoveni..par32-odst7
+      Správní orgán usnesením zruší ustanovení a ustanoví opatrovníkem někoho jiného. actor..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  // Funkce zaniká zastoupením zákonným zástupcem, nabytím procesní způsobilosti nebo pominutím důvodů.
+  IF o zániku funkce je pochybnost. ustanoveni..par32-odst8
+    Správní orgán rozhodne usnesením a oznámí ho opatrovníkovi a opatrovanci nebo jeho zákonnému zástupci. actor..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+  ELSE
+    Správní orgán zánik poznamená do spisu, jakmile se o něm dozví. actor..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  FINISH

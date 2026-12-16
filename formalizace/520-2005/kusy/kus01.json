@@ -1,0 +1,112 @@
+{
+  "kus": "01",
+  "modul": "Pravo.NakladyRizeniVyhlaska.Kus01",
+  "paragrafy": [
+    "par_1",
+    "par_2",
+    "par_3",
+    "par_4",
+    "par_5",
+    "par_6",
+    "par_7"
+  ],
+  "pravidel": 14,
+  "scenaru": 14,
+  "model": "opus",
+  "datum": "2026-12-16",
+  "nalezy": [
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_1-odst_1",
+        "par_1-odst_2"
+      ],
+      "nazev": "Strop pro zaměstnance odkazuje na odstavec, který se na ně nevztahuje",
+      "popis": "Náhrada zaměstnance nesmí převýšit maximální částku podle odstavce 2. Jenže odstavec 2 platí jen pro lidi mimo pracovní poměr a žádnou maximální částku výslovně nespočítá, jen strop základu daně 486 000 Kč. Podle jednoho čtení dostane dobře placený zaměstnanec jen tento strop přepočtený na hodinu, podle druhého celý ušlý výdělek. Rozdíl nese zaměstnanec s vyšším výdělkem.",
+      "scenar": "vyklad_strop_zamestnance",
+      "scenar_popis": "Výklad: zaměstnanec s výdělkem 300 Kč za hodinu ztratí za osm hodin 2 400 Kč. Se stropem z odstavce 2 dostane jen 1 944 Kč, bez něj celých 2 400 Kč."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_1-odst_1"
+      ],
+      "nazev": "Průměrný výdělek, nebo skutečná ztráta",
+      "popis": "Vyhláška počítá náhradu jako průměrný hodinový výdělek krát hodiny nepřítomnosti, ale zároveň chce od zaměstnavatele potvrzení, zda a o kolik výdělek sníží. Když zaměstnavatel výdělek nesníží nebo ho sníží méně, není jasné, jestli úřad zaplatí podle průměru, nebo jen skutečnou ztrátu. Jeden člověk tak může dostat plnou náhradu i nic.",
+      "scenar": "vyklad_zamestnavatel_nesnizi",
+      "scenar_popis": "Výklad: zaměstnavatel podle potvrzení výdělek nesníží. Podle průměru náleží 1 600 Kč, podle skutečné ztráty nic."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_1-odst_2"
+      ],
+      "nazev": "Na co se vztahuje osm hodin denně",
+      "popis": "Omezení na osm hodin za den stojí na konci věty o náhradním výpočtu z průměrné mzdy. Není jasné, zda platí i pro výpočet ze základu daně a pro zaměstnance. Živnostník, který stráví u úkonu deset hodin, tak dostane zaplaceno buď deset, nebo osm hodin.",
+      "scenar": "vyklad_osm_hodin_osvc",
+      "scenar_popis": "Výklad: živnostník se základem daně 400 000 Kč stráví u úkonu deset hodin. Bez denního omezení dostane 2 000 Kč, s omezením na osm hodin 1 600 Kč."
+    },
+    {
+      "typ": "svinarna",
+      "ustanoveni": [
+        "par_1-odst_2"
+      ],
+      "nazev": "Nulový základ daně dopadne hůř než žádný",
+      "popis": "Živnostník se základem daně nula nebo velmi nízkým dostane náhradu ze svého přiznání, tedy nic nebo skoro nic. Kdo žádnou daňovou povinnost známou nemá, dostane náhradu z průměrné mzdy v zemi. Poctivě přiznaný slabý rok tak člověka trestá víc než chybějící přiznání.",
+      "scenar": "failing_osvc_nulovy_zaklad",
+      "scenar_popis": "Sviňárna: živnostník s nulovým základem daně dostane za osm hodin nic, kdo žádné daňové přiznání nemá, dostane 2 136 Kč z průměrné mzdy."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_2-odst_1"
+      ],
+      "nazev": "Kdy chybí vazba na obec úkonu",
+      "popis": "Cestovné se hradí, pokud člověk nemá v obci místo pobytu, nezdržuje se tam nebo tam nepracuje. Dá se to číst tak, že stačí, aby chyběla jedna z těch vazeb, i tak, že musí chybět všechny. Kdo bydlí jinde a v obci úkonu jen pracuje, dostane podle prvního čtení cestovné, podle druhého nic. Paragraf 3 odst. 2 mluví ve prospěch druhého čtení, ale text § 2 to neříká.",
+      "scenar": "vyklad_bydli_jinde_pracuje_v_obci",
+      "scenar_popis": "Výklad: osoba bydlí jinde, ale v obci úkonu pracuje. Když stačí jedna chybějící vazba, dostane jízdenku 150 Kč, když musí chybět všechny, nedostane nic."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_2-odst_1",
+        "par_4",
+        "par_5"
+      ],
+      "nazev": "Stravné a ubytování místní osobě",
+      "popis": "Podmínka, že se cestovní výdaje hradí jen přespolním, stojí v § 2. Stravné a ubytování jsou v § 4 a 5 bez jakékoli podmínky, přitom zákon o cestovních náhradách, na který vyhláška odkazuje, je k cestovním náhradám řadí. Člověk z místa, kterého úřad drží celý den, tak stravné dostane, nebo nedostane podle toho, jak úředník čte.",
+      "scenar": "vyklad_stravne_mistni",
+      "scenar_popis": "Výklad: místní osoba u celodenního úkonu. Je-li stravné cestovní výdaj, nedostane nic, jinak dostane stravné v plné sazbě (zde příkladně 300 Kč)."
+    },
+    {
+      "typ": "lemplovina",
+      "ustanoveni": [
+        "par_6-odst_2"
+      ],
+      "nazev": "Složitý případ a znalec jednou, nebo dvakrát",
+      "popis": "Paušál se zvyšuje o 1 500 Kč ve zvlášť složitých případech nebo když byl přibrán znalec jiného oboru než psychiatrie. Když platí obojí, není jasné, jestli jde o jedno zvýšení, nebo o dvě. Účastník pak zaplatí 2 500 Kč, nebo 4 000 Kč.",
+      "scenar": "vyklad_slozity_a_znalec",
+      "scenar_popis": "Výklad: zvlášť složitý případ s jedním znalcem z jiného oboru než psychiatrie stojí 4 000 Kč, když se zvýšení sčítají, a 2 500 Kč, když jde o jedno zvýšení."
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_1-odst_1",
+        "par_1-odst_2"
+      ],
+      "nazev": "Zaměstnanec, který zároveň podniká",
+      "popis": "Odstavec 2 platí jen pro toho, kdo není v pracovním poměru. Kdo má malý úvazek a vedle toho živnost, dostane náhradu jen za ztrátu u zaměstnavatele. Ušlý výdělek z podnikání v ten den vyhláška neřeší vůbec.",
+      "scenar": null
+    },
+    {
+      "typ": "netahlovina",
+      "ustanoveni": [
+        "par_1-odst_1"
+      ],
+      "nazev": "Zaměstnavatel potvrzení nevydá",
+      "popis": "U zaměstnance úřad zjišťuje ušlý výdělek jen z potvrzení zaměstnavatele. Když ho zaměstnavatel nevydá nebo zanikl, vyhláška žádný náhradní postup nemá, na rozdíl od lidí mimo pracovní poměr, u kterých se pak počítá z průměrné mzdy. Zaměstnanec tak může zůstat bez náhrady, i když za nic nemůže.",
+      "scenar": null
+    }
+  ],
+  "odkazy_eu": []
+}

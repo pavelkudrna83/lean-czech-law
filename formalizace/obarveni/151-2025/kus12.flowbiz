@@ -1,0 +1,65 @@
+// Zákon 151/2025 Sb., § 45 až 51: komu se dávka vyplácí, jak a kdy, doplatek a povinnosti domácnosti.
+FLOW Výplata dávky ustanoveni..par46
+  STARTS WHEN Úřad práce dávku přizná. ustanoveni..par45-odst1 actor..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..musi
+  Příjemcem dávky je člen domácnosti určený podle § 78. ustanoveni..par45-odst1 kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..musi
+  IF Výplatou příjemci by se nedosáhlo účelu dávky, poškodila by členy domácnosti, nebo ji příjemce nemůže přijímat. ustanoveni..par45-odst2 actor..urad-prace
+    Úřad práce z moci úřední ustanoví zvláštního příjemce. step..lzeUstanovitZvlastniho ukon..zahajit-z-moci-uredni predmet..davka-ssp modalita..smi
+    Zvláštním příjemcem může být jen fyzická nebo právnická osoba, která s tím souhlasí. kdo..zvlastni-prijemce ukon..vyjadrit-se predmet..zadost modalita..musi
+    Zvláštní příjemce použije dávku ve prospěch členů domácnosti. ustanoveni..par45-odst3 actor..zvlastni-prijemce ukon..plnit predmet..davka-ssp modalita..musi
+  IF Členům domácnosti hrozí ztráta bydlení. ustanoveni..par47-odst1 actor..urad-prace
+    Úřad práce může z moci úřední rozhodnout o přímé úhradě nákladů na bydlení až do výše dávky. step..primaUhrada ukon..vyplatit-davku predmet..naklady-na-bydleni modalita..smi
+    Přímou úhradu posílá na účet toho, kdo poskytuje bydlení, služby nebo energie. ustanoveni..par47-odst2 kdo..urad-prace ukon..vyplatit-davku predmet..naklady-na-bydleni modalita..musi
+    Přímá úhrada se stanoví na dobu neurčitou. ustanoveni..par47-odst3 kdo..urad-prace ukon..vyplatit-davku predmet..naklady-na-bydleni modalita..musi
+  FOR EACH kalendářní měsíc, za který dávka náleží ustanoveni..par46-odst1 actor..urad-prace
+    Dávka se vyplatí v měsíci bezprostředně následujícím. step..mesicVyplaty ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+    IF Dávka za měsíc nedosahuje 300 Kč.
+      Částky se sčítají a vyplatí se, až součet dosáhne 300 Kč. step..vyplataMalych kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+      Nejpozději se vyplatí do konce dvanáctého měsíce od prvního měsíce pod 300 Kč. kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+    IF Příjemce v předchozím měsíci požádal o změnu účtu nebo způsobu výplaty. ustanoveni..par46-odst3
+      Úřad práce vyplácí novým způsobem od měsíce po žádosti. step..naNovyUcet ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+    IF Příjemce má platební účet nebo může disponovat účtem manžela či partnera. ustanoveni..par46-odst2
+      Dávka jde převodem na tento účet v české měně. kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+    ELSE
+      Dávka jde poštovní poukázkou na náklady příjemce. kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+    IF Příjemce žije v cizině. ustanoveni..par46-odst4
+      Dávka se nevyplácí, pokud přímo použitelný předpis Evropské unie nestanoví jinak. kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..nesmi
+    IF Domácnosti už nehrozí ztráta bydlení. ustanoveni..par47-odst3
+      Úřad práce z moci úřední ukončí přímou úhradu. step..trvaPrimaUhrada ukon..vyplatit-davku predmet..naklady-na-bydleni modalita..musi
+  // Dávka je chráněna před exekucí i srážkami.
+  Dávku nelze postihnout výkonem rozhodnutí, exekucí ani dohodou o srážkách. ustanoveni..par50 kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..davka-ssp modalita..nesmi
+
+FLOW Oprava výše dávky ustanoveni..par48
+  STARTS WHEN Úřad práce zjistí chybu ve výši dávky nebo člověk požádá o doplacení. actor..urad-prace ukon..zjistit-stav-veci predmet..davka-ssp modalita..musi
+  IF Dávka byla přiznána nebo vyplacena v nižší částce, odepřena nebo přiznána od pozdějšího data.
+    Úřad práce dávku přizná nebo zvýší nejvýše 3 roky nazpět. step..doplatekOd kdo..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+    Tři roky se počítají ode dne zjištění nebo ode dne podání žádosti o doplacení. kdo..urad-prace ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+  ELSE IF Dávka byla přiznána ve vyšší částce, než náleží. ustanoveni..par49
+    Úřad práce ji odejme nebo sníží od měsíce po měsíci, za který byla vyplacena. step..odejmutiOd kdo..urad-prace ukon..odejmout-davku predmet..davka-ssp modalita..musi
+
+FLOW Povinnosti domácnosti ustanoveni..par51
+  STARTS WHEN Dávka je přiznána. ustanoveni..par51-odst1 actor..clen-domacnosti
+  WAIT UNTIL Člen domácnosti ohlásí změnu doložených nebo uvedených skutečností AT MOST 8 days ustanoveni..par51-odst1 ukon..ohlasit-zmenu predmet..udaj modalita..musi
+    Lhůta běží ode dne, kdy ke změně došlo. step..vcasOhlaseni kdo..clen-domacnosti ukon..zachovat-lhutu predmet..lhuta modalita..musi
+  ON TIMEOUT ustanoveni..par51-odst1
+    // Následek opožděného ohlášení tento kus neupravuje.
+    Člen domácnosti porušil oznamovací povinnost. kdo..clen-domacnosti ukon..ohlasit-zmenu predmet..udaj modalita..nesmi
+  IF Skončilo předchozí rozhodné období. ustanoveni..par51-odst2 actor..prijemce-davky
+    Příjemce nebo jiný člen doloží rozhodné příjmy a náklady na bydlení do konce prvního následujícího měsíce. step..nasledekDolozeni ukon..dolozit predmet..prijem modalita..musi
+    Nedokládají se příjmy, které sdělí zaměstnavatel, příjmy OSVČ, z nájmů a dávky vyplácené Úřadem práce nebo ČSSZ. ustanoveni..par51-odst2-pisma ukon..dolozit predmet..prijem modalita..nesmi
+    Nedokládají se náklady na bydlení, které sdělí dodavatel energií, u domácností s příjmem do 1,43násobku životního minima. ustanoveni..par51-odst2-pismb ukon..dolozit predmet..naklady-na-bydleni modalita..nesmi
+    IF Doklady nepřišly do konce prvního měsíce. ustanoveni..par51-odst3 actor..urad-prace
+      Úřad práce zastaví výplatu od splátky za tento měsíc. ukon..vyplatit-davku predmet..davka-ssp modalita..nesmi
+    IF Doklady nepřišly ani do konce třetího měsíce. ustanoveni..par51-odst3
+      Nárok na dávku zaniká. kdo..urad-prace ukon..odejmout-davku predmet..davka-ssp modalita..musi
+      FINISH
+  IF Orgán státní sociální pomoci vyzve člena domácnosti k osvědčení rozhodných skutečností. ustanoveni..par51-odst4 actor..organ-ssp
+    WAIT UNTIL Člen domácnosti výzvě vyhoví AT MOST 8 days kdo..clen-domacnosti ukon..dolozit predmet..udaj modalita..musi
+      Lhůta běží ode dne doručení výzvy, pokud orgán neurčil delší. step..lhutaVyzvy kdo..urad-prace ukon..zachovat-lhutu predmet..lhuta modalita..musi
+    ON TIMEOUT
+      IF Člen domácnosti byl ve výzvě na následek upozorněn. step..sankce actor..urad-prace
+        Úřad práce žádost zamítne, dávku odejme nebo sníží. ukon..zamitnout predmet..davka-ssp modalita..musi
+  IF Výše dávky závisí na zdravotním stavu a orgán vyzve člena domácnosti k vyšetření. ustanoveni..par51-odst5 actor..organ-ssp
+    Člen domácnosti se podrobí vyšetření ve lhůtě, kterou orgán stanoví. actor..clen-domacnosti ukon..dolozit predmet..udaj modalita..musi
+    Náklady poskytovatele zdravotních služeb hradí Úřad práce. actor..urad-prace ukon..zaplatit predmet..naklady-rizeni modalita..musi
+    IF Člen domácnosti se vyšetření nepodrobil a byl na následek upozorněn. step..sankce actor..urad-prace
+      Úřad práce žádost zamítne, dávku odejme nebo sníží. ukon..zamitnout predmet..davka-ssp modalita..musi

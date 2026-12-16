@@ -1,0 +1,67 @@
+// Doručování fyzickým a právnickým osobám, do ciziny a uložení písemnosti podle § 20 až 23 správního řádu.
+FLOW Doručení fyzické osobě ustanoveni..par20
+  STARTS WHEN úřad doručuje písemnost fyzické osobě. ustanoveni..par20-odst1
+  Doručovatel zvolí místo, kam smí písemnost doručit. ustanoveni..par20-odst1 step..mistoFO actor..dorucovatel ukon..dorucit predmet..pisemnost modalita..smi
+  // Adresa pro doručování, trvalý pobyt, ve věcech podnikání místo podnikání, elektronická adresa nebo kdekoli, kde adresáta zastihne.
+  IF doručuje sám úřad ustanoveni..par20-odst1
+    Doručovatel smí doručit i mimo územní obvod úřadu. kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..smi
+  IF písemnost souvisí s podnikáním a jde do místa podnikání ustanoveni..par20-odst5
+    Postupuje se obdobně jako u právnické osoby. kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..musi
+    RUN FLOW Doručení právnické osobě
+  IF adresát je advokát, notář, soudní exekutor nebo jiný poskytovatel právní pomoci ustanoveni..par20-odst6
+    Písemnost mohou převzít i jeho koncipienti, zaměstnanci a společníci. kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..smi
+    Pro doručení platí obdobně pravidla pro právnické osoby. kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..musi
+  IF písemnost se doručuje do vlastních rukou ustanoveni..par20-odst2
+    Písemnost převezme adresát. kdo..dorucovatel ukon..dorucit-do-vlastnich-rukou predmet..pisemnost modalita..musi
+    IF adresát zmocnil jinou osobu písemnou plnou mocí step..zmocnenecFO
+      Zmocněnec ji převezme, když má plná moc ověřený podpis nebo byla udělena před doručujícím orgánem. kdo..zastupce ukon..dorucit-do-vlastnich-rukou predmet..pisemnost modalita..smi
+  ELSE IF převzetí má být potvrzeno ustanoveni..par20-odst3 step..zpusobFO
+    Písemnost převezme adresát nebo jiná vhodná osoba z místa či okolí, která souhlasí s předáním. kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..smi
+    Doručeno je dnem, kdy ji převzala tato osoba. step..denDoruceniFO kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..musi
+  ELSE ustanoveni..par20-odst4
+    Písemnost lze vložit do domovní schránky nebo na jiné vhodné místo. kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..smi
+    // Odstavec 4 spojuje podmínky slovem nebo, viz vyklad_schranka_nebo_a.
+  IF adresát nebyl zastižen a jinak doručit nešlo ustanoveni..par23-odst1 step..ulozit
+    RUN FLOW Uložení písemnosti
+  FINISH
+
+FLOW Doručení právnické osobě ustanoveni..par21
+  STARTS WHEN úřad doručuje písemnost právnické osobě. ustanoveni..par21-odst1
+  Doručovatel zvolí místo, kam smí písemnost doručit. ustanoveni..par21-odst1 step..mistoPO actor..dorucovatel ukon..dorucit predmet..pisemnost modalita..smi
+  // Adresa pro doručování, sídlo, organizační složka, jíž se řízení týká, nebo elektronická adresa.
+  IF jde o zahraniční právnickou osobu a písemnost se netýká její české složky ustanoveni..par21-odst1
+    RUN FLOW Doručení do ciziny
+  IF písemnost se doručuje do vlastních rukou ustanoveni..par21-odst2 step..zpusobPO
+    Převezme ji osoba podle § 30 nebo osoba pověřená přijímat písemnosti. kdo..zastupce ukon..dorucit-do-vlastnich-rukou predmet..pisemnost modalita..musi
+  ELSE IF převzetí má být potvrzeno ustanoveni..par21-odst4
+    Převezme ji oprávněná osoba, osoba s razítkem adresáta nebo jiná vhodná osoba se souhlasem. kdo..zastupce ukon..dorucit predmet..pisemnost modalita..smi
+  ELSE ustanoveni..par21-odst5
+    Písemnost lze vložit do domovní schránky nebo na jiné vhodné místo. kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..smi
+  IF v sídle nikdo nebyl zastižen ustanoveni..par21-odst3
+    Úřad může doručit osobám podle § 30 na jejich adresu. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..smi
+    Právnická osoba se nemůže dovolat prázdného sídla při žádosti o prominutí zmeškání. step..duvodProPromineniPO kdo..osoba ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+  IF nikdo, komu lze doručit, nebyl zastižen a jinak doručit nešlo ustanoveni..par23-odst2
+    RUN FLOW Uložení písemnosti
+  Pro správní a jiné orgány veřejné moci platí totéž přiměřeně. ustanoveni..par21-odst6 kdo..dorucovatel ukon..dorucit predmet..pisemnost modalita..musi
+  FINISH
+
+FLOW Doručení do ciziny ustanoveni..par22
+  STARTS WHEN adresát se zdržuje v cizině nebo tam má sídlo, pobyt či adresu pro doručování.
+  Úřad doručí přes poštu nebo pověřený orgán státní správy. actor..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+  TRY step..postupCizina
+    Písemnost je doručena. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+  ON FAILURE
+    Úřad ustanoví adresátovi opatrovníka. kdo..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  FINISH
+
+FLOW Uložení písemnosti ustanoveni..par23
+  STARTS WHEN doručovatel adresáta nezastihl a jinak doručit nešlo. ustanoveni..par23-odst1
+  Písemnost se uloží u úřadu, který ji vyhotovil, nebo u obecního úřadu či pošty, když doručují oni. ustanoveni..par23-odst3 step..pripustneUlozeni kdo..dorucovatel ukon..ulozit-pisemnost predmet..pisemnost modalita..musi
+  Doručovatel vloží do schránky oznámení s místem, dnem a hodinami vyzvednutí. ustanoveni..par23-odst4 actor..dorucovatel ukon..vyrozumet predmet..pisemnost modalita..musi
+  Spolu s oznámením adresát dostane poučení o následcích podle § 24 a označení a adresu úřadu. ustanoveni..par23-odst5 kdo..dorucovatel ukon..poucit predmet..pouceni modalita..musi
+  // Následek chybějícího poučení text neupravuje.
+  WAIT UNTIL adresát si písemnost vyzvedne AT MOST 15 days ustanoveni..par23-odst4 step..vyzvednutoVcas
+  // Doručena je podle § 24 už desátým dnem, viz svinarna_vyzvednuti_ve_lhute_odvolani_pozde.
+  ON TIMEOUT
+    Písemnost se vrátí úřadu, který ji vyhotovil. step..denVraceni kdo..dorucovatel ukon..postoupit predmet..pisemnost modalita..musi
+  FINISH

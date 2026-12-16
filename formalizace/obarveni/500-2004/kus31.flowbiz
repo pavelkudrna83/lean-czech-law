@@ -1,0 +1,77 @@
+// Kus 31 správního řádu: nadřízený správní orgán, přechodná ustanovení, zrušení starého řádu a účinnost.
+FLOW NadrizenySpravniOrgan ustanoveni..par178
+  STARTS WHEN je třeba určit nadřízený správní orgán. ustanoveni..par178-odst1
+  IF jde o orgán obce. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    FINISH nadřízeným je krajský úřad. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE IF jde o orgán kraje v samostatné působnosti. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    FINISH nadřízeným je Ministerstvo vnitra. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE IF jde o orgán kraje v přenesené působnosti. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    FINISH nadřízeným je věcně příslušný ústřední správní úřad. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE IF jde o jinou veřejnoprávní korporaci. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    IF nějaký správní orgán je pověřen dozorem nad korporací.
+      FINISH nadřízeným je orgán pověřený dozorem. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+    ELSE
+      // Text neříká, kdo je nadřízený, když dozorem není pověřen nikdo.
+      FAIL nadřízený orgán nelze určit.
+  ELSE IF jde o osobu pověřenou výkonem veřejné správy. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    IF zvláštní zákon určuje orgán, který rozhoduje o odvolání.
+      FINISH nadřízeným je tento odvolací orgán. kdo..odvolaci-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+    ELSE
+      FINISH nadřízeným je orgán, který osobu pověřil. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE IF jde o ministerstvo. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    IF ministr si konkrétní pravomoc vyhradil.
+      FINISH nadřízeným je ministr. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+    ELSE
+      FINISH nadřízeným je státní tajemník ministerstva. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE IF jde o jiný ústřední správní úřad. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    FINISH nadřízeným je vedoucí tohoto úřadu. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE IF jde o státního tajemníka, ministra nebo vedoucího jiného ústředního úřadu. step..nadrizenyZvlastni ustanoveni..par178-odst2
+    // Vedoucím ministerstva je ministr, takže ministr i vedoucí úřadu jsou nadřízení sami sobě.
+    FINISH nadřízeným je vedoucí příslušného ústředního správního úřadu. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE IF zvláštní zákon nadřízený orgán určuje. step..nadrizenyObecny ustanoveni..par178-odst1
+    FINISH nadřízeným je orgán podle zvláštního zákona. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  ELSE step..nadrizenyObecny ustanoveni..par178-odst1
+    FINISH nadřízeným je orgán, který rozhoduje o odvolání, popřípadě vykonává dozor. kdo..nadrizeny-organ ukon..stanovit-podminku predmet..pravomoc modalita..musi
+
+FLOW PrechodRizeni ustanoveni..par179
+  STARTS WHEN je třeba určit, podle kterého předpisu se postupuje. ustanoveni..par179-odst1
+  IF řízení bylo zahájeno před účinností a nebylo před ní pravomocně skončeno. step..predpisDokonceni ustanoveni..par179-odst1
+    FINISH řízení se dokončí podle dosavadních předpisů. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  ELSE IF odvolací orgán rozhodnutí před účinností zrušil a vrátil k novému projednání. step..predpisDokonceni ustanoveni..par179-odst1
+    FINISH nové projednání proběhne podle dosavadních předpisů. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  ELSE IF řízení bylo pravomocně skončeno před účinností a jde o přezkum, obnovu nebo nové rozhodnutí. step..predpisMimoradne ustanoveni..par179-odst2
+    FINISH postupuje se podle nového zákona včetně lhůt k zahájení. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  ELSE IF výkon rozhodnutí byl zahájen před účinností. step..predpisVykonu ustanoveni..par179-odst3
+    FINISH výkon se dokončí podle dosavadních předpisů. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  ELSE
+    FINISH postupuje se podle nového zákona. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+
+FLOW NeuplnaUpravaVeZvlastnichZakonech ustanoveni..par180
+  STARTS WHEN zvláštní předpis řízení neupravuje v celém rozsahu. ustanoveni..par180-odst1
+  IF cílem řízení je vydání rozhodnutí. ustanoveni..par180-odst1
+    FINISH v nezbytných otázkách se postupuje podle správního řádu včetně části druhé. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  ELSE ustanoveni..par180-odst2
+    FINISH v nezbytných otázkách, které nejde vyřešit podle zvláštního předpisu, se postupuje podle části čtvrté. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+
+FLOW RozhodnutiNeboUsneseni ustanoveni..par181
+  STARTS WHEN starý předpis žádá rozhodnutí tam, kde správní řád žádá usnesení.
+  FINISH správní orgán vydá usnesení. kdo..spravni-organ ukon..vydat-rozhodnuti predmet..usneseni modalita..musi
+
+FLOW NicotnostAStareUkony ustanoveni..par182
+  STARTS WHEN někdo namítá nicotnost úkonu správního orgánu. ustanoveni..par182-odst1
+  // Text neříká, zda má přednost § 182 odst. 1, nebo dokončení starého řízení podle § 179 odst. 1.
+  IF úkon byl učiněn po účinnosti zákona. step..nicotnostPouzitelna ustanoveni..par182-odst1
+    FINISH nicotnost se posoudí podle nového zákona. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  ELSE step..nicotnostPouzitelna ustanoveni..par182-odst1
+    FAIL ustanovení o nicotnosti se nepoužijí. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..nesmi
+
+FLOW StareVerejnopravniSmlouvy ustanoveni..par182-odst2
+  STARTS WHEN jde o veřejnoprávní smlouvu uzavřenou před účinností.
+  IF jde o vznik smlouvy nebo o nárok vzniklý před účinností. step..predpisSmlouvy
+    FINISH posoudí se podle dosavadních předpisů. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  ELSE step..predpisSmlouvy
+    FINISH smlouva se řídí novým zákonem. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+
+FLOW ZruseniStarehoRadu ustanoveni..par183
+  STARTS WHEN nastane den účinnosti 1. ledna 2006. step..ucinnost ustanoveni..par184
+  FINISH zákon č. 71/1967 Sb. se zrušuje. kdo..zakonodarce ukon..zrusit-ustanoveni predmet..ustanoveni-zakona modalita..musi

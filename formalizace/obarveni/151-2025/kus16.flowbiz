@@ -1,0 +1,26 @@
+FLOW posouzeni-neoduvodnitelne-zateze-systemu ustanoveni..par67 actor..urad-prace
+  STARTS WHEN o dávku požádá občan jiného členského státu EU nebo jeho rodinný příslušník. ustanoveni..par67-odst1 actor..zadatel ukon..podat-zadost predmet..zadost modalita..smi
+  IF osoba je hlášena k pobytu déle než 3 měsíce a nemá trvalý pobyt. ustanoveni..par67-odst1 step..posuzujeSe
+    FOR EACH člen domácnosti takové osoby. ustanoveni..par67-odst2
+      Úřad práce posoudí člena domácnosti za stejných podmínek. step..posuzujeSe ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  ELSE
+    FINISH zátěž systému se neposuzuje. ustanoveni..par67-odst1 ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+  // Ochrana uchazeče podle písmen g) a h) trvá šest měsíců od vzetí do evidence.
+  // Text neříká, ke kterému dni se posuzuje.
+  Úřad práce určí den, ke kterému posuzuje ochranu uchazeče. ustanoveni..par67-odst3-pismg step..denPosouzeni ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  Úřad práce ověří, že od vzetí do evidence neuplynulo šest měsíců. ustanoveni..par67-odst3-pismh step..chranenUchazec ukon..zjistit-stav-veci predmet..udaj-z-evidence modalita..musi
+  IF osoba splňuje některý důvod podle odstavce 3. ustanoveni..par67-odst3 step..nepovazujeSe
+    FINISH osoba se nepovažuje za neodůvodnitelnou zátěž systému. ustanoveni..par67-odst3 ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  ELSE
+    IN PARALLEL úřad práce hodnotí osobu systémem bodů. ustanoveni..par67-odst4
+      Úřad práce přidělí body za délku hlášeného pobytu. ustanoveni..par67-odst5-pisma step..bodyPobyt ukon..zjistit-stav-veci predmet..udaj modalita..musi
+      Úřad práce přidělí body za počet měsíců pojištění nebo přípravy. ustanoveni..par67-odst5-pismb step..bodyPojisteni ukon..zjistit-stav-veci predmet..udaj modalita..musi
+      Úřad práce zahrne dobu zaměstnání i dobu přípravy na povolání. ustanoveni..par67-odst4-pismc step..bodyPojisteniAPriprava ukon..zjistit-stav-veci predmet..udaj modalita..musi
+      Úřad práce přidělí body za vzdělání. ustanoveni..par67-odst5-pismc step..bodyVzdelani ukon..zjistit-stav-veci predmet..udaj modalita..musi
+      Úřad práce přidělí body, když by osobě nebyla věnována zvýšená péče. ustanoveni..par67-odst5-pismd step..bodyPece ukon..zjistit-stav-veci predmet..udaj modalita..musi
+      Úřad práce zjistí, zda míra nezaměstnanosti v okrese přesáhla průměr o více než 10 %. ustanoveni..par67-odst5-pisme-bod1 step..nadDeset ukon..zjistit-stav-veci predmet..udaj-z-evidence modalita..musi
+      Úřad práce zjistí, zda míra přesáhla průměr přesně o 10 %. ustanoveni..par67-odst5-pisme-bod2 step..presneDeset ukon..zjistit-stav-veci predmet..udaj-z-evidence modalita..musi
+      Úřad práce přidělí body za míru nezaměstnanosti v okrese za předchozí měsíc. ustanoveni..par67-odst5-pisme step..bodyNezamestnanost ukon..zjistit-stav-veci predmet..udaj-z-evidence modalita..musi
+    Úřad práce body sečte. ustanoveni..par67-odst5 step..bodyCelkem ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    // Kolik bodů stačí a co z nich plyne, tento kus neurčuje.
+    FINISH úřad práce použije součet bodů při posouzení zátěže systému. ustanoveni..par67-odst4 ukon..zjistit-stav-veci predmet..udaj modalita..musi

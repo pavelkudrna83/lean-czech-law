@@ -1,0 +1,55 @@
+// Změny příslušnosti podle § 131 a § 132 správního řádu.
+FLOW změna příslušnosti ustanoveni..par131
+  STARTS WHEN vznikne důvod ke změně příslušnosti nebo o ni někdo požádá.
+  IF jde o převzetí věci nadřízeným orgánem. ustanoveni..par131-odst1
+    IF věc patří orgánu územního samosprávného celku v samostatné působnosti. ustanoveni..par131-odst3 step..muzePrevzit
+      FINISH nadřízený věc nepřevezme. kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..nesmi
+    ELSE IF otázky vyžadují mimořádné odborné znalosti. ustanoveni..par131-odst1-pisma step..muzePrevzit
+      nadřízený usnesením věc převezme a rozhodne jako orgán nižšího stupně. actor..nadrizeny kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..smi
+    ELSE IF jde o řízení s velkým počtem účastníků. ustanoveni..par131-odst1-pismb step..muzePrevzit
+      nadřízený usnesením věc převezme a rozhodne jako orgán nižšího stupně. actor..nadrizeny kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..smi
+    ELSE IF věc výrazně ovlivní poměry účastníků v obvodech více podřízených orgánů. ustanoveni..par131-odst1-pismc step..muzePrevzit
+      nadřízený usnesením věc převezme a rozhodne jako orgán nižšího stupně. actor..nadrizeny kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..smi
+    ELSE
+      nadřízený vyrozumí toho, kdo o převzetí požádal, že ke změně nedošlo. ustanoveni..par131-odst7 step..vyrozumeniOOdmitnuti kdo..nadrizeny-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+      FINISH řízení vede dál původní orgán.
+    nadřízený oznámí převzetí veřejnou vyhláškou. ustanoveni..par131-odst7 step..vyhlaskaPovinna kdo..nadrizeny-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+    nadřízený vhodným způsobem vyrozumí účastníky. ustanoveni..par131-odst7 step..vyrozumeniUcastnikuPovinne kdo..nadrizeny-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+  ELSE IF jde o pověření jiného podřízeného orgánu. ustanoveni..par131-odst2
+    IF věc patří orgánu územního samosprávného celku v samostatné působnosti. ustanoveni..par131-odst3 step..muzePoverit
+      FINISH nadřízený nikoho nepověří. kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..nesmi
+    ELSE IF věc výrazně více ovlivní poměry v obvodu pověřovaného orgánu. ustanoveni..par131-odst2-pisma step..muzePoverit
+      nadřízený usnesením pověří jiný věcně příslušný podřízený orgán ve svém obvodu. actor..nadrizeny kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..smi
+      nadřízený oznámí pověření veřejnou vyhláškou. ustanoveni..par131-odst7 step..vyhlaskaPovinna kdo..nadrizeny-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+      nadřízený vhodným způsobem vyrozumí účastníky. ustanoveni..par131-odst7 step..vyrozumeniUcastnikuPovinne kdo..nadrizeny-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+    ELSE IF pověření umožní spojit řízení ve společné řízení. ustanoveni..par131-odst2-pismb step..muzePoverit
+      nadřízený usnesením pověří jiný věcně příslušný podřízený orgán ve svém obvodu. actor..nadrizeny kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..smi
+      // Vyhláška ani vyrozumění účastníků tu povinné nejsou.
+      nadřízený oznámí pověření veřejnou vyhláškou, jen když to považuje za účelné. ustanoveni..par131-odst7 step..vyhlaskaPovinna kdo..nadrizeny-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..smi
+    ELSE
+      nadřízený vyrozumí toho, kdo o pověření požádal, že ke změně nedošlo. ustanoveni..par131-odst7 step..vyrozumeniOOdmitnuti kdo..nadrizeny-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+  ELSE IF všechny úřední osoby nebo členové kolegiálního orgánu jsou vyloučeni. ustanoveni..par131-odst4 step..povereniPriVylouceni
+    nadřízený usnesením pověří věcně příslušný podřízený orgán ve svém obvodu. actor..nadrizeny kdo..nadrizeny-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    pověřený orgán musí mít obvod sousedící s obvodem nezpůsobilého orgánu. step..povereniPriVylouceni kdo..nadrizeny-organ ukon..stanovit-podminku predmet..usneseni modalita..musi
+    // Když takový orgán v obvodu nadřízeného není, text neříká, co dál.
+  ELSE IF jde o postoupení z důvodu vhodnosti. ustanoveni..par131-odst5
+    IF jde o řízení o žádosti a žadatel o postoupení nepožádal ani s ním nesouhlasí. step..postoupeniPripustne
+      FINISH věc nelze postoupit. kdo..spravni-organ ukon..postoupit predmet..spis modalita..nesmi
+    IF žadatel nemá v obvodu cílového orgánu pobyt, sídlo ani se tam nezdržuje. step..postoupeniPripustne
+      příslušný orgán si vyžádá předchozí souhlas cílového orgánu. actor..prislusnyOrgan kdo..spravni-organ ukon..vyzadat-podklad predmet..udaj modalita..musi
+      IF cílový orgán nesouhlasí. step..postoupeniPripustne
+        FINISH věc nelze postoupit. kdo..spravni-organ ukon..postoupit predmet..spis modalita..nesmi
+    příslušný orgán usnesením věc postoupí. actor..prislusnyOrgan kdo..spravni-organ ukon..postoupit predmet..usneseni modalita..smi
+    // Vyhláška ani vyrozumění účastníků tu povinné nejsou.
+    příslušný orgán oznámí postoupení veřejnou vyhláškou, jen když to považuje za účelné. ustanoveni..par131-odst7 step..vyhlaskaPovinna kdo..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..smi
+  // Obecná zásada pro všechny změny příslušnosti.
+  orgány mění příslušnost jen v důvodných případech a co nejméně zatěžují účastníky. ustanoveni..par131-odst6 kdo..spravni-organ ukon..postoupit predmet..spis modalita..smi
+
+FLOW změna okolností v průběhu řízení ustanoveni..par132
+  STARTS WHEN se změní okolnosti rozhodné pro místní příslušnost nebo věcnou příslušnost co do stupně.
+  IF zákon stanoví jinak. step..kdoDokonci
+    FINISH řízení přejde podle zvláštního zákona.
+  ELSE
+    původní orgán řízení dokončí. step..kdoDokonci actor..prislusnyOrgan kdo..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+    původní orgán informuje orgán, na který by příslušnost jinak přešla. kdo..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+    FINISH řízení dokončil původní orgán.

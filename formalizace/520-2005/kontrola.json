@@ -1,0 +1,47 @@
+{
+  "F7EF7BA63": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 1 odst. 1 výslovně stanoví, že náhrada nesmí převýšit částku podle odstavce 2, tedy hodinový přepočet stropu 486 000 Kč. Čtení, že strop pro zaměstnance neplatí, odporuje přímému textu.",
+    "model": "sonnet"
+  },
+  "FAA6F7A80": {
+    "verdikt": "zamitnuto",
+    "duvod": "Výdělek se podle věty o potvrzení zjišťuje právě z toho, zda a o kolik zaměstnavatel výdělek sníží. Průměrný hodinový výdělek je jen způsob výpočtu a ušlý výdělek je skutečná ztráta, takže tu není dvojí čtení.",
+    "model": "sonnet"
+  },
+  "F84C20313": {
+    "verdikt": "zamitnuto",
+    "duvod": "Omezení na 8 hodin za den stojí ve větě o náhradním výpočtu z průměrné mzdy a týká se jen jejího dělitele. Na výpočet ze základu daně ani na zaměstnance se podle textu nevztahuje.",
+    "model": "sonnet"
+  },
+  "F753C3F0D": {
+    "verdikt": "potvrzeno",
+    "duvod": "Při nulovém nebo nízkém základu daně vyjde náhrada nulová nebo nízká. Kdo daňovou povinnost známou nemá, dostane náhradní výpočet z průměrné mzdy. Slabý rok si člověk nezavinil a pravidlo ho přitom znevýhodní oproti tomu, kdo žádné přiznání nemá.",
+    "model": "sonnet"
+  },
+  "F79971C36": {
+    "verdikt": "zamitnuto",
+    "duvod": "Záporná výčtová formulace „nemá, nezdržuje se nebo nepracuje“ se česky běžně čte tak, že nesmí platit žádná z vazeb. Nález sám přiznává, že druhé čtení podporuje § 3 odst. 2.",
+    "model": "sonnet"
+  },
+  "FED942081": {
+    "verdikt": "zamitnuto",
+    "duvod": "§ 2 odst. 2 uvádí, co jsou cestovní výdaje: jízdenka, místenka a lůžko. Stravné a ubytování jsou ve vlastních § 4 a § 5 bez podmínky obce, takže text je jasný.",
+    "model": "sonnet"
+  },
+  "F0502F67C": {
+    "verdikt": "zamitnuto",
+    "duvod": "Zvýšení o 1 500 Kč je jedno a spouští ho kterákoli z obou alternativ spojených „nebo“. Sčítání se výslovně týká jen částek za znalce, takže druhé čtení ze 4 000 Kč v textu oporu nemá.",
+    "model": "sonnet"
+  },
+  "F6006E36A": {
+    "verdikt": "zamitnuto",
+    "duvod": "Rozdělení na zaměstnance a výdělečně činné osoby je rozumná úprava. Zaměstnanci se ztráta prokazuje potvrzením zaměstnavatele a případný ušlý výdělek z vedlejšího podnikání by se těžko zjišťoval. Nález nepopisuje žádný konkrétní scénář újmy.",
+    "model": "sonnet"
+  },
+  "F57CA6720": {
+    "verdikt": "zamitnuto",
+    "duvod": "Text neříká, že se výdělek zjišťuje výhradně z potvrzení zaměstnavatele. Věta o potvrzení popisuje běžný postup a průměrný hodinový výdělek se počítá podle zvláštního předpisu, takže doložení jinými doklady text nevylučuje. Absence zvláštního náhradního postupu pro zaměstnance je běžná úprava, ne mezera, a scénář újmy se ve vyhlášce nedokládá.",
+    "model": "sonnet"
+  }
+}

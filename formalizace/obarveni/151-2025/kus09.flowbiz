@@ -1,0 +1,51 @@
+FLOW Částky pro bydlení zranitelných domácností a paušály ustanoveni..par29
+  // Kus pokrývá § 29 až § 33. Normativní nájemné pro zranitelné, vlastnický a energetický paušál a jejich valorizace.
+  STARTS WHEN ministerstvo připravuje sdělení o normativním nájemném na další kalendářní rok. actor..ministerstvo ustanoveni..par29-odst1 ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  FOR EACH okres a kategorie velikosti domácnosti ustanoveni..par29-odst1
+    Ministerstvo zjistí sedmdesátý pátý percentil uhrazeného nájemného a podnájemného příjemců dávky za leden až srpen předchozího roku. actor..ministerstvo ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+    Hlavní město Praha se posuzuje jako jeden okres. kdo..ministerstvo ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    Ministerstvo určí částku na náklady spojené s užíváním bytu podle velikosti domácnosti. step..nakladyUzivani ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+    // Jednočlenná domácnost má 1 310 Kč. ustanoveni..par29-odst1-pisma
+    // Dvoučlenná domácnost má 1 770 Kč. ustanoveni..par29-odst1-pismb
+    // Tříčlenná domácnost má 2 230 Kč. ustanoveni..par29-odst1-pismc
+    // Čtyřčlenná domácnost má 2 370 Kč. ustanoveni..par29-odst1-pismd
+    // Pětičlenná a větší domácnost má 2 380 Kč. ustanoveni..par29-odst1-pisme
+    Součet obou částek je normativní nájemné domácnosti, jejíž všichni členové jsou zranitelní. step..normativniNajemne kdo..ministerstvo ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  FOR EACH okres ustanoveni..par29-odst2
+    IF větší domácnost vychází níž než bezprostředně menší domácnost ve stejném okrese
+      Ministerstvo vyhlásí pro větší domácnost částku menší domácnosti. step..vyrovnani actor..ministerstvo ukon..zverejnit predmet..naklady-na-bydleni modalita..musi
+      // Text neříká, zda se srovnává s původní, nebo už navýšenou částkou menší domácnosti.
+  Ministerstvo vyhlásí normativní nájemné sdělením pro celý kalendářní rok. actor..ministerstvo ustanoveni..par29-odst1 ukon..zverejnit predmet..naklady-na-bydleni modalita..musi
+  Vlastnický paušál zohledňuje náklady na údržbu a užívání nemovitosti. ustanoveni..par31-odst1 kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  IF všichni členové domácnosti jsou zranitelní ustanoveni..par31-odst2
+    Vlastnický paušál je 30 % sedmdesátého pátého percentilu nájemného a k tomu částka na náklady s užíváním bytu. step..vlastnickyPausal ustanoveni..par31-odst2-pisma kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+    Částka na náklady s užíváním bytu se bere podle § 29. ustanoveni..par31-odst2-pismb kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  Energetický paušál zohledňuje elektřinu, plyn, tuhá paliva, dálkové teplo a teplou vodu. ustanoveni..par32-odst1 kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  Energetický paušál se určí podle velikosti domácnosti. step..energetickyPausal ustanoveni..par32-odst2 kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  IF všichni členové domácnosti jsou zranitelní ustanoveni..par32-odst3
+    Energetický paušál je 1,4násobek částek podle odstavce 1. step..energetickyPausalZranitelni kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+    // Odstavec 1 žádné částky neobsahuje, částky jsou až v odstavci 2.
+  IN PARALLEL ustanoveni..par30
+    BRANCH Zvýšení částek na náklady s užíváním bytu ustanoveni..par30
+      Rozhodné období začíná měsícem po konci předchozího rozhodného období. step..zacatekRozhodnehoObdobi ustanoveni..par30-odst2 kdo..vlada ukon..stanovit-podminku predmet..lhuta modalita..musi
+      // Pro první zvýšení žádné předchozí rozhodné období neexistuje.
+      Rozhodné období končí tři měsíce před měsícem účinnosti nařízení. step..konecRozhodnehoObdobi ustanoveni..par30-odst2 kdo..vlada ukon..stanovit-podminku predmet..lhuta modalita..musi
+      Růst indexu ostatních služeb spojených s bydlením se zjišťuje z údajů Českého statistického úřadu. ustanoveni..par30-odst1 kdo..vlada ukon..zjistit-stav-veci predmet..udaj-z-evidence modalita..musi
+      IF index vzrostl od počátku rozhodného období aspoň o 5 % step..podminkaZvyseni ustanoveni..par30-odst1
+        Vláda smí nařízením zvýšit částky. actor..vlada ukon..stanovit-podminku predmet..naklady-na-bydleni modalita..smi
+        Zvýšení smí být nejvýš částka odpovídající pětinásobku indexu. step..maxZvyseni kdo..vlada ukon..stanovit-podminku predmet..naklady-na-bydleni modalita..nesmi
+    BRANCH Úprava energetického paušálu ustanoveni..par33
+      Rozhodné období začíná měsícem po konci předchozího rozhodného období. step..zacatekRozhodnehoObdobi ustanoveni..par33-odst2 kdo..vlada ukon..stanovit-podminku predmet..lhuta modalita..musi
+      Rozhodné období končí tři měsíce před měsícem účinnosti nařízení. step..konecRozhodnehoObdobi ustanoveni..par33-odst2 kdo..vlada ukon..stanovit-podminku predmet..lhuta modalita..musi
+      Růst indexu cen energií a paliv se zjišťuje z údajů Českého statistického úřadu. ustanoveni..par33-odst3 kdo..vlada ukon..zjistit-stav-veci predmet..udaj-z-evidence modalita..musi
+      IF index energií vzrostl od počátku rozhodného období aspoň o 5 % step..podminkaZvyseni ustanoveni..par33-odst1
+        Vláda smí nařízením upravit částky. actor..vlada ukon..stanovit-podminku predmet..naklady-na-bydleni modalita..smi
+        Zvýšení smí být nejvýš částka odpovídající pětinásobku indexu. step..maxZvyseni kdo..vlada ukon..stanovit-podminku predmet..naklady-na-bydleni modalita..nesmi
+        Vláda smí přihlédnout k mediánu skutečných nákladů domácností s příjmy do 1,43násobku životního minima. kdo..vlada ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..smi
+      IF ministerstvo potřebuje odhad nákladů na energie ustanoveni..par33-odst5
+        Ministerstvo vyzve Ministerstvo průmyslu a obchodu. actor..ministerstvo ukon..vyzadat-podklad predmet..podklad modalita..musi
+        Ministerstvo průmyslu a obchodu dodá odhad ve spolupráci s Energetickým regulačním úřadem. actor..mpo kdo..ministerstvo ukon..dolozit predmet..podklad modalita..musi
+      IF odhad ukazuje významnou změnu průměrných nákladů na energie ustanoveni..par33-odst4
+        Vláda smí upravit částky nejvýš v rozsahu odhadu. step..upravaVRozsahu actor..vlada ukon..stanovit-podminku predmet..naklady-na-bydleni modalita..smi
+        Úprava platí od prvního dne měsíce po vyhlášení. step..ucinnostUpravy kdo..vlada ukon..stanovit-podminku predmet..naklady-na-bydleni modalita..musi
+  FINISH

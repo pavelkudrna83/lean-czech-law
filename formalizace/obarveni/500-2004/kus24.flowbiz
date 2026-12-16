@@ -1,0 +1,70 @@
+// Kus 24: § 140 až 142 správního řádu, společné řízení, sporné řízení a určení právního vztahu.
+FLOW Společné řízení ustanoveni..par140 actor..spravni-organ
+  STARTS WHEN účastník požádá o spojení řízení nebo správní orgán jedná z moci úřední. ustanoveni..par140-odst1
+  IF řízení se týkají téhož předmětu, věcně souvisejí nebo mají tytéž účastníky a nic tomu nebrání. ustanoveni..par140-odst1 step..lzeSpojit
+    správní orgán řízení usnesením spojí. ustanoveni..par140-odst1 ukon..rozhodnout predmet..usneseni modalita..smi
+    usnesení se jen poznamená do spisu a účastník ho nedostane. ustanoveni..par140-odst4 step..ucastnikDostaneUsneseni ukon..zapsat-do-spisu predmet..usneseni modalita..musi
+    založí se společný spis, jehož obsahem jsou i spisy spojených věcí. ustanoveni..par140-odst5 ukon..zapsat-do-spisu predmet..spis modalita..musi
+  ELSE
+    řízení běží samostatně. ustanoveni..par140-odst1
+    FINISH
+  // Společná žádost více žadatelů vede ke společnému řízení vždy.
+  IF podali žadatelé společnou žádost. ustanoveni..par140-odst2
+    správní orgán vede společné řízení včetně podmiňujícího úkonu, k němuž je příslušný. ustanoveni..par140-odst2 ukon..zahajit-rizeni predmet..spis modalita..musi
+  IF je důvod k urychlení nebo jiný důležitý důvod. ustanoveni..par140-odst3 step..lzeVyloucit
+    správní orgán usnesením vyloučí otázku a rozhodne o ní samostatně. ustanoveni..par140-odst3 ukon..rozhodnout predmet..usneseni modalita..smi
+    do nového spisu se zařadí kopie částí společného spisu k té otázce. ustanoveni..par140-odst5 ukon..zapsat-do-spisu predmet..spis modalita..musi
+  účastníci se posuzují, jako kdyby řízení probíhala samostatně. ustanoveni..par140-odst6 kdo..ucastnik ukon..zarucit-pravo predmet..pravo-na-spravedlivy-proces modalita..musi
+  správní orgán vydá společné rozhodnutí. ustanoveni..par140-odst7 ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  rozhodnutí se rozdělí podle toho, kolik různých odvolacích orgánů je příslušných. ustanoveni..par140-odst7 step..pocetRozhodnuti ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF bylo napadeno rozhodnutí s podmiňujícím výrokem. ustanoveni..par140-odst7 step..odkladnyUcinekNavazujici
+    odvolání má odkladný účinek i vůči rozhodnutí s navazujícím výrokem. ustanoveni..par140-odst7 ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+    IF byla napadena obě rozhodnutí a nelze postupovat podle § 87. ustanoveni..par140-odst7 step..prerusitOdvolaniNavazujici
+      správní orgán prvního stupně přeruší řízení o odvolání proti navazujícímu rozhodnutí. ustanoveni..par140-odst7 ukon..prerusit-rizeni predmet..odvolani modalita..musi
+      WAIT UNTIL skončí řízení o odvolání proti podmiňujícímu rozhodnutí. ustanoveni..par140-odst7
+    ELSE IF bylo napadeno jen podmiňující rozhodnutí. ustanoveni..par140-odst7
+      navazující rozhodnutí nabývá právní moci dnem právní moci rozhodnutí o odvolání. ustanoveni..par140-odst7 step..pravniMocNavazujiciho ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+      IF odvolací orgán podmiňující rozhodnutí zrušil nebo změnil. ustanoveni..par140-odst7 step..duvodObnovy
+        je to důvod obnovy řízení o navazujícím rozhodnutí. ustanoveni..par140-odst7 ukon..obnovit-rizeni predmet..rozhodnuti modalita..smi
+  FINISH
+
+FLOW Sporné řízení ustanoveni..par141 actor..spravni-organ
+  STARTS WHEN navrhovatel podá návrh ve sporu z veřejnoprávní smlouvy nebo ve sporu svěřeném zvláštním zákonem. ustanoveni..par141-odst1 ustanoveni..par141-odst2 actor..navrhovatel
+  účastníky jsou navrhovatel a odpůrce. ustanoveni..par141-odst3 ukon..zarucit-pravo predmet..pravo-na-spravedlivy-proces modalita..musi
+  osoby se zájmem na výsledku se mohou přihlásit jako vedlejší účastníci. ustanoveni..par141-odst3 actor..vedlejsi-ucastnik kdo..ucastnik ukon..vyjadrit-se predmet..podani modalita..smi
+  správní orgán vychází z důkazů, které účastníci navrhli. ustanoveni..par141-odst4 ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF navržené důkazy nestačí. ustanoveni..par141-odst4
+    správní orgán může provést i jiné důkazy. ustanoveni..par141-odst4 ukon..zjistit-stav-veci predmet..udaj modalita..smi
+  správní orgán může převzít shodná tvrzení účastníků jako svá zjištění. ustanoveni..par141-odst4 ukon..zjistit-stav-veci predmet..udaj modalita..smi
+  IF navrhovatel i odpůrce shodně navrhnou postup podle § 64 odst. 2. ustanoveni..par141-odst5 step..postupPodle64odst2
+    správní orgán postupuje podle § 64 odst. 2. ustanoveni..par141-odst5 ukon..prerusit-rizeni predmet..spis modalita..musi
+  IF skutečnost nelze prokázat jinak. ustanoveni..par141-odst6 step..lzeVyslechnout
+    správní orgán může vyslechnout účastníka. ustanoveni..par141-odst6 ukon..zjistit-stav-veci predmet..udaj modalita..smi
+  IF účastníci uzavřou smír. ustanoveni..par141-odst8
+    IF smír neodporuje předpisům ani veřejnému zájmu. ustanoveni..par141-odst8 step..schvalitSmir
+      správní orgán smír schválí. ustanoveni..par141-odst8 ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+      FINISH
+  správní orgán návrhu zcela nebo zčásti vyhoví, nebo jej zamítne. ustanoveni..par141-odst7 ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  správní orgán přizná náhradu nákladů účastníkovi s plným úspěchem. ustanoveni..par141-odst11 step..musiPriznatPlnou ukon..ulozit-povinnost predmet..naklady-rizeni modalita..musi
+  IF měl účastník úspěch jen částečný. ustanoveni..par141-odst11
+    správní orgán může náklady rozdělit nebo nepřiznat nikomu. ustanoveni..par141-odst11 ukon..ulozit-povinnost predmet..naklady-rizeni modalita..smi
+    IF byl neúspěch nepatrný nebo plnění záviselo na posudku či úvaze úřadu. ustanoveni..par141-odst11 step..muzePriznatPlnou
+      správní orgán může přiznat plnou náhradu. ustanoveni..par141-odst11 ukon..ulozit-povinnost predmet..naklady-rizeni modalita..smi
+  IF předběžné opatření skončilo jinak než vyhověním návrhu nebo uspokojením práva. ustanoveni..par141-odst10 step..povinnostNahraditUjmu
+    kdo opatření navrhl, nahradí újmu, o níž na žádost rozhodne správní orgán. ustanoveni..par141-odst10 kdo..ucastnik ukon..zaplatit predmet..penezni-plneni modalita..musi
+  IF podal odvolání vedlejší účastník. ustanoveni..par141-odst3 step..pripustneOdvolani
+    odvolání je přípustné jen tehdy, když se odvolal navrhovatel nebo odpůrce. ustanoveni..par141-odst3 kdo..ucastnik ukon..podat-odvolani predmet..odvolani modalita..smi
+  odvolací orgán přezkoumá rozhodnutí jen v rozsahu námitek. ustanoveni..par141-odst9 step..prezkoumava kdo..odvolaci-organ ukon..prezkoumat predmet..rozhodnuti modalita..musi
+  FINISH
+
+FLOW Řízení o určení právního vztahu ustanoveni..par142 actor..spravni-organ
+  STARTS WHEN někdo požádá o určení, zda právní vztah vznikl, trvá nebo zanikl. ustanoveni..par142-odst1 actor..zadatel
+  IF lze o vztahu vydat osvědčení nebo otázku řešit v jiném správním řízení. ustanoveni..par142-odst2 step..lzeJinymRizenim
+    správní orgán podle § 142 nepostupuje. ustanoveni..par142-odst2 ukon..rozhodnout predmet..rozhodnuti modalita..nesmi
+    FAIL
+  IF žadatel prokázal, že je to nezbytné pro uplatnění jeho práv. ustanoveni..par142-odst1 step..urcitPravniVztah
+    dokazuje se jako ve sporném řízení. ustanoveni..par142-odst3 ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    správní orgán rozhodne, zda a kdy vztah vznikl, zda trvá, nebo zda a kdy zanikl. ustanoveni..par142-odst1 ukon..rozhodnout predmet..rozhodnuti modalita..musi
+    FINISH
+  ELSE
+    FAIL

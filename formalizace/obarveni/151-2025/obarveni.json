@@ -1,0 +1,246 @@
+{
+  "kus01.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 16,
+    "nezname": []
+  },
+  "kus02.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 24,
+    "nezname": []
+  },
+  "kus03.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 18,
+    "nezname": [
+      "ukon..postupovat-podle-zakona",
+      "ukon..zapsat-do-spisu",
+      "ukon..zverejnit"
+    ]
+  },
+  "kus04.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 18,
+    "nezname": [
+      "predmet..lhuta",
+      "ukon..postupovat-podle-zakona"
+    ]
+  },
+  "kus05.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 24,
+    "nezname": [
+      "predmet..lhuta"
+    ]
+  },
+  "kus06a.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 27,
+    "nezname": [
+      "predmet..lhuta"
+    ]
+  },
+  "kus06b.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 21,
+    "nezname": []
+  },
+  "kus07.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 32,
+    "nezname": [
+      "kdo..organ-ochrany-verejneho-zdravi",
+      "predmet..lhuta",
+      "predmet..podklad",
+      "predmet..uredni-ukon",
+      "ukon..postupovat-podle-zakona",
+      "ukon..provest-dozadany-ukon"
+    ]
+  },
+  "kus08.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 24,
+    "nezname": [
+      "predmet..lhuta",
+      "ukon..zverejnit"
+    ]
+  },
+  "kus09.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 28,
+    "nezname": [
+      "predmet..lhuta",
+      "predmet..podklad",
+      "ukon..zverejnit"
+    ]
+  },
+  "kus10.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 29,
+    "nezname": [
+      "predmet..podpurny-plan"
+    ]
+  },
+  "kus11.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 30,
+    "nezname": [
+      "kdo..ustredni-spravni-urad",
+      "predmet..lhuta"
+    ]
+  },
+  "kus11a.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 35,
+    "nezname": [
+      "kdo..ustredni-spravni-urad",
+      "predmet..lhuta"
+    ]
+  },
+  "kus11b.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 21,
+    "nezname": [
+      "predmet..lhuta"
+    ]
+  },
+  "kus12.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 35,
+    "nezname": [
+      "predmet..lhuta"
+    ]
+  },
+  "kus12a.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 19,
+    "nezname": []
+  },
+  "kus13.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 32,
+    "nezname": [
+      "predmet..lhuta",
+      "predmet..podpurny-plan",
+      "predmet..potvrzeni",
+      "predmet..smlouva",
+      "predmet..verejna-sluzba",
+      "predmet..zaznam",
+      "ukon..postupovat-podle-zakona",
+      "ukon..sepsat-protokol",
+      "ukon..uzavrit-smlouvu",
+      "ukon..vykonat-verejnou-sluzbu",
+      "ukon..zapsat-do-spisu"
+    ]
+  },
+  "kus14.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 22,
+    "nezname": [
+      "kdo..spravce-dane",
+      "predmet..lhuta",
+      "predmet..smlouva"
+    ]
+  },
+  "kus15.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 26,
+    "nezname": [
+      "predmet..potvrzeni"
+    ]
+  },
+  "kus16.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 16,
+    "nezname": []
+  },
+  "kus17.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 40,
+    "nezname": [
+      "predmet..lhuta",
+      "predmet..pouceni",
+      "predmet..pravomoc",
+      "predmet..smlouva",
+      "predmet..spor",
+      "ukon..vykonavat-pravomoc",
+      "ukon..zastupovat",
+      "ukon..zverejnit"
+    ]
+  },
+  "kus18a.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 17,
+    "nezname": [
+      "predmet..lhuta",
+      "ukon..zastupovat"
+    ]
+  },
+  "kus18b.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 33,
+    "nezname": [
+      "predmet..lhuta",
+      "predmet..zaznam",
+      "ukon..podepsat",
+      "ukon..zalozit-spis",
+      "ukon..zapsat-do-spisu"
+    ]
+  },
+  "kus19.flowbiz": {
+    "slovnik": "941f1f84dcd1",
+    "model": "sonnet",
+    "datum": "2026-12-16",
+    "situaci": 29,
+    "nezname": [
+      "predmet..lhuta",
+      "predmet..podpurny-plan"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+// § 143 a 144 správního řádu: řízení na místě a řízení s velkým počtem účastníků.
+FLOW Řízení na místě ustanoveni..par143 actor..uredniOsoba
+  STARTS WHEN oprávněná úřední osoba chce na místě uložit povinnost. ustanoveni..par143-odst1
+  IF jde o vydání příkazu na místě. ustanoveni..par143-odst4 step..lzeNaMiste
+    odstavce 1 až 3 se nepoužijí. kdo..uredni-osoba ukon..zrusit-ustanoveni predmet..ustanoveni-zakona modalita..musi
+    FINISH
+  IF životu nebo zdraví hrozí bezprostřední nebezpečí, hrozí vážná majetková újma nebo došlo k náhlé havárii. ustanoveni..par143-odst1-pisma step..lzeNaMiste
+    povinnost lze uložit na místě. kdo..uredni-osoba ukon..ulozit-povinnost predmet..rozhodnuti modalita..smi
+  ELSE IF je důvodná obava, že se povinný bude splnění vyhýbat. ustanoveni..par143-odst1-pismb step..lzeNaMiste
+    povinnost lze uložit na místě. kdo..uredni-osoba ukon..ulozit-povinnost predmet..rozhodnuti modalita..smi
+  ELSE IF jde o záruku za splnění povinnosti, předběžné opatření nebo pořádkové opatření. ustanoveni..par143-odst1-pismc step..lzeNaMiste
+    povinnost lze uložit na místě. kdo..uredni-osoba ukon..ulozit-povinnost predmet..rozhodnuti modalita..smi
+  ELSE IF jde o řízení navazující na výkon dozoru. ustanoveni..par143-odst1-pismd step..lzeNaMiste
+    povinnost lze uložit na místě. kdo..uredni-osoba ukon..ulozit-povinnost predmet..rozhodnuti modalita..smi
+    IF dozor provádí týž správní orgán. ustanoveni..par143-odst5
+      oznámení o zahájení řízení z moci úřední lze učinit na místě dozoru. kdo..uredni-osoba ukon..zahajit-z-moci-uredni predmet..pisemnost modalita..smi
+  ELSE ustanoveni..par143-odst1 step..lzeNaMiste
+    FAIL pro uložení povinnosti na místě chybí zákonný důvod. kdo..uredni-osoba ukon..ulozit-povinnost predmet..rozhodnuti modalita..nesmi
+  úřední osoba zjistí stav věci. ustanoveni..par143-odst2 step..lzeNaMiste kdo..uredni-osoba ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  úřední osoba zvýšenou měrou dbá na práva a oprávněné zájmy účastníků. ustanoveni..par143-odst3 kdo..uredni-osoba ukon..zarucit-pravo predmet..pravo-na-spravedlivy-proces modalita..musi
+  úřední osoba vyhlásí rozhodnutí ústně. ustanoveni..par143-odst2 kdo..uredni-osoba ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  účastník na místě dostane písemné potvrzení o ústním vyhlášení. ustanoveni..par143-odst2 actor..ucastnik kdo..uredni-osoba ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF zvláštní zákon dává odvolání odkladný účinek. ustanoveni..par143-odst2 step..odkladnyUcinek
+    povinnost se do rozhodnutí o odvolání neplní. kdo..povinna-osoba ukon..plnit predmet..rozhodnuti modalita..nesmi
+  ELSE ustanoveni..par143-odst2 step..dnyBezVyhotoveni
+    povinnost se plní hned, i když je podáno odvolání. kdo..povinna-osoba ukon..plnit predmet..rozhodnuti modalita..musi
+  správní orgán bez zbytečného odkladu doručí písemné vyhotovení rozhodnutí. ustanoveni..par143-odst2 actor..spravniOrgan kdo..spravni-organ ukon..dorucit predmet..rozhodnuti modalita..musi
+  účastník se může odvolat. ustanoveni..par143-odst2 step..vcasOdvolaniNaMiste actor..ucastnik ukon..podat-odvolani predmet..odvolani modalita..smi
+  // Zda lhůta k odvolání běží od ústního vyhlášení, nebo od doručení vyhotovení, text kusu neříká.
+  FINISH
+
+FLOW Řízení s velkým počtem účastníků ustanoveni..par144 actor..spravniOrgan
+  STARTS WHEN řízení má více než 30 účastníků, nestanoví-li zvláštní zákon jinak. ustanoveni..par144-odst1 step..velkyPocet
+  IF správní orgán uvědomí účastníky o zahájení veřejnou vyhláškou. ustanoveni..par144-odst2 step..lhutaVyhlaskyOk
+    ve vyhlášce stanoví lhůtu nejméně 15 dnů ode dne vyvěšení na úřední desce. kdo..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+    // Zda se den vyvěšení do lhůty počítá, text neříká.
+    WAIT UNTIL lhůta stanovená ve vyhlášce uplyne AT MOST 15 days
+    ON TIMEOUT
+      řízení je zahájeno uplynutím lhůty. step..zahajeni kdo..spravni-organ ukon..zahajit-rizeni predmet..spis modalita..musi
+  IF správní orgán nahradí výzvu podle § 36 odst. 3 zveřejněním konceptu. ustanoveni..par144-odst3
+    koncept výroku a odůvodnění uvede lhůtu, místo a způsob podávání námitek. kdo..spravni-organ ukon..zverejnit predmet..rozhodnuti modalita..musi
+    // Nejkratší délku této lhůty text nestanoví.
+    účastník podá námitky nebo navrhne doplnění řízení. actor..ucastnik ukon..vyjadrit-se predmet..podani modalita..smi
+    IF námitku mohl účastník uplatnit již dříve. step..namitkaPripustna
+      k námitce se nepřihlíží. kdo..spravni-organ ukon..vyjadrit-se predmet..podani modalita..nesmi
+  IF je potřeba ustanovit opatrovníka. ustanoveni..par144-odst4 step..spolecnyOpatrovnik
+    jedna osoba smí být opatrovníkem více účastníků, jejichž zájmy si neodporují. kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..smi
+  IF někdo podá odvolání. ustanoveni..par144-odst5 step..lhutaVyjadreniOk
+    odvolatel nemusí přikládat stejnopisy pro ostatní účastníky. actor..odvolatel ukon..podat-odvolani predmet..odvolani modalita..smi
+    správní orgán uvědomí účastníky o odvolání veřejnou vyhláškou. kdo..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+    ve vyhlášce určí lhůtu k vyjádření nejméně 5 dnů. kdo..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+  FOR EACH účastník, kterému se doručuje písemnost. ustanoveni..par144-odst6 step..zpusobDoruceni
+    IF je to účastník podle § 27 odst. 1 a správní orgán ho zná.
+      písemnost se mu doručuje jednotlivě. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+    ELSE step..vcasOdvolaniUcastnika
+      písemnost včetně rozhodnutí lze doručit veřejnou vyhláškou. kdo..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..smi
+  FINISH

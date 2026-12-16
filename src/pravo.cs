@@ -21,6 +21,10 @@
 #:include Prubeh.cs
 #:include Live.cs
 #:include Zakony.cs
+#:include Slovnik.cs
+#:include Llm.cs
+#:include Delegovani.cs
+#:include Embeddingy.cs
 #:include ../tests/Testy.cs
 
 // Kontrola konzistence českého práva z otevřených dat e-Sbírky.
@@ -34,6 +38,8 @@
 //   dotnet run src/pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
 //   dotnet run src/pravo.cs -- text <data> "500/2004 Sb." <YYYY-MM-DD> <vystup.tsv>
 //   dotnet run src/pravo.cs -- zakony <data> <zakony.json>
+//   dotnet run src/pravo.cs -- obarvi <složka předpisu> [--znovu]   značky slovníku do FlowBizSpec přes ClaudePool
+//   dotnet run src/pravo.cs -- index [známé dvojice.tsv]          kandidáti na konflikt z obarvení
 using PravoLean;
 
 var prikaz = args.Length > 0 ? args[0] : "test";
@@ -58,6 +64,18 @@ return prikaz switch
     "lean" => Lean.Spust(args[1], args[2], args.Length > 3 ? args[3] : "lean"),
     "zakony" => Zakony.Spust(args[1], args[2]),
     "velikosti" => Zakony.Velikosti(args[1], args[2]),
+    "obarvi" => Obarveni.Obarvi(args[1..]),
+    "index" => Obarveni.Index(args[1..]),
+    "ukol" => Delegovani.Ukol(args[1..]),
+    "kontrola-odevzdavky" => Delegovani.Kontrola(args[1..]),
+    "porovnej-odevzdavky" => Delegovani.PorovnejOdevzdavky(args[1..]),
+    "ustanoveni" => Embeddingy.Ustanoveni(args[1..]),
+    "embeduj" => Embeddingy.Embeduj(args[1..]),
+    "blizke" => Embeddingy.BlizkeDvojice(args[1..]),
+    "odkazy" => Embeddingy.Odkazy(args[1..]),
+    "zachyt" => Embeddingy.ZachytOdkazu(args[1..]),
+    "posud" => Embeddingy.Posud(args[1..]),
+    "porovnej-obarveni" => Obarveni.PorovnejObarveniPrikaz(args[1..]),
     _ => Chyba(),
 };
 

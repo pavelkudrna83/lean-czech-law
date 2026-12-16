@@ -1,0 +1,28 @@
+// Zákon 151/2025 Sb., § 1 až 3: z jakých měsíců se posuzuje vznik a trvání nároku na dávku.
+FLOW Rozhodná období pro dávku státní sociální pomoci ustanoveni..par1 actor..urad
+  // § 1: zákon upravuje dávku a náklady na ni hradí stát.
+  STARTS WHEN domácnost podá žádost o dávku. ustanoveni..par3-odst1 actor..zadatel ukon..podat-zadost predmet..zadost modalita..smi
+  Úřad zjistí rozhodné skutečnosti, které mají vliv na vznik a trvání nároku, výši a výplatu dávky. ustanoveni..par2-odst1 kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF v bytě bydlí členové více domácností ustanoveni..par2-odst2
+    Úřad bere jako rozhodnou skutečnost i celkový počet osob v bytě. kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  Úřad posoudí ostatní rozhodné skutečnosti v kalendářním měsíci žádosti. ustanoveni..par3-odst1 step..obdobiSkutecnosti kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  Úřad vezme příjem za tři kalendářní měsíce před měsícem žádosti. ustanoveni..par3-odst2 step..obdobiPrijmuVznik kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  FOR EACH měsíc rozhodného období příjmu ustanoveni..par2-odst4
+    Úřad sečte příjmy všech členů domácnosti. step..zaDomacnost kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  Úřad spočítá rozhodný příjem jako průměr měsíčních příjmů domácnosti. ustanoveni..par2-odst4 step..rozhodnyPrijemVznik kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  Úřad určí právní titul k bydlení členů domácnosti. ustanoveni..par3-odst3-pismb step..titulDomacnosti kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  // Text neříká, čí titul rozhoduje, když má každý člen domácnosti jiný.
+  IF titul vznikl později než tři měsíce před prvním dnem měsíce žádosti ustanoveni..par3-odst3-pismb step..titulPozdeji
+    Úřad vezme náklady na bydlení jen za měsíc žádosti. step..obdobiNakladuVznik kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  ELSE ustanoveni..par3-odst3-pisma
+    Úřad vezme náklady na bydlení za tři měsíce před měsícem žádosti. step..obdobiNakladuVznik kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  FOR EACH měsíc rozhodného období nákladů ustanoveni..par2-odst3
+    Úřad sečte náklady na bydlení členů domácnosti v jednom bytě. step..zaDomacnost kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  Úřad spočítá rozhodné náklady na bydlení jako průměr měsíčních nákladů domácnosti. ustanoveni..par2-odst3 step..rozhodneNakladyVznik kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi
+  Úřad určí první rozhodné období pro trvání nároku a výši dávky. ustanoveni..par3-odst4 step..prvniObdobiTrvani kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  // Text předpokládá tříměsíční předchozí období a neříká, co platí, když náklady měly jen jeden měsíc.
+  WHILE nárok na dávku trvá ustanoveni..par3-odst4
+    Úřad spočítá průměr příjmů a nákladů domácnosti za aktuální tříměsíční období. ustanoveni..par2-odst3 step..prumerZaObdobi kdo..urad-prace ukon..zjistit-stav-veci predmet..majetkove-pomery modalita..musi
+    Úřad posoudí trvání nároku a výši dávky podle tohoto průměru. kdo..urad-prace ukon..rozhodnout predmet..davka-ssp modalita..musi
+    Úřad určí další období jako tři měsíce po posledním měsíci předchozího období. step..nasledujici kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  FINISH Úřad má všechna rozhodná období pro posouzení nároku. ustanoveni..par3

@@ -1,0 +1,68 @@
+// Exekuce podle správního řádu, § 113 až § 120.
+FLOW provadeniExekuce ustanoveni..par113 actor..exekucniOrgan
+  STARTS WHEN exekuce byla nařízena a provádí se. ustanoveni..par114-odst1
+  úřední osoba prokazuje pověřením, podle jakého exekučního příkazu postupuje. ustanoveni..par114-odst1 actor..uredniOsoba kdo..uredni-osoba ukon..dolozit predmet..pisemnost modalita..musi
+  každý musí úřední osobě umožnit přístup na místo exekuce. ustanoveni..par114-odst2 kdo..osoba ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF jsou závažné důvody k odložení nebo přerušení. ustanoveni..par113-odst1 step..odlozit
+    // Typicky žádost o posečkání s důvěryhodným příslibem splnění, nebo šetření důvodů zastavení.
+    orgán usnesením exekuci odloží nebo přeruší. kdo..exekucni-organ ukon..prerusit-rizeni predmet..usneseni modalita..smi
+    stanoví-li to zákon, orgán exekuci odloží nebo přeruší vždy. kdo..exekucni-organ ukon..prerusit-rizeni predmet..usneseni modalita..musi
+    orgán si může vyžádat součinnost toho, kdo o odložení požádal. kdo..exekucni-organ ukon..vyzadat-podklad predmet..vyzva modalita..smi
+    proti usnesení se nelze odvolat. kdo..povinna-osoba ukon..podat-odvolani predmet..odvolani modalita..nesmi
+    WAIT UNTIL důvody odložení pominou. ustanoveni..par113-odst2 step..pokracovat
+    IF exekuce mezitím nebyla zastavena. ustanoveni..par113-odst2
+      orgán v exekuci pokračuje. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  IF nastal některý z důvodů zastavení. ustanoveni..par115 step..zastavit
+    // Zánik povinnosti, zánik práva nebo zrušení titulu, žádost oprávněného, nepoměrné obtíže,
+    // neexistující povinnost nebo povinný, nepřípustnost před nařízením nebo po něm.
+    orgán exekuci usnesením zastaví na žádost nebo z moci úřední. ustanoveni..par115-pisma kdo..exekucni-organ ukon..zastavit-rizeni predmet..usneseni modalita..musi
+    proti usnesení o zastavení se nelze odvolat. ustanoveni..par115 kdo..povinna-osoba ukon..podat-odvolani predmet..odvolani modalita..nesmi
+  náhrada nákladů je paušál 2 000 Kč a hotové výdaje. ustanoveni..par116-odst3 step..vyseNakladu kdo..exekucni-organ ukon..ulozit-povinnost predmet..naklady-rizeni modalita..musi
+  hotové výdaje zálohově platí orgán ze svého rozpočtu. ustanoveni..par116-odst3 kdo..exekucni-organ ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  kdo náklady nahradí, závisí na důvodu zastavení. ustanoveni..par116-odst1 step..platceBezOdst4 kdo..exekucni-organ ukon..ulozit-povinnost predmet..naklady-rizeni modalita..musi
+  IF exekuce byla zastavena pro neexistující povinnost nebo pro nepřípustnost před nařízením. ustanoveni..par116-odst1
+    povinný náklady nehradí. kdo..povinna-osoba ukon..zaplatit predmet..naklady-rizeni modalita..nesmi
+  ELSE IF exekuce byla zastavena na žádost toho, kdo ji navrhl. ustanoveni..par116-odst2
+    náklady hradí ten, kdo o zastavení požádal. kdo..osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  ELSE ustanoveni..par116-odst1
+    náklady hradí povinný. kdo..povinna-osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  // Text odst. 4 říká, že po vydání exekučního příkazu hradí povinný vždy.
+  po vydání exekučního příkazu, odebrání věci nebo vyklizení hradí povinný náklady vždy. ustanoveni..par116-odst4 step..platceSOdst4 kdo..povinna-osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  orgán náhradu nákladů uloží povinnému rozhodnutím. ustanoveni..par116-odst3 kdo..exekucni-organ ukon..ulozit-povinnost predmet..naklady-rizeni modalita..musi
+  při společných úkonech proti více povinným orgán náklady rozvrhne poměrně. ustanoveni..par116-odst5 step..rozvrh kdo..exekucni-organ ukon..ulozit-povinnost predmet..naklady-rizeni modalita..musi
+  orgán, který náhradu uložil, náklady vybírá a vymáhá. ustanoveni..par116-odst6 kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..naklady-rizeni modalita..musi
+  IF povinný nebo jiná osoba s povinností nesouhlasí s neodvolatelným úkonem. ustanoveni..par117-odst1 step..muzeNamitat
+    IF úkon už byl vykonán. ustanoveni..par117-odst2 step..namitkyPripustne
+      FAIL námitky už podat nelze. kdo..povinna-osoba ukon..vyjadrit-se predmet..podani modalita..nesmi
+    osoba podá námitky. ustanoveni..par117-odst1 actor..povinny kdo..povinna-osoba ukon..vyjadrit-se predmet..podani modalita..smi
+    IF námitky míří proti odložení, příkazu k vyklizení nebo zastavení. ustanoveni..par117-odst3 step..odkladnyUcinek
+      námitky mají odkladný účinek. ustanoveni..par117-odst3-pisma kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+    ELSE IF uplatňují zánik povinnosti, zánik práva, neexistenci povinnosti nebo nepřípustnost. ustanoveni..par117-odst3-pismd
+      námitky mají odkladný účinek. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+    ELSE IF orgán z vážných důvodů rozhodne o odkladném účinku. ustanoveni..par117-odst3-pisme
+      námitky mají odkladný účinek. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..nesmi
+    o námitkách rozhoduje exekuční orgán a odvolat se nelze. ustanoveni..par117-odst4 kdo..exekucni-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+  použijí se obecná ustanovení části první a přiměřeně hlav I až X. ustanoveni..par118-odst1 kdo..exekucni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  účastníkem je jen povinný. ustanoveni..par118-odst2 step..ucastnik kdo..povinna-osoba ukon..zarucit-pravo predmet..pravo-na-spravedlivy-proces modalita..musi
+  zmeškání úkonu nelze prominout. ustanoveni..par118-odst3 step..lzeProminout kdo..exekucni-organ ukon..prominout-zmeskani predmet..zadost modalita..nesmi
+  obnova řízení ani nové rozhodnutí nejsou přípustné. ustanoveni..par118-odst3 kdo..exekucni-organ ukon..obnovit-rizeni predmet..rozhodnuti modalita..nesmi
+  IF titul ukládá práci, kterou může udělat i někdo jiný. ustanoveni..par119-odst1 step..poveritJinou
+    orgán příkazem pověří jinou osobu, pokud souhlasí. kdo..exekucni-organ ukon..ulozit-povinnost predmet..rozhodnuti modalita..smi
+    práce se provádí na náklad a nebezpečí povinného. kdo..povinna-osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+    pověření přesně vymezí svěřenou práci. ustanoveni..par119-odst2 kdo..exekucni-organ ukon..ulozit-povinnost predmet..rozhodnuti modalita..musi
+    orgán může povinnému uložit zálohu na náklady. ustanoveni..par119-odst4 step..lhutaZalohyPripustna kdo..exekucni-organ ukon..ulozit-povinnost predmet..naklady-rizeni modalita..smi
+    lhůta k zaplacení zálohy je nejméně osm dnů od právní moci usnesení. ustanoveni..par119-odst4 step..zalohaVcas kdo..povinna-osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  IF je třeba přemístit věci povinného mimo jeho pozemky. ustanoveni..par119-odst3
+    IF povinný při exekuci písemně neprohlásí, že věci opustil. ustanoveni..par119-odst3 step..uskladnit
+      orgán věci uskladní na šest měsíců a povinného o tom informuje. kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..majetek modalita..musi
+      // Text nestanoví, kdy má orgán povinného informovat, lhůta běží od uskladnění.
+      WAIT UNTIL povinný si věci vyzvedne AT MOST 183 days ustanoveni..par119-odst3 step..konecUskladneni
+      ON TIMEOUT ustanoveni..par119-odst3 step..vlastnik
+        věci připadnou státu, nebo samosprávě, vede-li exekuci její orgán. kdo..stat ukon..vykonat-rozhodnuti predmet..majetek modalita..musi
+      povinný hradí náklady uskladnění. kdo..povinna-osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+      zbytek lhůty od informování může být kratší než šest měsíců. ustanoveni..par119-odst3 step..zbyvaDnu
+    IF povinný prohlásí, že věci opustil. ustanoveni..par119-odst3 step..opusteno
+      věci připadnou státu. kdo..stat ukon..vykonat-rozhodnuti predmet..majetek modalita..musi
+    případnou likvidaci platí povinný. ustanoveni..par119-odst3 kdo..povinna-osoba ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  přímé vynucení se provede zejména vyklizením objektu, odebráním movité věci nebo předvedením. ustanoveni..par120 kdo..exekucni-organ ukon..vykonat-rozhodnuti predmet..rozhodnuti modalita..musi
+  FINISH exekuce je provedena nebo zastavena. ustanoveni..par115

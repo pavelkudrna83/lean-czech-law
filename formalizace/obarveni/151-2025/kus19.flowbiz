@@ -1,0 +1,54 @@
+FLOW Přestupky, příslušnost Úřadu práce, přechodná ustanovení a účinnost ustanoveni..par89
+  // Kus pokrývá § 89 až § 92.
+  STARTS WHEN Úřad práce posuzuje přestupek nebo žádost o dávku v přechodném období. actor..urad-prace ustanoveni..par90-odst1 ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IN PARALLEL ustanoveni..par89
+    BRANCH Přestupek při sdělování údajů a doručování potvrzení ustanoveni..par89-odst1
+      Právnická nebo podnikající fyzická osoba má sdělit údaje rozhodné pro dávku nebo doručit potvrzení. actor..povinna-osoba ukon..sdelit-udaj predmet..udaj modalita..musi
+      IF osoba není právnická ani podnikající fyzická step..pachatel
+        FINISH Přestupek podle § 89 nehrozí. kdo..povinna-osoba ukon..ulozit-pokutu predmet..pokuta modalita..nesmi
+      WAIT UNTIL osoba doručí potvrzení ve stanovené lhůtě step..prestupekPotvrzeni
+        Potvrzení jde do datové schránky určené orgánem nebo přes informační systém dávky. ustanoveni..par89-odst1-pisma kdo..povinna-osoba ukon..dorucit-elektronicky predmet..pisemnost modalita..musi
+        Potvrzení jde jako datová zpráva podle specifikace, ve formátu, s obsahem a strukturou. ustanoveni..par89-odst1-pismb kdo..povinna-osoba ukon..dorucit-elektronicky predmet..pisemnost modalita..musi
+      ON TIMEOUT
+        Osoba se dopustila přestupku. kdo..povinna-osoba ukon..ulozit-pokutu predmet..pokuta modalita..smi
+    BRANCH Přestupek zvláštního příjemce ustanoveni..par89-odst2
+      IF zvláštní příjemce nepoužil dávku ve prospěch členů domácnosti step..prestupekZvlastniPrijemce actor..zvlastni-prijemce
+        Zvláštní příjemce se dopustil přestupku. ukon..ulozit-pokutu predmet..pokuta modalita..smi
+    BRANCH Řízení o přestupku ustanoveni..par90-odst1
+      Řízení vede Úřad práce. step..prislusny actor..urad-prace ukon..zahajit-z-moci-uredni predmet..spis modalita..musi
+      Úřad práce uloží pokutu nejvýše 100 000 Kč. step..pokutaPripustna ustanoveni..par89-odst3 ukon..ulozit-pokutu predmet..pokuta modalita..smi
+      Pokutu vybírá Úřad práce. ustanoveni..par90-odst2 ukon..vykonat-rozhodnuti predmet..pokuta modalita..musi
+    BRANCH Přechod ze starých dávek ustanoveni..par91-odst1
+      Domácnost podá žádost o dávku. actor..zadatel ukon..podat-zadost predmet..zadost modalita..smi
+      Zákon je účinný od 1. října 2025. step..ucinny ustanoveni..par92 kdo..zakonodarce ukon..stanovit-podminku predmet..ustanoveni-zakona modalita..musi
+      Příjemce starých dávek a osoby s ním posuzované mají nárok nejdříve od 1. července 2026. step..narokNejdriveOd kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..smi
+      IF žádost podal příjemce staré dávky do 31. prosince 2025 step..zadostNaCervenec ustanoveni..par91-odst2
+        Žádost se považuje za žádost na červenec 2026. kdo..urad-prace ukon..priznat-davku predmet..zadost modalita..musi
+        Rozhodným obdobím jsou tři kalendářní měsíce před měsícem podání. step..rozhodneObdobi kdo..urad-prace ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+        Ostatní rozhodné skutečnosti se posuzují ke dni podání žádosti. kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+        FOR EACH změna od podání žádosti do 30. června 2026
+          IF změna souvisí se složením domácnosti step..zohlednitZmenu
+            Žadatel změnu hlásí a úřad ji zohlední. kdo..zadatel ukon..ohlasit-zmenu predmet..udaj modalita..musi
+          ELSE
+            Změna se nehlásí a nezohlední. kdo..zadatel ukon..ohlasit-zmenu predmet..udaj modalita..nesmi
+            // Ztráta příjmu po podání žádosti se tak pro červenec 2026 neprojeví.
+        Další rozhodné období je červenec až září 2026. step..dalsiRozhodneObdobi ustanoveni..par91-odst3 kdo..urad-prace ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+      IF žádost byla podána od 1. října do 31. prosince 2025 ustanoveni..par91-odst5
+        Úřad práce zjistí, zda členové domácnosti k 1. říjnu 2025 nepobírali staré dávky. step..nepobirali actor..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+        Úřad práce zjistí, zda členové domácnosti k 1. říjnu 2025 pobírali staré dávky. step..pobirali actor..urad-prace ustanoveni..par91-odst8 ukon..zjistit-stav-veci predmet..udaj modalita..musi
+        // Text nerozhoduje, zda stačí jeden člen, nebo musí jít o všechny členy.
+        Úřad práce určí lhůtu pro rozhodnutí. step..lhutyRozhodnuti actor..urad-prace ukon..stanovit-podminku predmet..lhuta modalita..musi
+        IF členové staré dávky nepobírali
+          WAIT UNTIL Úřad práce rozhodne AT MOST 90 days kdo..urad-prace ukon..rozhodnout predmet..rozhodnuti modalita..musi
+          ON TIMEOUT
+            Lhůta pro rozhodnutí uplynula. kdo..urad-prace ukon..zachovat-lhutu predmet..lhuta modalita..musi
+        ELSE IF členové staré dávky pobírali a řízení k 31. červenci 2026 není přerušeno ustanoveni..par91-odst8
+          Úřad práce rozhodne nejpozději 31. července 2026. kdo..urad-prace ukon..rozhodnout predmet..rozhodnuti modalita..musi
+        ELSE ustanoveni..par91-odst8
+          Lhůta podle odstavce 8 se nepoužije. kdo..urad-prace ukon..zachovat-lhutu predmet..lhuta modalita..nesmi
+          // Při přerušeném řízení text žádnou náhradní lhůtu neuvádí.
+    BRANCH Další přechodná pravidla ustanoveni..par91-odst4
+      Prvním měsícem rozhodného období pro první zvýšení částek je říjen 2025. step..prvniMesicValorizace kdo..vlada ukon..stanovit-podminku predmet..lhuta modalita..musi
+      IF dávka se složkou na živobytí byla přiznána do 31. prosince 2026 step..lhutaPodpurnyPlan ustanoveni..par91-odst6
+        Úřad práce zpracuje podpůrný plán do 6 kalendářních měsíců od právní moci rozhodnutí. actor..urad-prace ukon..stanovit-podminku predmet..podpurny-plan modalita..musi
+      Za příjemce dávky se pro normativní nájemné a vlastnický paušál považuje i příjemce příspěvku na bydlení. step..prijemceProNormativ ustanoveni..par91-odst7 kdo..urad-prace ukon..zjistit-stav-veci predmet..naklady-na-bydleni modalita..musi

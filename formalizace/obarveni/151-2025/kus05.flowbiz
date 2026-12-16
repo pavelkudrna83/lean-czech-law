@@ -1,0 +1,51 @@
+// Zákon 151/2025 Sb., § 14 až 16: kdo je pracovně aktivní, kdo spadá do osobního rozsahu a kdy má nárok jednočlenná domácnost.
+FLOW posouzeniNarokuOsoby ustanoveni..par15 actor..urad-prace
+  STARTS WHEN osoba požádá o dávku a úřad posuzuje, zda na ni může mít nárok. ustanoveni..par15-odst1 kdo..osoba ukon..podat-zadost predmet..zadost modalita..smi
+  IF osoba se v Česku dlouhodobě zdržuje, pracuje, žije s rodinou, chodí do školy nebo má jiné významné vazby ustanoveni..par15-odst3 step..maBydliste
+    úřad jí přizná bydliště v České republice. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF osoba má nárok z přímo použitelných předpisů EU a je výdělečně činná nebo si to postavení ponechává ustanoveni..par15-odst1-pisme step..narokOsobniRozsah
+    bydliště se u ní nezkoumá. ustanoveni..par15-odst2 ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+  ELSE IF osoba má trvalý pobyt nebo ho ministerstvo prominulo ustanoveni..par15-odst1-pisma step..narokOsobniRozsah
+    je v osobním rozsahu, pokud má bydliště. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  ELSE IF osoba patří do některé skupiny cizinců a jejich rodinných příslušníků ustanoveni..par15-odst1 step..narokOsobniRozsah
+    je v osobním rozsahu, pokud má bydliště. ustanoveni..par15-odst1-pismb ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    občan jiného státu EU musí být hlášen k pobytu déle než 3 měsíce. ustanoveni..par15-odst1-pismf kdo..obcan ukon..dolozit predmet..udaj-z-evidence modalita..musi
+  ELSE IF osoba je cizinec se zaměstnaneckou kartou, modrou kartou, kartou převedeného zaměstnance nebo pobytem pro výzkum ustanoveni..par15-odst4 step..narokOsobniRozsah
+    má nárok jen na dávku, jejíž součástí je pouze bonus na dítě. ukon..priznat-davku predmet..bonus-na-dite modalita..smi
+    stejně se posuzuje její rodinný příslušník s povolením k dlouhodobému pobytu. ustanoveni..par15-odst4-pismf ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  ELSE
+    FAIL osoba není v osobním rozsahu a na dávku nemá nárok. ustanoveni..par15-odst1 ukon..priznat-davku predmet..davka modalita..nesmi
+  RUN FLOW urceniPracovniAktivity ustanoveni..par14
+  IF domácnost je jednočlenná a její člen není zranitelnou osobou ustanoveni..par16 step..narokJednoclenne
+    IF člen není pracovně aktivní
+      FAIL člen jednočlenné domácnosti nemá na dávku nárok. ukon..priznat-davku predmet..davka modalita..nesmi
+  FINISH osoba splňuje osobní rozsah a podmínku pracovní aktivity. ustanoveni..par15
+
+FLOW urceniPracovniAktivity ustanoveni..par14 actor..urad-prace
+  STARTS WHEN úřad zjišťuje, zda je člen domácnosti pracovně aktivní. ustanoveni..par14-odst1 ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF člen má pracovní vztah, služební poměr nebo obdobný vztah alespoň na 30 hodin měsíčně ustanoveni..par14-odst1-pisma step..pracovniVztahAktivni
+    FINISH člen je pracovně aktivní. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    // Zda se hodiny z více vztahů sčítají, text neříká.
+  IF člen je osobou samostatně výdělečně činnou podle zákona o důchodovém pojištění ustanoveni..par14-odst1-pismb
+    FINISH člen je pracovně aktivní. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF člen je pěstoun s odměnou, nezprostředkovaný pěstoun nebo má dítě svěřené podle § 953 občanského zákoníku ustanoveni..par14-odst1-pismc
+    úřad ověří, že dítě má nárok na příspěvek na úhradu potřeb dítěte. step..narokNaPrispevekSplnen ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    nárok se považuje za splněný i tehdy, když příspěvek nenáleží jen kvůli souběhu s důchodem nebo soudním výživným. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    úřad určí měsíc, za který příspěvek poprvé náležel. step..zacatekPodleDeti ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    // Zda se počítá první dítě vůbec, nebo každé dítě zvlášť, text neříká.
+    když příspěvek nikdy nenáležel jen kvůli souběhu, není jasné, odkdy se dva roky počítají. step..zacatekDvouLet ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+    úřad ověří, že od prvního dne toho měsíce neuplynuly 2 roky. step..vLhuteDvouLet ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+    IF obě podmínky jsou splněny step..pestounAktivni
+      FINISH člen je pracovně aktivní. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    // Zda podmínka příspěvku a dvouletý strop platí i pro pěstouna s odměnou, text neříká.
+  IF člen je veden v evidenci uchazečů o zaměstnání ustanoveni..par14-odst2-pisma step..povazujeSeZaAktivniho
+    FINISH člen se považuje za pracovně aktivního. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF člen je dočasně práce neschopný nebo kvůli nemoci či úrazu nemůže vykonávat pracovní aktivitu ustanoveni..par14-odst2-pismb step..povazujeSeZaAktivniho
+    IF člen byl vyřazen z evidence uchazečů za nesplnění oznamovací povinnosti, nedoložení skutečností nebo porušení režimu neschopnosti
+      FAIL člen se za pracovně aktivního nepovažuje. ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+      // Zda stačí vyřazení kdykoli dříve, nebo jen během současné nemoci, text neříká.
+    ELSE IF člen neplní povinnost podle § 53 odst. 3
+      FAIL člen se za pracovně aktivního nepovažuje. ukon..zjistit-stav-veci predmet..udaj modalita..nesmi
+    ELSE
+      FINISH člen se považuje za pracovně aktivního. ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  FAIL člen není pracovně aktivní. ustanoveni..par14-odst1 ukon..zjistit-stav-veci predmet..udaj modalita..nesmi

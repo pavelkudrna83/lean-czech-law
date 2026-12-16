@@ -630,11 +630,29 @@ public static class Testy
             Rovno("par_24", Formalizace.Paragraf("par_24-odst_1-pism_a"), "paragraf z kotvy");
             Rovno("par_24a", Formalizace.Paragraf("par_24a-odst_1"), "paragraf s písmenem");
 
+            string[] smlouva = ["cl_1\tČlánek 1", "cl_1-odst_1\t(1) aaaa", "cl_2\tČlánek 2", "cl_2-odst_1\t(1) bbbb"];
+            Seznam(["cl_1", "cl_2"], Formalizace.Kusy(smlouva, 30, new HashSet<string>()).Select(k => string.Join(",", k.Paragrafy)), "smlouva bez paragrafů se dělí po článcích");
+            string[] nalez = ["uvod\tÚstavní soud rozhodl", "bod_1\tI. Návrh se zamítá.", "cast_1\tI. Návrh", "cast_1-bod_1\t1. aaaa", "cast_2-bod_1\t1. bbbb"];
+            Seznam(["uvod,bod_1", "cast_1,cast_2"], Formalizace.Kusy(nalez, 70, new HashSet<string>()).Select(k => string.Join(",", k.Paragrafy)), "nález se dělí po částech a bodech");
+            string[] novela = ["par_1\t§ 1", "par_1-odst_1\t(1) aaaa", "cl_2\tČlánek II", "cl_2-bod_1\t1. přechodné"];
+            Seznam(["par_1"], Formalizace.Kusy(novela, 70, new HashSet<string>()).Select(k => string.Join(",", k.Paragrafy)), "předpis s paragrafy dál bere jen paragrafy");
+            Rovno(true, Formalizace.Prompt(Formalizace.Nastaveni(System.Text.Json.Nodes.JsonNode.Parse("""{"slozka": "14-2026", "predpis": "14/2026 Sb.", "nazev": "Nález", "modul": "Nalez"}""")!), "Pravo.Nalez.Kus01",
+                new Formalizace.Kus(["cast_1"], ["cast_1-bod_1\t1. aaaa"]), "k", "v", "s").Contains("není členěný na paragrafy"), "zadání dokumentu bez paragrafů to říká");
+
+            Rovno("cast_1-bod_3", Text.Kotva("esel-esb:eli/cz/sb/2026/14/0000-00-00/dokument/norma/cast_1/bod_3"), "kotva bodu nálezu");
+            Rovno("uvod", Text.Kotva("esel-esb:eli/cz/sb/2026/14/0000-00-00/dokument/norma/frag_1239525563"), "úvod nálezu");
+            Rovno("par_5-odst_1", Text.Kotva("esel-esb:eli/cz/sb/2004/500/2026-01-01/dokument/norma/cast_1/par_5/odst_1"), "kotva paragrafu beze změny");
+            Seznam(["norma/frag_1", "prilohy/cast_1/cl_1"], Text.Uzly(["x/dokument/norma/frag_1", "x/dokument/prilohy/cast_1/cl_1", "x/dokument/prilohy/cast_1/frag_2", "x/dokument/prefix/frag_3"]).Select(i => i[(i.IndexOf("/dokument/") + 10)..]),
+                "smlouva vyhlášená sdělením bere články z přílohy");
+            Seznam(["norma/par_1"], Text.Uzly(["x/dokument/norma/par_1", "x/dokument/prilohy/cast_1/cl_1"]).Select(i => i[(i.IndexOf("/dokument/") + 10)..]),
+                "zákon s paragrafy přílohy nebere");
+
             var nDavka = Formalizace.Nastaveni(System.Text.Json.Nodes.JsonNode.Parse("""{"slozka": "151-2025", "predpis": "151/2025 Sb.", "nazev": "Zákon o dávce státní sociální pomoci", "modul": "DavkaPomoci"}""")!);
             Rovno("151/2025 Sb.|Zákon o dávce státní sociální pomoci|DavkaPomoci|0", $"{nDavka.Citace}|{nDavka.Nazev}|{nDavka.Modul}|{nDavka.RucneHotove.Count}", "nastavení formalizace z predpisy.json");
             var nSpravni = Formalizace.Nastaveni(System.Text.Json.Nodes.JsonNode.Parse("""{"slozka": "500-2004", "predpis": "500/2004 Sb.", "nazev": "Správní řád", "modul": "Spravni", "rucne_hotove": ["par_24", "par_40"]}""")!);
             Rovno(true, nSpravni.RucneHotove.SetEquals(["par_24", "par_40"]), "ručně hotové paragrafy z predpisy.json");
             var prompt = Formalizace.Prompt(nDavka, "Pravo.DavkaPomoci.Kus01", kusy[0], "kalendář", "vzor", "scénáře");
+            Rovno(false, prompt.Contains("není členěný na paragrafy"), "zadání zákona o tom mlčí");
             Rovno(true, prompt.Contains("Formalizuješ český předpis 151/2025 Sb. (Zákon o dávce státní sociální pomoci)"), "zadání pro model nese předpis a název");
             Rovno(true, prompt.Contains("namespace Pravo.DavkaPomoci.Kus01") && prompt.Contains("lean/Pravo/DavkaPomoci/Kus01.lean"), "modul Lean podle předpisu");
             Rovno(false, prompt.Contains("správní řád)"), "zadání jiného zákona nemluví o správním řádu");
@@ -852,6 +870,140 @@ public static class Testy
             Rovno("500/2004 Sb.", Zakony.HodnotaRadku("  \"akt-citace\" : \"500/2004 Sb.\",", "akt-citace"), "hodnota řádku dumpu, text");
             Rovno("123", Zakony.HodnotaRadku("  \"znění-dokument-id\" : 123,", "znění-dokument-id"), "hodnota řádku dumpu, číslo");
             Rovno(null, Zakony.HodnotaRadku("    \"znění-dokument-id\" : 123,", "znění-dokument-id"), "vnořená hodnota se nebere");
+        });
+
+        Bezpecne("Llm", () =>
+        {
+            Seznam(["-p", "--output-format", "json", "--model", "opus", "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--session-id", "11111111-1111-1111-1111-111111111111"],
+                Llm.ClaudeArgumenty(Guid.Parse("11111111-1111-1111-1111-111111111111"), pokracovani: false, "opus"), "první dotaz na Claude Code zakládá sezení bez nástrojů");
+            Rovno(true, Llm.ClaudeArgumenty(Guid.Empty, pokracovani: true, "opus").Contains("--resume"), "oprava po bráně pokračuje ve stejném sezení");
+            var ok = Llm.ZClaudeJson("""{"type":"result","is_error":false,"result":"{\"flowbiz\": \"x\"}","session_id":"s"}""");
+            Rovno("200|{\"flowbiz\": \"x\"}", $"{ok.Status}|{ok.Text}", "odpověď Claude Code");
+            Rovno(500, Llm.ZClaudeJson("""{"type":"result","is_error":true,"result":"limit"}""").Status, "chyba Claude Code");
+            Rovno(500, Llm.ZClaudeJson("nesmysl").Status, "nečitelný výstup");
+        });
+
+        Bezpecne("Delegovani", () =>
+        {
+            var kus = new Formalizace.Kus(["par_1", "par_2"], ["par_1\t§ 1", "par_1-odst_1\t(1) aaaa", "par_2\t§ 2"]);
+            Rovno(16, Delegovani.Otisk(kus).Length, "otisk vstupu má 16 znaků");
+            Rovno(false, Delegovani.Otisk(kus) == Delegovani.Otisk(kus with { Radky = ["par_1\t§ 1", "par_1-odst_1\t(1) aaab", "par_2\t§ 2"] }), "jiný text, jiný otisk");
+
+            Seznam([], Delegovani.StatickyFiltr("import Pravo.Spravni.Kroky\nnamespace A\n-- #eval x\ndef f := 1\nend A"), "čistý Lean projde");
+            Seznam(["zakázaná konstrukce #eval", "zakázaná konstrukce IO", "zakázaná konstrukce macro", "nepovolený import Lean.Elab"],
+                Delegovani.StatickyFiltr("import Lean.Elab\n#eval IO.println 1\nmacro \"x\" : term => `(1)"), "spuštění kódu při buildu a cizí import");
+            Rovno(true, Delegovani.StatickyFiltr("theorem t : True := by sorry").Contains("zakázaná konstrukce sorry"), "sorry neprojde");
+
+            var popis = "FLOW A ustanoveni..par1\n  Úřad rozhodne. actor..urad\n  IF x\n    FAIL\n  WAIT UNTIL y AT MOST 30 days\nFLOW B ustanoveni..par3\n  Krok.";
+            Seznam(["par_2"], Delegovani.Nepokryte(kus, popis), "paragraf bez zmínky v popisu");
+            var f = Delegovani.FaktaPopisu(popis);
+            Rovno("30 days|urad|1|1|1", $"{string.Join(",", f["par1"].Lhuty)}|{string.Join(",", f["par1"].Akteri)}|{f["par1"].Podminek}|{f["par1"].Selhani}|{f["par1"].Cekani}", "fakta paragrafu s děděním ustanovení");
+            var g = Delegovani.FaktaPopisu("FLOW A ustanoveni..par1\n  Úřad rozhodne. actor..urad\n  IF x\n    FAIL\n  WAIT UNTIL y AT MOST 15 days");
+            var s = Delegovani.Porovnej(["par_1", "par_2"], f, g);
+            Rovno("par1:True,False,True,True|par2:False", $"{s[0].Paragraf}:{s[0].Pokryti},{s[0].Lhuty},{s[0].Akteri},{s[0].Vetveni}|{s[1].Paragraf}:{s[1].Pokryti}", "jiná lhůta a chybějící paragraf");
+        });
+
+        Bezpecne("Slovnik", () =>
+        {
+            var s = Slovnik.Z(System.Text.Json.Nodes.JsonNode.Parse("""
+                { "osy": {
+                    "kdo": { "organ-verejne-moci": null, "spravni-organ": "organ-verejne-moci", "urad-prace": "spravni-organ", "osoba": null, "ucastnik": "osoba" },
+                    "ukon": { "dorucit": null, "dorucit-fikci": "dorucit", "podat": null, "podat-odvolani": "podat" },
+                    "predmet": { "pisemnost": null, "rozhodnuti": "pisemnost" },
+                    "modalita": { "musi": null, "smi": null, "nesmi": null } } }
+                """)!);
+            Rovno(2, s.Hloubka("kdo", "urad-prace"), "hloubka atomu ve stromu");
+            Rovno("spravni-organ", s.Na("kdo", "urad-prace", 1), "předek na úrovni 1");
+            Rovno("organ-verejne-moci", s.Na("kdo", "urad-prace", 0), "kořen");
+            Rovno("ucastnik", s.Na("kdo", "ucastnik", 5), "mělčí atom zůstává sám sebou");
+            Rovno(true, s.Zna("ukon", "dorucit-fikci"), "známý atom");
+            Rovno(false, s.Zna("ukon", "dorucit-postou"), "neznámý atom");
+            Seznam(["ukon..dorucit-postou"], s.Nezname("Písemnost se doručí. ukon..dorucit-postou predmet..pisemnost actor..urad"), "neznámé značky slovníku v řádku, actor.. se nekontroluje");
+            Rovno(s.Otisk, Slovnik.Z(System.Text.Json.Nodes.JsonNode.Parse(s.Json())!).Otisk, "otisk slovníku nezávisí na zápisu");
+
+            var popis = """
+                FLOW Doručení ustanoveni..par24 actor..urad
+                  IF adresát nepřevezme ustanoveni..par24-odst1
+                    WAIT UNTIL si ji vyzvedne AT MOST 10 days ukon..dorucit-fikci predmet..pisemnost modalita..musi
+                  Úřad doručí rozhodnutí. ukon..dorucit predmet..rozhodnuti kdo..spravni-organ
+                FLOW Odvolání ustanoveni..par83 actor..ucastnik
+                  WAIT UNTIL podá odvolání AT MOST 15 days ukon..podat-odvolani predmet..rozhodnuti modalita..smi
+                  Řádek bez úkonu se do obarvení nedostane.
+                """;
+            var sit = Obarveni.Situace("500/2004 Sb.", popis);
+            Seznam(["par24-odst1|urad|dorucit-fikci|pisemnost|musi|10 days", "par24|spravni-organ|dorucit|rozhodnuti||", "par83|ucastnik|podat-odvolani|rozhodnuti|smi|15 days"],
+                sit.Select(x => $"{x.Ustanoveni}|{x.Kdo}|{x.Ukon}|{x.Predmet}|{x.Modalita}|{x.Lhuta}"), "situace z řádků s úkonem, ustanovení a aktér se dědí z bloku, kdo.. má přednost před actor..");
+            Rovno("par24", Obarveni.Paragraf("par24-odst1-pisma"), "paragraf z hodnoty ustanovení");
+
+            Situace S(string predpis, string ust, string kdo, string ukon, string pred, string? mod, string? lh) => new(predpis, ust, kdo, ukon, pred, mod, lh);
+            var vse = new List<Situace>
+            {
+                S("500/2004 Sb.", "par24", "spravni-organ", "dorucit-fikci", "pisemnost", "musi", "10 days"),
+                S("151/2025 Sb.", "par30", "urad-prace", "dorucit", "pisemnost", "musi", "15 days"),
+                S("151/2025 Sb.", "par31", "urad-prace", "dorucit", "pisemnost", "musi", "15 days"),
+                S("500/2004 Sb.", "par24-odst2", "spravni-organ", "dorucit", "pisemnost", "smi", null),
+                S("500/2004 Sb.", "par83", "ucastnik", "podat-odvolani", "rozhodnuti", "smi", "15 days"),
+            };
+            var k1 = Obarveni.Kandidati(vse, s, 0);
+            Rovno(5, k1.VeSkupinach, "dvojice se stejným kdo, úkonem a předmětem na úrovni kořenů (bez dvojic uvnitř jednoho paragrafu)");
+            Seznam(["500/2004 Sb. par24 × 151/2025 Sb. par30", "500/2004 Sb. par24 × 151/2025 Sb. par31", "151/2025 Sb. par30 × 500/2004 Sb. par24-odst2", "151/2025 Sb. par31 × 500/2004 Sb. par24-odst2"],
+                k1.PoSitu.Select(d => $"{d.A.Predpis} {d.A.Ustanoveni} × {d.B.Predpis} {d.B.Ustanoveni}"), "síto pustí jen dvojice s jinou modalitou nebo lhůtou");
+            Rovno(3, Obarveni.Kandidati(vse, s, 1).VeSkupinach, "na úrovni 1 se doručení fikcí s doručením nepotká");
+            Rovno(1, Obarveni.Kandidati(vse, s, 2).VeSkupinach, "na úrovni 2 zůstane jen dvojice úřadu práce");
+
+            Rovno(true, Obarveni.JenPridaneZnacky("FLOW A ustanoveni..par1\n  Krok.", "FLOW A ustanoveni..par1\n  Krok. ukon..dorucit predmet..pisemnost  "), "obarvení jen přidalo značky slovníku");
+            Rovno(false, Obarveni.JenPridaneZnacky("FLOW A ustanoveni..par1\n  Krok.", "FLOW A ustanoveni..par1\n  Jiný krok. ukon..dorucit"), "obarvení změnilo text");
+            Rovno(false, Obarveni.JenPridaneZnacky("FLOW A ustanoveni..par1\n  Krok.", "FLOW A ustanoveni..par2\n  Krok."), "obarvení změnilo jinou značku");
+            Rovno(false, Obarveni.JenPridaneZnacky("FLOW A\n  Krok.", "FLOW A\n  Krok.\n  Navíc. ukon..dorucit"), "obarvení přidalo řádek");
+
+            var zname = new List<(string, string)> { ("500/2004 Sb. par24", "151/2025 Sb. par30"), ("500/2004 Sb. par83", "151/2025 Sb. par99") };
+            Rovno((1, 2), Obarveni.Zachyt(k1.VeSkupine, zname), "záchyt známých dvojic mezi kandidáty bez ohledu na pořadí");
+
+            Rovno("FLOW A\n  Krok. ukon..dorucit", Obarveni.ZOdpovedi("Tady je:\n```flowbiz\nFLOW A\n  Krok. ukon..dorucit\n```\nHotovo."), "popis z bloku kódu v odpovědi");
+            Rovno<string?>(null, Obarveni.ZOdpovedi("Nevím."), "odpověď bez bloku kódu");
+            var vSlovniku = s.VPromptu();
+            Rovno(true, vSlovniku.Contains("- dorucit-fikci (pod dorucit)") && vSlovniku.Contains("## ukon"), "slovník v promptu ukazuje stromovou vazbu");
+            Rovno(("par24", "par30"), Obarveni.ZnamaDvojice("par_24-odst_1", "par_30"), "kotvy e-Sbírky na paragrafy známé dvojice");
+
+            var shody = Obarveni.PorovnejObarveni(
+                "FLOW A ustanoveni..par1\n  Krok. ukon..dorucit predmet..pisemnost modalita..musi\n  Druhý. ukon..dorucit",
+                "FLOW A ustanoveni..par1\n  Krok. ukon..dorucit-fikci predmet..pisemnost modalita..smi\n  Druhý.", s);
+            Seznam(["kdo 0/0/0/0/0", "ukon 0/1/0/1/0", "predmet 1/1/0/0/0", "modalita 0/0/1/0/0"],
+                shody.Select(x => $"{x.Osa} {x.Presne}/{x.Koren}/{x.Jine}/{x.JenA}/{x.JenB}"), "shoda obarvení po řádcích: přesně, na kořeni, jinak, jen v prvním, jen ve druhém");
+            var cisla = Obarveni.Ocislovane("FLOW A\n  Krok.\n  Druhý.");
+            Rovno("1: FLOW A\n2:   Krok.\n3:   Druhý.", cisla, "řádky popisu očíslované pro řádkový formát");
+            var pridano = Obarveni.PouzijZnacky("FLOW A\n  Krok.\n  Druhý.", """Tady: {"2": "ukon..dorucit predmet..pisemnost", "3": "ukon..zverejnit rm -rf", "9": "ukon..x"}""");
+            Rovno("FLOW A\n  Krok. ukon..dorucit predmet..pisemnost\n  Druhý. ukon..zverejnit", pridano, "značky z řádkového formátu se připíšou, jiné než značky slovníku a neexistující řádky se zahodí");
+            Rovno(true, Obarveni.JenPridaneZnacky("FLOW A\n  Krok.\n  Druhý.", pridano!), "řádkový formát nemůže změnit text");
+            Rovno<string?>(null, Obarveni.PouzijZnacky("FLOW A", "Nevím."), "odpověď bez JSON");
+            Rovno(0, Obarveni.PorovnejObarveni("FLOW A\n  Krok. ukon..dorucit", "FLOW A\n  Krok.\n  Navíc. ukon..dorucit", s).Sum(x => x.Presne + x.JenA + x.JenB), "různý počet řádků se neporovnává");
+        });
+
+        Bezpecne("Embeddingy", () =>
+        {
+            var seskupene = Embeddingy.Seskup([("par_1", "Tento zákon upravuje"), ("par_1-odst_2", "postup orgánů."), ("par_2", "Správní orgán"), ("cl_3", "Článek"), ("cl_3-odst_1", "tři.")], 1000);
+            Seznam(["par_1:Tento zákon upravuje postup orgánů.", "par_2:Správní orgán", "cl_3:Článek tři."], seskupene.Select(x => $"{x.Paragraf}:{x.Text}"), "řádky se seskupí po paragrafech a článcích v pořadí");
+            Rovno("abcde", Embeddingy.Seskup([("par_1", "abcdefgh")], 5)[0].Text, "dlouhý text se zkrátí");
+
+            var v = Embeddingy.ZOllamy("""{"model":"bge-m3","embeddings":[[3,4],[0,2]]}""");
+            Rovno("0.6,0.8|0,1", string.Join("|", v.Select(x => string.Join(",", x.Select(c => c.ToString(System.Globalization.CultureInfo.InvariantCulture))))), "vektory z Ollamy se znormují");
+
+            float[][] body = [[1, 0], [0.99f, 0.141f], [0, 1], [0.98f, 0.199f]];
+            int[] predpis = [0, 0, 1, 1];
+            var dvojice = Embeddingy.Blizke(body, predpis, k: 1, prah: 0.5f);
+            Seznam(["0-3", "1-3"], dvojice.Select(d => $"{d.A}-{d.B}"), "nejbližší soused z jiného předpisu, dvojice uvnitř předpisu se nepočítají");
+            Rovno(0, Embeddingy.Blizke(body, predpis, k: 1, prah: 0.999f).Count, "práh odřízne vzdálené dvojice");
+            Rovno("par24", Embeddingy.KratkyParagraf("par_24"), "kotva e-Sbírky na tvar indexu");
+            Rovno<string?>("500/2004 Sb.", Embeddingy.CitaceZIri("esel-esb:eli/cz/sb/2004/500/2026-01-01/dokument/norma/par_24/odst_1"), "citace z IRI fragmentu");
+            Rovno<string?>(null, Embeddingy.CitaceZIri("esel-esb:eli/cz/ms/2023/10/2023-03-01/dokument"), "jiná sbírka než Sb. se nepočítá");
+            var odkazy = new List<(string, string)> { ("500/2004 Sb. par24", "151/2025 Sb. par30"), ("1/1993 Sb. cl3", "2/1993 Sb. cl1") };
+            var nalezene = new List<(string, string)> { ("151/2025 Sb. par30", "500/2004 Sb. par24"), ("89/2012 Sb. par1", "40/2009 Sb. par1") };
+            Rovno((1, 2), Embeddingy.Zachyt(nalezene, odkazy), "záchyt odkazovaných dvojic bez ohledu na pořadí");
+            var verdikty = Embeddingy.Verdikty("Výsledek:\n```json\n[{\"id\":3,\"verdikt\":\"situace\"},{\"id\":7,\"verdikt\":\"formalni\"},{\"id\":9,\"verdikt\":\"blbost\"}]\n```");
+            Seznam(["3:situace", "7:formalni"], verdikty.Select(kv => $"{kv.Key}:{kv.Value}"), "verdikty z odpovědi, neznámý verdikt se zahodí");
+            Rovno(string.Join(",", Embeddingy.Vzorek([1, 2, 3, 4, 5], 2, 7)), string.Join(",", Embeddingy.Vzorek([1, 2, 3, 4, 5], 2, 7)), "vzorek je pevný pro dané semínko");
+            Rovno(2, Embeddingy.Vzorek([1, 2, 3, 4, 5], 2, 7).Distinct().Count(), "vzorek má n různých prvků");
+            Rovno(5, Embeddingy.Vzorek([1, 2, 3, 4, 5], 9, 7).Count, "vzorek větší než seznam vrátí celý seznam");
         });
 
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");

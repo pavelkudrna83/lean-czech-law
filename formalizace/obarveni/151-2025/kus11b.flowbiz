@@ -1,0 +1,57 @@
+// Zákon 151/2025 Sb., § 42 až 44: nárok na dávku, výše za měsíc a změny po vzniku nároku na výplatu.
+FLOW Nárok domácnosti na dávku ustanoveni..par42 actor..urad
+  STARTS WHEN úřad posuzuje nárok domácnosti na dávku. ustanoveni..par42-odst1 kdo..urad-prace ukon..rozhodnout predmet..davka-ssp modalita..musi
+  IF aspoň jeden člen domácnosti splní všechny podmínky nároku. ustanoveni..par42-odst1 step..pocetDavek
+    Členové domácnosti mají společně nárok na jednu dávku. ustanoveni..par42-odst1 kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..musi
+  ELSE ustanoveni..par42-odst1
+    FINISH Nárok na dávku nevznikl. ustanoveni..par42-odst1 kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..nesmi
+  FOR EACH člen domácnosti ustanoveni..par42-odst1
+    Úřad ověří, že člen má nárok jen v jedné domácnosti. ustanoveni..par42-odst1 step..domacnostOsoby kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    // Text neříká, ve které domácnosti má nárok osoba, která patří do dvou.
+  FINISH Domácnost má nárok na jednu dávku. ustanoveni..par42-odst1 kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..musi
+
+FLOW Opakovaná žádost po zamítnutí podle § 17 ustanoveni..par42-odst3 actor..urad
+  STARTS WHEN o dávku znovu žádá domácnost, jejíž člen neměl nárok podle § 17. ustanoveni..par42-odst3 kdo..zadatel ukon..podat-zadost predmet..zadost modalita..smi
+  Úřad určí měsíc, od kterého byl nárok zamítnut nebo dávka odňata. ustanoveni..par42-odst3 kdo..urad-prace ukon..zjistit-stav-veci predmet..lhuta modalita..musi
+  IF žádost přišla před uplynutím tří měsíců od měsíce následujícího po tomto měsíci. ustanoveni..par42-odst3 step..vLhute
+    // Text neříká, zda se měsíc následující do tří měsíců počítá.
+    IF žádá tentýž člen. ustanoveni..par42-odst3 step..narokNevznikne
+      FINISH Nárok na dávku nevznikne. ustanoveni..par42-odst3 kdo..urad-prace ukon..priznat-davku predmet..davka-ssp modalita..nesmi
+    ELSE ustanoveni..par42-odst3 step..narokNevznikne
+      // Text neříká, zda zákaz platí i pro žádost jiného člena téže domácnosti.
+      RUN FLOW Nárok domácnosti na dávku. ustanoveni..par42-odst1
+  ELSE ustanoveni..par42-odst3
+    RUN FLOW Nárok domácnosti na dávku. ustanoveni..par42-odst1
+
+FLOW Výše dávky za kalendářní měsíc ustanoveni..par43 actor..urad
+  STARTS WHEN úřad určuje výši dávky za kalendářní měsíc. ustanoveni..par43-odst1 kdo..urad-prace ukon..zjistit-stav-veci predmet..davka-ssp modalita..musi
+  IF podmínky nároku trvaly jen část měsíce. ustanoveni..par43-odst1 step..castkaZaMesic
+    Dávka náleží ve výši jako za celý měsíc. ustanoveni..par43-odst1 kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  IF v části měsíce náleží nižší a v jiné části vyšší částka. ustanoveni..par43-odst2 step..castkaZaMesic
+    Za celý měsíc náleží vyšší částka. ustanoveni..par43-odst2 kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+  FINISH Výše dávky za měsíc je určena. ustanoveni..par43 kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+
+FLOW Změna po vzniku nároku na výplatu ustanoveni..par44 actor..urad
+  STARTS WHEN po vzniku nároku na výplatu se změní složení domácnosti nebo jiná rozhodná skutečnost. ustanoveni..par44-odst1
+  IF jde o změnu rozhodného příjmu nebo nákladů na bydlení. ustanoveni..par44-odst1 step..denNovehoPosouzeni
+    WAIT UNTIL uplynou tři měsíce od předchozího posouzení AT MOST 92 days ustanoveni..par44-odst1 step..dalsiPosouzeniPrijmu
+    // Text neříká, zda předchozím posouzením je i posouzení kvůli jiné změně.
+    Úřad posoudí nárok a výši dávky. ustanoveni..par44-odst1 kdo..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+  ELSE ustanoveni..par44-odst1 step..denNovehoPosouzeni
+    Úřad posoudí nárok a výši dávky ke dni změny. ustanoveni..par44-odst1 kdo..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+  IF nové posouzení vede k vyšší dávce. ustanoveni..par44-odst2-pisma
+    Dávka se zvýší ode dne, kdy úřad zjistil potřebu nového posouzení, nebo kdy o ně bylo požádáno. ustanoveni..par44-odst2-pisma step..zvyseniOd kdo..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+    // Text neříká, který den platí, když nastal den zjištění i den žádosti.
+    Vyšší částka náleží za celý měsíc, do kterého den zvýšení padne. ustanoveni..par44-odst2-pisma step..davkaVMesici kdo..urad-prace ukon..vyplatit-davku predmet..davka-ssp modalita..musi
+    FINISH Dávka je zvýšena. ustanoveni..par44-odst2-pisma kdo..urad-prace ukon..zmenit-davku predmet..davka-ssp modalita..musi
+  ELSE ustanoveni..par44-odst2-pismb
+    Dávka se odejme, zastaví nebo sníží ode dne po konci období, za které už byla vyplacena. ustanoveni..par44-odst2-pismb step..snizeniOd kdo..urad-prace ukon..odejmout-davku predmet..davka-ssp modalita..musi
+    FINISH Dávka je odňata, zastavena nebo snížena. ustanoveni..par44-odst2-pismb kdo..urad-prace ukon..odejmout-davku predmet..davka-ssp modalita..musi
+
+FLOW Nulová dávka ustanoveni..par42-odst2 actor..urad
+  STARTS WHEN po změně rozhodných příjmů je dávka stanovena ve výši 0 Kč. ustanoveni..par42-odst2
+  Úřad sám zjišťuje příjmy pro další rozhodné období. ustanoveni..par42-odst2 step..zjistujeZUredniPovinnosti kdo..urad-prace ukon..zjistit-stav-veci predmet..prijem modalita..musi
+  WHILE dávka je stanovena ve výši 0 Kč ustanoveni..par42-odst2
+    IF dávka je 0 Kč ve čtyřech po sobě jdoucích měsících. ustanoveni..par42-odst2 step..zanikNaroku
+      FINISH Nárok zaniká posledním dnem třetího nulového měsíce. ustanoveni..par42-odst2 kdo..urad-prace ukon..odejmout-davku predmet..davka-ssp modalita..musi
+  RUN FLOW Změna po vzniku nároku na výplatu. ustanoveni..par44

@@ -1,0 +1,66 @@
+// Řízení s předstihem žádosti a řízení o výběru žádosti podle § 145 a § 146 správního řádu.
+FLOW Řízení s předstihem žádosti ustanoveni..par145
+  STARTS WHEN zákon stanoví, že pro vedení řízení má význam předstih žádosti. ustanoveni..par145-odst1
+  Správní orgán vyznačí u každé žádosti den, hodinu a minutu doručení. ustanoveni..par145-odst1 actor..spravni-organ ukon..zapsat-do-spisu predmet..zadost modalita..musi
+  FOR EACH dvojici žádostí doručených ve stejnou minutu ustanoveni..par145-odst1 step..predstih
+    IF obě žádosti přišly poštou
+      Přednost má zásilka, která byla dřív podána na poště. kdo..spravni-organ ukon..rozhodnout predmet..zadost modalita..musi
+    ELSE IF jedna žádost byla předána osobně a druhá přišla poštou
+      // Lemplovina: není jasné, zda se porovná okamžik podání, nebo jde rovnou o pochybnost.
+      V pochybnostech má přednost žádost předaná osobně. kdo..spravni-organ ukon..rozhodnout predmet..zadost modalita..musi
+    ELSE
+      Pořadí se určí losem. kdo..spravni-organ ukon..rozhodnout predmet..zadost modalita..musi
+      Správní orgán o losování sepíše protokol. actor..spravni-organ ukon..sepsat-protokol predmet..protokol modalita..musi
+  Řízení se vede o žádosti nebo žádostech s nejlepším pořadím. ustanoveni..par145-odst2 kdo..spravni-organ ukon..zahajit-rizeni predmet..zadost modalita..musi
+  Správní orgán řízení o ostatních žádostech usnesením přeruší. ustanoveni..par145-odst2 actor..spravni-organ ukon..prerusit-rizeni predmet..usneseni modalita..musi
+  Přerušení trvá, dokud rozhodnutí o nejlepší žádosti nenabude právní moci. ustanoveni..par145-odst2 kdo..spravni-organ ukon..prerusit-rizeni predmet..zadost modalita..musi
+  IF správní orgán nejlepší žádosti vyhověl ustanoveni..par145-odst2 step..zastavitOstatni
+    // Lemplovina: u více žádostí se stejným pořadím není jasné, zda stačí vyhovět jedné.
+    Správní orgán řízení o ostatních žádostech usnesením zastaví. actor..spravni-organ ukon..zastavit-rizeni predmet..usneseni modalita..musi
+    FINISH
+  ELSE IF správní orgán nejlepší žádost zamítl ustanoveni..par145-odst2 step..pokracovatDalsi
+    Správní orgán pokračuje v řízení o další žádosti v pořadí. actor..spravni-organ ukon..zahajit-rizeni predmet..zadost modalita..musi
+    Pro další žádost platí tentýž postup obdobně. kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  ELSE ustanoveni..par145-odst2 step..postupPoRozhodnuti
+    // Netahlovina: řízení o nejlepší žádosti skončilo jinak, třeba zpětvzetím.
+    FAIL zákon neříká, co se stane s ostatními přerušenými žádostmi.
+
+FLOW Řízení o výběru žádosti ustanoveni..par146
+  STARTS WHEN zvláštní zákon stanoví výběr žádosti, která nejlépe odpovídá požadavkům. ustanoveni..par146-odst1
+  Správní orgán řízení vyhlásí vyvěšením písemnosti na úřední desce. ustanoveni..par146-odst2 actor..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+  Současně vyhlásí kritéria hodnocení a případně pravidla pro více kol. ustanoveni..par146-odst2 actor..spravni-organ ukon..dorucit-verejnou-vyhlaskou predmet..pisemnost modalita..musi
+  Současně vyhlásí lhůtu pro podávání žádostí, která nesmí být kratší než třicet dnů. ustanoveni..par146-odst2 step..lhutaZadostiOk actor..spravni-organ ukon..stanovit-podminku predmet..lhuta modalita..musi
+  // Lemplovina: není jasné, zda se třicet dnů počítá od vyvěšení, nebo od zahájení řízení.
+  IN PARALLEL ustanoveni..par146-odst2
+    BRANCH zveřejnění v médiích
+      WAIT UNTIL oznámení vyjde alespoň ve dvou celostátně dostupných hromadných sdělovacích prostředcích AT MOST 15 days step..zahajeniVyberu
+      ON TIMEOUT
+        // Netahlovina: zákon neříká, kdy je řízení zahájeno, když média oznámení nezveřejní včas.
+        FAIL řízení není zahájeno a zákon neurčuje, co dál.
+      Řízení je zahájeno patnáctým dnem po vyvěšení. kdo..spravni-organ ukon..zahajit-rizeni predmet..spis modalita..musi
+    BRANCH žádosti, které došly před zahájením ustanoveni..par146-odst3
+      FOR EACH jiné již zahájené řízení ve věci výběru step..prerusitJineRizeni
+        Správní orgán jiné řízení usnesením přeruší. actor..spravni-organ ukon..prerusit-rizeni predmet..usneseni modalita..musi
+        Správní orgán žadatele vyrozumí, že řízení o výběru bude zahájeno. actor..spravni-organ ukon..vyrozumet predmet..pisemnost modalita..musi
+        // Netahlovina: zákon nedává lhůtu, do kdy musí být řízení o výběru zahájeno.
+        V řízení o této žádosti se pokračuje v rámci řízení o výběru. kdo..spravni-organ ukon..zahajit-rizeni predmet..zadost modalita..musi
+  Všechny žádosti se projednají ve společném řízení. ustanoveni..par146-odst1 kdo..spravni-organ ukon..zahajit-rizeni predmet..zadost modalita..musi
+  Žádnou žádost nelze ze společného řízení vyloučit. ustanoveni..par146-odst1 kdo..spravni-organ ukon..zastavit-rizeni predmet..zadost modalita..nesmi
+  FOR EACH podanou žádost ustanoveni..par146-odst2 step..prijataZadost actor..zadatel
+    IF žádost došla nejpozději poslední den lhůty
+      Žádost se zařadí do výběru. kdo..spravni-organ ukon..zahajit-rizeni predmet..zadost modalita..musi
+    ELSE
+      // Sviňárna: zmeškání nelze prominout ani tomu, kdo nemohl lhůtu stihnout bez vlastní viny.
+      Žádost se do výběru nezařadí. kdo..spravni-organ ukon..zahajit-rizeni predmet..zadost modalita..nesmi
+  Po uplynutí lhůty pro podávání žádostí se nepřipouští změna žádosti. ustanoveni..par146-odst2 kdo..zadatel ukon..podat-zadost predmet..zadost modalita..nesmi
+  Do spisu lze nahlížet až po uplynutí lhůty pro podávání žádostí. ustanoveni..par146-odst4 step..nahlizetLze kdo..osoba ukon..nahlizet-do-spisu predmet..spis modalita..smi
+  Lhůta pro vydání rozhodnutí se prodlouží o délku lhůty pro podávání žádostí. ustanoveni..par146-odst5 step..lhutaRozhodnuti kdo..spravni-organ ukon..prodlouzit-lhutu predmet..lhuta modalita..musi
+  Vedoucí správního orgánu jmenuje nejméně tříčlennou komisi. ustanoveni..par146-odst6 actor..vedouci-spravniho-organu kdo..uredni-osoba ukon..rozhodnout predmet..usneseni modalita..musi
+  Na členy komise se obdobně použijí pravidla o vyloučení pro podjatost. ustanoveni..par146-odst6 kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  Komise se usnáší většinou hlasů všech svých členů. ustanoveni..par146-odst6 step..doporuceniKomise actor..komise kdo..komise ukon..rozhodnout predmet..usneseni modalita..musi
+  IF komise přijala doporučení ustanoveni..par146-odst6
+    Správní orgán rozhodne na základě doporučení komise. actor..spravni-organ ukon..rozhodnout predmet..rozhodnuti modalita..musi
+    FINISH
+  ELSE
+    // Netahlovina: zákon neříká, co dělat, když komise žádnou většinu nenajde.
+    FAIL správní orgán nemá doporučení, na jehož základě by rozhodl.

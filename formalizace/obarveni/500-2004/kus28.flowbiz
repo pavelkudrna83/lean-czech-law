@@ -1,0 +1,50 @@
+// Veřejnoprávní smlouvy podle § 160 až 164 správního řádu.
+FLOW Veřejnoprávní smlouva ustanoveni..par160
+  STARTS WHEN osoba vykonávající veřejnou správu chce úkol splnit smlouvou. ustanoveni..par160-odst1 actor..strana kdo..organ-verejne-moci ukon..uzavrit-smlouvu predmet..smlouva modalita..smi
+  // Za stát jednají osoby určené zvláštními zákony. ustanoveni..par160-odst2
+  IF smlouvu uzavírají osoby vykonávající veřejnou správu mezi sebou. ustanoveni..par160-odst1
+    IF předmětem je výkon státní správy. ustanoveni..par160-odst5
+      smlouva je možná jen podle zvláštního zákona a se souhlasem nadřízeného správního orgánu. step..smiUzavrit actor..nadrizeny-organ ukon..uzavrit-smlouvu predmet..smlouva modalita..smi
+      nadřízený posuzuje soulad s předpisy a veřejným zájmem. actor..nadrizeny-organ ukon..prezkoumat predmet..smlouva modalita..musi
+    ELSE IF jde o samostatnou působnost územních samosprávných celků. ustanoveni..par160-odst6
+      smlouva je možná jen podle zvláštního zákona. step..smiUzavrit kdo..organ-verejne-moci ukon..uzavrit-smlouvu predmet..smlouva modalita..smi
+    ELSE
+      smlouvu lze uzavřít za účelem plnění úkolů. step..smiUzavrit ustanoveni..par160-odst1 kdo..organ-verejne-moci ukon..uzavrit-smlouvu predmet..smlouva modalita..smi
+  ELSE IF smlouvu uzavírají správní orgány, které jsou organizačními složkami státu. ustanoveni..par160-odst3
+    ustanovení této části se použijí obdobně. ustanoveni..par160-odst3 kdo..spravni-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+    IF ze smlouvy vznikne spor. ustanoveni..par160-odst4
+      spor řeší správní orgán nejblíže společně nadřízený. step..resitelSporu actor..nadrizeny-organ ukon..rozhodnout predmet..spor modalita..musi
+      není-li takový, řeší spor v dohodě nadřízené ústřední správní úřady. step..resitelSporu kdo..nadrizeny-organ ukon..rozhodnout predmet..spor modalita..musi
+      // Strana bez nadřízeného ústředního správního úřadu nemá podle textu nikoho, kdo spor rozhodne.
+  ELSE IF smlouvu uzavírá správní orgán s budoucím účastníkem. ustanoveni..par161-odst1 actor..spravni-organ
+    smlouva je možná jen podle zvláštního zákona, i namísto rozhodnutí. step..smiNahraditRozhodnuti ukon..uzavrit-smlouvu predmet..smlouva modalita..smi
+    ostatní dotčení podle § 27 odst. 2 nebo 3 musí se smlouvou souhlasit. step..ucinna161 actor..dotceny kdo..dotcena-osoba ukon..vyjadrit-se predmet..smlouva modalita..musi
+    IF řízení podle části druhé už běží. ustanoveni..par161-odst2
+      po uzavření smlouvy správní orgán řízení usnesením zastaví. step..zastavitRizeni actor..spravni-organ ukon..zastavit-rizeni predmet..usneseni modalita..musi
+      // Zastavení nečeká na souhlas ostatních, tedy na účinnost smlouvy.
+  ELSE IF smlouvu uzavírají účastníci mezi sebou o svých právech a povinnostech. ustanoveni..par162-odst1 actor..ucastnik
+    povaha věci ani zvláštní zákon to nesmí vylučovat. step..souhlas162 kdo..ucastnik ukon..uzavrit-smlouvu predmet..smlouva modalita..nesmi
+    správní orgán musí se smlouvou souhlasit. step..souhlas162 actor..spravni-organ ukon..vyjadrit-se predmet..smlouva modalita..musi
+    přistoupení správního orgánu ke smlouvě se považuje za souhlas. step..souhlas162 ustanoveni..par162-odst2 kdo..spravni-organ ukon..vyjadrit-se predmet..smlouva modalita..musi
+  navrhovatel písemně a dostatečně určitě navrhne smlouvu jedné nebo více osobám. ustanoveni..par163-odst1 actor..navrhovatel kdo..strana-smlouvy ukon..navrhnout-smlouvu predmet..smlouva modalita..smi
+  IF zájemce je třeba vybrat. ustanoveni..par163-odst4
+    správní orgán vyzve zájemce a postupuje obdobně jako při řízení formou výběru. ustanoveni..par163-odst4 kdo..spravni-organ ukon..zahajit-rizeni predmet..vyzva modalita..musi
+  návrh působí ode dne, kdy dojde adresátovi. ustanoveni..par163-odst2 kdo..strana-smlouvy ukon..dorucit predmet..smlouva modalita..musi
+  IF zrušení návrhu dojde dříve nebo současně s návrhem. ustanoveni..par163-odst2
+    návrh je zrušen, i když byl neodvolatelný. step..zruseniUcinne kdo..strana-smlouvy ukon..zrusit-ustanoveni predmet..smlouva modalita..smi
+    FINISH návrh nepůsobí. ustanoveni..par163-odst2
+  adresáti návrh podepíší a pošlou navrhovateli. ustanoveni..par164-odst2 actor..adresat kdo..strana-smlouvy ukon..uzavrit-smlouvu predmet..smlouva modalita..smi
+  IF podepsaný návrh nedošel navrhovateli v určené lhůtě nebo v přiměřené době. ustanoveni..par163-odst3-pisma ustanoveni..par163-odst3-pismb
+    návrh zanikl uplynutím doby. step..navrhTrva kdo..strana-smlouvy ukon..zachovat-lhutu predmet..lhuta modalita..musi
+    FAIL smlouva nevznikla. ustanoveni..par163-odst3
+  IF projev o odmítnutí došel navrhovateli. ustanoveni..par163-odst3-pismc
+    FAIL návrh zanikl odmítnutím. step..navrhTrva
+  smlouva musí být písemná a projevy všech stran na téže listině. ustanoveni..par164-odst1 kdo..strana-smlouvy ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+  IF zákon vyžaduje souhlas správního orgánu. ustanoveni..par164-odst3
+    smlouva je uzavřena dnem právní moci souhlasu. step..denUzavreniSeSouhlasem kdo..spravni-organ ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+    správní orgán smlouvu zveřejní na úřední desce. actor..spravni-organ ukon..zverejnit predmet..smlouva modalita..musi
+  ELSE
+    smlouva je uzavřena podpisem poslední přítomné strany nebo dojitím podepsaného návrhu navrhovateli. step..denUzavreni ustanoveni..par164-odst2 kdo..strana-smlouvy ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+  IF správní orgán vyžaduje překlad smlouvy v jazyce národnostní menšiny. ustanoveni..par164-odst4
+    náklady na překlad nese správní orgán při splnění podmínek § 16 odst. 4. step..prekladPlatiOrgan actor..spravni-organ ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  FINISH smlouva je uzavřena. ustanoveni..par164

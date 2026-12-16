@@ -1,0 +1,86 @@
+// Dožádání, vyloučení úředních osob, vedení řízení a jednací jazyk podle § 13 až 16.
+FLOW Dožádání ustanoveni..par13
+  STARTS WHEN příslušný orgán potřebuje úkon, který sám provede jen s obtížemi, s neúčelnými náklady nebo vůbec. ustanoveni..par13-odst1 step..dozadatLze actor..prislusny-organ
+  IF žádný z těchto důvodů není dán ustanoveni..par13-odst1 step..dozadatLze
+    FAIL dožádat nelze.
+  příslušný orgán vydá usnesení o dožádání a doručí ho jen dožádanému orgánu. ustanoveni..par13-odst1 actor..prislusny-organ kdo..spravni-organ ukon..vydat-rozhodnuti predmet..usneseni modalita..musi
+  proti usnesení o dožádání se nelze odvolat. ustanoveni..par13-odst1 ukon..podat-odvolani predmet..usneseni modalita..nesmi
+  IF dožádaný orgán chce úkon odmítnout ustanoveni..par13-odst4 actor..dozadany-organ
+    // Zda předchozí souhlas platí i pro odmítnutí pro rozpor s předpisy, text nerozhoduje.
+    IF důvod odmítnutí není pro vztah k dožadujícímu orgánu přípustný step..duvodPripustny
+      FAIL odmítnout nelze a úkon se provede.
+    IF souhlas nadřízeného je potřeba a chybí step..souhlasPotreba
+      FAIL odmítnout nelze bez předchozího souhlasu nadřízeného.
+    dožádaný orgán odmítne úkon usnesením poznamenaným do spisu. step..odmitnoutLze ukon..zamitnout predmet..usneseni modalita..smi
+    dožádaný orgán o odmítnutí vyrozumí dožadující orgán. ukon..vyrozumet predmet..pisemnost modalita..musi
+    FINISH úkon se neprovede.
+  dožádaný orgán provede dožádaný úkon a úkony, které zajišťují účel dožádání. ustanoveni..par13-odst2 actor..dozadany-organ ukon..provest-dozadany-ukon predmet..usneseni modalita..musi
+  dožádaný orgán provede úkon bez zbytečného odkladu. ustanoveni..par13-odst3 actor..dozadany-organ ukon..provest-dozadany-ukon predmet..usneseni modalita..musi
+  WAIT UNTIL je úkon proveden AT MOST 30 days ustanoveni..par13-odst3 step..konecDozadani
+  ON TIMEOUT ustanoveni..par13-odst3
+    IF dožádaný orgán navrhne prodloužení lhůty actor..dozadany-organ
+      nadřízený orgán může lhůtu prodloužit o dobu nezbytně nutnou. actor..nadrizeny-organ step..konecDozadani ukon..prodlouzit-lhutu predmet..lhuta modalita..smi
+    // Strop prodloužení ani následek zmeškání lhůty text neupravuje.
+  úkon je včas, když je proveden nejpozději poslední den lhůty. ustanoveni..par13-odst3 step..vcasDozadani
+  dožádaný orgán má oprávnění podle § 136 odst. 4. ustanoveni..par13-odst5 kdo..dozadany-organ ukon..upravit-pravo predmet..ustanoveni-zakona modalita..smi
+  dožádání do ciziny upravují zvláštní předpisy. ustanoveni..par13-odst6 ukon..upravit-pravo predmet..pravni-predpis modalita..musi
+  FINISH úkon je proveden.
+
+FLOW Vyloučení úřední osoby ustanoveni..par14
+  STARTS WHEN vznikne pochybnost o nepodjatosti osoby, která se podílí na řízení. ustanoveni..par14-odst1
+  IF osoba je vedoucí ústředního správního úřadu nebo státní tajemník ustanoveni..par14-odst6 step..vyloucena
+    FINISH ustanovení o vyloučení se nepoužijí.
+  IF účastník řízení namítne podjatost úřední osoby ustanoveni..par14-odst2 actor..ucastnik ukon..namitnout-podjatost predmet..uredni-osoba modalita..smi
+    IF účastník o důvodu prokazatelně věděl a bez zbytečného odkladu námitku neuplatnil step..namitkaPrihledne
+      FINISH k námitce se nepřihlédne.
+    představený o námitce bezodkladně rozhodne usnesením. actor..predstaveny kdo..predstaveny ukon..rozhodnout predmet..usneseni modalita..musi
+  ELSE IF úřední osoba se dozví o okolnostech, které nasvědčují vyloučení ustanoveni..par14-odst3 actor..uredni-osoba
+    úřední osoba o nich bezodkladně uvědomí představeného. ukon..sdelit-udaj predmet..udaj modalita..musi
+    do posouzení smí úřední osoba činit jen úkony, které nesnesou odkladu. step..smiUkon ukon..omezit-pravo predmet..pravomoc modalita..smi
+  IF osoba má zájem na výsledku řízení ustanoveni..par14-odst1 step..vyloucena
+    osoba je vyloučena ze všech úkonů, kterými by mohla ovlivnit výsledek. kdo..uredni-osoba ukon..omezit-pravo predmet..pravomoc modalita..nesmi
+  ELSE IF osoba se účastnila řízení v téže věci na jiném stupni ustanoveni..par14-odst5 step..vyloucena
+    osoba je vyloučena. kdo..uredni-osoba ukon..omezit-pravo predmet..pravomoc modalita..nesmi
+    účast na úkonech před zahájením řízení nebo na kontrole podle zvláštního zákona důvodem není.
+  ELSE ustanoveni..par14-odst1
+    FINISH osoba vyloučena není.
+  IF představený může určit jinou úřední osobu, která není vyloučenému podřízena ustanoveni..par14-odst4 step..spisNadrizenemu actor..predstaveny
+    představený ji bezodkladně určí usnesením poznamenaným do spisu. kdo..predstaveny ukon..rozhodnout predmet..usneseni modalita..musi
+  ELSE ustanoveni..par14-odst4 actor..predstaveny
+    představený bezodkladně uvědomí nadřízený orgán a předá mu spis. kdo..predstaveny ukon..postoupit predmet..spis modalita..musi
+    nadřízený orgán postupuje podle § 131 odst. 4. actor..nadrizeny-organ ukon..postupovat-podle-zakona predmet..ustanoveni-zakona modalita..musi
+  pro znalce a tlumočníky platí odstavce 1 až 4 obdobně. ustanoveni..par14-odst7 step..vyloucena ukon..upravit-pravo predmet..ustanoveni-zakona modalita..musi
+  FINISH řízení vede nepodjatá osoba.
+
+FLOW Vedení řízení ustanoveni..par15
+  STARTS WHEN správní orgán činí úkon v řízení. ustanoveni..par15-odst1 actor..spravni-organ
+  IF účastník je přítomen a na písemné formě netrvá ustanoveni..par15-odst1 step..smiUstne
+    sdělení lze učinit ústně. kdo..spravni-organ ukon..sdelit-udaj predmet..udaj modalita..smi
+    obsah ústního úkonu se poznamená do spisu. kdo..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  ELSE ustanoveni..par15-odst1
+    úkon se činí písemně. kdo..spravni-organ ukon..sdelit-udaj predmet..pisemnost modalita..musi
+  úkon provádí úřední osoba oprávněná podle vnitřních předpisů nebo pověřená vedoucím. ustanoveni..par15-odst2 actor..opravnena-uredni-osoba kdo..uredni-osoba ukon..provest-ukon predmet..uredni-ukon modalita..musi
+  kdo je oprávněnou úřední osobou, se zaznamená do spisu. ustanoveni..par15-odst4 kdo..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  na požádání oprávněná úřední osoba sdělí účastníkovi jméno, příjmení, označení a útvar. ustanoveni..par15-odst4 actor..opravnena-uredni-osoba kdo..uredni-osoba ukon..sdelit-udaj predmet..osobni-udaj modalita..musi
+  oprávněná úřední osoba zachovává mlčenlivost o skutečnostech, které mají zůstat utajeny. ustanoveni..par15-odst3 actor..opravnena-uredni-osoba kdo..uredni-osoba ukon..zachovat-mlcenlivost predmet..udaj modalita..musi
+  IF zvláštní zákon ji zprošťuje nebo dotčená osoba souhlasí ustanoveni..par15-odst3 step..zprostenMlcenlivosti
+    povinnost mlčenlivosti odpadá. kdo..uredni-osoba ukon..zrusit-ustanoveni predmet..ustanoveni-zakona modalita..smi
+  FINISH úkon je proveden.
+
+FLOW Jednací jazyk ustanoveni..par16
+  STARTS WHEN účastník jedná se správním orgánem nebo předkládá písemnost. ustanoveni..par16-odst1 actor..ucastnik
+  IF účastník jedná česky, slovensky, nebo jako občan z tradiční menšiny jazykem menšiny ustanoveni..par16-odst1 step..jazykPripusten
+    jedná se bez dalšího. kdo..ucastnik ukon..vyjadrit-se predmet..podani modalita..smi
+  ELSE ustanoveni..par16-odst3
+    účastník, který prohlásí, že jazyk neovládá, si obstará tlumočníka ze seznamu tlumočníků. kdo..ucastnik ukon..obstarat-tlumocnika predmet..tlumocnik modalita..musi
+  IF občan z tradiční menšiny jedná jazykem menšiny a úřad nemá znalou úřední osobu ustanoveni..par16-odst4 step..nakladyTlumocnika
+    občan si obstará tlumočníka a náklady tlumočení a překladu nese správní orgán. kdo..obcan ukon..obstarat-tlumocnika predmet..tlumocnik modalita..musi
+  ELSE ustanoveni..par16-odst3 step..nakladyTlumocnika
+    náklady tlumočníka nese účastník sám. kdo..ucastnik ukon..zaplatit predmet..naklady-rizeni modalita..musi
+  IF písemnost je v cizím jazyce a úřad od překladu neupustil ustanoveni..par16-odst2 step..prekladNutny
+    účastník předloží originál a úředně ověřený překlad do češtiny. kdo..ucastnik ukon..dolozit predmet..pisemnost modalita..musi
+  úřad může od překladu upustit i na úřední desce pro budoucí řízení. ustanoveni..par16-odst2 actor..spravni-organ ukon..upravit-pravo predmet..pisemnost modalita..smi
+  IF osoba je neslyšící nebo hluchoslepá ustanoveni..par16-odst5 step..ustanovujeOrgan
+    správní orgán ustanoví tlumočníka znakové řeči nebo prostředníka usnesením. actor..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    usnesení se oznámí jen osobám, jichž se dotýká. kdo..spravni-organ ukon..dorucit predmet..usneseni modalita..musi
+  FINISH jednání probíhá v jazyce, kterému všichni rozumějí.

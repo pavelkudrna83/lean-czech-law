@@ -1,0 +1,77 @@
+// Zákon o dávce státní sociální pomoci, 151/2025 Sb., § 64 až 66: mlčenlivost, přeplatky a regresní náhrada.
+// Každý krok odkazuje na ustanovení (ustanoveni..) a na pravidlo v lean/Pravo/DavkaPomoci/Kus15.lean (step..).
+
+FLOW Zproštění mlčenlivosti flow..zprosteni actor..zamestnanec ustanoveni..par64-odst1
+  STARTS WHEN zaměstnanec má sdělit skutečnost, se kterou se seznámil při provádění státní sociální pomoci. ukon..sdelit-udaj predmet..osobni-udaj modalita..smi
+  Mlčenlivost trvá i po skončení pracovního nebo služebního poměru. ukon..sdelit-udaj predmet..osobni-udaj modalita..nesmi
+  IF ten, v jehož zájmu mlčenlivost je, zaměstnance písemně zprostil a uvedl rozsah a účel step..zprosteniMlcenlivosti
+    Zaměstnanec smí skutečnost sdělit v uvedeném rozsahu. ukon..sdelit-udaj predmet..osobni-udaj modalita..smi
+    FINISH
+  ELSE
+    Zaměstnanec skutečnost nesdělí. ukon..sdelit-udaj predmet..osobni-udaj modalita..nesmi
+    FAIL
+
+FLOW Předání údaje flow..predani actor..organ-ssp ustanoveni..par64-odst2
+  STARTS WHEN někdo žádá o údaj o příjemci dávky, členu domácnosti nebo jiné osobě. actor..zadatel ukon..podat-zadost predmet..zadost modalita..smi
+  IF osoba, které se údaj týká, se sdělením souhlasí step..smiSdelitUdaj
+    Orgán údaj sdělí. kdo..urad-prace ukon..sdelit-udaj predmet..osobni-udaj modalita..smi
+    FINISH
+  ELSE IF žadatel je orgán uvedený ve výčtu a vyzve k poskytnutí údaje ustanoveni..par64-odst3 step..smiSdelitUdaj
+    Orgán poskytne údaj v rozsahu potřebném pro účel, který výčet u žadatele uvádí. kdo..urad-prace ukon..sdelit-udaj predmet..osobni-udaj modalita..musi
+    FINISH
+  ELSE
+    Orgán údaj nesdělí. kdo..urad-prace ukon..sdelit-udaj predmet..osobni-udaj modalita..nesmi
+    FAIL
+  // Souhrnné údaje bez jmen lze využít pro vědu, publikace a výuku podle § 64 odst. 4.
+
+FLOW Potvrzení pro sociální stipendium flow..stipendium actor..urad-prace ustanoveni..par64-odst5
+  STARTS WHEN student potřebuje doložit nárok na stipendium v tíživé sociální situaci. actor..student kdo..osoba ukon..podat-zadost predmet..zadost modalita..smi
+  IF domácnost pobírá dávku s bonusem na dítě a rozhodný příjem v období se zářím nepřevýšil jedenapůlnásobek životního minima step..potvrzeniProStipendium
+    Úřad práce to písemně sdělí. ukon..sdelit-udaj predmet..potvrzeni modalita..musi
+    FINISH
+  ELSE
+    Úřad práce potvrzení nevydá. ukon..sdelit-udaj predmet..potvrzeni modalita..nesmi
+    FAIL
+
+FLOW Přeplatek na dávce flow..preplatek actor..urad-prace ustanoveni..par65
+  STARTS WHEN Úřad práce zjistí, že dávka byla vyplacena ve vyšší částce, než náležela. ukon..zjistit-stav-veci predmet..preplatek modalita..musi
+  IF přeplatek zavinil příjemce dávky nebo člen domácnosti ustanoveni..par65-odst1 step..povinenVratitPreplatek
+    Povinným k vrácení je vždy příjemce dávky. actor..prijemce kdo..prijemce-davky ukon..vratit-preplatek predmet..preplatek modalita..musi
+    // Přeplatek zaviněný členem domácnosti vrací příjemce, člen sám nic.
+    IF přeplatek nepřesahuje 300 Kč ustanoveni..par65-odst2 step..preplatekKVraceni
+      Povinnost vrátit přeplatek nevzniká. step..preplatekKVraceniVyplat ukon..vratit-preplatek predmet..preplatek modalita..nesmi
+      // Zda se hranice měří na celý přeplatek, nebo na každou výplatu, text neříká.
+      FINISH
+    ELSE IF od výplaty dávky uplynuly tři roky ustanoveni..par65-odst3 step..vcasRozhodnutiPreplatek
+      IF jde o nové rozhodnutí v téže věci step..lzeVydatRozhodnuti
+        Úřad práce smí rozhodnout i po třech letech. ukon..vydat-rozhodnuti predmet..rozhodnuti modalita..smi
+        // Zda musí být dřívější rozhodnutí nejdřív zrušeno, text neříká.
+      ELSE
+        Úřad práce už o povinnosti vrátit přeplatek rozhodnout nesmí. ukon..ulozit-povinnost predmet..preplatek modalita..nesmi
+        FAIL
+    Úřad práce rozhodne o povinnosti vrátit přeplatek. ustanoveni..par65-odst3 ukon..ulozit-povinnost predmet..preplatek modalita..musi
+    Úřad práce přeplatek vybere. ustanoveni..par65-odst3 ukon..vykonat-rozhodnuti predmet..preplatek modalita..musi
+    FINISH
+  ELSE
+    Příjemce dávky přeplatek nevrací. kdo..prijemce-davky ukon..vratit-preplatek predmet..preplatek modalita..nesmi
+    RUN FLOW Regresní náhrada
+
+FLOW Regresní náhrada flow..regres actor..urad-prace ustanoveni..par66
+  STARTS WHEN dávka byla vyplacena ve vyšší výši, protože někdo nepředložil na výzvu potřebné údaje nebo předložil nesprávné. ustanoveni..par66-odst1
+  IF údaje nepředložil nebo zkreslil člen domácnosti ustanoveni..par66-odst1 step..povinenRegres
+    Regresní náhrada se nestanoví. ukon..ulozit-povinnost predmet..naklady-rizeni modalita..nesmi
+    FINISH
+  Úřad práce stanoví náhradu jako rozdíl mezi vyplacenou a náležející dávkou. ustanoveni..par66-odst3 step..regresniNahrada ukon..ulozit-povinnost predmet..penezni-plneni modalita..musi
+  IF náhrada nedosahuje 300 Kč ustanoveni..par66-odst3 step..regresKUhrade
+    Náhrada se odepíše k tíži Úřadu práce. ukon..srazit predmet..penezni-plneni modalita..musi
+    FINISH
+  IF uplynulo sedm let ode dne výplaty dávky ustanoveni..par66-odst5 step..regresVymahatelny
+    Nárok na regresní náhradu zanikl. ukon..ulozit-povinnost predmet..penezni-plneni modalita..nesmi
+    // Zda zánik dopadá i na náhradu, o které už bylo rozhodnuto, text neříká.
+    FAIL
+  Úřad práce rozhodne o povinnosti náhradu zaplatit. ustanoveni..par66-odst4 actor..povinny kdo..povinna-osoba ukon..zaplatit predmet..penezni-plneni modalita..musi
+  IF Úřad práce povinnost promine nebo sníží ustanoveni..par66-odst4
+    Povinný zaplatí sníženou částku nebo nic. kdo..povinna-osoba ukon..zaplatit predmet..penezni-plneni modalita..smi
+  IF vznik náhrady zavinilo více osob ustanoveni..par66-odst2 step..spolecneANerozdilne
+    Každá z nich odpovídá za celou náhradu společně a nerozdílně. kdo..povinna-osoba ukon..zaplatit predmet..penezni-plneni modalita..musi
+  FINISH

@@ -1,0 +1,72 @@
+// Kus 17 zákona 151/2025 Sb.: § 68 až § 77.
+FLOW Posouzení neodůvodnitelné zátěže systému ustanoveni..par68
+  STARTS WHEN Úřad práce posuzuje osobu uvedenou v § 67. actor..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  Úřad práce si vyžádá údaje od orgánů veřejné moci a zaměstnavatelů. ustanoveni..par69-odst1 actor..urad-prace ukon..vyzadat-podklad predmet..udaj modalita..musi
+  Orgány a zaměstnavatelé údaje sdělí, protože jsou k tomu povinni. ustanoveni..par69-odst1 actor..zamestnavatel ukon..sdelit-udaj predmet..udaj modalita..musi
+  Úřad práce zařadí osobu do pásma podle bodového ohodnocení. ustanoveni..par68 step..pasmoZateze kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF osoba má 20 nebo více bodů ustanoveni..par68-odst1
+    Osoba není neodůvodnitelnou zátěží systému. step..zatez kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  ELSE IF osoba má 10 nebo méně bodů ustanoveni..par68-odst2
+    Osoba je neodůvodnitelnou zátěží systému. step..zatez kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  ELSE ustanoveni..par68-odst3
+    Úřad práce rozhodne podle vlastního uvážení. step..zatez actor..urad-prace ukon..rozhodnout predmet..rozhodnuti modalita..musi
+    Přihlédne k vazbám osoby na blízké osoby pobývající v České republice. kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    Přihlédne k tomu, zda jde jen o dočasné obtíže. kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    Přihlédne k tomu, zda dávky nezatíží systém neúměrně. kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF osoba je neodůvodnitelnou zátěží systému ustanoveni..par69-odst2
+    Úřad práce o rozhodnutí informuje Ministerstvo vnitra. step..informovatMV actor..urad-prace ukon..vyrozumet predmet..rozhodnuti modalita..musi
+    Ministerstvo vnitra sdělí Úřadu práce ukončení přechodného pobytu osoby. ustanoveni..par69-odst3 actor..ministerstvo-vnitra kdo..ministerstvo ukon..sdelit-udaj predmet..udaj modalita..musi
+  IF u osoby došlo ke změně sociálních poměrů ustanoveni..par68-odst4
+    Úřad práce osobu posoudí znovu. step..opetovnePosouzeni actor..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+    Ministerstvo vnitra se dozví jen nový výsledek, že osoba zátěží je. ustanoveni..par69-odst2 step..mvVi kdo..ministerstvo ukon..vyrozumet predmet..udaj modalita..musi
+    // Mezera: výsledek, že osoba už zátěží není, se ministerstvu neoznamuje.
+  FINISH ustanoveni..par68
+
+FLOW Orgány a výkon správy poštou ustanoveni..par70
+  STARTS WHEN Někdo činí úkon podle tohoto zákona. ustanoveni..par70
+  Orgánem státní sociální pomoci je Úřad práce nebo ministerstvo. ustanoveni..par70 step..jeOrganSSP kdo..urad-prace ukon..stanovit-podminku predmet..pravomoc modalita..musi
+  IF ministerstvo uzavřelo s držitelem poštovní licence písemnou smlouvu ustanoveni..par71-odst1
+    Ministerstvo a Úřad práce smlouvu zveřejní na úřední desce a na internetu. ustanoveni..par71-odst4 actor..ministerstvo ukon..zverejnit predmet..smlouva modalita..musi
+    Pošta smí jen přijímat podání a podklady a předávat je Úřadu práce. ustanoveni..par71-odst2 step..postaSmi actor..posta kdo..poskytovatel-sluzby ukon..postoupit predmet..podani modalita..smi
+    Pošta vykonává správu jen v rozsahu smlouvy. ustanoveni..par71-odst1 step..postaVykonava kdo..poskytovatel-sluzby ukon..vykonavat-pravomoc predmet..smlouva modalita..smi
+    Spory ze smlouvy řeší ministr práce a sociálních věcí. ustanoveni..par71-odst3 actor..ministr kdo..ministerstvo ukon..rozhodnout predmet..spor modalita..musi
+  ELSE ustanoveni..par71-odst1
+    Pošta státní správu podle tohoto zákona nevykonává. step..postaVykonava kdo..poskytovatel-sluzby ukon..vykonavat-pravomoc predmet..pravomoc modalita..nesmi
+  FINISH ustanoveni..par71
+
+FLOW Kontrola a šetření v obydlí ustanoveni..par72
+  STARTS WHEN Úřad práce kontroluje plnění povinností a rozhodné skutečnosti. ustanoveni..par72-odst1 actor..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  // U orgánů veřejné moci a bank se kontrola týká jen jejich role zaměstnavatele.
+  Kontrola banky nebo úřadu se omezí na povinnosti zaměstnavatele. ustanoveni..par72-odst2 kdo..urad-prace ukon..zjistit-stav-veci predmet..udaj modalita..musi
+  IF zaměstnanec orgánu státní sociální pomoci chce vstoupit do obydlí ustanoveni..par72-odst3
+    Vstoupí jen se souhlasem žadatele nebo příjemce dávky. step..smiVstoupit kdo..uredni-osoba ukon..zjistit-stav-veci predmet..udaj modalita..smi
+    Prokáže se služebním průkazem se zvláštním oprávněním. actor..zamestnanec-uradu kdo..uredni-osoba ukon..dolozit predmet..udaj modalita..musi
+  IF zaměstnanec hygieny nebo stavebního úřadu chce vstoupit do obydlí ustanoveni..par72-odst4
+    Vstoupí jen se souhlasem a jen kvůli podmínkám podle § 20 nebo § 22. step..smiVstoupit kdo..uredni-osoba ukon..zjistit-stav-veci predmet..udaj modalita..smi
+  IF žadatel, příjemce nebo člen domácnosti znemožní kontrolu ustanoveni..par72-odst5
+    Úřad práce žádost zamítne, dávku odejme nebo ji sníží. step..nasledekKontroly actor..urad-prace ukon..zamitnout predmet..davka-ssp modalita..musi
+    // Text neříká, zda odepření souhlasu se vstupem je znemožněním kontroly.
+  FINISH ustanoveni..par72
+
+FLOW Řízení o přiznání dávky ustanoveni..par75
+  STARTS WHEN Člen domácnosti podá žádost o dávku. ustanoveni..par75-odst1 actor..zadatel ukon..podat-zadost predmet..zadost modalita..smi
+  Žádost jde podat jen přes informační systém s elektronickou identitou nebo asistovaně. ustanoveni..par75-odst1 step..zadostPripustna kdo..zadatel ukon..podat-zadost predmet..zadost modalita..smi
+  Ostatní podání jdou i datovou schránkou nebo na papíře. ustanoveni..par73 step..podaniPripustne kdo..zadatel ukon..podat-zadost predmet..podani modalita..smi
+  Papírový souhlas člena domácnosti musí mít úředně ověřený podpis. ustanoveni..par73-pismd step..podaniPripustne kdo..clen-domacnosti ukon..dolozit predmet..podani modalita..musi
+  Řízení je zahájeno dnem první žádosti z domácnosti. ustanoveni..par75-odst1 step..zahajeni kdo..urad-prace ukon..zahajit-rizeni predmet..zadost modalita..musi
+  Nezletilé dítě se smlouvou se zařízením pro děti jedná samo. ustanoveni..par74-odst1 step..samostatnaZpusobilost kdo..nezaopatrene-dite ukon..podat-zadost predmet..zadost modalita..smi
+  Svěřené dítě zastupuje osoba, které bylo svěřeno do péče. ustanoveni..par74-odst2 kdo..zastupce ukon..zastupovat predmet..zadost modalita..musi
+  IF Úřad práce nemá doloženy souhlasy všech členů domácnosti ustanoveni..par76-odst1
+    Úřad práce pošle společnému zástupci výzvu se složením domácnosti. actor..urad-prace ukon..vyzadat-podklad predmet..vyzva modalita..musi
+    Lhůta ve výzvě je nejméně 8 dnů. step..lhutaVyzvyOk kdo..urad-prace ukon..zachovat-lhutu predmet..lhuta modalita..musi
+    Výzva poučí o následcích nedoložení souhlasů. ustanoveni..par76-odst2 kdo..urad-prace ukon..poucit predmet..pouceni modalita..musi
+    WAIT UNTIL společný zástupce doloží souhlasy AT MOST 8 days step..splnilVyzvu actor..spolecny-zastupce ukon..dolozit predmet..podani modalita..musi
+    ON TIMEOUT ustanoveni..par77-odst2
+      Úřad práce řízení zastaví, když žadatel povinnost nesplní. step..zastavit77odst2 kdo..urad-prace ukon..zastavit-rizeni predmet..usneseni modalita..musi
+      FAIL ustanoveni..par77-odst2
+  IF kterýkoli člen domácnosti sdělí, že s pokračováním nesouhlasí ustanveni..par77-odst1
+    Úřad práce řízení zastaví. ustanoveni..par77-odst1 step..osudRizeni actor..urad-prace ukon..zastavit-rizeni predmet..usneseni modalita..musi
+    FAIL ustanoveni..par77-odst1
+  // Řízení o změně, odnětí nebo zastavení výplaty se zahajuje na žádost nebo z moci úřední.
+  Řízení o změně přiznané dávky začne na žádost příjemce nebo z moci úřední. ustanoveni..par75-odst2 kdo..urad-prace ukon..zahajit-rizeni predmet..davka-ssp modalita..smi
+  FINISH ustanoveni..par75

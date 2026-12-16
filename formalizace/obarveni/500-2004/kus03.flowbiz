@@ -1,0 +1,65 @@
+// Spis, protokol a doručování podle § 17 až 19 správního řádu.
+FLOW Vedení spisu ustanoveni..par17
+  STARTS WHEN úřad začne jednat v nové věci. ustanoveni..par17-odst1
+  Úřad založí spis a označí ho spisovou značkou. ustanoveni..par17-odst1 actor..spravni-organ ukon..zalozit-spis predmet..spis modalita..musi
+  Do spisu patří podání, protokoly, záznamy, rozhodnutí a další písemnosti k věci. ustanoveni..par17-odst1 kdo..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  Spis obsahuje soupis všech součástí s datem jejich vložení. ustanoveni..par17-odst1 kdo..spravni-organ ukon..zapsat-do-spisu predmet..spis modalita..musi
+  IF zvláštní zákon chrání utajované skutečnosti nebo ukládá mlčenlivost ustanoveni..par17-odst3
+    Takové písemnosti úřad uchová odděleně mimo spis. kdo..spravni-organ ukon..uchovat-pisemnost predmet..pisemnost modalita..musi
+  IF jiný úřad si spis dožádá a spis jde poštou ustanoveni..par17-odst2
+    Úřad zvolí službu se stvrzením podání i dodání. step..sluzbaProDozadanySpis kdo..spravni-organ ukon..dorucit predmet..spis modalita..musi
+  IF rozhodnutí nabylo právní moci a úřad nevykonává spisovou službu ustanoveni..par17-odst4
+    Úřad předá spis tomu, kdo pro něj spisovou službu vykonává. step..predatSpis kdo..spravni-organ ukon..postoupit predmet..spis modalita..musi
+  FINISH
+
+FLOW Protokol ustanoveni..par18
+  STARTS WHEN úřad provádí úkon v řízení, při kterém se setká s účastníky. ustanoveni..par18-odst1
+  IF úkon vyžaduje protokol ustanoveni..par18-odst1 step..sepsatProtokol
+    Úřední osoba sepíše protokol. actor..uredni-osoba ukon..sepsat-protokol predmet..protokol modalita..musi
+    Úřad může navíc pořídit obrazový nebo zvukový záznam. kdo..spravni-organ ukon..poridit-zaznam predmet..zaznam modalita..smi
+  Protokol uvádí místo, čas, úkony, přítomné osoby, průběh a úřední osobu. ustanoveni..par18-odst2 kdo..uredni-osoba ukon..sepsat-protokol predmet..protokol modalita..musi
+  Úřední osoba a všichni zúčastnění protokol podepíšou. ustanoveni..par18-odst3 kdo..uredni-osoba ukon..podepsat predmet..protokol modalita..musi
+  IF někdo podpis odepře nebo má námitky k obsahu ustanoveni..par18-odst3
+    Odepření, jeho důvody a námitky se zapíšou do protokolu. kdo..uredni-osoba ukon..sepsat-protokol predmet..protokol modalita..musi
+  IF obsah protokolu se přímo dotýká jiné osoby ustanoveni..par18-odst4
+    Tato osoba může hned po seznámení podat stížnost proti obsahu. actor..dotcena-osoba ukon..podat-stiznost predmet..protokol modalita..smi
+  IF v protokolu je zřejmá nesprávnost ustanoveni..par18-odst5
+    Úřední osoba ji opraví tak, aby původní zápis zůstal čitelný, a opravu podepíše. kdo..uredni-osoba ukon..opravit-protokol predmet..protokol modalita..musi
+    IF oprava může mít právní význam step..vyrozumetOOprave
+      Úřad o opravě vyrozumí účastníky. kdo..spravni-organ ukon..vyrozumet predmet..protokol modalita..musi
+  ELSE IF je třeba jiná oprava ustanoveni..par18-odst6
+    Úřad o opravě rozhodne usnesením. kdo..spravni-organ ukon..rozhodnout predmet..usneseni modalita..musi
+    Usnesení se jen poznamená do spisu. kdo..spravni-organ ukon..zapsat-do-spisu predmet..usneseni modalita..musi
+    // Vyrozumění účastníků tu text nežádá, viz svinarna_jina_oprava_bez_vyrozumeni.
+  FINISH
+
+FLOW Doručení písemnosti ustanoveni..par19
+  STARTS WHEN úřad vyhotoví písemnost, kterou je třeba doručit. ustanoveni..par19-odst1
+  Doručuje úřad, který písemnost vyhotovil, sám nebo přes obecní úřad či policii. ustanoveni..par19-odst1 actor..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+  Úřad může doručit také poštou se službou, která odpovídá požadavkům zákona. ustanoveni..par19-odst2 kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..smi
+  IF účastník sdělil adresu pro doručování nebo elektronickou adresu ustanoveni..par19-odst3
+    Úřad doručuje na tuto adresu, pokud to zákon nebo povaha věci nevylučuje. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+  IF písemnost patří do vlastních rukou ustanoveni..par19-odst4 step..doVlastnichRukou
+    // Rozhodnutí, předvolání, písemnost podle zvláštního zákona, pokyn úřední osoby nebo hrozba vydání protistraně.
+    Písemnost se doručuje do vlastních rukou. kdo..spravni-organ ukon..dorucit-do-vlastnich-rukou predmet..pisemnost modalita..musi
+    IF adresát požádal o jiný způsob doručení ustanoveni..par19-odst8 step..denDoruceniJinymZpusobem
+      Písemnost je doručena třetím dnem ode dne odeslání. kdo..spravni-organ ukon..dorucit-fikci predmet..pisemnost modalita..musi
+    ELSE IF adresát požádal o doručení na elektronickou adresu ustanoveni..par19-odst8
+      Úřad odešle písemnost na elektronickou adresu. kdo..spravni-organ ukon..dorucit-elektronicky predmet..pisemnost modalita..musi
+      WAIT UNTIL adresát potvrdí převzetí zaručeným elektronickým podpisem AT MOST 1 days step..lhutaPotvrzeni
+      // Lhůta končí následující pracovní den po odeslání, ne po jednom kalendářním dni.
+      ON TIMEOUT
+        Úřad doručí, jako by adresát o elektronickou adresu nežádal. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+      Písemnost je doručena okamžikem potvrzení. step..denDoruceniEl kdo..spravni-organ ukon..dorucit-elektronicky predmet..pisemnost modalita..musi
+  IF datová zpráva se vrátila jako nedoručitelná ustanoveni..par19-odst9 step..postupPoNedorucitelne
+    Úřad neprodleně učiní další pokus o doručení. kdo..spravni-organ ukon..dorucit-elektronicky predmet..pisemnost modalita..musi
+    IF ani další pokus neuspěl
+      Úřad doručí, jako by adresát o elektronickou adresu nežádal. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+  IF písemnost převzal jiný účastník s protichůdným zájmem ustanoveni..par19-odst5 step..doruceniProtistranePlati
+    Písemnost je doručena, jen když adresát převzetí uzná nebo je to zjevné z jeho postupu. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+  IF řízení potřebuje doklad o doručení ustanoveni..par19-odst6
+    Úřad zajistí písemný doklad o doručení nebo dodání se dnem, kdy se tak stalo. kdo..spravni-organ ukon..dolozit predmet..pisemnost modalita..musi
+    IF doručení nelze prokázat a z postupu účastníka není zjevné step..opakovatDoruceni
+      Úřad doručí znovu. kdo..spravni-organ ukon..dorucit predmet..pisemnost modalita..musi
+  Doručovatel smí zjišťovat totožnost adresáta a jedná jako úřední osoba. ustanoveni..par19-odst7 actor..dorucovatel ukon..zjistit-stav-veci predmet..osobni-udaj modalita..smi
+  FINISH

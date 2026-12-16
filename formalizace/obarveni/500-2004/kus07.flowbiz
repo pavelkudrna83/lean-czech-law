@@ -1,0 +1,84 @@
+// § 36 až 39 správního řádu: práva účastníků, podání, nahlížení do spisu a lhůty k úkonům.
+FLOW Návrhy a vyjádření účastníka ustanoveni..par36 actor..ucastnik
+  STARTS WHEN běží řízení. ustanoveni..par36-odst1
+  účastník navrhuje důkazy a činí jiné návrhy až do vydání rozhodnutí. ustanoveni..par36-odst1 step..navrhVcas ukon..vyjadrit-se predmet..podani modalita..smi
+  IF správní orgán usnesením prohlásil, dokdy lze činit návrhy. ustanoveni..par36-odst1 actor..spravniOrgan
+    návrh podaný po tomto dni se neuplatní. step..navrhVcas ukon..vyjadrit-se predmet..podani modalita..nesmi
+    // Zda je to lhůta podle § 39, kterou lze prodloužit, text neříká.
+  účastník vyjadřuje v řízení své stanovisko. ustanoveni..par36-odst2 ukon..vyjadrit-se predmet..podani modalita..smi
+  IF účastník požádá o informace o řízení. ustanoveni..par36-odst2
+    správní orgán mu je poskytne, pokud zákon nestanoví jinak. actor..spravniOrgan kdo..spravni-organ ukon..sdelit-udaj predmet..udaj modalita..musi
+  IF účastník je žadatel, jehož žádosti se plně vyhovuje. ustanoveni..par36-odst3 step..musiDatMoznostVyjadrit
+    možnost vyjádřit se k podkladům dostat nemusí. kdo..spravni-organ ukon..vyjadrit-se predmet..spis modalita..smi
+  ELSE IF účastník se práva vyjádřit se k podkladům vzdal. ustanoveni..par36-odst3 step..musiDatMoznostVyjadrit
+    možnost vyjádřit se k podkladům dostat nemusí. kdo..spravni-organ ukon..vyjadrit-se predmet..spis modalita..smi
+  ELSE ustanoveni..par36-odst3 step..musiDatMoznostVyjadrit
+    před vydáním rozhodnutí dostane možnost vyjádřit se k podkladům. kdo..spravni-organ ukon..vyjadrit-se predmet..spis modalita..musi
+  IF úřední osoba vyzve k předložení průkazu totožnosti. ustanoveni..par36-odst4 actor..uredniOsoba
+    účastník nebo zástupce předloží veřejnou listinu se jménem, datem narození, pobytem a podobou. actor..ucastnik ukon..dolozit predmet..osobni-udaj modalita..musi
+  FINISH
+
+FLOW Podání ustanoveni..par37 actor..podatel
+  STARTS WHEN podatel činí úkon vůči správnímu orgánu. ustanoveni..par37-odst1
+  správní orgán posuzuje podání podle obsahu, ne podle označení. ustanoveni..par37-odst1 actor..spravniOrgan kdo..spravni-organ ukon..zjistit-stav-veci predmet..podani modalita..musi
+  podání uvádí podatele, věc, návrh, adresáta a podpis. ustanoveni..par37-odst2 kdo..osoba ukon..podat-zadost predmet..podani modalita..musi
+  podatel podává u věcně a místně příslušného správního orgánu. ustanoveni..par37-odst6 kdo..osoba ukon..podat-zadost predmet..podani modalita..musi
+  IF podání je písemné, ústní do protokolu nebo elektronické se zaručeným podpisem. ustanoveni..par37-odst4 step..denPodani
+    IF podání je elektronické se zaručeným podpisem. ustanoveni..par37-odst5
+      podatel uvede poskytovatele certifikačních služeb nebo připojí certifikát. kdo..osoba ukon..dolozit predmet..podani modalita..musi
+    podání je učiněno dnem, kdy došlo příslušnému orgánu. ustanoveni..par37-odst6 step..denPodani kdo..osoba ukon..podat-zadost predmet..podani modalita..musi
+  ELSE ustanoveni..par37-odst4 step..denPodani
+    podatel podá jiným technickým prostředkem bez zaručeného podpisu. kdo..osoba ukon..podat-zadost predmet..podani modalita..smi
+    WAIT UNTIL podatel podání potvrdí nebo doplní předepsaným způsobem AT MOST 5 days
+    ON TIMEOUT
+      FAIL podání jiným technickým prostředkem nebylo potvrzeno.
+    podání je učiněno dnem, kdy došlo příslušnému orgánu. ustanoveni..par37-odst6 kdo..osoba ukon..podat-zadost predmet..podani modalita..musi
+  IF podání má vady. ustanoveni..par37-odst3 actor..spravniOrgan
+    správní orgán pomůže vady odstranit nebo vyzve k jejich odstranění. kdo..spravni-organ ukon..vyzadat-podklad predmet..vyzva modalita..musi
+    RUN FLOW Lhůta k úkonu
+  FINISH
+
+FLOW Elektronická podatelna ustanoveni..par37-odst7 actor..spravniOrgan
+  STARTS WHEN správní orgán nedokáže přijímat elektronická podání se zaručeným podpisem.
+  osoba, jejíž je orgán součástí, uzavře s obcí s rozšířenou působností veřejnoprávní smlouvu o elektronické podatelně. kdo..osoba ukon..uzavrit-smlouvu predmet..smlouva modalita..musi
+  IF smlouva uzavřena není. ustanoveni..par37-odst8
+    IF jde o obecní úřad.
+      postupuje se podle zvláštního zákona. kdo..obecni-urad ukon..upravit-pravo predmet..pravni-predpis modalita..musi
+    ELSE actor..krajskyUrad
+      krajský úřad rozhodne, že povinnost bude vykonávat obecní úřad obce s rozšířenou působností. kdo..krajsky-urad ukon..rozhodnout predmet..rozhodnuti modalita..musi
+      krajský úřad rozhoduje v přenesené působnosti. kdo..krajsky-urad ukon..rozhodnout predmet..rozhodnuti modalita..musi
+      rozhodnutí visí nejméně 15 dnů na úřední desce orgánu, který povinnost neplnil. kdo..krajsky-urad ukon..zverejnit predmet..rozhodnuti modalita..musi
+  FINISH
+
+FLOW Nahlížení do spisu ustanoveni..par38 actor..zadatel
+  STARTS WHEN někdo požádá o nahlédnutí do spisu.
+  IF žádá účastník nebo jeho zástupce. ustanoveni..par38-odst1 step..smiNahlizet
+    může nahlížet i po právní moci rozhodnutí. ukon..nahlizet-do-spisu predmet..spis modalita..smi
+  ELSE ustanoveni..par38-odst2 step..smiNahlizet
+    nahlédne, jen když prokáže právní zájem nebo jiný vážný důvod a nepoškodí tím práva jiných ani veřejný zájem. ukon..nahlizet-do-spisu predmet..spis modalita..smi
+  IF část spisu obsahuje utajované skutečnosti nebo skutečnosti pod mlčenlivostí. ustanoveni..par38-odst6 step..smiNahlizet
+    IF touto částí se prováděl nebo bude provádět důkaz.
+      nahlížet smí jen účastník nebo zástupce po poučení zapsaném v podepsaném protokolu. ukon..nahlizet-do-spisu predmet..spis modalita..smi
+      výpisy ani kopie si z ní pořídit nesmí. step..smiPoriditKopie ukon..nahlizet-do-spisu predmet..spis modalita..nesmi
+    ELSE
+      tato část je z nahlížení vyloučena. ukon..nahlizet-do-spisu predmet..spis modalita..nesmi
+  ELSE ustanoveni..par38-odst4 step..smiPoriditKopie
+    kdo smí nahlížet, smí si dělat výpisy a žádat kopie. ukon..nahlizet-do-spisu predmet..spis modalita..smi
+  IF žadatel je nevidomý. ustanoveni..par38-odst3
+    správní orgán mu spis přečte a na požádání umožní zvukový záznam. actor..spravniOrgan kdo..spravni-organ ukon..nahlizet-do-spisu predmet..spis modalita..musi
+    do spisu smí nahlížet i jeho průvodce. kdo..osoba ukon..nahlizet-do-spisu predmet..spis modalita..smi
+  IF správní orgán nahlížení odepře. ustanoveni..par38-odst5 actor..spravniOrgan
+    vydá usnesení a oznámí je jen této osobě. kdo..spravni-organ ukon..vydat-rozhodnuti predmet..usneseni modalita..musi
+    FAIL nahlížení bylo odepřeno.
+  FINISH
+
+FLOW Lhůta k úkonu ustanoveni..par39 actor..spravniOrgan
+  STARTS WHEN účastník má provést úkon a lhůtu nestanoví zákon. ustanoveni..par39-odst1
+  správní orgán určí přiměřenou lhůtu, je-li toho zapotřebí. kdo..spravni-organ ukon..zachovat-lhutu predmet..lhuta modalita..musi
+  lhůta nesmí ohrozit účel řízení ani rovnost účastníků. kdo..spravni-organ ukon..zarucit-pravo predmet..rovnost modalita..musi
+  usnesení se oznámí tomu, komu je lhůta určena, případně i tomu, koho se přímo dotýká. kdo..spravni-organ ukon..vyrozumet predmet..usneseni modalita..musi
+  IF účastník požádá o prodloužení. ustanoveni..par39-odst2 actor..ucastnik
+    správní orgán může lhůtu usnesením přiměřeně prodloužit. actor..spravniOrgan kdo..spravni-organ ukon..prodlouzit-lhutu predmet..lhuta modalita..smi
+    // Text neříká, že žádost zastaví běh lhůty, ani dokdy o ní orgán rozhodne.
+  účastník provede úkon do konce lhůty, případně prodloužené. step..vcasUkon kdo..ucastnik ukon..zachovat-lhutu predmet..lhuta modalita..musi
+  FINISH

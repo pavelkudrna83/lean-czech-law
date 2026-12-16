@@ -1,0 +1,56 @@
+{
+  "id": "500-2004-09-12",
+  "predpis": "500/2004 Sb.",
+  "slozka": "500-2004",
+  "zneni_k": "2026-12-15",
+  "model": "opus",
+  "slovnik": "3f01bea97ed0",
+  "kusy": {
+    "09": {
+      "otisk": "f60de091ca946731",
+      "paragrafy": [
+        "par_49",
+        "par_50",
+        "par_51",
+        "par_52",
+        "par_53",
+        "par_54",
+        "par_55"
+      ]
+    },
+    "10": {
+      "otisk": "ae8878088de45dee",
+      "paragrafy": [
+        "par_56",
+        "par_57",
+        "par_58",
+        "par_59",
+        "par_60",
+        "par_61",
+        "par_62"
+      ]
+    },
+    "11": {
+      "otisk": "5f3844b83148e801",
+      "paragrafy": [
+        "par_63",
+        "par_64",
+        "par_65",
+        "par_66",
+        "par_67"
+      ]
+    },
+    "12": {
+      "otisk": "3aaa527c08da6a85",
+      "paragrafy": [
+        "par_68",
+        "par_69",
+        "par_70",
+        "par_71",
+        "par_72",
+        "par_73",
+        "par_74"
+      ]
+    }
+  }
+}
