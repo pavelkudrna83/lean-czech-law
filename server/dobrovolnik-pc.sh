@@ -12,7 +12,7 @@
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 HERNI_PC="${HERNI_PC:-$HOME/.claude/bin/herni-pc.sh}"
-read -r -a PC_SSH <<< "${PC_SSH:-ssh -o BatchMode=yes -o ConnectTimeout=10 pavel@10.0.1.14}"
+read -r -a PC_SSH <<< "${PC_SSH:-ssh -o BatchMode=yes -o ConnectTimeout=10 $("$HERNI_PC" adresa)}"
 LOG="${DOBROVOLNIK_PC_LOG:-$HOME/Library/Logs/pravo-dobrovolnik-pc.log}"
 AGE_VERZE="v1.4.0"
 log() { mkdir -p "$(dirname "$LOG")"; printf '[%s] %s\n' "$(date '+%F %T')" "$*" >> "$LOG"; }
