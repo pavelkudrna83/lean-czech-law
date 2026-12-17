@@ -50,6 +50,8 @@ if [ "$prijato" = "$celkem" ]; then
     if [ "$(jq -r .hotovo "$STAV")" != "" ]; then vysledek false "" "hotovo_uz_hlaseno"; exit 0; fi
     # Nálezy projdou kontrolou druhým modelem (zverejnit.json) a přijaté kusy jdou na server, kde je denní běh předá webu.
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- zverejni "$SLOZKA/text.tsv" "$SLOZKA" "$DNES") >> "$LOG" 2>&1 || selhani "kontrola nálezů druhým modelem selhala"
+    # Živý stav pro web se jinak zapisuje jen při přepisu kusů, krok kontroly by zůstal na nule.
+    (cd "$REPO" && "$DOTNET" run src/pravo.cs -- prubeh "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 || log "průběh po kontrole se nepodařilo zapsat"
     "$REPO/server/nasad.sh" --jen-kod >> "$LOG" 2>&1 || selhani "kód se nepodařilo nahrát na server"
     # Obarvení slovníkem a index kandidátů na konflikt (docs/index-ustanoveni.md). Selhání převod neshodí, jen se zaloguje.
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- obarvi "$PREDPIS" && "$DOTNET" run src/pravo.cs -- index formalizace/obarveni/zname-odkazy.tsv) >> "$LOG" 2>&1 \

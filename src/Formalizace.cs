@@ -184,6 +184,9 @@ public static partial class Formalizace
         Odpověz jen polem JSON: [{"id": "...", "verdikt": "potvrzeno|zamitnuto", "duvod": "jedna až dvě věty česky"}]
         """;
 
+    /// <summary>Jméno sezení v ClaudePoolu: složka předpisu a kus, aby souběžné převody nesdílely sezení.</summary>
+    public static string JmenoSezeni(string slozka, string kus) => $"pravo-formalizace-{Path.GetFileName(slozka.TrimEnd('/'))}-{kus}";
+
     /// <summary>zverejni &lt;text.tsv&gt; &lt;složka&gt; &lt;znění k&gt;: kontrola nálezů druhým modelem a zápis zverejnit.json.</summary>
     public static int Zverejni(string textSoubor, string slozka, string zneniK)
     {
@@ -202,7 +205,7 @@ public static partial class Formalizace
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
         foreach (var davka in chybi.Chunk(8))
         {
-            const string jmeno = "pravo-formalizace-kontrola";
+            var jmeno = JmenoSezeni(slozka, "kontrola");
             try
             {
                 var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = PromptKontroly(predpis, davka, text), ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
@@ -379,7 +382,7 @@ public static partial class Formalizace
         {
             if (File.Exists(Zaznam(cislo))) { Doplnit(Zaznam(cislo), Path.Combine(lean, $"Kus{cislo}.lean")); return true; }
             var modul = $"Pravo.{predpis.Modul}.Kus{cislo}";
-            var jmeno = $"pravo-formalizace-{cislo}";
+            var jmeno = JmenoSezeni(predpis.Slozka, cislo);
             var paragrafy = string.Join(", ", kus.Paragrafy.Select(p => p.StartsWith("par_") ? "§ " + p[4..] : p));
             Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] kus {popisPoradi}: {paragrafy}");
             Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");

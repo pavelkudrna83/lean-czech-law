@@ -628,6 +628,8 @@ public static class Testy
             Seznam(["par_1,par_2", "par_3"], kusy.Select(k => string.Join(",", k.Paragrafy)), "paragrafy po kusech do limitu, hotové vynechané");
             Rovno(4, kusy[0].Radky.Count, "kus nese všechny řádky svých paragrafů");
             Rovno("par_24", Formalizace.Paragraf("par_24-odst_1-pism_a"), "paragraf z kotvy");
+            Rovno("pravo-formalizace-582-1991-04", Formalizace.JmenoSezeni("formalizace/582-1991", "04"), "sezení nese předpis, souběžné převody se nepřebírají");
+            Rovno("pravo-formalizace-48-1997-kontrola", Formalizace.JmenoSezeni("formalizace/48-1997/", "kontrola"), "sezení kontroly nese předpis");
             Rovno("par_24a", Formalizace.Paragraf("par_24a-odst_1"), "paragraf s písmenem");
 
             string[] smlouva = ["cl_1\tČlánek 1", "cl_1-odst_1\t(1) aaaa", "cl_2\tČlánek 2", "cl_2-odst_1\t(1) bbbb"];
