@@ -1,6 +1,6 @@
 {
-  "vygenerovano": "2026-12-16T19:09:05",
-  "datum_stavu": "2026-12-16",
+  "vygenerovano": "2026-12-17T07:47:27",
+  "datum_stavu": "2026-12-17",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
@@ -42,7 +42,7 @@
     "vynechano_novel": 4933,
     "vynechano_slovenskych": 848,
     "vynechano_jednorazovych": 122,
-    "zkontrolovano_odkazu": 275119,
+    "zkontrolovano_odkazu": 275120,
     "statickych_odkazu_vynechano": 39137
   },
   "souhrn": {
@@ -12862,11 +12862,11 @@
         "citace": "39/1990 Sb.",
         "nazev": "Vyhláška federálního ministerstva financí, ministerstva financí, cen a mezd České socialistické republiky a ministerstva financí, cen a mezd Slovenské socialistické republiky, kterou se mění a doplňuje vyhláška č. 231/1988 Sb., o správních poplatcích",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/1990/39/1990-02-20",
+        "eli": "/eli/cz/sb/1990/39/0000-00-00",
         "kotva": "cl_1",
         "ustanoveni": "čl. 1",
         "text": "Vyhláška federálního ministerstva financí, ministerstva financí, cen a mezd České socialistické republiky a ministerstva financí, cen a mezd Slovenské socialistické republiky č. 231/1988 Sb., o správních poplatcích, se v sazebníku správních poplatků mění a doplňuje takto:",
-        "url": "https://e-sbirka.gov.cz/sb/1990/39/1990-02-20#cl_1"
+        "url": "https://e-sbirka.gov.cz/sb/1990/39/0000-00-00#cl_1"
       },
       "cil": {
         "citace": "231/1988 Sb.",
@@ -30070,7 +30070,7 @@
           "tisk": 372,
           "nazev": "Novela z. o sociálně-právní ochraně dětí",
           "uplny_nazev": "Návrh poslanců Václava Pláteníka a Marie Krškové na vydání zákona, kterým se mění zákon č. 359/1999 Sb., o sociálně-právní ochraně dětí, ve znění pozdějších předpisů",
-          "stav": "Organizační výbor",
+          "stav": "1. čtení (§ 90, odst. 2) - ob. rozprava",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=372"
@@ -30170,7 +30170,7 @@
           "tisk": 234,
           "nazev": "Novela z. o výkonu povolání autorizovaných architektů",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 360/1992 Sb., o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon), ve znění pozdějších předpisů, a další související zákony",
-          "stav": "1. čtení",
+          "stav": "2. čtení - obecná rozprava",
           "predlozeno": "2026-06-23",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=234"
@@ -32460,7 +32460,7 @@
           "tisk": 370,
           "nazev": "Novela z. o předpokladech pro výkon funkcí",
           "uplny_nazev": "Návrh poslanců Matěje Ondřeje Havla, Zdeňky Blišťanové, Jana Jakoba, Michala Kučery, Heleny Langšádlové, Jiřího Pospíšila, Vlastimila Válka, Michala Zuny a Marka Ženíška na vydání zákona, kterým se mění zákon č. 451/1991 Sb., kterým se stanoví některé další předpoklady pro výkon některých funkcí ve státních orgánech a organizacích České a Slovenské Federativní Republiky, České republiky a Slovenské republiky, ve znění pozdějších předpisů",
-          "stav": "Organizační výbor",
+          "stav": "1. čtení",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=370"
@@ -32520,7 +32520,7 @@
           "tisk": 370,
           "nazev": "Novela z. o předpokladech pro výkon funkcí",
           "uplny_nazev": "Návrh poslanců Matěje Ondřeje Havla, Zdeňky Blišťanové, Jana Jakoba, Michala Kučery, Heleny Langšádlové, Jiřího Pospíšila, Vlastimila Válka, Michala Zuny a Marka Ženíška na vydání zákona, kterým se mění zákon č. 451/1991 Sb., kterým se stanoví některé další předpoklady pro výkon některých funkcí ve státních orgánech a organizacích České a Slovenské Federativní Republiky, České republiky a Slovenské republiky, ve znění pozdějších předpisů",
-          "stav": "Organizační výbor",
+          "stav": "1. čtení",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=370"
@@ -32580,7 +32580,7 @@
           "tisk": 370,
           "nazev": "Novela z. o předpokladech pro výkon funkcí",
           "uplny_nazev": "Návrh poslanců Matěje Ondřeje Havla, Zdeňky Blišťanové, Jana Jakoba, Michala Kučery, Heleny Langšádlové, Jiřího Pospíšila, Vlastimila Válka, Michala Zuny a Marka Ženíška na vydání zákona, kterým se mění zákon č. 451/1991 Sb., kterým se stanoví některé další předpoklady pro výkon některých funkcí ve státních orgánech a organizacích České a Slovenské Federativní Republiky, České republiky a Slovenské republiky, ve znění pozdějších předpisů",
-          "stav": "Organizační výbor",
+          "stav": "1. čtení",
           "predlozeno": "2026-11-16",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=370"
@@ -41913,11 +41913,11 @@
         "citace": "346/2017 Sb.",
         "nazev": "Vyhláška o závazném vzoru potvrzení o dočasné neschopnosti uchazeče o zaměstnání plnit povinnosti uchazeče o zaměstnání z důvodu nemoci nebo úrazu a o závazném vzoru potvrzení o ošetření nebo vyšetření uchazeče o zaměstnání ve zdravotnickém zařízení",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2017/346/0000-00-00",
+        "eli": "/eli/cz/sb/2017/346/2017-10-20",
         "kotva": null,
         "ustanoveni": "celý předpis",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2017/346/0000-00-00"
+        "url": "https://e-sbirka.gov.cz/sb/2017/346/2017-10-20"
       },
       "zruseno": {
         "kdy": "2027-01-01",
@@ -43337,7 +43337,7 @@
           "tisk": 260,
           "nazev": "Novela z. o evidenci skutečných majitelů",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 37/2021 Sb., o evidenci skutečných majitelů, ve znění pozdějších předpisů",
-          "stav": "2. čtení - obecná rozprava",
+          "stav": "Garanční výbor",
           "predlozeno": "2026-07-15",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=260"
@@ -47922,7 +47922,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-16"
+    "datum_stavu": "2026-12-17"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -47972,7 +47972,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-16",
+    "datum_dat": "2026-12-17",
     "projednavanych_navrhu": 146,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
@@ -48029,7 +48029,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-16",
+    "datum": "2026-12-17",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
