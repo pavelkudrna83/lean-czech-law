@@ -184,6 +184,13 @@ public static partial class Formalizace
         Odpověz jen polem JSON: [{"id": "...", "verdikt": "potvrzeno|zamitnuto", "duvod": "jedna až dvě věty česky"}]
         """;
 
+    /// <summary>Jsou přijaté všechny kusy předpisu: kusNN.json, nebo obě půlky kusNNa.json a kusNNb.json.</summary>
+    public static bool VsechnyKusyPrijate(string slozka, int pocetKusu) => Enumerable.Range(1, pocetKusu).All(i =>
+    {
+        string Soubor(string s) => Path.Combine(slozka, "kusy", $"kus{i:00}{s}.json");
+        return File.Exists(Soubor("")) || (File.Exists(Soubor("a")) && File.Exists(Soubor("b")));
+    });
+
     /// <summary>Jméno sezení v ClaudePoolu: složka předpisu a kus, aby souběžné převody nesdílely sezení.</summary>
     public static string JmenoSezeni(string slozka, string kus) => $"pravo-formalizace-{Path.GetFileName(slozka.TrimEnd('/'))}-{kus}";
 
@@ -224,7 +231,9 @@ public static partial class Formalizace
         var verdikty = cache.Where(p => p.Value is JsonObject).ToDictionary(p => p.Key, p => (JsonObject)p.Value!);
         var z = Zverejnit(kusy, verdikty, predpis.Citace, predpis.Nazev, zneniK);
         File.WriteAllText(Path.Combine(slozka, "zverejnit.json"), z.ToJsonString(Zapis));
-        Live.ZapisCasDoSouboru(slozka, "formalizace_do", prepsat: true);
+        // Konec formalizace jen po přijetí všech kusů, jinak by fronta přerušený předpis přeskočila.
+        if (VsechnyKusyPrijate(slozka, Kusy(File.ReadLines(textSoubor), 7000, NastaveniSlozky(slozka).RucneHotove).Count))
+            Live.ZapisCasDoSouboru(slozka, "formalizace_do", prepsat: true);
         Console.WriteLine($"Zkontrolováno {z["kontrola"]!["celkem"]}, potvrzeno {z["kontrola"]!["potvrzeno"]}");
         return 0;
     }

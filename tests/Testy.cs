@@ -628,6 +628,12 @@ public static class Testy
             Seznam(["par_1,par_2", "par_3"], kusy.Select(k => string.Join(",", k.Paragrafy)), "paragrafy po kusech do limitu, hotové vynechané");
             Rovno(4, kusy[0].Radky.Count, "kus nese všechny řádky svých paragrafů");
             Rovno("par_24", Formalizace.Paragraf("par_24-odst_1-pism_a"), "paragraf z kotvy");
+            var dirPrijate = Directory.CreateTempSubdirectory().FullName; Directory.CreateDirectory(Path.Combine(dirPrijate, "kusy"));
+            File.WriteAllText(Path.Combine(dirPrijate, "kusy", "kus01.json"), "{}"); File.WriteAllText(Path.Combine(dirPrijate, "kusy", "kus02a.json"), "{}");
+            Rovno(false, Formalizace.VsechnyKusyPrijate(dirPrijate, 2), "rozpůlený kus bez druhé půlky není přijatý");
+            File.WriteAllText(Path.Combine(dirPrijate, "kusy", "kus02b.json"), "{}");
+            Rovno(true, Formalizace.VsechnyKusyPrijate(dirPrijate, 2), "celé i rozpůlené kusy přijaté");
+            Rovno(false, Formalizace.VsechnyKusyPrijate(dirPrijate, 3), "chybí třetí kus");
             Rovno("pravo-formalizace-582-1991-04", Formalizace.JmenoSezeni("formalizace/582-1991", "04"), "sezení nese předpis, souběžné převody se nepřebírají");
             Rovno("pravo-formalizace-48-1997-kontrola", Formalizace.JmenoSezeni("formalizace/48-1997/", "kontrola"), "sezení kontroly nese předpis");
             Rovno("par_24a", Formalizace.Paragraf("par_24a-odst_1"), "paragraf s písmenem");
