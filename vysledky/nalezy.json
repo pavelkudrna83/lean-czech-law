@@ -1,5 +1,5 @@
 {
-  "vygenerovano": "2026-12-18T07:50:22",
+  "vygenerovano": "2026-12-18T11:49:35",
   "datum_stavu": "2026-12-18",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
@@ -4211,9 +4211,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4237,15 +4237,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Starý stavební zákon 183/2006 Sb. byl celý zrušen k 1. 1. 2024 novým stavebním zákonem 283/2021 Sb. (§ 334 bod 1). Doklady neukazují žádné přechodné ustanovení ani nástupce, který by odkaz na § 96a převzal. Nález je totožný s N0051, jen cílí na konkrétní paragraf.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Obec postaví dočasnou nezbytnou stavbu pro ukrajinské uprchlíky a stavební úřad řeší, odkdy se počítají povolené 3 roky. Zákon odkazuje na § 96a zrušeného zákona, takže úřad i obec musí složitě zjišťovat, jak se lhůta počítá u souhlasů vydaných ještě podle starého práva.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4293,9 +4284,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4319,15 +4310,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Zákon 183/2006 Sb. byl zrušen jako celek k 1. 1. 2024 zákonem 283/2021 Sb. (§ 334 bod 1) a v dokladech není nástupce ani výslovné ponechání v platnosti. Jde o stejné místo textu jako N0050, jen s odkazem na celý předpis.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Kraj postaví dočasné ubytování a v zákoně se dočte, že stavba smí stát 3 roky od souhlasu podle zrušeného stavebního zákona. Právník kraje musí složitě vykládat, zda se lhůta vůbec dá počítat, a hrozí spor o to, kdy musí stavba zmizet. Oprava stačí na jednom místě, protože N0050 a N0051 jsou tentýž problém.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4375,9 +4357,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4401,15 +4383,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 501/2006 Sb. byla k 1. 1. 2024 zrušena celá zákonem 283/2021 Sb. (§ 334 bod 36) a doklady neuvádějí nástupce ani přechodné ustanovení. Zákon 197/2022 Sb. tak v § 5 písm. a) umožňuje výjimku z požadavků, které už neexistují.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Stavebník chce postavit nezbytnou stavbu a spoléhá na to, že se nemusí řídit požadavky vyhlášky na vzdálenosti staveb. Úřad musí rozhodnout, zda výjimka platí, když vyhláška, ze které se výjimka dává, už neexistuje, a stavebník riskuje zamítnutí nebo zdržení.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4457,9 +4430,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4483,15 +4456,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Cílem je § 20 odst. 2 vyhlášky 501/2006 Sb., která byla celá zrušena k 1. 1. 2024 (zákon 283/2021 Sb., § 334 bod 36). Nástupce ani přechodné ustanovení doklady neukazují. Jde o stejnou větu jako N0052.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Investor dočasné stavby se při žádosti odvolá na výjimku z požadavků na využívání území. Úřad se zeptá, z čeho přesně výjimka platí, protože odkazovaný odstavec už není v právním řádu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4539,9 +4503,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4565,15 +4529,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 501/2006 Sb., tedy i její § 20 odst. 5 písm. a), byla zrušena k 1. 1. 2024 podle § 334 bodu 36 zákona 283/2021 Sb. Doklady nedávají žádný důvod považovat odkaz za záměrný. Jde o stejnou větu jako N0052.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Firma staví dočasné zázemí a chce využít zvláštní zákon, aby se nemusela řídit omezením z vyhlášky. Zjistí, že odkazované ustanovení už neplatí, a musí s úřadem řešit, co zákonodárce myslel.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4621,9 +4576,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4647,15 +4602,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz na § 20 odst. 7 vyhlášky 501/2006 Sb. míří na předpis zrušený celý k 1. 1. 2024 (zákon 283/2021 Sb., § 334 bod 36), bez nástupce v dokladech. Jde o stejnou větu jako N0052.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Obec připravuje dočasnou stavbu a její projektant se opírá o výjimku z požadavků vyhlášky. Odkazovaný odstavec neexistuje, a tak se musí domlouvat s úřadem na výkladu, který nikde není napsaný.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4703,9 +4649,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4729,15 +4675,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz na § 21 vyhlášky 501/2006 Sb. míří na předpis zrušený celý k 1. 1. 2024 (zákon 283/2021 Sb., § 334 bod 36). Nástupce ani přechodné ustanovení v dokladech nejsou. Jde o stejnou větu jako N0052.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Stavebník dočasné stavby chce využít výjimku z požadavků na umístění stavby. Úřad nemůže jednoduše ověřit, z jakého požadavku se výjimka dává, protože ustanovení, na které zákon odkazuje, už neplatí. Řízení se tím může zdržet.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4785,9 +4722,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4811,15 +4748,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 501/2006 Sb. byla zrušena k 1. 1. 2024 stavebním zákonem 283/2021 Sb. (§ 334 bod 36). Doklady neukazují žádné přechodné ustanovení ani nástupce, který by odkaz zachránil.",
-        "komu_vadi": "Stavebník a stavební úřad, který posuzuje stavby podle zákona 197/2022 Sb.",
-        "modelovy_priklad": "Modelový příklad: Obec chce rychle postavit ubytování pro uprchlíky a spoléhá na to, že se pro ni nepoužije § 22 vyhlášky o obecných požadavcích na využívání území. Úřad ale zjistí, že vyhláška už neplatí, a musí si pracně vyložit, jak se výjimka vztahuje na novou úpravu. Stavba se zdrží kvůli sporu o výklad.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4867,9 +4795,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4893,15 +4821,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 501/2006 Sb. byla zrušena k 1. 1. 2024 stavebním zákonem 283/2021 Sb. (§ 334 bod 36). Odkaz na její § 24 proto míří do prázdna a doklady nenabízejí nástupce.",
-        "komu_vadi": "Stavebník a stavební úřad, který posuzuje stavby podle zákona 197/2022 Sb.",
-        "modelovy_priklad": "Modelový příklad: Firma připravuje dočasné stavby pro ubytování a podle § 5 počítá s tím, že se na ni § 24 staré vyhlášky nevztahuje. Protože tento paragraf už neexistuje, nikdo neumí s jistotou říct, jaký požadavek se místo něj používá. Projektant i úřad si to musí vykládat po svém.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -4949,9 +4868,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -4975,15 +4894,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Cílem je celá vyhláška 501/2006 Sb., kterou stavební zákon 283/2021 Sb. (§ 334 bod 36) zrušil k 1. 1. 2024. Odkaz tedy míří na předpis, který už neplatí, a žádný doklad nenaznačuje záměrný odkaz.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Projektant čte § 5 zákona 197/2022 Sb. a hledá, které požadavky na využívání území se u zvláštních staveb nepoužijí. Výčet odkazuje na zrušenou vyhlášku, takže z něj nezjistí, co platí podle nové úpravy. Musí se obracet na úřad a čekat na jeho výklad.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5031,9 +4941,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5057,15 +4967,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 268/2009 Sb. byla zrušena k 1. 1. 2024 stavebním zákonem 283/2021 Sb. (§ 334 bod 46). Doklady neobsahují nástupce ani přechodné ustanovení, které by ji nechalo použitelnou.",
-        "komu_vadi": "Stavebník a stavební úřad při stavbách podle zákona 197/2022 Sb.",
-        "modelovy_priklad": "Modelový příklad: Stavebník dočasného ubytování se chce opřít o výjimku z § 5 vyhlášky o technických požadavcích na stavby. Ta už neplatí, a tak úřad neví, zda se výjimka přenáší na nové technické požadavky. Povolení se protáhne a stavebník musí doložit i požadavky, kterých se chtěl zbavit.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5113,9 +5014,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5139,15 +5040,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 268/2009 Sb. byla zrušena k 1. 1. 2024 (283/2021 Sb., § 334 bod 46). Odkaz na její § 7 proto směřuje na neplatné ustanovení a doklady nic jiného nenaznačují.",
-        "komu_vadi": "Stavebník a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Investor staví provizorní objekt a při kontrole projektu narazí na výčet vyňatých paragrafů, mezi nimiž je i zrušený § 7. Projektant nemůže jednoznačně určit, které z nových požadavků se mají vynechat. Hrozí rozdílný výklad mezi ním a úřadem.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5195,9 +5087,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5221,15 +5113,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 268/2009 Sb. byla zrušena k 1. 1. 2024 stavebním zákonem 283/2021 Sb. (§ 334 bod 46). Odkaz na § 8 odst. 1 písm. f) tak míří na zrušený předpis bez nástupce v dokladech.",
-        "komu_vadi": "Stavebník a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Stavebník chce využít zákonnou úlevu u konkrétního technického požadavku z § 8 staré vyhlášky. Ten už v původní podobě neexistuje, takže úlevu nelze přesně přiřadit k žádnému současnému požadavku. Musí se spolehnout na výklad úřadu, který může být přísnější.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5277,9 +5160,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5303,15 +5186,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 268/2009 Sb. byla zrušena k 1. 1. 2024 (283/2021 Sb., § 334 bod 46). Odkaz na její § 11 odst. 1 proto nemá platný cíl a doklady neukazují žádný přechodný stav.",
-        "komu_vadi": "Stavebník a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Projektant ubytovací stavby se řídí výčtem v § 5 a zjišťuje, že § 11 odst. 1 zrušené vyhlášky už nelze nikde najít v platném znění. Nemůže tedy bezpečně určit, od jakého požadavku je stavba osvobozena. Zdrží se dokumentace i vyjádření úřadu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5363,9 +5237,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5389,15 +5263,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 268/2009 Sb. byla zrušena k 1. 1. 2024 stavebním zákonem 283/2021 Sb. (§ 334 bod 46). Odkaz na § 11 odst. 2 míří na zrušené ustanovení a doklady nenaznačují záměr ani náhradu.",
-        "komu_vadi": "Stavebník a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Obec povoluje dočasné stavby a v zákoně narazí na odkaz na § 11 odst. 2 zrušené vyhlášky. Úředník neví, zda se výjimka vztahuje i na obdobný požadavek v nové vyhlášce. Rozhodnutí o stavbě proto odloží nebo zvolí přísnější výklad.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5445,9 +5310,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5471,15 +5336,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Stavební zákon 283/2021 Sb. ruší celou vyhlášku 268/2009 Sb. v § 334 bodu 46 od 1. 1. 2024. Doklady nenabízejí nástupce ani přechodné ustanovení, které by starou vyhlášku nechalo použitelnou.",
-        "komu_vadi": "Stavebník, stavební úřad a projektant při posuzování výjimek podle zvláštního ukrajinského zákona.",
-        "modelovy_priklad": "Modelový příklad: Obec upravuje budovu na ubytování uprchlíků a chce využít úlevu od požadavků na stavby. Zákon ale odkazuje na § 11 odst. 4 zrušené vyhlášky, takže úřad i projektant nevědí, jaký požadavek se vlastně přestává uplatňovat. Řízení se kvůli výkladu protáhne.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5527,9 +5383,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5553,15 +5409,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz míří na § 11 odst. 5 vyhlášky 268/2009 Sb., která byla celá zrušena stavebním zákonem (§ 334 bod 46) k 1. 1. 2024. Doklady neukazují nástupce ani přechodné pravidlo.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Firma přestavuje objekt pro dočasné ubytování ukrajinských rodin a spoléhá na úlevu u požadavků z § 11 odst. 5. Úředník namítne, že takové ustanovení už neexistuje. Firma musí složitě prokazovat, z čeho úleva vychází.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5609,9 +5456,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5635,15 +5482,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkazovaný § 11 odst. 7 patří do vyhlášky 268/2009 Sb., kterou zrušil celou stavební zákon 283/2021 Sb. k 1. 1. 2024. V dokladech chybí nástupce i přechodné ustanovení.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Projektant připravuje změnu užívání stavby pro uprchlíky a v zákoně najde odkaz na § 11 odst. 7 vyhlášky, kterou už nenajde v platném znění. Musí hádat, který nový předpis ji nahrazuje. Úřad může jeho výklad odmítnout.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5695,9 +5533,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5721,15 +5559,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "nejiste",
-        "zavaznost": "nizka",
-        "zduvodneni": "Vyhláška 268/2009 Sb. je sice zrušena celá, ale text zdrojového ustanovení uvádí z § 11 jen odstavce 1, 2, 4, 5, 7 a 8. Odstavec 6 tam není, takže nález nejspíš vznikl chybným rozvinutím výčtu.",
-        "komu_vadi": "Prakticky nikdo, spíše kontrolní nástroj a ten, kdo čte výstup kontroly.",
-        "modelovy_priklad": "Modelový příklad: Právník projde seznam nálezů a u odst. 6 hledá, kde ho zákon cituje. Nenajde nic, takže ztratí čas zbytečným ověřováním. Na práva stavebníků to vliv nemá, protože odst. 6 se v zákoně nezmiňuje.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5777,9 +5606,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5803,15 +5632,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Citovaný § 12 vyhlášky 268/2009 Sb. zanikl zrušením celé vyhlášky v § 334 bodu 46 stavebního zákona od 1. 1. 2024. Doklady nepopisují žádného nástupce ani přechodný režim.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Stavebník v řízení dokládá, že se na jeho dočasnou stavbu nevztahují požadavky § 12 vyhlášky. Stavební úřad namítne, že tento paragraf už neplatí a zákon na něj odkazuje chybně. Spor se řeší výkladem, ne podle jasného textu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5859,9 +5679,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5885,15 +5705,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz na § 13 vyhlášky 268/2009 Sb. míří na předpis zrušený celý k 1. 1. 2024 podle § 334 bodu 46 stavebního zákona. Doklady nedávají nástupce ani přechodné ustanovení.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Majitel domu upravuje půdu pro ubytování uprchlíků a řídí se zákonem, který odkazuje na § 13 vyhlášky. Ten ale už neexistuje, takže si není jistý, které požadavky musí splnit. Musí se předem ptát úřadu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -5941,9 +5752,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -5967,15 +5778,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Cílový § 39 vyhlášky 268/2009 Sb. zanikl, protože stavební zákon zrušil celou vyhlášku k 1. 1. 2024 (§ 334 bod 46). Doklady neobsahují nástupce ani přechodné pravidlo.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Investor staví provizorní ubytovací objekt a zákon mu úlevu vztahuje k § 39 vyhlášky. Při kontrole stavební úřad zjistí, že takový paragraf už neplatí. Investor pak neví, zda byla úleva použitelná.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6023,9 +5825,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6049,15 +5851,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz na § 40 vyhlášky 268/2009 Sb. míří na předpis, který stavební zákon zrušil celý k 1. 1. 2024 v § 334 bodu 46. V dokladech chybí nástupce i přechodné ustanovení.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Projektant navrhuje úpravu budovy podle zvláštního zákona a v něm narazí na odkaz na § 40 vyhlášky. Nový předpis s takovým číslem nenajde. Musí vysvětlovat úřadu, jak odkaz chápe, a schválení se zdrží.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6105,9 +5898,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6131,15 +5924,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Stavební zákon 283/2021 Sb. v § 334 bodu 46 ruší celou vyhlášku 268/2009 Sb. k 1. 1. 2024. Doklady neukazují žádného nástupce ani přechodné ustanovení, které by starou vyhlášku nechalo použít.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad, kteří použijí výjimky ze zákona 197/2022 Sb.",
-        "modelovy_priklad": "Modelový příklad: Obec chce rychle přestavět budovu na ubytování pro uprchlíky a čte zákon 197/2022 Sb., který dovoluje odchylky od § 43 vyhlášky o technických požadavcích na stavby. Tento § už neexistuje, takže projektant a úřad nevědí, od jakého požadavku se vlastně smí odchýlit, a povolení se zdrží.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6187,9 +5971,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6213,15 +5997,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 268/2009 Sb. je podle § 334 bodu 46 stavebního zákona zrušena celá k 1. 1. 2024. Odkaz na její § 44 proto míří do prázdna a doklady nic jiného nenabízejí.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Firma upravuje objekt pro dočasné bydlení a chce využít zvláštní postup podle zákona 197/2022 Sb. Odkaz na § 44 zrušené vyhlášky jí neřekne, který technický požadavek může úřad prominout, a musí se spoléhat na výklad úřadu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6269,9 +6044,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6295,15 +6070,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Celá vyhláška 268/2009 Sb. byla zrušena stavebním zákonem 283/2021 Sb. k 1. 1. 2024. Odkaz na § 45 odst. 1 tak míří na neplatné právo bez uvedeného nástupce.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Projektant navrhuje úpravu budovy a v zákoně 197/2022 Sb. najde odchylku od § 45 odst. 1 vyhlášky o technických požadavcích. Takové ustanovení už nelze dohledat v platném znění, a tak neví, jaký požadavek má vlastně obejít.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6351,9 +6117,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6377,15 +6143,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Podle § 334 bodu 46 stavebního zákona se vyhláška 268/2009 Sb. ruší celá k 1. 1. 2024. Přechodné ustanovení ani nástupce v dokladech není.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Stavební úřad posuzuje žádost o úpravu objektu pro ukrajinské rodiny a žadatel se odvolává na výjimku z § 45 odst. 2 vyhlášky. Úřad musí složitě zjišťovat, co tím zákonodárce myslel, protože ustanovení v platném právu chybí.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6433,9 +6190,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6459,15 +6216,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhlášku 268/2009 Sb. ruší celou stavební zákon 283/2021 Sb. k 1. 1. 2024 a doklady neuvádějí žádné ustanovení, které by ji nahradilo. Odkaz na § 45 odst. 5 je proto neplatný.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Investor plánuje rychlou rekonstrukci a podle zákona 197/2022 Sb. se chce odchýlit od § 45 odst. 5 vyhlášky. Protože tento paragraf už neexistuje, nemá jistotu, že jeho postup úřad uzná.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6519,9 +6267,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6545,15 +6293,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Celá vyhláška 268/2009 Sb. je zrušena stavebním zákonem 283/2021 Sb. (§ 334 bod 46) k 1. 1. 2024. Odkaz na její § 49 odst. 1 nemá žádný doložený nástupce ani přechodný režim.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Projektant připravuje dokumentaci a podle zákona 197/2022 Sb. počítá s výjimkou z § 49 odst. 1 vyhlášky. Ustanovení už neplatí, takže musí od úřadu žádat výklad a projekt se zdrží.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6605,9 +6344,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6631,15 +6370,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Stavební zákon 283/2021 Sb. ruší celou vyhlášku 268/2009 Sb. k 1. 1. 2024. Odkaz na § 49 odst. 5 tak míří na zrušený předpis a doklady nenabízejí nástupce.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Firma upravuje budovu pro dočasné ubytování a spoléhá na odchylku od § 49 odst. 5 vyhlášky. Úřad se může zeptat, od čeho se vlastně odchyluje, a žadatel nemá v zákoně oporu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6687,9 +6417,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6713,15 +6443,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 268/2009 Sb. byla podle § 334 bodu 46 stavebního zákona zrušena celá k 1. 1. 2024. Odkaz na § 49 odst. 6 nemá v dokladech žádné přechodné ani nahrazující ustanovení.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad.",
-        "modelovy_priklad": "Modelový příklad: Obec rekonstruuje objekt pro uprchlíky a v zákoně 197/2022 Sb. čte výjimku z § 49 odst. 6 vyhlášky. Takový odstavec už neexistuje, takže projektant ani úřad nevědí, jaký požadavek se tím myslí, a rozhodování se komplikuje.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6773,9 +6494,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6799,15 +6520,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Podle § 334 bodu 46 stavebního zákona (283/2021 Sb.) se vyhláška 268/2009 Sb. ruší k 1. 1. 2024. Doklady neukazují žádné přechodné ustanovení ani nástupce, který by odkaz zachránil.",
-        "komu_vadi": "Stavebník nezbytné stavby, stavební úřad a projektant, kteří musí poznat, které technické požadavky se mají vynechat.",
-        "modelovy_priklad": "Modelový příklad: Obec staví ubytovací objekt pro uprchlíky. Projektant z § 5 písm. b) zjistí, že se nemají použít některá ustanovení vyhlášky 268/2009 Sb. Ta už neplatí, takže neví, které požadavky nového předpisu se mají vynechat. Stavební úřad si to může vyložit jinak než projektant, což zdrží povolení.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6859,9 +6571,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6885,15 +6597,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Jde o stejný odkaz jako u N0081, tentokrát na celý předpis. Vyhláška 268/2009 Sb. je zrušena celá (§ 334 bod 46 zákona 283/2021 Sb.) a v dokladech není nástupce ani přechodné ustanovení.",
-        "komu_vadi": "Stavebník, projektant a stavební úřad při posuzování technických požadavků na nezbytné stavby.",
-        "modelovy_priklad": "Modelový příklad: Stavební firma připravuje dokumentaci rychlé ubytovací stavby a řídí se tím, že zákon odkazuje na vyhlášku o technických požadavcích. Vyhláška už neplatí, takže firma nemůže s jistotou říct, podle čeho se má požadavek na stavbu posoudit. Spor s úřadem tak vzniká už u podkladů.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -6941,9 +6644,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -6967,15 +6670,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Zákon 197/2022 Sb. staví postup společného souhlasu na § 96a starého stavebního zákona. Ten byl zrušen celý (§ 334 bod 1 zákona 283/2021 Sb.) a doklady neobsahují žádné přechodné ustanovení ani nástupce.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad, který o společném souhlasu rozhoduje.",
-        "modelovy_priklad": "Modelový příklad: Majitel pozemku chce rychle postavit ubytování pro ukrajinskou rodinu a podá žádost o společný souhlas. Úřad zjistí, že § 96a, na který zákon odkazuje, už neexistuje. Nejasnost, podle jakých pravidel má souhlas vydat, může stavbu zdržet nebo vést k zamítnutí.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -7023,9 +6717,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -7049,15 +6743,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Jde o stejné ustanovení jako u N0083, tentokrát odkaz na celý zrušený stavební zákon 183/2006 Sb. (§ 334 bod 1 zákona 283/2021 Sb.). Doklady nezmiňují přechodné ustanovení ani nástupce.",
-        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad rozhodující o společném souhlasu.",
-        "modelovy_priklad": "Modelový příklad: Právnička obce hledá, na jakém právním základě může stavebník dostat společný souhlas. Zákon 197/2022 Sb. odkazuje na zrušený stavební zákon, takže musí hádat, jestli se použijí nová nebo stará pravidla. Každý úřad může postupovat trochu jinak.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -7105,9 +6790,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -7131,15 +6816,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Pro určení příslušného stavebního úřadu se § 6 odst. 2 odvolává na § 94j zrušeného stavebního zákona 183/2006 Sb. Zrušení je doloženo (§ 334 bod 1 zákona 283/2021 Sb.) a žádné přechodné ustanovení v dokladech není.",
-        "komu_vadi": "Stavebník, který nezná, na který stavební úřad se má obrátit, a úřady řešící příslušnost.",
-        "modelovy_priklad": "Modelový příklad: Stavebník staví nezbytnou stavbu na hranici dvou obcí a chce vědět, který úřad je příslušný. Zákon odkazuje na § 94j, který už neplatí. Žádost může podat na nesprávný úřad, ten ji postoupí a řízení se o týdny prodlouží.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -7191,9 +6867,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -7217,15 +6893,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Stejný odkaz jako N0085, tentokrát na celý předpis. Stavební zákon 183/2006 Sb. je zrušen celý (§ 334 bod 1 zákona 283/2021 Sb.) a doklady nenabízejí nástupce.",
-        "komu_vadi": "Stavebník a stavební úřady při určování místní příslušnosti.",
-        "modelovy_priklad": "Modelový příklad: Dva sousední stavební úřady si podle znění zákona nejsou jisté, kdo má rozhodovat o nezbytné stavbě. Obě se odvolávají na zrušený § 94j a každý ho vykládá jinak. Žadatel čeká, až se úřady shodnou.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -7273,9 +6940,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -7299,15 +6966,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "§ 7 odst. 2 písm. e) uvádí souhlas k umístění nezbytné stavby podle § 184a zrušeného stavebního zákona. Zrušení celého zákona 183/2006 Sb. je doloženo (§ 334 bod 1 zákona 283/2021 Sb.) a doklady neobsahují přechodné ustanovení.",
-        "komu_vadi": "Stavebník žádající o souhlas k umístění stavby a úřad, který o něm rozhoduje.",
-        "modelovy_priklad": "Modelový příklad: Firma chce na svém pozemku postavit modulární domky pro uprchlíky a potřebuje souhlas k umístění stavby. Zákon ho odvozuje z § 184a, který už neexistuje. Právník firmy neví, jestli je takový souhlas ještě možný a podle jakých pravidel se vydává.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -7355,9 +7013,9 @@
       "dopad": {
         "od": "2024-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -7381,15 +7039,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Jde o stejný odkaz jako N0087, tentokrát na celý předpis. Stavební zákon 183/2006 Sb. je zrušen k 1. 1. 2024 (§ 334 bod 1 zákona 283/2021 Sb.) a v dokladech není nástupce ani přechodné ustanovení.",
-        "komu_vadi": "Stavebník a stavební úřad při vydávání souhlasu k umístění nezbytné stavby.",
-        "modelovy_priklad": "Modelový příklad: Stavebník podá žádost o souhlas k umístění nezbytné stavby a úřad si není jistý, podle kterého předpisu má postupovat. Zákon odkazuje na zrušený zákon a nic neříká o náhradě. Rozhodnutí se zdrží nebo ho úřad vydá s rizikem, že bude napadeno.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -8611,9 +8260,9 @@
       "dopad": {
         "od": "2014-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2014. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2014. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 12 let. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 12 let. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -8667,15 +8316,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Zákon o vlastnictví bytů 72/1994 Sb. zrušil od 1. 1. 2014 občanský zákoník 89/2012 Sb. v § 3080 bod 60. Odkaz včetně § 8 odst. 2 tak míří na zrušený předpis a nástupce není uveden.",
-        "komu_vadi": "Úřady spravující státní majetek, vlastníci jednotek a kupující státních bytů.",
-        "modelovy_priklad": "Modelový příklad: Úředník, který převádí byt ze státního majetku do vlastnictví obce, hledá v zákoně o vlastnictví bytů podíl na společných částech domu podle § 8 odst. 2. Takový zákon už neplatí a úředník musí sám zjistit, že pravidla přešla do občanského zákoníku. Hrozí nejistota, jak podíl správně určit.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -8723,9 +8363,9 @@
       "dopad": {
         "od": "2014-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2014. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2014. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 12 let. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 12 let. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -8779,15 +8419,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Stejné ustanovení § 60a odst. 5 odkazuje na zákon 72/1994 Sb. jako celek, který od 1. 1. 2014 zrušil občanský zákoník v § 3080 bod 60. Jde o stejnou chybu jako u N0111.",
-        "komu_vadi": "Úřady spravující státní majetek a lidé, kteří od státu nabývají jednotky.",
-        "modelovy_priklad": "Modelový příklad: Zájemce o bezúplatný převod jednotky od státu čte zákon o majetku státu a vidí odkaz na zákon o vlastnictví bytů. Netuší, že už byl zrušen, a hledá pravidla ve špatném předpisu. Úřad mu to musí vysvětlit.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -8835,9 +8466,9 @@
       "dopad": {
         "od": "2014-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2014. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2014. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 12 let. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 12 let. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -8891,15 +8522,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Výklad pojmu „jednotka“ v § 58a odst. 1 odkazuje na zákon 72/1994 Sb., který zrušil občanský zákoník s účinností od 1. 1. 2014. Nástupce v datech není, ale pojem jednotky řeší občanský zákoník, který text zmiňuje také.",
-        "komu_vadi": "Úřady nakládající se státním majetkem, soudy a právníci vykládající pojem jednotky.",
-        "modelovy_priklad": "Modelový příklad: Právník prověřuje, zda se na byt ve státním domě vztahuje zákon o majetku státu, a čte, že jednotkou jsou i byty podle zákona o vlastnictví bytů. Tento zákon ale neplatí, takže musí vyložit, že se myslí staré bytové vlastnictví. Komplikuje to výklad, ale praktické řešení je obvykle zřejmé z občanského zákoníku.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -10507,9 +10129,9 @@
       "dopad": {
         "od": "2012-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2012. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2012. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -10580,15 +10202,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "zamerny_odkaz",
-        "zavaznost": "nizka",
-        "zduvodneni": "Text výslovně říká, že příspěvek náleží naposledy za prosinec 2007, takže jde o ukončující a historické ustanovení. Doklady o zrušení vyhlášky se k datu 1. 1. 2012 plně nehodí (zákon č. 482/1991 Sb. ruší § 42 už od roku 1991), ale na posouzení to nic nemění.",
-        "komu_vadi": "Nikdo prakticky, jen čtenář historie sociálních dávek.",
-        "modelovy_priklad": "Modelový příklad: Pracovnice úřadu práce dostane od klienta dotaz, zda mu ještě náleží příspěvek na zvýšené životní náklady. Zákon jasně říká, že skončil po prosinci 2007, takže odkaz na zrušenou vyhlášku jí nezpůsobí žádný problém.",
-        "model": "sonnet",
-        "datum": "2026-12-15"
       }
     },
     {
@@ -10636,9 +10249,9 @@
       "dopad": {
         "od": "2012-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2012. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2012. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -10709,15 +10322,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "zamerny_odkaz",
-        "zavaznost": "nizka",
-        "zduvodneni": "Jde o stejné ustanovení jako u předchozího nálezu, tentokrát s odkazem na § 42 vyhlášky. Příspěvek podle něj náleží naposledy za prosinec 2007, takže jde o historický a vyčerpaný odkaz.",
-        "komu_vadi": "Nikdo prakticky, jen čtenář historie sociálních dávek.",
-        "modelovy_priklad": "Modelový příklad: Student sociální práce porovnává dávky před rokem 2008 a narazí na odkaz na zrušenou vyhlášku. Příspěvek skončil před lety, takže chyba nikomu nezpůsobí potíž.",
-        "model": "sonnet",
-        "datum": "2026-12-15"
       }
     },
     {
@@ -13853,9 +13457,9 @@
       "dopad": {
         "od": "2019-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2019. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2019. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 7 let. Novela účinná od 1. 1. 2036 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 7 let. Novela účinná od 1. 1. 2036 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -13879,15 +13483,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 328/2018 Sb. v § 20 bodu 2 zrušila vyhlášku 123/2012 Sb. k 1. 1. 2019. Vyhláška 428/2001 Sb. na ni ale stále odkazuje při určení osob oprávněných k odběrům a rozborům odpadních vod.",
-        "komu_vadi": "Laboratoře provádějící rozbory odpadních vod, provozovatelé kanalizací a kontrolní orgány.",
-        "modelovy_priklad": "Modelový příklad: Laboratoř chce provádět rozbory odpadních vod pro provozovatele kanalizace a hledá, jaké podmínky musí splnit podle § 2 odst. 1 vyhlášky 123/2012 Sb. Ta už neplatí, takže si musí dohledat nástupnickou vyhlášku 328/2018 Sb. Hrozí, že použije špatné požadavky a provozovatel její rozbory nepřijme.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -13935,9 +13530,9 @@
       "dopad": {
         "od": "2019-01-01",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2019. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2019. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 7 let. Novela účinná od 1. 1. 2036 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 7 let. Novela účinná od 1. 1. 2036 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -13961,15 +13556,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 123/2012 Sb. byla zrušena vyhláškou 328/2018 Sb. (§ 20 bod 2) k 1. 1. 2019 a ve zdrojové vyhlášce 428/2001 Sb. zůstal odkaz na její § 2 odst. 1 bez náhrady. Doklady neukazují žádné přechodné ustanovení ani nástupce.",
-        "komu_vadi": "Laboratoře odebírající vzorky odpadních vod, vodoprávní úřady a provozovatelé kanalizací.",
-        "modelovy_priklad": "Modelový příklad: Firma chce nabízet rozbory odpadních vod a podle vyhlášky 428/2001 Sb. zjišťuje, kdo je „oprávněná laboratoř“. Odkazovaný § 2 odst. 1 už neexistuje, takže se z textu nedozví, jaké podmínky musí splnit, a musí hledat v novější vyhlášce 328/2018 Sb. Úřad a laboratoř se pak mohou lišit v tom, co se vlastně požaduje.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -16625,9 +16211,9 @@
       "dopad": {
         "od": "2019-04-24",
         "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 24. 4. 2019. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Odkaz míří na zrušený předpis od 24. 4. 2019. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 7 let. Novela účinná od 1. 1. 2027 chybu ponechala. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "duvod": "Odkaz míří na zrušený předpis už 7 let. Novela účinná od 1. 1. 2027 chybu přehlédla. Nesoulad tedy trvá a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -16651,15 +16237,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "nizka",
-        "zduvodneni": "Zákon č. 101/2000 Sb. zrušil k 24. 4. 2019 zákon č. 110/2019 Sb. (§ 67 bod 1). Odkaz v zákoně o ochraně spotřebitele zůstal bez opravy.",
-        "komu_vadi": "Podnikatelé a spotřebitelé, kteří z textu zákona zjišťují, jaká pravidla pro osobní údaje platí.",
-        "modelovy_priklad": "Modelový příklad: Majitel e-shopu čte zákon o ochraně spotřebitele a narazí na odkaz na starý zákon o ochraně osobních údajů. Musí si sám dohledat, že dnes platí zákon o zpracování osobních údajů a přímo použitelné unijní nařízení. Prakticky mu to moc neublíží, jen ho odkaz zbytečně zmate.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -40686,9 +40263,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -40712,15 +40289,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhlášku č. 146/2024 Sb. ruší čl. 84 bod 10 zákona č. 215/2026 Sb. s účinností od 1. 1. 2027 a doklady neukazují nástupce. Podmínka pro dávku bude odkazovat na zrušený § 20 odst. 6.",
-        "komu_vadi": "Žadatelé o dávku státní sociální pomoci na bydlení, úřady práce a majitelé bytů.",
-        "modelovy_priklad": "Modelový příklad: Rodina žádá v lednu 2027 o dávku a úřad práce má posoudit, zda byt splňuje technické požadavky podle odkazované vyhlášky. Vyhláška už neplatí, takže úředník neví, podle jakého znění byt posoudit. Rodině se může zdržet nebo zamítnout výplata.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -40764,9 +40332,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -40790,15 +40358,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhláška č. 146/2024 Sb. se ruší čl. 84 bodem 10 zákona č. 215/2026 Sb. od 1. 1. 2027 a nástupce není doložen. Odkaz na § 37 odst. 3 tak přestane mít oporu.",
-        "komu_vadi": "Žadatelé o dávku státní sociální pomoci na bydlení, úřady práce a majitelé bytů.",
-        "modelovy_priklad": "Modelový příklad: Žadatel o dávku bydlí v bytě, u kterého je potřeba doložit splnění stavebních požadavků. Zákon odkazuje na paragraf zrušené vyhlášky, takže úřad ani žadatel nevědí, co přesně se po bytě chce. Žádost se může zdržet kvůli sporu o výklad.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -40842,9 +40401,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -40868,15 +40427,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhlášku č. 146/2024 Sb. ruší čl. 84 bod 10 zákona č. 215/2026 Sb. s účinností od 1. 1. 2027 a doklady neuvádějí žádného nástupce. Odkaz na § 38 odst. 1 bude od tohoto dne neplatný.",
-        "komu_vadi": "Žadatelé o dávku státní sociální pomoci na bydlení, úřady práce a majitelé bytů.",
-        "modelovy_priklad": "Modelový příklad: Úřad práce v únoru 2027 kontroluje, zda byt žadatele splňuje podmínky pro uznání nákladů na bydlení. Zákon posílá na paragraf vyhlášky, která byla zrušena. Úředník může požadovat jiné doklady než jeho kolega a žadatel nemá jistotu, jak rozhodnutí dopadne.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -40920,9 +40470,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -40946,15 +40496,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhláška č. 146/2024 Sb. se ruší celá k 1. 1. 2027 podle čl. 84 bodu 10 zákona č. 215/2026 Sb. Žádný nástupce ani přechodné ustanovení v dokladech není, takže odkaz na § 47 vyhlášky od tohoto data poběží do prázdna.",
-        "komu_vadi": "Žadatelé o dávku státní sociální pomoci na bydlení, úřady práce a vlastníci bytů či domů, jejichž stavba má splnit technické požadavky.",
-        "modelovy_priklad": "Modelový příklad: Paní Nováková požádá v lednu 2027 o dávku na bydlení v bytě, který musí splňovat technické požadavky na stavby. Úřad práce v zákoně najde odkaz na § 47 vyhlášky, která už neplatí, a neví, podle čeho posuzovat splnění podmínky. Žádost se zdrží nebo ji různé úřady posoudí různě.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -40998,9 +40539,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41024,16 +40565,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Celá vyhláška č. 146/2024 Sb. včetně přílohy č. 3 se podle čl. 84 bodu 10 zákona č. 215/2026 Sb. ruší k 1. 1. 2027. Odkaz na bod 1 přílohy č. 3 tak ztratí oporu a doklady neukazují žádnou náhradu.",
-        "komu_vadi": "Žadatelé o dávku, úřady práce a vlastníci bytů nebo domů, kteří dokládají vhodnost bydlení.",
-        "modelovy_priklad": "Modelový příklad: Rodina žádá o dávku na bydlení v rodinném domě a úřad po ní chce doložit splnění požadavků podle bodu 1 přílohy č. 3. Od ledna 2027 taková příloha neexistuje, a tak nikdo nedokáže říct, co přesně má rodina splnit. Dávka se může zbytečně zdržet nebo zamítnout.",
-        "_poznamka": "Stejná příčina jako N0286.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41077,9 +40608,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41103,15 +40634,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Odkaz míří na vyhlášku č. 146/2024 Sb. jako celek, která se celá ruší k 1. 1. 2027 podle čl. 84 bodu 10 zákona č. 215/2026 Sb. Nástupce ani přechodné ustanovení doklady neuvádějí.",
-        "komu_vadi": "Žadatelé o dávku státní sociální pomoci, úřady práce a stavebníci či vlastníci nemovitostí.",
-        "modelovy_priklad": "Modelový příklad: Vlastník bytu pronajímá byt příjemci dávky a chce vědět, jaké technické požadavky musí byt splnit. V zákoně o dávce čte odkaz na vyhlášku, která od ledna 2027 neplatí, a nemá z čeho vycházet. Může zbytečně platit posudek podle pravidel, která už nikoho nezavazují.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41155,9 +40677,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41181,15 +40703,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhláška č. 146/2024 Sb. se ruší celá k 1. 1. 2027 podle čl. 84 bodu 10 zákona č. 215/2026 Sb. a doklady neukazují žádného nástupce. Odkaz na § 19 odst. 1 tak od tohoto data míří na neplatný předpis.",
-        "komu_vadi": "Žadatelé o dávku, úřady práce a vlastníci bytů či domů.",
-        "modelovy_priklad": "Modelový příklad: Žadatel o dávku doloží, že jeho byt splňuje požadavky podle § 19 odst. 1 vyhlášky. Úřad v roce 2027 zjistí, že paragraf už neexistuje, a nemůže posoudit, zda je podmínka splněna. Žadatel musí čekat na výklad nebo opravu zákona.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41233,9 +40746,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41259,16 +40772,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Celá vyhláška č. 146/2024 Sb. se podle čl. 84 bodu 10 zákona č. 215/2026 Sb. ruší k 1. 1. 2027 bez uvedeného nástupce. Odkaz na § 19 odst. 2 proto od tohoto data nemá obsah.",
-        "komu_vadi": "Žadatelé o dávku, úřady práce a vlastníci nemovitostí.",
-        "modelovy_priklad": "Modelový příklad: Úřad práce posuzuje žádost o dávku na bydlení v lednu 2027 a v zákoně narazí na odkaz na § 19 odst. 2 zrušené vyhlášky. Nemá podle čeho ověřit technický stav bytu, a žádost proto posuzuje opatrně nebo ji vrací k doplnění.",
-        "_poznamka": "Stejná příčina jako N0286.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41312,9 +40815,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41338,15 +40841,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhláška č. 146/2024 Sb. se ruší celá k 1. 1. 2027 podle čl. 84 bodu 10 zákona č. 215/2026 Sb. a žádná náhrada v dokladech není. Odkaz na § 19 odst. 4 tedy bude od ledna 2027 neplatný.",
-        "komu_vadi": "Žadatelé o dávku, úřady práce a vlastníci bytů či domů.",
-        "modelovy_priklad": "Modelový příklad: Majitel domu připravuje byt pro nájemce, který pobírá dávku, a řídí se odkazem na § 19 odst. 4 vyhlášky. Po novém roce zjistí, že tento předpis už neplatí, a neví, jestli splňuje zákonnou podmínku. Musí se obracet na úřad, který také nemá jasnou odpověď.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41390,9 +40884,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41416,15 +40910,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Podle čl. 84 bodu 10 zákona č. 215/2026 Sb. se vyhláška č. 146/2024 Sb. ruší celá k 1. 1. 2027. Doklady neuvádějí nástupce ani přechodné ustanovení, takže odkaz na § 20 odst. 1 přestane mít oporu.",
-        "komu_vadi": "Žadatelé o dávku, úřady práce a vlastníci nemovitostí.",
-        "modelovy_priklad": "Modelový příklad: Žadatel o dávku má doložit, že dům splňuje požadavky podle § 20 odst. 1 vyhlášky. Od ledna 2027 takový paragraf neexistuje, a úřad tak nemůže podmínku jednoznačně ověřit. Rozhodnutí o dávce se protáhne.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41468,9 +40953,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41494,15 +40979,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Celá vyhláška č. 146/2024 Sb. se ruší k 1. 1. 2027 podle čl. 84 bodu 10 zákona č. 215/2026 Sb. a doklady neukazují žádnou náhradu. Odkaz na § 20 odst. 6 tak od tohoto data míří na zrušený předpis.",
-        "komu_vadi": "Žadatelé o dávku, úřady práce a vlastníci bytů či domů.",
-        "modelovy_priklad": "Modelový příklad: Úřad práce v únoru 2027 posuzuje, zda stavba splňuje podmínku podle § 20 odst. 6 vyhlášky. Paragraf už neplatí, takže úřad nemá oporu pro kladné ani záporné rozhodnutí. Žadatel může dostat zamítnutí jen kvůli chybě v odkazu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41546,9 +41022,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41572,15 +41048,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Zákon 215/2026 Sb. v čl. 84 bodě 10 ruší celou vyhlášku 146/2024 Sb. od 1. 1. 2027. Žádný nástupce ani přechodné ustanovení v dokladech není, takže odkaz na § 38 odst. 1 bude mířit na zrušený předpis.",
-        "komu_vadi": "Žadatel o dávku státní sociální pomoci na bydlení, úřad práce a vlastník bytu nebo domu.",
-        "modelovy_priklad": "Modelový příklad: Rodina žádá v lednu 2027 o dávku na bydlení v bytě. Úřad práce má posoudit, zda byt splňuje technické požadavky, ale zákon odkazuje na vyhlášku, která už neexistuje. Úřad si ustanovení vyloží po svém a podobné žádosti mohou dopadnout různě.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41624,9 +41091,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41650,15 +41117,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhláška 146/2024 Sb. se celá ruší od 1. 1. 2027 podle čl. 84 bodu 10 zákona 215/2026 Sb. Odkaz na její § 47 tak od tohoto data nemá na co ukazovat a nástupce v dokladech není.",
-        "komu_vadi": "Žadatel o dávku na bydlení, úřad práce a pronajímatel bytu.",
-        "modelovy_priklad": "Modelový příklad: Pronajímatel nabízí byt nájemníkovi, který bude žádat o dávku na bydlení. Podmínka v zákoně se opírá o zrušenou vyhlášku, a nikdo proto neví, jaké požadavky má byt splnit. Nájemník může dostat zamítnutí jen proto, že úřad zvolí přísnější výklad.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41702,9 +41160,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41728,15 +41186,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Celá vyhláška 146/2024 Sb. včetně přílohy č. 3 se ruší od 1. 1. 2027 zákonem 215/2026 Sb. a doklady neukazují žádnou náhradu. Odkaz na bod 1 přílohy č. 3 tedy od té doby míří na zrušený text.",
-        "komu_vadi": "Žadatel o dávku na bydlení, úřad práce a vlastník bytu.",
-        "modelovy_priklad": "Modelový příklad: Úřad práce posuzuje žádost o dávku a má ověřit požadavky z bodu 1 přílohy č. 3. Ta po novém roce už neplatí, takže úředník nemá jasný měřítko. Žadatel čeká na rozhodnutí déle nebo dostane zamítnutí kvůli nejasnému výkladu.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41780,9 +41229,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41806,15 +41255,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Odkaz míří na celou vyhlášku 146/2024 Sb., kterou čl. 84 bod 10 zákona 215/2026 Sb. zrušuje k 1. 1. 2027. Doklady nenaznačují žádné nahrazení ani výjimku, která by ji nechala použitelnou.",
-        "komu_vadi": "Žadatel o dávku na bydlení, úřad práce a pronajímatel.",
-        "modelovy_priklad": "Modelový příklad: Seniorka žádá o dávku na bydlení a její byt je starší. Zákon vyžaduje, aby splňoval požadavky podle vyhlášky, která už neplatí. Úřad nemá o co opřít posouzení, a seniorka tak může zbytečně čekat nebo být odmítnuta.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -41858,9 +41298,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -41884,15 +41324,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhláška 146/2024 Sb. je zrušena k 1. 1. 2027 podle čl. 84 bodu 10 zákona 215/2026 Sb. Odkaz na § 19 odst. 1 v odstavci 4 tak míří na neplatné ustanovení a nástupce chybí.",
-        "komu_vadi": "Žadatel o dávku, úřad práce a vlastník nebo nájemce nemovitosti.",
-        "modelovy_priklad": "Modelový příklad: Rodina bydlí v domě a žádá o dávku. Úřad má zkoumat stavební uspořádání podle zrušeného § 19 vyhlášky. Protože takové požadavky formálně neexistují, může být rozhodování nejisté a rodina musí řešit odvolání.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -42027,9 +41458,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -42053,15 +41484,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Celá vyhláška 146/2024 Sb. se ruší od 1. 1. 2027 zákonem 215/2026 Sb. a doklady nevykazují žádného nástupce. Odkaz na § 19 odst. 2 proto od tohoto data míří na zrušený text.",
-        "komu_vadi": "Žadatel o dávku státní sociální pomoci a úřad práce.",
-        "modelovy_priklad": "Modelový příklad: Žadatel o dávku bydlí v malém domku a úřad po něm chce doložit splnění požadavků podle § 19 odst. 2 vyhlášky. Ten už neplatí, takže nikdo neví, co vlastně doložit. Vyřízení žádosti se zdrží nebo skončí zamítnutím.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -42105,9 +41527,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -42131,15 +41553,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Vyhláška 146/2024 Sb. je podle čl. 84 bodu 10 zákona 215/2026 Sb. zrušena celá od 1. 1. 2027. Odkaz na § 19 odst. 4 tak ztrácí cíl a v dokladech není žádná náhrada.",
-        "komu_vadi": "Žadatel o dávku na bydlení, úřad práce a vlastník bytu.",
-        "modelovy_priklad": "Modelový příklad: Matka samoživitelka žádá o dávku na bydlení v bytě svého pronajímatele. Zákon vyžaduje splnění požadavků ze zrušeného § 19 odst. 4 vyhlášky. Úřad musí hledat výklad sám a rozhodnutí může dopadnout rozdílně než u sousedů.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -42183,9 +41596,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -42209,15 +41622,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "vysoka",
-        "zduvodneni": "Zákon 215/2026 Sb. v čl. 84 bodu 10 ruší celou vyhlášku 146/2024 Sb. od 1. 1. 2027. Nástupce ani oprava odkazu v dokladech nejsou, a zákon o dávce státní sociální pomoci na ni dál odkazuje jako na podmínku pro bydlení.",
-        "komu_vadi": "Žadatel o dávku, úřad práce, který posuzuje splnění technických požadavků na bydlení.",
-        "modelovy_priklad": "Modelový příklad: Rodina žádá v lednu 2027 o dávku a úřad práce má ověřit, zda byt splňuje požadavky podle § 20 odst. 1 vyhlášky 146/2024 Sb. Vyhláška už neplatí, takže úřad neví, podle čeho posuzovat. Může žádost zamítnout nebo rozhodovat různě než jiné úřady.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -43437,9 +42841,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -43463,15 +42867,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 157/2024 Sb. se ruší od 1. 1. 2027 podle čl. 84 bodu 12 zákona 215/2026 Sb. a doklady neukazují nástupce ani přechodné ustanovení. Nález je ve stavu „trvá“, takže chyba zůstává bez vyhlášené opravy.",
-        "komu_vadi": "Provozovatel zdroje znečištění a orgán ochrany ovzduší.",
-        "modelovy_priklad": "Modelový příklad: Provozovatel zdroje v roce 2027 posuzuje, zda je v blízkosti plocha bydlení, protože od toho závisí přísnější emisní limit. Vyhláška o ovzduší ho odkazuje na zrušenou vyhlášku o územním plánování. Musel by hádat, co dnes plochu bydlení definuje, a úřad by to mohl vyložit jinak.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -43515,9 +42910,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -43541,15 +42936,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Tentýž odkaz míří na celou vyhlášku 157/2024 Sb., která se ruší od 1. 1. 2027 podle čl. 84 bodu 12 zákona 215/2026 Sb. bez nástupce. Oprava nebyla vyhlášena.",
-        "komu_vadi": "Provozovatel zdroje znečištění a orgán ochrany ovzduší.",
-        "modelovy_priklad": "Modelový příklad: Úřad v roce 2027 vydává povolení provozu pro zdroj u obytné zástavby. Při určení vzdálenosti od ploch bydlení se opře o odkaz na zrušenou vyhlášku. Provozovatel může rozhodnutí napadnout s tím, že právní základ chybí.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -43593,9 +42979,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -43619,15 +43005,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz na § 17 odst. 4 písm. b) vyhlášky 157/2024 Sb. míří na předpis zrušený od 1. 1. 2027 podle čl. 84 bodu 12 zákona 215/2026 Sb., bez nástupce a bez přechodného ustanovení. Chyba trvá.",
-        "komu_vadi": "Provozovatel zdroje znečištění a orgán ochrany ovzduší.",
-        "modelovy_priklad": "Modelový příklad: Firma provozuje zdroj poblíž lázeňského areálu a potřebuje vědět, zda jde o plochu občanského vybavení veřejného a lázeňského. Odkaz vede na paragraf zrušené vyhlášky, takže firma neví, podle jaké definice má postupovat. Hrozí spor s úřadem o to, jaké emisní požadavky platí.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -43671,9 +43048,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -43697,15 +43074,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Vyhláška 157/2024 Sb. se podle čl. 84 bodu 12 zákona 215/2026 Sb. ruší celá k 1. 1. 2027. Vyhláška o ovzduší na ni přesto odkazuje a žádný nástupce ani oprava se v datech nenašly.",
-        "komu_vadi": "Úřady ochrany ovzduší, provozovatelé zdrojů znečištění a projektanti, kteří určují druh území podle vyhlášky.",
-        "modelovy_priklad": "Modelový příklad: Projektant posuzuje vliv nového zdroje tepla v území označeném jako plocha občanského vybavení. Od roku 2027 vyhláška o ovzduší odkazuje na § 17 předpisu, který už neplatí, a úřad i projektant se mohou přít, podle jakého vymezení ploch mají postupovat.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -43749,9 +43117,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -43775,15 +43143,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz na § 20 vyhlášky 157/2024 Sb. povede od 1. 1. 2027 na zrušený předpis, jak plyne z čl. 84 bodu 12 zákona 215/2026 Sb. Žádný nástupce není uveden.",
-        "komu_vadi": "Úřady ochrany ovzduší, provozovatelé zdrojů a projektanti.",
-        "modelovy_priklad": "Modelový příklad: Obec zpracovává podklady pro zdroj znečištění v ploše smíšené obytné. Odkazovaný § 20 už neplatí, takže není jasné, jak mají být tyto plochy pro účely vyhlášky vymezeny.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -43827,9 +43186,9 @@
       "dopad": {
         "od": "2027-01-01",
         "do": null,
-        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+        "popis": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
         "prechodny_stav": false,
-        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.",
+        "duvod": "Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 1. 2028 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.",
         "nikdo_neresi": true
       },
       "doklady": {
@@ -43853,15 +43212,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "skutecna_chyba",
-        "zavaznost": "stredni",
-        "zduvodneni": "Odkaz na § 32 odst. 2 písm. a) vyhlášky 157/2024 Sb. mine cíl, protože se celá vyhláška ruší k 1. 1. 2027 podle čl. 84 bodu 12 zákona 215/2026 Sb. Oprava není doložena.",
-        "komu_vadi": "Úřady ochrany ovzduší, provozovatelé zdrojů a projektanti.",
-        "modelovy_priklad": "Modelový příklad: Developer staví zdroj tepla v městské obytné ploše. Vyhláška o ovzduší ho odkáže na ustanovení zrušeného předpisu a on neví, který nový předpis určuje, co se za městskou obytnou plochu považuje.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       }
     },
     {
@@ -48047,7 +47397,7 @@
     }
   },
   "rozbor_stav": {
-    "s_rozborem": 353,
-    "bez_rozboru": 395
+    "s_rozborem": 281,
+    "bez_rozboru": 467
   }
 }
