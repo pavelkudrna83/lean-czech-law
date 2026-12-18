@@ -67,7 +67,7 @@ public static partial class Formalizace
                 kusy.Add(aktualni);
                 znaku = 0;
             }
-            aktualni.Paragrafy.Add(par);
+            if (!aktualni.Paragrafy.Contains(par)) aktualni.Paragrafy.Add(par);
             aktualni.Radky.AddRange(rs);
             znaku += delka;
         }

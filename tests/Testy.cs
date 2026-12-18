@@ -642,6 +642,8 @@ public static class Testy
             Seznam(["cl_1", "cl_2"], Formalizace.Kusy(smlouva, 30, new HashSet<string>()).Select(k => string.Join(",", k.Paragrafy)), "smlouva bez paragrafů se dělí po článcích");
             string[] nalez = ["uvod\tÚstavní soud rozhodl", "bod_1\tI. Návrh se zamítá.", "cast_1\tI. Návrh", "cast_1-bod_1\t1. aaaa", "cast_2-bod_1\t1. bbbb"];
             Seznam(["uvod,bod_1", "cast_1,cast_2"], Formalizace.Kusy(nalez, 70, new HashSet<string>()).Select(k => string.Join(",", k.Paragrafy)), "nález se dělí po částech a bodech");
+            string[] nalezSOduvodnenim = ["uvod\tÚstavní soud rozhodl", "bod_1\tI. Návrh se zamítá.", "uvod\tOdůvodnění", "cast_1\tI."];
+            Seznam(["uvod,bod_1,cast_1"], Formalizace.Kusy(nalezSOduvodnenim, 200, new HashSet<string>()).Select(k => string.Join(",", k.Paragrafy)), "úvod rozdělený výrokem je v kusu jednou");
             string[] novela = ["par_1\t§ 1", "par_1-odst_1\t(1) aaaa", "cl_2\tČlánek II", "cl_2-bod_1\t1. přechodné"];
             Seznam(["par_1"], Formalizace.Kusy(novela, 70, new HashSet<string>()).Select(k => string.Join(",", k.Paragrafy)), "předpis s paragrafy dál bere jen paragrafy");
             Rovno(true, Formalizace.Prompt(Formalizace.Nastaveni(System.Text.Json.Nodes.JsonNode.Parse("""{"slozka": "14-2026", "predpis": "14/2026 Sb.", "nazev": "Nález", "modul": "Nalez"}""")!), "Pravo.Nalez.Kus01",
