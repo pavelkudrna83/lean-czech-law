@@ -713,9 +713,10 @@ public static class Testy
 
         Bezpecne("Prubeh.Paragrafy", () =>
         {
-            Rovno("§ 1, § 2, § 13", Prubeh.Paragrafy(["par_1", "par_2", "par_13"]), "paragrafy čitelně");
-            Rovno("čl. 1, čl. 9, čl. 10, čl. 13", Prubeh.Paragrafy(["cl_1", "cl_9", "cl_10", "cl_13"]), "články neztrácejí číslice");
-            Rovno("úvod, bod 1, bod 12, část 3", Prubeh.Paragrafy(["uvod", "bod_1", "bod_12", "cast_3"]), "úvod, body a části");
+            // Mezi zkratkou a číslem je nezlomitelná mezera, aby se na mobilu řádek nezlomil mezi „čl.“ a číslem.
+            Rovno("§\u00a01, §\u00a02, §\u00a013", Prubeh.Paragrafy(["par_1", "par_2", "par_13"]), "paragrafy čitelně");
+            Rovno("čl.\u00a01, čl.\u00a09, čl.\u00a010, čl.\u00a013", Prubeh.Paragrafy(["cl_1", "cl_9", "cl_10", "cl_13"]), "články neztrácejí číslice");
+            Rovno("úvod, bod\u00a01, bod\u00a012, část\u00a03", Prubeh.Paragrafy(["uvod", "bod_1", "bod_12", "cast_3"]), "úvod, body a části");
         });
 
         Bezpecne("Prubeh", () =>
