@@ -111,7 +111,7 @@ public static partial class Doklady
         var konec = reseni switch
         {
             "tisk" => "Sněmovna projednává návrh, který předpis mění, termín opravy není jistý.",
-            "trva" => "Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+            "trva" => "Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
             "opraveno" => "Předpis s chybou se vyhlášeně ruší nebo mění, přesné datum opravy není známé.",
             _ => "Opravu nikdo nevyhlásil ani nenavrhl, takže konec není v dohledu.",
         };
@@ -144,7 +144,7 @@ public static partial class Doklady
         if (tiskyStav.Any(t => t.StartsWith("zminuje_ustanoveni"))) return (zacatek + " Sněmovna projednává návrh, který vadné místo mění.", false);
         var proc = reseni switch
         {
-            "trva" => novelaOd is { } k ? $" Novela účinná od {D(k)} chybu ponechala." : " Novela, která už vyšla, chybu ponechala.",
+            "trva" => novelaOd is { } k ? $" Novela účinná od {D(k)} chybu přehlédla." : " Novela, která už vyšla, chybu přehlédla.",
             "tisk" => " Sněmovna sice projednává návrh, který předpis mění, ale vadné místo v něm není.",
             _ => " Ve Sbírce ani ve Sněmovně se oprava nechystá.",
         };

@@ -380,9 +380,9 @@ public static class Testy
             var den = new DateOnly(2026, 12, 13);
             Rovno(("Odkaz míří na zrušený předpis už 2 roky. Ve Sbírce ani ve Sněmovně se oprava nechystá. Nesoulad tedy trvá a nikdo ho neřeší.", true),
                 Doklady.DuvodZavaznosti(den, new DateOnly(2024, 1, 1), "nikdo", null, [], false, null), "nikdo neřeší");
-            Rovno(("Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 9. 2020 chybu ponechala. Ve Sbírce je možná náhrada zrušeného předpisu (255/2026 Sb.), odkaz na ni ale nevede. Nesoulad tedy trvá a nikdo ho neřeší.", true),
+            Rovno(("Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 9. 2020 chybu přehlédla. Ve Sbírce je možná náhrada zrušeného předpisu (255/2026 Sb.), odkaz na ni ale nevede. Nesoulad tedy trvá a nikdo ho neřeší.", true),
                 Doklady.DuvodZavaznosti(den, new DateOnly(2012, 1, 1), "trva", new DateOnly(2020, 9, 1), [], false, "255/2026 Sb."), "novela chybu přehlédla, nástupce existuje");
-            Rovno(("Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.", true),
+            Rovno(("Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu přehlédla. Nesoulad tedy nastane a nikdo ho neřeší.", true),
                 Doklady.DuvodZavaznosti(den, new DateOnly(2027, 1, 1), "trva", new DateOnly(2027, 9, 1), [], false, null), "budoucí rozbití");
             Rovno(("Odkaz míří na zrušený předpis už rok. Sněmovna sice projednává návrh, který předpis mění, ale vadné místo v něm není. Nesoulad tedy trvá a nikdo ho neřeší.", true),
                 Doklady.DuvodZavaznosti(den, new DateOnly(2025, 11, 1), "tisk", null, ["nezminuje"], false, null), "tisk chybu neopravuje");
