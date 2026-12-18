@@ -1,12 +1,14 @@
 #!/bin/bash
-# Laptopová formalizace předpisu po kusech přes ClaudePool. Volá ho lokální n8n flow Pravo.Formalizace každou hodinu.
+# Formalizace předpisu po kusech přes ClaudePool. Na laptopu ho dřív volal lokální n8n flow Pravo.Formalizace, dnes ho
+# na serveru volá každou hodinu server/formalizace-server.sh z flow Pravo.FormalizaceServer.
 #
 # Když formalizace neběží a zbývají nepřijaté kusy, spustí ji na pozadí (pravo.cs -- formalizuj). Když běží, nedělá nic.
 # Průběh je ve formalizace/prubeh.html (obnovuje se každou minutu) a formalizace/prubeh.json.
 #
 # Vypíše jeden JSON objekt {notify, text, duvod}. Hotovou formalizaci hlásí jednou, selhání nejvýš jednou za den.
 # Log: ~/Library/Logs/pravo-lean-formalizace.log. Proměnné: PREDPIS (složka ve formalizace/, výchozí je první nedokončený
-# předpis s formalizovat: true ve formalizace/predpisy.json), DOTNET.
+# předpis s formalizovat: true ve formalizace/predpisy.json), DOTNET, LAKE, PRAVO_KOD (kód denního běhu na serveru místo
+# nasazení z laptopu), FORMALIZACE_HLASENI (soubor hlášení na serveru). Na serveru ho volá server/formalizace-server.sh.
 set -uo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -29,13 +31,19 @@ DNES="$(date +%F)"
 mkdir -p "$(dirname "$STAV")" "$(dirname "$LOG")"
 [ -f "$STAV" ] || echo '{"hotovo":"","hlaseno":""}' > "$STAV"
 log() { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$LOG"; }
-vysledek() { jq -nc --argjson notify "$1" --arg text "$2" --arg duvod "$3" '{notify: $notify, text: $text, duvod: $duvod}'; }
+# Na serveru jde každé hlášení i do FORMALIZACE_HLASENI, odkud ho na telefon pošle laptopový server/formalizace-hlidac.sh.
+vysledek() {
+    jq -nc --argjson notify "$1" --arg text "$2" --arg duvod "$3" '{notify: $notify, text: $text, duvod: $duvod}'
+    if [ "$1" = true ] && [ -n "${FORMALIZACE_HLASENI:-}" ]; then
+        jq -nc --arg cas "$(date +%Y-%m-%dT%H:%M:%S)" --arg text "$2" --arg duvod "$3" '{cas: $cas, text: $text, duvod: $duvod}' >> "$FORMALIZACE_HLASENI"
+    fi
+}
 
 selhani() {
     log "SELHÁNÍ: $1"
     if [ "$(jq -r .hlaseno "$STAV")" = "$DNES" ]; then vysledek false "" "selhani_uz_hlaseno"; exit 0; fi
     jq --arg d "$DNES" '.hlaseno = $d' "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"
-    vysledek true "Formalizace ($NAZEV): $1. Průběh je ve formalizace/prubeh.html, log v ~/Library/Logs/pravo-lean-formalizace.log." "selhani"
+    vysledek true "Formalizace ($NAZEV): $1. Průběh je ve formalizace/prubeh.html, log v ~/Library/Logs/pravo-lean-formalizace.log${PRAVO_KOD:+ na serveru}." "selhani"
     exit 0
 }
 
@@ -52,7 +60,14 @@ if [ "$prijato" = "$celkem" ]; then
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- zverejni "$SLOZKA/text.tsv" "$SLOZKA" "$DNES") >> "$LOG" 2>&1 || selhani "kontrola nálezů druhým modelem selhala"
     # Živý stav pro web se jinak zapisuje jen při přepisu kusů, krok kontroly by zůstal na nule.
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- prubeh "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 || log "průběh po kontrole se nepodařilo zapsat"
-    "$REPO/server/nasad.sh" --jen-kod >> "$LOG" 2>&1 || selhani "kód se nepodařilo nahrát na server"
+    if [ -n "${PRAVO_KOD:-}" ]; then
+        # Na serveru se přijaté kusy a moduly předpisu jen zkopírují do kódu denního běhu.
+        modul="$(jq -r --arg s "$PREDPIS" '.[] | select(.slozka == $s) | .modul' "$PREDPISY")"
+        { rsync -a --exclude '*.pid' "$REPO/formalizace/" "$PRAVO_KOD/formalizace/" \
+            && rsync -a "$REPO/lean/Pravo/$modul/" "$PRAVO_KOD/lean/Pravo/$modul/"; } >> "$LOG" 2>&1 || selhani "výsledek se nepodařilo předat dennímu běhu"
+    else
+        "$REPO/server/nasad.sh" --jen-kod >> "$LOG" 2>&1 || selhani "kód se nepodařilo nahrát na server"
+    fi
     # Obarvení slovníkem a index kandidátů na konflikt (docs/index-ustanoveni.md). Selhání převod neshodí, jen se zaloguje.
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- obarvi "$PREDPIS" && "$DOTNET" run src/pravo.cs -- index formalizace/obarveni/zname-odkazy.tsv) >> "$LOG" 2>&1 \
         || log "obarvení $PREDPIS nedoběhlo celé, chybějící kusy doplní další běh obarvi"
@@ -67,6 +82,8 @@ curl -sf -m 5 http://127.0.0.1:8765/alive > /dev/null || selhani "ClaudePool na 
 
 neprijato="$(jq -r '.neprijato | join(", ")' "$prubeh")"
 log "spouštím formalizaci, přijato $prijato z $celkem${neprijato:+, nepřijaté minule: $neprijato}"
-(cd "$REPO" && nohup "$DOTNET" run src/pravo.cs -- formalizuj "$SLOZKA/text.tsv" "$SLOZKA" >> "$LOG" 2>&1 & echo $! > "$PID")
+# Celý podproces jde do logu, takže volající (n8n, $(...)) nečeká, až převod doběhne.
+(cd "$REPO" && exec nohup "$DOTNET" run src/pravo.cs -- formalizuj "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 < /dev/null &
+echo $! > "$PID"
 if [ -n "$neprijato" ]; then selhani "minulý běh nepřijal kusy $neprijato, zkouším je znovu"; fi
 vysledek false "" "spusteno"

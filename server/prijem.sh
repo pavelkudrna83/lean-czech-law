@@ -82,7 +82,7 @@ if [ -z "$BEZ_KONTEJNERU" ]; then
     fi
     build="$("$DOCKER" run --rm --network none --read-only --user 1000:1000 --cap-drop ALL \
         --security-opt no-new-privileges --memory 4g --pids-limit 256 \
-        --tmpfs /work:rw,exec,size=1g --tmpfs /tmp:rw,size=64m \
+        --tmpfs /work:rw,exec,size=1g,uid=1000,gid=1000 --tmpfs /tmp:rw,size=64m,uid=1000,gid=1000 \
         -v "$PRACE/o/lean:/odevzdavka:ro" "$IMAGE" "$MODUL" 2>&1)"
     echo "$build" | tee -a "$VYSLEDEK"
     echo "$build" | grep -q '^OK' || { echo "ODMÍTNUTO: build" >> "$VYSLEDEK"; konec 1 "Lean odevzdávky $ID neprošel buildem nebo auditem."; }

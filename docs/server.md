@@ -81,7 +81,7 @@ večer), založí `/tmp/NuGetScratch` patřící rootovi a uživatel `server` pa
 server/nasad.sh --spustit
 ```
 
-Zkopíruje kód a ruční ověření, ověří runtime .NET 11, nástroje a volné místo, spustí testy, nasadí oba flowy a pustí jeden běh. Po úpravě pravidel stačí `server/nasad.sh --jen-kod`.
+Zkopíruje kód a ruční ověření, ověří runtime .NET 11, nástroje a volné místo, spustí testy, nasadí oba flowy a pustí jeden běh. Po úpravě pravidel stačí `server/nasad.sh --jen-kod`. Pracovní složku a flowy serverové formalizace nasadí `server/nasad.sh --formalizace`.
 
 ## Testy
 
@@ -90,7 +90,7 @@ dotnet run src/pravo.cs -- test
 ```
 
 ```bash
-tests/test-hlidac.sh
+tests/test-hlidac.sh && tests/test-formalizace-hlidac.sh && tests/test-lake-kontejner.sh && tests/test-live.sh
 ```
 
 Celý běh se dá vyzkoušet i na laptopu, s adresářem úlohy v dočasné složce:
@@ -101,23 +101,39 @@ ULOHA=/tmp/pravo-uloha DOTNET=~/.dotnet/dotnet LOG=/tmp/pravo-uloha/log server/d
 
 V `kod/` musí ležet kopie repa a v `data/` dumpy (`BEZ_STAHOVANI=1` přeskočí stahování).
 
-## Formalizace předpisů (laptop)
+## Formalizace předpisů (server)
 
 Formalizace přepisuje předpis po kusech do FlowBizSpec a Lean 4 a hledá sviňárny, lemploviny a netáhloviny.
-Běží na laptopu, protože jazykové modely volá přes ClaudePool.
+Od 18. 12. 2026 běží na serveru mac-mini, aby nestála, když laptop spí. Jazykové modely volá přes serverový
+ClaudePool, který jede na stejném účtu, takže limit je s laptopem společný.
 
-- Lokální n8n flow `Pravo.Formalizace` každou hodinu v :10 spustí `server/formalizace.sh`. Ten běh na pozadí
-  rozjede, když neběží a zbývají nepřijaté kusy, a jednou za den nahlásí na telefon, když něco selhalo.
+- Pracovní složka je kopie repa v `/Users/server/pravo-lean/formalizace-prace`, oddělená od `kod/` denního běhu,
+  protože nasazení kódu z laptopu maže v `kod/` všechno, co tam server vyrobil sám. Kopii z laptopu obnoví
+  `server/nasad.sh --formalizace`. Novější soubor vyhrává a nic se nemaže. Kód a nové předpisy v `predpisy.json`
+  tedy jdou z laptopu, přijaté kusy a `formalizace_do` vznikají na serveru.
+- Serverové n8n flow `Pravo.FormalizaceServer` ([n8n/Pravo.FormalizaceServer.json](../n8n/Pravo.FormalizaceServer.json))
+  každou hodinu v :10 spustí `server/formalizace-server.sh` přes `sudo -u server -H`. Ten nastaví prostředí serveru
+  (.NET 11, cesty bez brew, `NUGET_SCRATCH`) a zavolá `server/formalizace.sh`, který převod rozjede na pozadí, když
+  neběží a ve frontě zbývají nepřijaté kusy. Druhá větev flow každé dvě minuty zapíše živý stav do dat webu
+  (`formalizace-server.sh live`, místní kopie místo SSH).
 - Kus se přijme, jen když projde branou (kontrola popisu proti textu zákona, build Leanu, zákaz `sorry` a axiomů).
-  Na timeout ClaudePoolu se kus rozpůlí na `NNa` a `NNb`.
-- Po posledním kusu skript pustí `zverejni` (kontrola nálezů druhým modelem do `zverejnit.json`)
-  a `server/nasad.sh --jen-kod`. Denní běh na serveru pak nálezy předá webu v `pravo-souhrn.json`.
-- `nasad.sh` posílá jen přijaté moduly `KusNN.lean`, rozpracované vynechá, protože server staví všechny moduly `Pravo`.
-- Průběh: `formalizace/prubeh.html` (obnovuje se každou minutu), log `~/Library/Logs/pravo-lean-formalizace.log`,
-  stav `~/.local/state/pravo-lean/formalizace-500-2004.json`. Plán prací je v `formalizace/plan.json`,
+  Lean od modelu se překládá v kontejneru OrbStacku bez sítě, bez roota, jen pro čtení a s omezenou pamětí
+  (`server/lake-kontejner.sh` místo `lake`, image ze `server/kontejner/`, jeden kus asi deset sekund). Model se
+  volá mimo kontejner, do kontejneru jde jen hotový soubor. OrbStack skript zapne, když neběží, a vypne ho, když
+  je fronta hotová. Na timeout ClaudePoolu se kus rozpůlí na `NNa` a `NNb`.
+- Po posledním kusu skript pustí `zverejni` (kontrola nálezů druhým modelem do `zverejnit.json`), přijaté kusy
+  a moduly zkopíruje do `kod/` a předpis obarví. Denní běh pak nálezy předá webu v `pravo-souhrn.json`.
+- Hlášení (hotový předpis, selhání nejvýš jednou za den) jdou do `/Users/server/pravo-lean/formalizace-hlaseni.jsonl`.
+  Laptopové n8n flow `Pravo.Formalizace` každou hodinu spustí `server/formalizace-hlidac.sh`, který nová hlášení pošle
+  iMessagem a stáhne výsledky (`formalizace/` a moduly `lean/Pravo/`) do pracovního stromu repa ke commitu.
+- Průběh: `formalizace/prubeh.html` v pracovní složce, log `~/Library/Logs/pravo-lean-formalizace.log` uživatele
+  `server`, stav `~/.local/state/pravo-lean/formalizace-<předpis>.json`. Plán prací je v `formalizace/plan.json`,
   vrstvy práva a jejich pokrytí ve `formalizace/vrstvy.json`.
+- Na laptopu jde převod pustit ručně stejným `server/formalizace.sh` (bez `PRAVO_KOD` výsledek nasadí přes
+  `nasad.sh --jen-kod`). Nikdy ale ne na stejném předpisu jako server.
 
-## Živý stav pro web (laptop)
+## Živý stav pro web (server)
+
 
 Stránka `/failing-state/law/live` ukazuje, na čem se právě pracuje: akce napříč právem, typy právních norem,
 předpisy v práci, jejich kroky a kusy. Data jsou v `formalizace/pravo-live.json` a obsahují jen stavy a čísla,
@@ -126,8 +142,9 @@ předpisy v práci, jejich kroky a kusy. Data jsou v `formalizace/pravo-live.jso
 - Soubor píše `src/Live.cs` při každé změně průběhu formalizace (i příkaz `prubeh`). Skládá se z `live-predpis.json`
   každé složky předpisu, z ručních souborů `formalizace/predpisy.json` (vrstva, ruční revize, zveřejnění)
   a `formalizace/napric.json` (akce napříč právem a jejich kroky) a z `formalizace/vrstvy.json`.
-- Lokální n8n flow `Pravo.Live` každé dvě minuty spustí `server/live.sh`. Ten soubor pošle do dat webu na stagingu
-  i produkci, jen když se změnil. Selhání hlásí na telefon nejvýš jednou za den. Log `~/Library/Logs/pravo-lean-live.log`.
+- Serverové flow `Pravo.FormalizaceServer` každé dvě minuty spustí `server/live.sh` v místním režimu. Ten soubor
+  zkopíruje do dat webu na stagingu i produkci, jen když se změnil. Log `~/Library/Logs/pravo-lean-live.log` uživatele
+  `server`. Laptopové flow `Pravo.Live` je vypnuté, jinak by přepisovalo stav ze serveru starým souborem.
 - Po ruční změně `predpisy.json` nebo `napric.json` stačí spustit `prubeh` a za dvě minuty je změna na webu.
 - Kroky s počtem nesou `hotovo` a `celkem` a web u běžících ukáže procenta. Počítá je přepis kusů, kontrola nálezů
   a ruční revize (`revize_hotovo` v `predpisy.json` z potvrzených nálezů). Krok akce v `napric.json` je dostane, když

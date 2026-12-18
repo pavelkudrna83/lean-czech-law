@@ -1,0 +1,36 @@
+#!/bin/bash
+# Formalizace na serveru mac-mini. Volá ho serverové n8n flow Pravo.FormalizaceServer přes sudo -u server -H.
+#
+#   formalizace-server.sh             každou hodinu: spustí server/formalizace.sh s prostředím serveru
+#   formalizace-server.sh live        každé dvě minuty: zapíše živý stav převodu do dat webu (server/live.sh)
+#
+# Pracovní složka je kopie repa v /Users/server/pravo-lean/formalizace-prace, oddělená od kódu denního běhu (kod/),
+# který nasazení z laptopu přepisuje. LLM jde přes serverový ClaudePool, Lean od modelu se překládá v kontejneru
+# OrbStacku bez sítě (server/lake-kontejner.sh). OrbStack zapne, když neběží, a vypne ho, když je fronta hotová.
+# Hlášení pro telefon jde do ../formalizace-hlaseni.jsonl, posílá je laptopový server/formalizace-hlidac.sh.
+set -uo pipefail
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+ULOHA="$(dirname "$REPO")"
+export PATH="$HOME/.orbstack/bin:$HOME/.elan/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export DOTNET="/Users/server/dotnet11/dotnet" DOTNET_ROOT="/Users/server/dotnet11"
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 NUGET_SCRATCH="$HOME/.nuget/scratch"
+export LAKE="$REPO/server/lake-kontejner.sh"
+export PRAVO_KOD="$ULOHA/kod"
+export FORMALIZACE_HLASENI="$ULOHA/formalizace-hlaseni.jsonl"
+
+if [ "${1:-}" = live ]; then
+    # Živý stav se skládá z live-predpis.json všech předpisů, formalizace ho přepisuje při každém kusu.
+    PRAVO_LIVE_MISTNE=1 exec "$REPO/server/live.sh"
+fi
+
+if ! orbctl status 2>/dev/null | grep -q Running; then
+    orbctl start >/dev/null 2>&1
+    for _ in $(seq 30); do docker info >/dev/null 2>&1 && break; sleep 2; done
+fi
+vysledek="$("$REPO/server/formalizace.sh")"
+echo "$vysledek"
+# Fronta je hotová, když poslední předpis už má formalizace_do a nic neběží. Pak OrbStack zbytečně nedrží paměť.
+if [ "$(jq -r .duvod <<< "$vysledek")" = "hotovo_uz_hlaseno" ] \
+    && [ "$(jq '[.[] | select(.formalizovat == true and .formalizace_do == null)] | length' "$REPO/formalizace/predpisy.json")" = 0 ]; then
+    orbctl stop >/dev/null 2>&1
+fi

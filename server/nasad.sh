@@ -4,6 +4,7 @@
 #   server/nasad.sh              zkopíruje kód a ruční ověření na server, ověří prostředí, nasadí oba flowy
 #   server/nasad.sh --spustit    navíc hned spustí jeden běh na serveru (na pozadí, průběh v logu)
 #   server/nasad.sh --jen-kod    jen zkopíruje kód (po úpravě pravidel)
+#   server/nasad.sh --formalizace  zkopíruje repo do pracovní složky serverové formalizace a nasadí její flowy
 #
 # Serverový flow jde přes REST API serverového n8n s klíčem z ~/Assistant/.n8n-server-creds,
 # laptopový přes ~/n8n/scripts/deploy-workflow.sh. Klíč se nikde nevypisuje.
@@ -14,6 +15,38 @@ SERVER="${SERVER:-server@servers-mac-mini}"
 N8N_SERVER="${N8N_SERVER:-https://servers-mac-mini.tail38e0a.ts.net:17215}"
 ULOHA="/Users/server/pravo-lean"
 SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$SERVER")
+
+# Nasadí a zapne flow ze souboru n8n/<jméno>.json v serverovém n8n, podle jména ho aktualizuje na místě.
+nasad_flow() {
+local soubor="$REPO/n8n/$1.json"
+key="$(awk -F': ' '/^api_key:/{print $2}' "$HOME/Assistant/.n8n-server-creds")"
+[ -n "$key" ] || { echo "chybí api_key v ~/Assistant/.n8n-server-creds" >&2; exit 1; }
+api() { curl -sk --max-time 60 --config <(printf 'header = "X-N8N-API-KEY: %s"\n' "$key") -H "Content-Type: application/json" "$@"; }
+body="$(jq '{name, nodes, connections, settings}' "$soubor")"
+id="$(api "$N8N_SERVER/api/v1/workflows?limit=250" | jq -r --arg n "$1" '.data[] | select(.name == $n) | .id' | head -1)"
+if [ -n "$id" ]; then vysledek="$(api -X PUT "$N8N_SERVER/api/v1/workflows/$id" --data "$body")"
+else vysledek="$(api -X POST "$N8N_SERVER/api/v1/workflows" --data "$body")"; fi
+id="$(jq -r '.id // empty' <<< "$vysledek")"
+[ -n "$id" ] || { echo "nasazení selhalo: $(jq -r '.message // .' <<< "$vysledek" | head -c 400)" >&2; exit 1; }
+aktivace="$(api -X POST "$N8N_SERVER/api/v1/workflows/$id/publish")"
+if [ "$(jq -r '.active // empty' <<< "$aktivace")" = "true" ]; then echo "aktivní: true"
+else echo "AKTIVACE SELHALA: $(jq -r '.message // .' <<< "$aktivace" | head -c 200). API klíč potřebuje oprávnění workflow:publish." >&2; exit 1; fi
+echo "$1 id=$id"
+}
+
+if [ "${1:-}" = "--formalizace" ]; then
+    # Pracovní složka serverové formalizace: kopie repa bez .git, nic se nemaže a novější soubor vyhrává.
+    # Kód a nové předpisy jdou z laptopu, přijaté kusy a formalizace_do v predpisy.json vznikají na serveru.
+    echo "== pracovní složka formalizace na server"
+    "${SSH[@]}" "mkdir -p $ULOHA/formalizace-prace ~/Library/Logs"
+    rsync -a --update --exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ \
+        --exclude 'lean/Pravo/Gen/' --exclude 'delegovani/' --exclude '*.pid' "$REPO/" "$SERVER:$ULOHA/formalizace-prace/"
+    echo "== flow Pravo.FormalizaceServer na serveru"
+    nasad_flow Pravo.FormalizaceServer
+    echo "== flow Pravo.Formalizace v lokálním n8n (hlídač serverové formalizace)"
+    ~/n8n/scripts/deploy-workflow.sh "$REPO/n8n/Pravo.Formalizace.json"
+    exit 0
+fi
 
 echo "== kód na server"
 "${SSH[@]}" "mkdir -p $ULOHA/kod $ULOHA/rucni $ULOHA/data/psp ~/Library/Logs"
@@ -47,20 +80,7 @@ echo "== prostředí na serveru"
     cd '"$ULOHA"'/kod && DOTNET_ROOT=/Users/server/dotnet11 /Users/server/dotnet11/dotnet run src/pravo.cs -- test | tail -1'
 
 echo "== flow Pravo.DenniKontrola na serveru"
-key="$(awk -F': ' '/^api_key:/{print $2}' "$HOME/Assistant/.n8n-server-creds")"
-[ -n "$key" ] || { echo "chybí api_key v ~/Assistant/.n8n-server-creds" >&2; exit 1; }
-api() { curl -sk --max-time 60 --config <(printf 'header = "X-N8N-API-KEY: %s"\n' "$key") -H "Content-Type: application/json" "$@"; }
-soubor="$REPO/n8n/Pravo.DenniKontrola.json"
-body="$(jq '{name, nodes, connections, settings}' "$soubor")"
-id="$(api "$N8N_SERVER/api/v1/workflows?limit=250" | jq -r '.data[] | select(.name == "Pravo.DenniKontrola") | .id' | head -1)"
-if [ -n "$id" ]; then vysledek="$(api -X PUT "$N8N_SERVER/api/v1/workflows/$id" --data "$body")"
-else vysledek="$(api -X POST "$N8N_SERVER/api/v1/workflows" --data "$body")"; fi
-id="$(jq -r '.id // empty' <<< "$vysledek")"
-[ -n "$id" ] || { echo "nasazení selhalo: $(jq -r '.message // .' <<< "$vysledek" | head -c 400)" >&2; exit 1; }
-aktivace="$(api -X POST "$N8N_SERVER/api/v1/workflows/$id/publish")"
-if [ "$(jq -r '.active // empty' <<< "$aktivace")" = "true" ]; then echo "aktivní: true"
-else echo "AKTIVACE SELHALA: $(jq -r '.message // .' <<< "$aktivace" | head -c 200). API klíč potřebuje oprávnění workflow:publish." >&2; exit 1; fi
-echo "Pravo.DenniKontrola id=$id"
+nasad_flow Pravo.DenniKontrola
 
 echo "== flowy Pravo.Hlidac a Pravo.Rozbor v lokálním n8n"
 ~/n8n/scripts/deploy-workflow.sh "$REPO/n8n/Pravo.Hlidac.json"

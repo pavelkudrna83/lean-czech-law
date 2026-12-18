@@ -12,7 +12,7 @@ for f in /odevzdavka/Kus*.lean; do
     cp "$f" "$cil/$jmeno.lean"
     moduly+=("Pravo.$MODUL.$jmeno")
     ns="$(sed -n 's/^namespace \([A-Za-z0-9_.]*\).*/\1/p' "$f" | head -1)"
-    while read -r v; do vety+=("$ns.$v"); done < <(sed -n 's/^theorem \([A-Za-z_][A-Za-z0-9_]*\).*/\1/p' "$f")
+    while read -r v; do vety+=("${ns:+$ns.}$v"); done < <(sed -n 's/^theorem \([A-Za-z_][A-Za-z0-9_]*\).*/\1/p' "$f")
 done
 LAKE=~/.elan/bin/lake
 if ! $LAKE build "${moduly[@]}" > build.log 2>&1; then

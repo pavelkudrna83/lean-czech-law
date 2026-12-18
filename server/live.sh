@@ -4,11 +4,13 @@
 #
 # Soubor obsahuje jen stavy kroků a čísla (vyrábí ho src/Live.cs), web ho načte bez restartu.
 # Vypíše jeden JSON objekt {notify, text, duvod}. Selhání hlásí nejvýš jednou za den.
-# Proměnné: SERVER, PRAVO_LIVE_CILE (adresáře dat webu na serveru oddělené dvojtečkou).
+# Na serveru (PRAVO_LIVE_MISTNE=1, volá ho serverový flow Pravo.FormalizaceServer) jde soubor do adresářů dat webu
+# místní kopií bez SSH.
+# Proměnné: SERVER, PRAVO_LIVE_CILE (adresáře dat webu na serveru oddělené dvojtečkou), PRAVO_LIVE_MISTNE, PRAVO_LIVE_SOUBOR.
 set -uo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-SOUBOR="$REPO/formalizace/pravo-live.json"
+SOUBOR="${PRAVO_LIVE_SOUBOR:-$REPO/formalizace/pravo-live.json}"
 SERVER="${SERVER:-server@servers-mac-mini.tail38e0a.ts.net}"
 CILE="${PRAVO_LIVE_CILE:-/Users/server/stage/personix-web-publish/App_Data:/Users/server/shared/personix-web/App_Data}"
 STAV="$HOME/.local/state/pravo-lean/live.json"
@@ -31,8 +33,13 @@ odeslano=true
 IFS=':' read -ra adresare <<< "$CILE"
 for cil in "${adresare[@]}"; do
     # Zápis přes dočasný soubor a přejmenování, web tak nikdy nečte rozepsaný soubor.
-    if scp -q -o BatchMode=yes -o ConnectTimeout=10 "$SOUBOR" "$SERVER:$cil/.pravo-live.json.tmp" \
-        && "${SSH[@]}" "mv '$cil/.pravo-live.json.tmp' '$cil/pravo-live.json'"; then
+    if [ -n "${PRAVO_LIVE_MISTNE:-}" ]; then
+        cp "$SOUBOR" "$cil/.pravo-live.json.tmp" && mv "$cil/.pravo-live.json.tmp" "$cil/pravo-live.json"
+    else
+        scp -q -o BatchMode=yes -o ConnectTimeout=10 "$SOUBOR" "$SERVER:$cil/.pravo-live.json.tmp" \
+            && "${SSH[@]}" "mv '$cil/.pravo-live.json.tmp' '$cil/pravo-live.json'"
+    fi
+    if [ $? -eq 0 ]; then
         log "odesláno do $cil"
     else
         log "SELHÁNÍ: nejde zapsat do $SERVER:$cil"

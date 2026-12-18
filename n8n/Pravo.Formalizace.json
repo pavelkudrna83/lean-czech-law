@@ -22,7 +22,7 @@
       }
     },
     {
-      "name": "Spustit nebo hlídat formalizaci",
+      "name": "Stáhnout výsledky a hlášení ze serveru",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
@@ -30,7 +30,7 @@
         0
       ],
       "parameters": {
-        "command": "~/RiderProjects/pravo-lean/server/formalizace.sh"
+        "command": "~/RiderProjects/pravo-lean/server/formalizace-hlidac.sh"
       }
     },
     {
@@ -95,14 +95,14 @@
       "main": [
         [
           {
-            "node": "Spustit nebo hlídat formalizaci",
+            "node": "Stáhnout výsledky a hlášení ze serveru",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Spustit nebo hlídat formalizaci": {
+    "Stáhnout výsledky a hlášení ze serveru": {
       "main": [
         [
           {
