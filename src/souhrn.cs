@@ -89,7 +89,7 @@ string Kdo(string k) => druhy.TryGetValue(k, out var x) ? x.Kdo : "orgán, kter�
 var oddily = new (string Klic, string Nazev, string Popis, string Trida)[]
 {
     ("nikdo", "Bez řešení", "Ve Sbírce nevyšla žádná oprava a Sněmovna neprojednává nic, co by předpis měnilo. Chyba zůstane, dokud se jí někdo neujme.", "o-cervena"),
-    ("trva", "Novela vyšla, ale chybu nechala", "Předpis už má ve Sbírce vyhlášenou novelu, která teprve nabude účinnosti. Chybu ale ponechává, takže ji autoři novely přehlédli.", "o-oranzova"),
+    ("trva", "Novela vyšla, ale chybu přehlédla", "Předpis už má ve Sbírce vyhlášenou novelu, která teprve nabude účinnosti. Chybu ale ponechává, takže ji autoři novely přehlédli.", "o-oranzova"),
     ("tisk", "Na cestě ve Sněmovně", "Sněmovna projednává návrh, který předpis mění. U každého nálezu je z textu návrhu uvedeno, jestli sahá na vadné místo. Samotná změna předpisu chybu neopravuje.", "o-modra"),
     ("opraveno", "Už opraveno ve Sbírce", "Oprava nebo zrušení předpisu už vyšly ve Sbírce a čekají na účinnost.", "o-zelena"),
 };
@@ -97,7 +97,7 @@ var oddily = new (string Klic, string Nazev, string Popis, string Trida)[]
 string KpiPopisek(string klic) => klic switch
 {
     "nikdo" => "bez řešení",
-    "trva" => "novela vyšla, ale chybu nechala",
+    "trva" => "novela vyšla, ale chybu přehlédla",
     "tisk" => "na cestě ve Sněmovně",
     "opraveno" => "už opraveno ve Sbírce",
     _ => klic,
@@ -107,7 +107,9 @@ string VPredpisech(long n) => n == 1 ? "v 1 předpisu" : $"v {N(n)} předpisech"
 // Shoda s číslovkou: 1 nález, 2 až 4 nálezy, 5 a více nálezů.
 string Cislovka(long n, string jeden, string dva, string pet) => n == 1 ? jeden : n is >= 2 and <= 4 ? dva : pet;
 int Pocet(string r) => nalezy.Count(n => Reseni(n) == r);
-var predpisuSNalezem = nalezy.Select(n => S(n["zdroj"]?["citace"])).Distinct().Count();
+// Hlavní číslo jsou jen problémy, které ve Sbírce trvají. Opravené už chybou nejsou a ukazují se zvlášť.
+var trvajici = nalezy.Where(n => Reseni(n) != "opraveno").ToList();
+var predpisuSNalezem = trvajici.Select(n => S(n["zdroj"]?["citace"])).Distinct().Count();
 
 var sb = new StringBuilder();
 sb.Append($$$"""
@@ -157,11 +159,12 @@ a{color:var(--a)}ol{padding-left:20px}ol li{margin:6px 0}
 <h1>Kontrola českého práva</h1>
 <p class="pod">Účinné předpisy Sbírky zákonů k {{{datumText}}}. Otevřená data e-Sbírky a Poslanecké sněmovny.</p>
 <div class="verdikt">Strojová kontrola prošla předpisů: <b>{{{N(predpisu)}}}</b>, odkazů mezi nimi: <b>{{{N(odkazu)}}}</b>.
-Počet nalezených problémů: <b>{{{N(nalezy.Count)}}}</b> ({{{VPredpisech(predpisuSNalezem)}}}).
-Podle stavu řešení: bez řešení <b>{{{N(Pocet("nikdo"))}}}</b>, přehlédnuto už vyhlášenou novelou {{{N(Pocet("trva"))}}}, dotčeno návrhem ve Sněmovně {{{N(Pocet("tisk"))}}}, už opraveno {{{N(Pocet("opraveno"))}}}.</div>
+Počet problémů, které ve Sbírce trvají: <b>{{{N(trvajici.Count)}}}</b> ({{{VPredpisech(predpisuSNalezem)}}}).
+Podle stavu řešení: bez řešení <b>{{{N(Pocet("nikdo"))}}}</b>, novela vyšla, ale chybu přehlédla {{{N(Pocet("trva"))}}}, dotčeno návrhem ve Sněmovně {{{N(Pocet("tisk"))}}}.
+Už opraveno ve Sbírce: <b>{{{N(Pocet("opraveno"))}}}</b>.</div>
 <div class="kpi">
 <div><b>{{{N(predpisu)}}}</b><span>zkontrolovaných předpisů</span></div>
-<div><b>{{{N(nalezy.Count)}}}</b><span>{{{Cislovka(nalezy.Count, "problém", "problémy", "problémů")}}} {{{VPredpisech(predpisuSNalezem)}}}</span></div>
+<div><b>{{{N(trvajici.Count)}}}</b><span>{{{Cislovka(trvajici.Count, "trvající problém", "trvající problémy", "trvajících problémů")}}} {{{VPredpisech(predpisuSNalezem)}}}</span></div>
 """);
 foreach (var o in oddily)
     sb.Append($"<a class=\"{o.Trida}\" href=\"#{o.Klic}\"><b>{N(Pocet(o.Klic))}</b><span>{H(KpiPopisek(o.Klic))}</span></a>");
@@ -398,8 +401,8 @@ foreach (var o in oddily)
 sb.Append($$$"""
 <h2>Co z toho plyne</h2>
 <ol>
-<li><b>Většinu chyb nikdo neřeší.</b> {{{N(Pocet("nikdo"))}}} z {{{N(nalezy.Count)}}} problémů nemá opravu ve Sbírce ani návrh ve Sněmovně.</li>
-<li><b>Novely chyby přehlížejí.</b> U {{{N(Pocet("trva"))}}} problémů už vyšla novela předpisu, a chyba v něm přesto zůstává.</li>
+<li><b>Většinu chyb nikdo neřeší.</b> {{{N(Pocet("nikdo"))}}} z {{{N(trvajici.Count)}}} trvajících problémů nemá opravu ve Sbírce ani návrh ve Sněmovně.</li>
+<li><b>Novely chyby přehlížejí.</b> U {{{N(Pocet("trva"))}}} problémů mezitím vyšla novela předpisu, ale chybu přehlédla.</li>
 <li><b>Nejcennější je hlídání budoucnosti.</b> Odkazy, které se rozbijí plánovaným zrušením předpisu, jdou opravit dřív, než způsobí problém.</li>
 <li><b>Kontrola je levná a opakovatelná.</b> Data e-Sbírky obsahují odkazy už propojené, takže samotné hledání chyb nepotřebuje jazykový model. Ten jen posuzuje nalezené chyby, a kontrola tak může běžet každý den.</li>
 </ol>
@@ -536,7 +539,8 @@ JsonObject SouhrnJson()
         ["datum"] = S(d["datum_stavu"]),
         ["predpisu"] = predpisu,
         ["odkazu"] = odkazu,
-        ["problemu"] = nalezy.Count,
+        ["problemu"] = trvajici.Count,
+        ["problemuVcetneOpravenych"] = nalezy.Count,
         ["predpisuSNalezem"] = predpisuSNalezem,
         ["zamernych"] = zamerne.Count,
         ["reseni"] = Rozpis(nalezy),
@@ -549,7 +553,7 @@ JsonObject SouhrnJson()
         ["formalizace"] = FormalizaceProWeb(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace"),
         ["pokryti"] = Path.Combine(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace", "vrstvy.json") is var vrstvy && File.Exists(vrstvy) ? JsonNode.Parse(File.ReadAllText(vrstvy)) : null,
         ["zakony"] = ZakonyProWeb(Environment.GetEnvironmentVariable("PRAVO_ZAKONY") ?? Path.Combine(Path.GetDirectoryName(Path.GetFullPath(vstup))!, "zakony.json"),
-            nalezy.GroupBy(n => S(n["zdroj"]?["citace"])).ToDictionary(g => g.Key, g => g.Count())),
+            trvajici.GroupBy(n => S(n["zdroj"]?["citace"])).ToDictionary(g => g.Key, g => g.Count())),
     };
 }
 
@@ -574,7 +578,7 @@ static JsonArray FormalizaceProWeb(string slozka)
 
 /// <summary>Úsek textu nálezu: prostý text, nebo odkaz (když je vyplněná adresa).</summary>
 
-/// <summary>Seznam platných zákonů s oblastmi práva (pravo.cs zakony) doplněný o počet zveřejněných nálezů každého zákona.</summary>
+/// <summary>Seznam platných zákonů s oblastmi práva (pravo.cs zakony) doplněný o počet zveřejněných nálezů každého zákona, které ve Sbírce trvají.</summary>
 static JsonArray ZakonyProWeb(string soubor, Dictionary<string, int> nalezuPodlePredpisu)
 {
     if (!File.Exists(soubor)) return [];

@@ -19,10 +19,18 @@ jq -e . "$tmp/s.json" >/dev/null && ok "JSON je platný" || bad "JSON je neplatn
 cmp -s "$tmp/a.html" "$tmp/b.html" && ok "HTML se třetím argumentem je stejné" || bad "HTML se liší"
 
 problemu=$(jq '.problemu' "$tmp/s.json")
-v=$(grep -o 'Počet nalezených problémů: <b>[0-9  ]*' "$tmp/b.html" | grep -o '[0-9][0-9  ]*' | tr -d ' ' | tr -d ' ')
-[ "$problemu" = "$v" ] && ok "počet problémů sedí s HTML ($problemu)" || bad "problémů JSON=$problemu HTML=$v"
-soucet=$(jq '[.reseni[]]|add' "$tmp/s.json")
-[ "$soucet" = "$problemu" ] && ok "součet stavů řešení = počet problémů" || bad "součet stavů $soucet != $problemu"
+v=$(grep -o 'Počet problémů, které ve Sbírce trvají: <b>[0-9  ]*' "$tmp/b.html" | grep -o '[0-9][0-9  ]*' | tr -d ' ' | tr -d ' ')
+[ "$problemu" = "$v" ] && ok "počet trvajících problémů sedí s HTML ($problemu)" || bad "problémů JSON=$problemu HTML=$v"
+# Hlavní číslo jsou jen trvající problémy, opravené se počítají zvlášť.
+soucet=$(jq '.reseni.nikdo + .reseni.trva + .reseni.tisk' "$tmp/s.json")
+[ "$soucet" = "$problemu" ] && ok "problémů = nikdo + trva + tisk" || bad "nikdo+trva+tisk $soucet != $problemu"
+vse=$(jq '.problemuVcetneOpravenych' "$tmp/s.json")
+[ "$(jq '[.reseni[]]|add' "$tmp/s.json")" = "$vse" ] && ok "součet všech stavů = problémů včetně opravených ($vse)" || bad "součet stavů nesedí s problemuVcetneOpravenych"
+[ "$(jq '.reseni.opraveno' "$tmp/s.json")" -gt 0 ] && ok "fixture má opravené nálezy" || bad "fixture nemá opravené nálezy"
+pt=$(jq '[.oddily[]|select(.klic!="opraveno")|.typy[].predpisy[].citace]|unique|length' "$tmp/s.json")
+[ "$(jq '.predpisuSNalezem' "$tmp/s.json")" = "$pt" ] && ok "předpisů jen s trvajícími problémy ($pt)" || bad "predpisuSNalezem nesedí s předpisy bez opravených ($pt)"
+grep -q 'Už opraveno ve Sbírce: <b>' "$tmp/b.html" && ok "opravené jsou ve verdiktu zvlášť" || bad "verdikt nemá opravené zvlášť"
+grep -q '<span>novela vyšla, ale chybu přehlédla</span>' "$tmp/b.html" && ok "KPI: novela vyšla, ale chybu přehlédla" || bad "KPI popisek stavu trva"
 for r in nikdo trva tisk opraveno; do
   j=$(jq ".reseni.$r" "$tmp/s.json")
   h=$(grep -o "href=\"#$r\"><b>[0-9  ]*</b>" "$tmp/b.html" | grep -o '<b>[0-9  ]*' | grep -o '[0-9][0-9  ]*' | tr -d ' ' | tr -d ' ')
@@ -39,10 +47,10 @@ stat=$(jq '[.statistiky.typy[].celkem]|add' "$tmp/s.json")
 oddily=$(jq '[.oddily[].pocet]|add' "$tmp/s.json")
 typy=$(jq '[.oddily[].typy[].pocet]|add' "$tmp/s.json")
 druhy=$(jq '[.statistiky.druhy[].problemu]|add' "$tmp/s.json")
-[ "$problemu" = "$tree" ] && ok "problémů = nálezů ve stromu ($tree)" || bad "problémů $problemu, ve stromu $tree"
-[ "$problemu" = "$stat" ] && ok "problémů = součet statistik typů ($stat)" || bad "problémů $problemu, součet statistik $stat"
-[ "$problemu" = "$oddily" ] && [ "$problemu" = "$typy" ] && ok "problémů = součet oddílů a typů" || bad "oddíly $oddily typy $typy problémů $problemu"
-[ "$problemu" = "$druhy" ] && ok "problémů = součet podle druhu předpisu" || bad "druhy $druhy problémů $problemu"
+[ "$vse" = "$tree" ] && ok "problémů včetně opravených = nálezů ve stromu ($tree)" || bad "včetně opravených $vse, ve stromu $tree"
+[ "$vse" = "$stat" ] && ok "problémů včetně opravených = součet statistik typů ($stat)" || bad "včetně opravených $vse, součet statistik $stat"
+[ "$vse" = "$oddily" ] && [ "$vse" = "$typy" ] && ok "problémů včetně opravených = součet oddílů a typů" || bad "oddíly $oddily typy $typy včetně opravených $vse"
+[ "$vse" = "$druhy" ] && ok "problémů včetně opravených = součet podle druhu předpisu" || bad "druhy $druhy včetně opravených $vse"
 jq -e '[.statistiky.typy[].typ]|index("nova_kategorie_z_budoucnosti") != null' "$tmp/s.json" >/dev/null && ok "neznámý typ nálezu se nezahodí" || bad "neznámý typ chybí ve statistikách"
 jq -e '[.statistiky.typy[].typ]|(index("odkaz_na_zruseny_paragraf") != null)' "$tmp/s.json" >/dev/null && ok "typ odkaz_na_zruseny_paragraf je ve statistikách" || bad "odkaz_na_zruseny_paragraf chybí"
 jq -e '[.statistiky.typy[].typ, .oddily[].typy[].typ]|index("odkaz_na_neexistujici_ustanoveni") == null' "$tmp/s.json" >/dev/null && ok "odkaz na neexistující ustanovení se nezveřejňuje" || bad "odkaz na neexistující ustanovení je v souhrnu pro web"
@@ -81,14 +89,16 @@ if grep -q 've sbírce\|ve sněmovně' "$tmp/b.html"; then bad "KPI má vlastní
 
 # Shoda s číslovkou v počtech: 1 nález / 2 nálezy / 5 nálezů, 1 problém / 2 problémy / 5 problémů.
 tvar() { if [ "$1" = 1 ]; then echo "$2"; elif [ "$1" -ge 2 ] && [ "$1" -le 4 ]; then echo "$3"; else echo "$4"; fi; }
+jq '.nalezy |= map(.reseni = "nikdo")' "$fx" > "$tmp/fx-nikdo.json"; fx_puvodni=$fx; fx=$tmp/fx-nikdo.json
 for n in 1 2 5; do
   jq --argjson n "$n" '.nalezy |= .[0:$n]' "$fx" > "$tmp/slice.json"
   dotnet run src/souhrn.cs -- "$tmp/slice.json" "$tmp/slice.html" "$tmp/slice-s.json" >/dev/null || { bad "generátor pro $n nálezů selhal"; continue; }
   p=$(jq '.problemu' "$tmp/slice-s.json"); v=$(jq '.nalezuVse' "$tmp/slice-s.json")
-  fp=$(tvar "$p" problém problémy problémů); fv=$(tvar "$v" nález nálezy nálezů)
+  fp=$(tvar "$p" "trvající problém" "trvající problémy" "trvajících problémů"); fv=$(tvar "$v" nález nálezy nálezů)
   grep -q "<span>$fp v [0-9]* př" "$tmp/slice.html" && ok "KPI: $p $fp" || bad "KPI pro $p problémů nemá tvar '$fp'"
   grep -q "stane $v $fv</b>" "$tmp/slice.html" && ok "trychtýř: $v $fv" || bad "trychtýř pro $v nálezů nemá tvar '$fv'"
 done
+fx=$fx_puvodni
 
 # Nadpis nálezu nese cíl odkazu a ustanovení jsou čitelná (pril -> příloha, cast -> část).
 jq '.nalezy[0].zdroj.ustanoveni="pril 1 bod 1:2 bod 1 bod 2" | .nalezy[0].cil.ustanoveni="pril 3 bod 1"
@@ -125,13 +135,17 @@ if [ "${UPDATE_GOLDEN:-}" = "1" ]; then cp "$tmp/b.html" "$golden"; echo "SNÍME
 if [ -f "$golden" ] && cmp -s "$tmp/b.html" "$golden"; then ok "HTML odpovídá snímku"; else bad "HTML se liší od snímku $golden (diff: diff $golden <vygenerované>)"; [ -f "$golden" ] && diff "$golden" "$tmp/b.html" | head -20; fi
 # Seznam zákonů pro web (zakony.json vedle nalezy.json): každý zákon s oblastmi a počtem zveřejněných nálezů.
 jq -e '.zakony|length == 3' "$tmp/s.json" >/dev/null && ok "seznam zákonů je v JSON" || bad "seznam zákonů chybí"
-cekano=$(jq '[.oddily[].typy[].predpisy[]|select(.citace=="101/2001 Sb.")|.nalezy[]]|length' "$tmp/s.json")
-jq -e --argjson c "$cekano" '.zakony[]|select(.citace=="101/2001 Sb.")|.nalezu == $c and $c > 0' "$tmp/s.json" >/dev/null && ok "počet nálezů zákona sedí se stromem ($cekano)" || bad "počet nálezů zákona nesedí"
+cekano=$(jq '[.oddily[]|select(.klic!="opraveno")|.typy[].predpisy[]|select(.citace=="101/2001 Sb.")|.nalezy[]]|length' "$tmp/s.json")
+jq -e --argjson c "$cekano" '.zakony[]|select(.citace=="101/2001 Sb.")|.nalezu == $c and $c > 0' "$tmp/s.json" >/dev/null && ok "počet trvajících nálezů zákona sedí se stromem ($cekano)" || bad "počet nálezů zákona nesedí"
+# Zákon, jehož jediné nálezy jsou už opravené, má 0 trvajících.
+jq '(.nalezy[] | select(.zdroj.citace=="101/2001 Sb.") | .reseni) = "opraveno"' "$fx" > "$tmp/opr.json"
+PRAVO_ZAKONY=tests/fixtures/zakony.json dotnet run src/souhrn.cs -- "$tmp/opr.json" "$tmp/opr.html" "$tmp/opr-s.json" >/dev/null || bad "generátor pro opravený zákon selhal"
+jq -e '.zakony[]|select(.citace=="101/2001 Sb.")|.nalezu == 0' "$tmp/opr-s.json" >/dev/null && ok "zákon jen s opravenými nálezy má 0 trvajících" || bad "opravené nálezy se počítají u zákona"
 jq -e '.zakony[]|select(.citace=="500/2004 Sb.")|.nalezu == 0 and (.oblasti|length) == 2' "$tmp/s.json" >/dev/null && ok "zákon bez nálezu má 0 a své oblasti" || bad "zákon bez nálezu nebo oblasti"
 
 # Kontrakt generátor -> web: web testuje načtení JSON vyrobeného z této fixture. Kopie ve webu musí odpovídat výstupu generátoru.
 # Cestu lze změnit proměnnou WEB_FIXTURE, UPDATE_GOLDEN=1 kopii přepíše.
-webfx="${WEB_FIXTURE:-/Users/pavelkudrna/RiderProjects/personix-web-failing-state/test/Web.Tests/Law/Data/pravo-souhrn-fixture.json}"
+webfx="${WEB_FIXTURE:-/Users/pavelkudrna/RiderProjects/personix-web/test/Web.Tests/Law/Data/pravo-souhrn-fixture.json}"
 if [ "${UPDATE_GOLDEN:-}" = "1" ]; then mkdir -p "$(dirname "$webfx")" && cp "$tmp/s.json" "$webfx" && echo "KOPIE pro web přepsána: $webfx"; fi
 if [ -f "$webfx" ] && cmp -s "$tmp/s.json" "$webfx"; then ok "kopie JSON ve webu odpovídá generátoru"; else bad "kopie JSON ve webu ($webfx) se liší od výstupu generátoru, přegeneruj UPDATE_GOLDEN=1 bash tests/test-souhrn.sh"; fi
 exit $fail
