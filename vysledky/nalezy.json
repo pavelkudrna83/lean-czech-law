@@ -1,15 +1,15 @@
 {
-  "vygenerovano": "2026-12-17T07:47:27",
-  "datum_stavu": "2026-12-17",
+  "vygenerovano": "2026-12-18T07:50:22",
+  "datum_stavu": "2026-12-18",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
-    "predpisu_v_ucinnosti": 20038,
-    "zkontrolovano_predpisu": 15105,
+    "predpisu_v_ucinnosti": 20039,
+    "zkontrolovano_predpisu": 15106,
     "podle_druhu": {
       "OZNAMENI": 5634,
       "VYHLASKA": 2722,
-      "SDELENI": 2557,
+      "SDELENI": 2558,
       "ZAKON": 788,
       "NARIZVLA": 715,
       "USNESENI": 679,
@@ -42,7 +42,7 @@
     "vynechano_novel": 4933,
     "vynechano_slovenskych": 848,
     "vynechano_jednorazovych": 122,
-    "zkontrolovano_odkazu": 275120,
+    "zkontrolovano_odkazu": 275121,
     "statickych_odkazu_vynechano": 39137
   },
   "souhrn": {
@@ -56,7 +56,7 @@
   },
   "vylouceno": {
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22004,
-    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19350,
+    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19349,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
     "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16038,
     "citace z textu: cílový předpis nemá v datech osnovu": 9930,
@@ -287,7 +287,7 @@
         "kdy": "2026-05-31",
         "cim": null
       },
-      "roky_rozbito": 0.5,
+      "roky_rozbito": 0.6,
       "popis": "Odkaz míří na předpis 65/2025 Sb., který byl zrušen k 31. 5. 2026.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 65/2025 Sb.",
@@ -2283,7 +2283,7 @@
         "kdy": "2019-04-24",
         "cim": null
       },
-      "roky_rozbito": 7.6,
+      "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 101/2000 Sb.",
@@ -2368,7 +2368,7 @@
         "kdy": "2019-04-24",
         "cim": null
       },
-      "roky_rozbito": 7.6,
+      "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 16 až 19",
@@ -2448,7 +2448,7 @@
         "kdy": "2019-04-24",
         "cim": null
       },
-      "roky_rozbito": 7.6,
+      "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 27",
@@ -16608,7 +16608,7 @@
         "kdy": "2019-04-24",
         "cim": null
       },
-      "roky_rozbito": 7.6,
+      "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 101/2000 Sb.",
@@ -22358,7 +22358,7 @@
           "tisk": 322,
           "nazev": "Novela z. o podpoře sportu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 115/2001 Sb., o podpoře sportu, ve znění pozdějších předpisů",
-          "stav": "1. čtení (§ 90, odst. 2) - ob. rozprava",
+          "stav": "2. čtení - obecná rozprava",
           "predlozeno": "2026-09-29",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=322"
@@ -26470,7 +26470,7 @@
           "tisk": 174,
           "nazev": "Novela z. na ochranu zvířat proti týrání",
           "uplny_nazev": "Návrh poslanců Lucie Šafránkové, Andreje Babiše, Tomia Okamury, Petra Macinky, Borise Šťastného, Taťány Malé, Radima Fialy, Renaty Vesecké a Jany Hanzlíkové na vydání zákona, kterým se mění zákon č. 246/1992 Sb., na ochranu zvířat proti týrání, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "3. čtení",
+          "stav": "Odesíláno do Senátu",
           "predlozeno": "2026-04-21",
           "vladni": false,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=174"
@@ -30458,21 +30458,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Cvičný poplach „OPUŠTĚNÍ LODĚ“ podle § 4 odst. 1 písm. a) zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_5"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1-pism_a",
         "ustanoveni": "§ 4 odst. 1 písm. a)",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1-pism_a"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1-pism_a"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -30496,21 +30496,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_6",
         "ustanoveni": "§ 6",
         "text": "Cvičný poplach „MUŽ PŘES PALUBU“ podle § 4 odst. 1 zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_6"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_6"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -30534,21 +30534,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_9-odst_2",
         "ustanoveni": "§ 9 odst. 2",
         "text": "(2) Dojde-li během postoje lodě v přístavu k výměně více než 25 % členů posádky lodě, zajistí velitel lodě do 24 hodin po vyplutí lodě z přístavu vyhlášení cvičných poplachů podle § 4 odst. 1.",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_9-odst_2"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_9-odst_2"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -30572,21 +30572,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_10",
         "ustanoveni": "§ 10",
         "text": "Před vyhlášením cvičného poplachu podle § 4 odst. 1 během postoje lodě v přístavu nebo na rejdě zajistí velitel lodě vyvěšení signálních vlajek U a Y podle Mezinárodního signálního kódu a oznámí záměr vyhlásit cvičný poplach radiotelefonem kapitánovi přístavu a v okolí se nacházejícím lodím. K vyhlášení cvičného poplachu během postoje lodě v přístavu nebo na rejdě se použije pouze elektrické zvonk …",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_10"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_10"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -47922,7 +47922,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-17"
+    "datum_stavu": "2026-12-18"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -47972,8 +47972,8 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-17",
-    "projednavanych_navrhu": 146,
+    "datum_dat": "2026-12-18",
+    "projednavanych_navrhu": 147,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
     "volebni_obdobi": 10,
@@ -48029,7 +48029,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-17",
+    "datum": "2026-12-18",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
