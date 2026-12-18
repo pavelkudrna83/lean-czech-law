@@ -83,7 +83,10 @@ curl -sf -m 5 http://127.0.0.1:8765/alive > /dev/null || selhani "ClaudePool na 
 neprijato="$(jq -r '.neprijato | join(", ")' "$prubeh")"
 log "spouštím formalizaci, přijato $prijato z $celkem${neprijato:+, nepřijaté minule: $neprijato}"
 # Celý podproces jde do logu, takže volající (n8n, $(...)) nečeká, až převod doběhne.
-(cd "$REPO" && exec nohup "$DOTNET" run src/pravo.cs -- formalizuj "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 < /dev/null &
+(cd "$REPO" && trap "" HUP && exec "$DOTNET" run src/pravo.cs -- formalizuj "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 < /dev/null &
 echo $! > "$PID"
+# Převod, který hned spadne, se hlásí rovnou, ne až další hodinu.
+sleep 5
+kill -0 "$(cat "$PID")" 2>/dev/null || selhani "převod se nespustil, proces hned skončil (konec logu: $(tail -1 "$LOG"))"
 if [ -n "$neprijato" ]; then selhani "minulý běh nepřijal kusy $neprijato, zkouším je znovu"; fi
 vysledek false "" "spusteno"
