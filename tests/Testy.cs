@@ -372,7 +372,7 @@ public static class Testy
                 Doklady.PopisMezery(den, new DateOnly(2027, 1, 1), new DateOnly(2027, 9, 1), "opraveno"), "mezera do vyhlášené opravy");
             Rovno("Odkaz míří na zrušený předpis od 1. 11. 2026. Sněmovna projednává návrh, který předpis mění, termín opravy není jistý.",
                 Doklady.PopisMezery(den, new DateOnly(2026, 11, 1), null, "tisk"), "trvající mezera s tiskem");
-            Rovno("Odkaz míří na zrušený předpis od 1. 1. 2012. Vyhlášená novela předpisu chybu nechala, konec není v dohledu.",
+            Rovno("Odkaz míří na zrušený předpis od 1. 1. 2012. Vyhlášená novela předpisu chybu přehlédla, konec není v dohledu.",
                 Doklady.PopisMezery(den, new DateOnly(2012, 1, 1), null, "trva"), "novela chybu přehlédla");
         });
         Bezpecne("Doklady.DuvodZavaznosti", () =>
@@ -381,7 +381,7 @@ public static class Testy
             Rovno(("Odkaz míří na zrušený předpis už 2 roky. Ve Sbírce ani ve Sněmovně se oprava nechystá. Nesoulad tedy trvá a nikdo ho neřeší.", true),
                 Doklady.DuvodZavaznosti(den, new DateOnly(2024, 1, 1), "nikdo", null, [], false, null), "nikdo neřeší");
             Rovno(("Odkaz míří na zrušený předpis už 14 let. Novela účinná od 1. 9. 2020 chybu ponechala. Ve Sbírce je možná náhrada zrušeného předpisu (255/2026 Sb.), odkaz na ni ale nevede. Nesoulad tedy trvá a nikdo ho neřeší.", true),
-                Doklady.DuvodZavaznosti(den, new DateOnly(2012, 1, 1), "trva", new DateOnly(2020, 9, 1), [], false, "255/2026 Sb."), "novela chybu nechala, nástupce existuje");
+                Doklady.DuvodZavaznosti(den, new DateOnly(2012, 1, 1), "trva", new DateOnly(2020, 9, 1), [], false, "255/2026 Sb."), "novela chybu přehlédla, nástupce existuje");
             Rovno(("Od 1. 1. 2027 bude odkaz mířit na zrušený předpis. Novela účinná od 1. 9. 2027 chybu ponechala. Nesoulad tedy nastane a nikdo ho neřeší.", true),
                 Doklady.DuvodZavaznosti(den, new DateOnly(2027, 1, 1), "trva", new DateOnly(2027, 9, 1), [], false, null), "budoucí rozbití");
             Rovno(("Odkaz míří na zrušený předpis už rok. Sněmovna sice projednává návrh, který předpis mění, ale vadné místo v něm není. Nesoulad tedy trvá a nikdo ho neřeší.", true),
@@ -824,13 +824,26 @@ public static class Testy
             Live.Zaznamenej(hPostup, "celkem", 0, 16, t0);
             Live.Zaznamenej(hPostup, "celkem", 4, 16, t0.AddHours(12));
             Live.DoplnPostup(s, hPostup, t0.AddHours(24));
-            Rovno("8|16", $"{s["postup"]!["hotovo"]}|{s["postup"]!["celkem"]}", "celkový postup ze všech kroků akcí, buněk vrstev a kroků předpisů");
-            Rovno("2026-12-03T20:00:00+01:00", s["postup"]!["odhad"]?.GetValue<string>(), "celkový postup má opatrný odhad");
+            Rovno("14|24", $"{s["postup"]!["hotovo"]}|{s["postup"]!["celkem"]}", "celkový postup ze všech kroků akcí, buněk vrstev a kroků předpisů");
+            Rovno("2026-12-03T10:00:00+01:00", s["postup"]!["odhad"]?.GetValue<string>(), "celkový postup má opatrný odhad");
             Rovno("0|1", $"{s["napric"]![0]!["hotovo"]}|{s["napric"]![0]!["celkem"]}", "postup akce z jejích kroků");
             var predpisVeVrstve = s["skupiny"]![0]!["vrstvy"]![0]!["predpisy"]![0]!;
             Rovno("5|7", $"{predpisVeVrstve["hotovo"]}|{predpisVeVrstve["celkem"]}", "postup předpisu z jeho kroků");
             Rovno(true, hPostup.ContainsKey("akce: Konflikty mezi zákony") && hPostup.ContainsKey("predpis: 500/2004 Sb."), "postup akcí a předpisů se měří");
             Rovno(null, s["napric"]![0]!["odhad"], "čekající akce nemá odhad");
+
+            var korenPrubehu = Path.Combine(Path.GetTempPath(), $"pravo-prubeh-{Guid.NewGuid():N}");
+            var slozkaPrubehu = Path.Combine(korenPrubehu, "108-2006");
+            Directory.CreateDirectory(Path.Combine(slozkaPrubehu, "kusy"));
+            Prubeh.Zapis(slozkaPrubehu, [], "nic");
+            Rovno(true, File.Exists(Path.Combine(slozkaPrubehu, "prubeh.json")), "průběh se zapisuje i do složky předpisu, souběžné převody si počty nepřepisují");
+            Directory.Delete(korenPrubehu, true);
+
+            var jednotky = System.Text.Json.Nodes.JsonNode.Parse("""{"napric": [], "skupiny": [{"vrstvy": [{"nazev": "Zákony", "zjisteni": "hotovo", "kontrola": "ceka", "formalizace": "probiha", "konflikty": "nelze", "predpisy": [{"predpis": "108/2006 Sb.", "stav": "probiha", "kroky": [{"text": "Text", "stav": "hotovo"}, {"text": "Přepis", "stav": "probiha", "hotovo": 25, "celkem": 35}, {"text": "Kontrola", "stav": "hotovo", "hotovo": 3, "celkem": 4}, {"text": "Revize", "stav": "nelze", "hotovo": 0, "celkem": 9}]}]}]}]}""")!.AsObject();
+            Live.DoplnPostup(jednotky, new System.Text.Json.Nodes.JsonObject(), t0);
+            Rovno("31|43", $"{jednotky["postup"]!["hotovo"]}|{jednotky["postup"]!["celkem"]}", "celkový postup roste s každým kusem: krok s počtem váží svým počtem, hotový krok celý");
+            var predpisJednotky = jednotky["skupiny"]![0]!["vrstvy"]![0]!["predpisy"]![0]!;
+            Rovno("2|3", $"{predpisJednotky["hotovo"]}|{predpisJednotky["celkem"]}", "postup předpisu dál z jeho kroků");
 
             Rovno(13L, Live.ZnakuTextu(["par_1\t§ 1", "par_1-odst_1\t(1) Text x", "bez tabulatoru"]), "znaky textu předpisu z text.tsv");
             var tsv = Path.Combine(Path.GetTempPath(), $"pravo-test-{Guid.NewGuid():N}.tsv");

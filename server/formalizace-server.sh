@@ -1,7 +1,7 @@
 #!/bin/bash
 # Formalizace na serveru mac-mini. Volá ho serverové n8n flow Pravo.FormalizaceServer přes sudo -u server -H.
 #
-#   formalizace-server.sh             každou hodinu: spustí server/formalizace.sh s prostředím serveru
+#   formalizace-server.sh             každou hodinu: spustí server/formalizace.sh pro každý čekající předpis souběžně
 #   formalizace-server.sh live        každé dvě minuty: zapíše živý stav převodu do dat webu (server/live.sh)
 #
 # Pracovní složka je kopie repa v /Users/server/pravo-lean/formalizace-prace, oddělená od kódu denního běhu (kod/),
@@ -27,10 +27,17 @@ if ! orbctl status 2>/dev/null | grep -q Running; then
     orbctl start >/dev/null 2>&1
     for _ in $(seq 30); do docker info >/dev/null 2>&1 && break; sleep 2; done
 fi
-vysledek="$("$REPO/server/formalizace.sh")"
-echo "$vysledek"
-# Fronta je hotová, když poslední předpis už má formalizace_do a nic neběží. Pak OrbStack zbytečně nedrží paměť.
-if [ "$(jq -r .duvod <<< "$vysledek")" = "hotovo_uz_hlaseno" ] \
-    && [ "$(jq '[.[] | select(.formalizovat == true and .formalizace_do == null)] | length' "$REPO/formalizace/predpisy.json")" = 0 ]; then
-    orbctl stop >/dev/null 2>&1
+# Každý nedokončený předpis s formalizovat: true má vlastní převod, nejvýš FORMALIZACE_SOUBEH najednou. Hotové se
+# nespouštějí. Když nic nečeká, formalizace.sh si vybere poslední dokončený a jeho hotovo jen jednou dohlásí.
+SKRIPT="${FORMALIZACE_SKRIPT:-$REPO/server/formalizace.sh}"
+PREDPISY="${PREDPISY_SOUBOR:-$REPO/formalizace/predpisy.json}"
+cekajici="$(jq -r --argjson n "${FORMALIZACE_SOUBEH:-3}" \
+    '[.[] | select(.formalizovat == true and .formalizace_do == null) | .slozka][:$n][]' "$PREDPISY")"
+if [ -z "$cekajici" ]; then
+    vysledek="$(PREDPISY_SOUBOR="$PREDPISY" "$SKRIPT")"
+    echo "$vysledek"
+    # Fronta je hotová a nic neběží, OrbStack pak zbytečně nedrží paměť.
+    [ "$(jq -r .duvod <<< "$vysledek")" = "hotovo_uz_hlaseno" ] && orbctl stop >/dev/null 2>&1
+    exit 0
 fi
+for p in $cekajici; do PREDPIS="$p" PREDPISY_SOUBOR="$PREDPISY" "$SKRIPT"; done

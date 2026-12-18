@@ -90,7 +90,7 @@ dotnet run src/pravo.cs -- test
 ```
 
 ```bash
-tests/test-hlidac.sh && tests/test-formalizace-hlidac.sh && tests/test-lake-kontejner.sh && tests/test-live.sh
+tests/test-hlidac.sh && tests/test-formalizace-hlidac.sh && tests/test-formalizace-server.sh && tests/test-lake-kontejner.sh && tests/test-live.sh
 ```
 
 Celý běh se dá vyzkoušet i na laptopu, s adresářem úlohy v dočasné složce:
@@ -113,8 +113,9 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
   tedy jdou z laptopu, přijaté kusy a `formalizace_do` vznikají na serveru.
 - Serverové n8n flow `Pravo.FormalizaceServer` ([n8n/Pravo.FormalizaceServer.json](../n8n/Pravo.FormalizaceServer.json))
   každou hodinu v :10 spustí `server/formalizace-server.sh` přes `sudo -u server -H`. Ten nastaví prostředí serveru
-  (.NET 11, cesty bez brew, `NUGET_SCRATCH`) a zavolá `server/formalizace.sh`, který převod rozjede na pozadí, když
-  neběží a ve frontě zbývají nepřijaté kusy. Druhá větev flow každé dvě minuty zapíše živý stav do dat webu
+  (.NET 11, cesty bez brew, `NUGET_SCRATCH`) a pro každý nedokončený předpis zavolá `server/formalizace.sh` (souběžně nejvýš `FORMALIZACE_SOUBEH`,
+  výchozí 3). Ten převod předpisu rozjede na pozadí, když neběží a zbývají nepřijaté kusy. Počty čte z
+  `formalizace/<předpis>/prubeh.json`, takže si souběžné převody nepřekážejí. Druhá větev flow každé dvě minuty zapíše živý stav do dat webu
   (`formalizace-server.sh live`, místní kopie místo SSH).
 - Kus se přijme, jen když projde branou (kontrola popisu proti textu zákona, build Leanu, zákaz `sorry` a axiomů).
   Lean od modelu se překládá v kontejneru OrbStacku bez sítě, bez roota, jen pro čtení a s omezenou pamětí

@@ -167,6 +167,20 @@ public static class Live
         }
         static IEnumerable<string> StavyKroku(JsonNode? uzel) =>
             (uzel?["kroky"] as JsonArray ?? []).Select(k => k?["stav"]?.GetValue<string>() ?? "ceka");
+        // Celkový postup váží krok s počtem jeho počtem (kusy, nálezy), takže roste s každým kusem. Hotový krok se počítá celý.
+        static (int, int) Jednotky(JsonNode? uzel)
+        {
+            int h = 0, c = 0;
+            foreach (var k in (uzel?["kroky"] as JsonArray ?? []).OfType<JsonObject>())
+            {
+                var stav = k["stav"]?.GetValue<string>() ?? "ceka";
+                if (stav == "nelze") continue;
+                var pocet = k["celkem"]?.GetValue<int>() ?? 0;
+                if (pocet > 0) { c += pocet; h += stav == "hotovo" ? pocet : Math.Min(k["hotovo"]?.GetValue<int>() ?? 0, pocet); }
+                else { c++; if (stav == "hotovo") h++; }
+            }
+            return (h, c);
+        }
 
         void Mer(JsonObject uzel, string klic, int hotovo, int celkem, bool odhadovat)
         {
@@ -185,7 +199,8 @@ public static class Live
         {
             var (h, c) = Pocty(StavyKroku(a));
             Mer(a, "akce: " + a["nazev"]!.GetValue<string>(), h, c, a["stav"]?.GetValue<string>() == "probiha");
-            vseHotovo += h; vseCelkem += c;
+            var (ja, jc) = Jednotky(a);
+            vseHotovo += ja; vseCelkem += jc;
         }
         foreach (var v in (live["skupiny"] as JsonArray ?? []).SelectMany(g => g!["vrstvy"]!.AsArray()).OfType<JsonObject>())
         {
@@ -195,7 +210,8 @@ public static class Live
             {
                 var (h, c) = Pocty(StavyKroku(p));
                 Mer(p, "predpis: " + p["predpis"]!.GetValue<string>(), h, c, p["stav"]?.GetValue<string>() == "probiha");
-                vseHotovo += h; vseCelkem += c;
+                var (jp, jc) = Jednotky(p);
+                vseHotovo += jp; vseCelkem += jc;
             }
         }
         var postup = new JsonObject();

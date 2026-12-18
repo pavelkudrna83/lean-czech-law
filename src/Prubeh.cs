@@ -120,7 +120,8 @@ public static class Prubeh
         var vrstvySoubor = Path.Combine(koren, "vrstvy.json");
         var vrstvy = File.Exists(vrstvySoubor) ? JsonNode.Parse(File.ReadAllText(vrstvySoubor)) : null;
         File.WriteAllText(Path.Combine(koren, "prubeh.html"), Html(plan, radky, prave, DateTime.Now, vrstvy));
-        File.WriteAllText(Path.Combine(koren, "prubeh.json"), new JsonObject
+        // Počty jsou i ve složce předpisu, souběžné převody víc předpisů si je tam nepřepisují (server/formalizace.sh).
+        var souhrn = new JsonObject
         {
             ["celkem"] = radky.Count,
             ["prijato"] = radky.Count(r => r.Stav == "prijato"),
@@ -128,7 +129,9 @@ public static class Prubeh
             ["nalezu"] = radky.Sum(r => r.Nalezu),
             ["prave"] = prave,
             ["cas"] = DateTime.Now.ToString("s"),
-        }.ToJsonString());
+        }.ToJsonString();
+        File.WriteAllText(Path.Combine(koren, "prubeh.json"), souhrn);
+        File.WriteAllText(Path.Combine(slozkaPredpisu, "prubeh.json"), souhrn);
         Live.Zapis(koren, slozkaPredpisu, radky, prave);
     }
 }

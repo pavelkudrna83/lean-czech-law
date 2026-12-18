@@ -51,7 +51,7 @@ if [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; then vysledek false "" 
 pgrep -f "formalizuj $SLOZKA/text.tsv" > /dev/null && { vysledek false "" "bezi"; exit 0; }
 
 (cd "$REPO" && "$DOTNET" run src/pravo.cs -- prubeh "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 || selhani "nejde vygenerovat průběh"
-prubeh="$REPO/formalizace/prubeh.json"
+prubeh="$REPO/$SLOZKA/prubeh.json"
 celkem="$(jq -r .celkem "$prubeh")"; prijato="$(jq -r .prijato "$prubeh")"; nalezu="$(jq -r .nalezu "$prubeh")"
 
 if [ "$prijato" = "$celkem" ]; then
