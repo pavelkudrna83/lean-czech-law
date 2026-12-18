@@ -82,6 +82,14 @@ public static class Prubeh
         return sb.ToString();
     }
 
+    /// <summary>Čitelný seznam kotev kusu: "uvod", "par_1", "cl_10", "cast_2" → "úvod, § 1, čl. 10, část 2".</summary>
+    public static string Paragrafy(IEnumerable<string> kotvy) => string.Join(", ", kotvy.Select(k => k switch
+    {
+        "uvod" => "úvod",
+        _ when k.StartsWith("cast_") => "část " + k[5..],
+        _ => Pravidla.Ustanoveni(k),
+    }));
+
     /// <summary>Zapíše stránku do složky formalizace podle plánu a souborů kusů.</summary>
     public static void Zapis(string slozkaPredpisu, IReadOnlyList<Formalizace.Kus> kusy, string prave)
     {
@@ -92,7 +100,7 @@ public static class Prubeh
         for (var i = 0; i < kusy.Count; i++)
         {
             var c = (i + 1).ToString("00");
-            var pars = string.Join(", ", kusy[i].Paragrafy.Select(p => "§ " + p[4..]));
+            var pars = Paragrafy(kusy[i].Paragrafy);
             var json = Path.Combine(slozkaPredpisu, "kusy", $"kus{c}.json");
             var chyby = Path.Combine(slozkaPredpisu, "kusy", $"kus{c}.chyby.txt");
             int Nalezu(string f) => (JsonNode.Parse(File.ReadAllText(f))?["nalezy"] as JsonArray)?.Count ?? 0;

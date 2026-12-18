@@ -392,7 +392,7 @@ public static partial class Formalizace
             if (File.Exists(Zaznam(cislo))) { Doplnit(Zaznam(cislo), Path.Combine(lean, $"Kus{cislo}.lean")); return true; }
             var modul = $"Pravo.{predpis.Modul}.Kus{cislo}";
             var jmeno = JmenoSezeni(predpis.Slozka, cislo);
-            var paragrafy = string.Join(", ", kus.Paragrafy.Select(p => p.StartsWith("par_") ? "§ " + p[4..] : p));
+            var paragrafy = Prubeh.Paragrafy(kus.Paragrafy);
             Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] kus {popisPoradi}: {paragrafy}");
             Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
             var dotaz = Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare);

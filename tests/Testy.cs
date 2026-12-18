@@ -709,6 +709,13 @@ public static class Testy
             Rovno("Pravo.Spravni.Kus01.failing_x", z["nalezy"]![0]!["lean"]!["veta"]!.GetValue<string>(), "plné jméno věty");
         });
 
+        Bezpecne("Prubeh.Paragrafy", () =>
+        {
+            Rovno("§ 1, § 2, § 13", Prubeh.Paragrafy(["par_1", "par_2", "par_13"]), "paragrafy čitelně");
+            Rovno("čl. 1, čl. 9, čl. 10, čl. 13", Prubeh.Paragrafy(["cl_1", "cl_9", "cl_10", "cl_13"]), "články neztrácejí číslice");
+            Rovno("úvod, bod 1, bod 12, část 3", Prubeh.Paragrafy(["uvod", "bod_1", "bod_12", "cast_3"]), "úvod, body a části");
+        });
+
         Bezpecne("Prubeh", () =>
         {
             var plan = System.Text.Json.Nodes.JsonNode.Parse("""{"nazev": "Plán <x>", "kroky": [{"text": "A", "stav": "hotovo"}, {"text": "B", "stav": "probiha"}]}""")!;

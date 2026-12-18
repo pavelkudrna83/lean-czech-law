@@ -342,7 +342,7 @@ public static class Live
         {
             var z = JsonNode.Parse(File.ReadAllText(pilotSoubor))!;
             var (pr, sc, na, po) = Cisla([z], kontrola);
-            pilot = new("00", string.Join(", ", (z["paragrafy"]?.AsArray() ?? []).Select(p => "§ " + p!.GetValue<string>().Replace("par_", ""))), "hotovo", pr, sc, na, po);
+            pilot = new("00", Prubeh.Paragrafy((z["paragrafy"]?.AsArray() ?? []).Select(p => p!.GetValue<string>())), "hotovo", pr, sc, na, po);
         }
         var ustanoveni = File.Exists(Path.Combine(slozkaPredpisu, "text.tsv")) ? File.ReadLines(Path.Combine(slozkaPredpisu, "text.tsv")).Count() : 0;
         var predpis = Predpis(meta, KusyZeSouboru(slozkaPredpisu, radky, kontrola), pilot, ustanoveni, kontrola?.AsObject().Count ?? 0);
