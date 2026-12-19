@@ -42,6 +42,9 @@ public static class Llm
     /// <summary>Jestli chyba znamená spadlé spojení (restart ClaudePoolu při nasazení), ne vypršení času.</summary>
     public static bool JeVypadek(Exception e) => e.GetBaseException() is System.Net.Sockets.SocketException or HttpRequestException or IOException;
 
+    /// <summary>Jestli odpověď s chybou říká, že proces modelu skončil uprostřed práce.</summary>
+    public static bool JeUkonceny(string telo) => telo.Contains("Process stdout closed", StringComparison.Ordinal);
+
     /// <summary>Počká, až ClaudePool po restartu zase odpovídá. Vrací false, když do limitu nenaběhl.</summary>
     static bool PockejNaPool(HttpClient http, string url, TimeSpan limit)
     {
@@ -60,6 +63,8 @@ public static class Llm
             try { odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = prompt, ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result; }
             catch (AggregateException e) when (JeVypadek(e) && PockejNaPool(http, url, TimeSpan.FromMinutes(30))) { return new Odpoved(Obnoveno, "ClaudePool se restartoval"); }
             var telo = odp.Content.ReadAsStringAsync().Result;
+            // Při vypínání ClaudePoolu skončí rozdělaný dotaz chybou 500, i když spojení ještě drží.
+            if ((int)odp.StatusCode == 500 && JeUkonceny(telo)) return new Odpoved(PockejNaPool(http, url, TimeSpan.FromMinutes(30)) ? Obnoveno : 500, telo);
             if (!odp.IsSuccessStatusCode) return new Odpoved((int)odp.StatusCode, telo);
             return new Odpoved(200, JsonNode.Parse(telo)?["result"]?.GetValue<string>() ?? "");
         }

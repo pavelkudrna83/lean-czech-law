@@ -1017,6 +1017,7 @@ public static class Testy
             Rovno(500, Llm.ZClaudeJson("""{"type":"result","is_error":true,"result":"limit"}""").Status, "chyba Claude Code");
             Rovno(true, Llm.JeVypadek(new AggregateException(new HttpRequestException("x", new System.Net.Sockets.SocketException(61)))), "odmítnuté spojení je výpadek");
             Rovno(true, Llm.JeVypadek(new AggregateException(new HttpRequestException("x", new HttpIOException(HttpRequestError.ResponseEnded)))), "spojení ukončené uprostřed odpovědi je výpadek");
+            Rovno(true, Llm.JeUkonceny("""{"error":"Process stdout closed"}"""), "proces modelu ukončený při vypínání je výpadek");
             Rovno(false, Llm.JeVypadek(new AggregateException(new TaskCanceledException())), "vypršení času není výpadek");
             Rovno(500, Llm.ZClaudeJson("nesmysl").Status, "nečitelný výstup");
         });
