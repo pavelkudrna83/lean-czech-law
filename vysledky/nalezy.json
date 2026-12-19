@@ -1,15 +1,15 @@
 {
-  "vygenerovano": "2026-12-18T11:49:35",
-  "datum_stavu": "2026-12-18",
+  "vygenerovano": "2026-12-19T07:41:13",
+  "datum_stavu": "2026-12-19",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
-    "predpisu_v_ucinnosti": 20039,
-    "zkontrolovano_predpisu": 15106,
+    "predpisu_v_ucinnosti": 20045,
+    "zkontrolovano_predpisu": 15112,
     "podle_druhu": {
       "OZNAMENI": 5634,
       "VYHLASKA": 2722,
-      "SDELENI": 2558,
+      "SDELENI": 2564,
       "ZAKON": 788,
       "NARIZVLA": 715,
       "USNESENI": 679,
@@ -42,8 +42,8 @@
     "vynechano_novel": 4933,
     "vynechano_slovenskych": 848,
     "vynechano_jednorazovych": 122,
-    "zkontrolovano_odkazu": 275121,
-    "statickych_odkazu_vynechano": 39137
+    "zkontrolovano_odkazu": 275160,
+    "statickych_odkazu_vynechano": 39140
   },
   "souhrn": {
     "odkaz_na_zruseny_predpis": 245,
@@ -56,7 +56,7 @@
   },
   "vylouceno": {
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22004,
-    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19349,
+    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19350,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
     "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16038,
     "citace z textu: cílový předpis nemá v datech osnovu": 9930,
@@ -2636,7 +2636,7 @@
           "tisk": 270,
           "nazev": "Novela z. o důchodovém pojištění",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 155/1995 Sb., o důchodovém pojištění, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "Senát",
+          "stav": "Sněmovna (Senát)",
           "predlozeno": "2026-07-27",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=270"
@@ -4237,6 +4237,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Zákon o stavebním řádu č. 283/2021 Sb. zrušuje stavební zákon č. 183/2006 Sb. celý (§ 334 bod 1) s účinností od 1. 1. 2024. Ve Sbírce není doložen žádný nástupce ani přechodné ustanovení, které by starý § 96a nechávalo použitelný.",
+        "komu_vadi": "Stavebník nezbytné stavby, stavební úřad a soud, který by posuzoval, kdy dočasná stavba musí skončit.",
+        "modelovy_priklad": "Modelový příklad: Obec postaví z dotace dočasné ubytování pro uprchlíky a chce vědět, odkdy se počítají tři roky trvání stavby. Zákon mluví o účincích souhlasu podle § 96a, který už neexistuje, takže se úřad a obec mohou přít o to, od kterého dne lhůta běží a kdy se stavba musí odstranit.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4310,6 +4319,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Cílem je celý stavební zákon č. 183/2006 Sb., který zákon č. 283/2021 Sb. zrušuje v § 334 bodě 1 k 1. 1. 2024. Doklady neukazují žádné přechodné ustanovení ani nástupce.",
+        "komu_vadi": "Stavební úřady a stavebníci, kteří vykládají, na jaký souhlas se doba trvání nezbytné stavby váže.",
+        "modelovy_priklad": "Modelový příklad: Firma dostane od úřadu souhlas s nezbytnou stavbou a hledá v zákoně, jak se počítá její tříletá doba trvání. Odkaz vede na zákon, který už neplatí, a firma proto nemá jistotu, který současný souhlas je myšlen. Jde o stejný odkaz jako u předchozího nálezu, jen s cílem na celý předpis.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4383,6 +4401,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 501/2006 Sb. je zrušena celá (§ 334 bod 36 zákona č. 283/2021 Sb.) od 1. 1. 2024. Doklady neobsahují nástupce ani výslovné ponechání vyhlášky v použitelnosti.",
+        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad, který posuzuje, jaké požadavky na využívání území se na stavbu nevztahují.",
+        "modelovy_priklad": "Modelový příklad: Stavebník chce postavit dočasné ubytovací zařízení a ptá se, od kterých požadavků na umístění stavby je zákon osvobozuje. Odkaz míří na odstavec zrušené vyhlášky, takže úřad a stavebník nemají jasno, co přesně se vynechává.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4456,6 +4483,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkazovaná vyhláška č. 501/2006 Sb. byla zrušena celá k 1. 1. 2024 (§ 334 bod 36 zákona č. 283/2021 Sb.) a v dokladech není nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Stavebník nezbytné stavby a stavební úřad při posuzování výjimky z obecných požadavků.",
+        "modelovy_priklad": "Modelový příklad: Obec připravuje provizorní stavbu pro uprchlíky a zjišťuje, zda se na ni uplatní pravidla z § 20 odst. 2 vyhlášky. Takové ustanovení už neexistuje, takže projektant neví, jaké pravidlo má při návrhu vynechat.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4529,6 +4565,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zrušení vyhlášky č. 501/2006 Sb. jako celku k 1. 1. 2024 je doloženo v § 334 bodě 36 zákona č. 283/2021 Sb. Nástupce ani přechodná úprava nejsou k dispozici.",
+        "komu_vadi": "Projektanti a stavební úřady řešící nezbytné stavby.",
+        "modelovy_priklad": "Modelový příklad: Projektant navrhuje dočasnou stavbu a v zákoně čte, že se nepoužije § 20 odst. 5 písm. a) vyhlášky. Ustanovení už ve Sbírce není, a tak neví, co má v návrhu opravdu vynechat.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4602,6 +4647,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 501/2006 Sb. přestala platit 1. 1. 2024 podle § 334 bodu 36 zákona č. 283/2021 Sb. a doklady nezmiňují nástupce ani ponechání vyhlášky v použitelnosti.",
+        "komu_vadi": "Stavebníci a stavební úřady při povolování nezbytných staveb.",
+        "modelovy_priklad": "Modelový příklad: Stavební úřad posuzuje žádost o nezbytnou stavbu a má ověřit, že se nepoužijí požadavky z § 20 odst. 7 vyhlášky. Protože vyhláška neplatí, nelze snadno určit, co se vlastně vynechává, a řízení se může protáhnout.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4675,6 +4729,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 21 vyhlášky č. 501/2006 Sb. míří na předpis zrušený celý k 1. 1. 2024 (§ 334 bod 36 zákona č. 283/2021 Sb.). V dokladech chybí nástupce i přechodné ustanovení.",
+        "komu_vadi": "Stavebníci, projektanti a stavební úřady řešící nezbytné stavby.",
+        "modelovy_priklad": "Modelový příklad: Majitel pozemku chce na něm dočasně umístit stavbu pro ubytování lidí z Ukrajiny. Zákon ho odkazuje na § 21 vyhlášky, který už neexistuje, a on se tak nedozví, jaké požadavky se na jeho stavbu nevztahují.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4748,6 +4811,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 501/2006 Sb. včetně § 22 byla zrušena k 1. 1. 2024 (§ 334 bod 36 zákona č. 283/2021 Sb.). Doklady neukazují žádné přechodné ustanovení ani nástupce.",
+        "komu_vadi": "Stavebníci a stavební úřady při posuzování nezbytných staveb.",
+        "modelovy_priklad": "Modelový příklad: Stavební firma staví dočasný objekt a v zákoně nachází výjimku z § 22 vyhlášky. Ustanovení už neplatí, takže firma i úřad mohou každý vyložit rozsah výjimky jinak.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4821,6 +4893,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška 501/2006 Sb. je zrušena celá stavebním zákonem 283/2021 Sb. (§ 334 bod 36) k 1. 1. 2024. Ve Sbírce není žádný nástupce ani přechodné ustanovení, které by ji nechávalo použitelnou.",
+        "komu_vadi": "Stavebník, stavební úřad a projektant při stavbách podle zvláštních postupů pro uprchlíky z Ukrajiny.",
+        "modelovy_priklad": "Modelový příklad: Obec chce rychle upravit pozemek pro ubytování ukrajinských uprchlíků a opírá se o výjimku z požadavků na využití území v § 24 vyhlášky 501/2006 Sb. Úřad zjistí, že vyhláška už neplatí, a neví, z jakých pravidel vlastně výjimka platí. Projekt se zdrží, než si to úřad vyloží.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4894,6 +4975,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na vyhlášku 501/2006 Sb. jako celek míří na předpis, který zrušil stavební zákon 283/2021 Sb. (§ 334 bod 36) k 1. 1. 2024. Doklady nenaznačují žádný přechodný stav ani nástupce.",
+        "komu_vadi": "Stavebníci, projektanti a stavební úřady, které s tímto ustanovením pracují.",
+        "modelovy_priklad": "Modelový příklad: Projektant připravuje dočasné ubytovací zařízení a podle § 5 písm. a) zákona 197/2022 Sb. se chce odchýlit od vyhlášky 501/2006 Sb. Ta ale už neplatí. Úřad proto může požadovat doplnění, podle čeho se vlastně odchylka posuzuje, a řízení se prodlouží.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -4967,6 +5057,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška 268/2009 Sb. je zrušena celá stavebním zákonem 283/2021 Sb. (§ 334 bod 46) k 1. 1. 2024. Ve Sbírce není nástupce ani přechodné ustanovení, které by ji ponechávalo v použití.",
+        "komu_vadi": "Stavebníci, projektanti a stavební úřady při stavbách podle zvláštních postupů pro uprchlíky z Ukrajiny.",
+        "modelovy_priklad": "Modelový příklad: Firma upravuje starou halu na provizorní ubytování a spoléhá na úlevu od technických požadavků v § 5 vyhlášky 268/2009 Sb. Úřad namítne, že vyhláška byla zrušena. Firma musí složitě dokládat, jaká pravidla se na úlevu vztahují.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5040,6 +5139,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 7 vyhlášky 268/2009 Sb. míří na předpis zrušený celý stavebním zákonem 283/2021 Sb. (§ 334 bod 46) k 1. 1. 2024. Doklady neukazují žádné přechodné ustanovení.",
+        "komu_vadi": "Stavebníci a stavební úřady při povolování dočasných staveb.",
+        "modelovy_priklad": "Modelový příklad: Stavebník dočasného objektu pro uprchlíky chce využít úlevu od požadavků na stavební pozemek z § 7 vyhlášky 268/2009 Sb. Úřad ho upozorní, že ustanovení už neplatí. Stavebník neví, jestli úleva platí vůbec, a čeká na výklad.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5113,6 +5221,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška 268/2009 Sb., včetně § 8 odst. 1 písm. f), je zrušena stavebním zákonem 283/2021 Sb. (§ 334 bod 46) k 1. 1. 2024. Ve Sbírce není nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Projektanti a stavební úřady řešící odchylky od technických požadavků na stavby.",
+        "modelovy_priklad": "Modelový příklad: Projektant zvažuje odchylku od požadavků na stavbu podle § 8 odst. 1 písm. f) vyhlášky 268/2009 Sb. Zjistí, že zákon odkazuje na zrušenou vyhlášku. Musí se ptát úřadu, jak odkaz číst, a projekt se zdrží.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5186,6 +5303,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 11 odst. 1 vyhlášky 268/2009 Sb. míří na předpis zrušený celý k 1. 1. 2024 stavebním zákonem 283/2021 Sb. (§ 334 bod 46). Doklady neobsahují žádný přechodný stav.",
+        "komu_vadi": "Stavebníci, projektanti a stavební úřady při stavbách pro uprchlíky z Ukrajiny.",
+        "modelovy_priklad": "Modelový příklad: Obec upravuje budovu na ubytovnu a chce využít zvláštní postup z § 5 zákona 197/2022 Sb. Odkazovaný § 11 odst. 1 vyhlášky 268/2009 Sb. už ale neexistuje. Úřad i obec se dohadují, jaký požadavek měl být vlastně zmírněn.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5263,6 +5389,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška 268/2009 Sb. je zrušena celá stavebním zákonem 283/2021 Sb. (§ 334 bod 46) k 1. 1. 2024, tedy i její § 11 odst. 2. Doklady nic o přechodném použití neuvádějí.",
+        "komu_vadi": "Stavebníci, projektanti a stavební úřady řešící odchylky od technických požadavků.",
+        "modelovy_priklad": "Modelový příklad: Soukromý majitel domu chce rychle vybudovat dočasné ubytování a opírá se o § 11 odst. 2 vyhlášky 268/2009 Sb. Stavební úřad namítne, že vyhláška už neplatí. Majitel musí doložit, že úleva přesto platí, a zdrží se mu povolení.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5336,6 +5471,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 11 odst. 4 vyhlášky 268/2009 Sb. míří na předpis zrušený celý stavebním zákonem 283/2021 Sb. (§ 334 bod 46) k 1. 1. 2024. Nástupce ani přechodné ustanovení doklady neuvádějí.",
+        "komu_vadi": "Stavebníci, projektanti a stavební úřady při povolování staveb podle zvláštních postupů.",
+        "modelovy_priklad": "Modelový příklad: Projektant připravuje dokumentaci provizorního ubytování a při odchylce od požadavků na stavbu cituje § 11 odst. 4 vyhlášky 268/2009 Sb. Ta je zrušená, takže úřad může citaci odmítnout jako nejasnou. Projektant ji musí vysvětlovat a doplňovat.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5409,6 +5553,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Stavební zákon 283/2021 Sb. ruší celou vyhlášku 268/2009 Sb. v § 334 bodu 46 s účinností od 1. 1. 2024. Doklady neukazují žádného nástupce ani přechodné ustanovení, které by ji nechalo použitelnou.",
+        "komu_vadi": "Stavebník nebo úřad, který posuzuje stavbu podle zvláštního ukrajinského zákona.",
+        "modelovy_priklad": "Modelový příklad: Obec chce rychle postavit ubytování pro uprchlíky a úředník v zákoně najde výčet paragrafů vyhlášky o technických požadavcích na stavby, která už neplatí. Neví, jestli se výjimka z požadavků na odstavné plochy a komunikace (§ 11 odst. 5) vztahuje na něco současného, a rozhodnutí se zdrží nebo se kvůli výkladu dostane do sporu.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5482,6 +5635,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 11 odst. 7 vyhlášky 268/2009 Sb. míří na předpis zrušený § 334 bodem 46 stavebního zákona od 1. 1. 2024. Doklady neobsahují nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Stavebník nebo stavební úřad, který rozhoduje o stavbě podle tohoto zákona.",
+        "modelovy_priklad": "Modelový příklad: Firma staví dočasné stavby pro ukrajinské uprchlíky a v zákoně čte, které technické požadavky se na ně nemají použít. Odkazovaný odstavec vyhlášky už neexistuje, takže projektant ani úřad nevědí s jistotou, co přesně se vynechává.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5559,6 +5721,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "nejiste",
+        "zavaznost": "nizka",
+        "zduvodneni": "Vyhláška 268/2009 Sb. je sice zrušena, ale úryvek § 5 písm. b) vyjmenovává z § 11 jen odstavce 1, 2, 4, 5, 7 a 8. Odstavec 6 v textu uveden není, takže není zřejmé, že na něj zákon vůbec odkazuje.",
+        "komu_vadi": "Prakticky nikdo, nález může být jen důsledek strojového rozpisu výčtu odstavců.",
+        "modelovy_priklad": "Modelový příklad: Stavebník si přečte seznam paragrafů v zákoně a odstavec 6 tam nenajde. Chyba mu proto nezpůsobí žádné potíže, protože se na něj zákon podle textu neodvolává.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5632,6 +5803,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 12 vyhlášky 268/2009 Sb. míří na předpis zrušený k 1. 1. 2024 podle § 334 bodu 46 stavebního zákona. Doklady nezmiňují nástupce ani přechodné použití.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Projektant připravuje dočasnou stavbu podle zvláštního ukrajinského zákona a hledá, od jakých technických požadavků je stavba osvobozena. Zákon odkazuje na paragraf zrušené vyhlášky, takže si musí sám hádat, co se tím dnes myslí, a úřad může jeho výklad zpochybnit.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5705,6 +5885,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 13 vyhlášky 268/2009 Sb. míří na předpis, který zrušil stavební zákon (§ 334 bod 46) od 1. 1. 2024. Doklady neukazují žádný nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Investor staví pro uprchlíky provizorní bydlení a spoléhá na to, že se na něj některé technické požadavky nevztahují. Paragraf, o který se opírá, už ve vyhlášce není, a úřad proto může vyžadovat i to, od čeho měl být osvobozen.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5778,6 +5967,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 39 vyhlášky 268/2009 Sb. míří na předpis zrušený § 334 bodem 46 stavebního zákona k 1. 1. 2024. V dokladech není nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Malá firma upravuje budovu na ubytování pro uprchlíky a chce vědět, které požadavky na stavbu může vynechat. Odkaz na zrušený paragraf jí to jasně neřekne, takže musí čekat na výklad úřadu a stavba se zdrží.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5851,6 +6049,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 40 vyhlášky 268/2009 Sb. míří na předpis zrušený k 1. 1. 2024 podle § 334 bodu 46 stavebního zákona. Doklady neuvádějí nástupce ani výslovné ponechání vyhlášky v platnosti.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Obec zřizuje dočasné ubytování v existující budově a úředník při posuzování záměru narazí na odkaz na paragraf zrušené vyhlášky. Nedokáže spolehlivě určit, jaké požadavky se mají vynechat, a žádost o povolení se protáhne.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5924,6 +6131,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 43 vyhlášky 268/2009 Sb. míří na předpis zrušený od 1. 1. 2024 v § 334 bodu 46 stavebního zákona. Doklady neukazují nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Developer staví ubytování pro válečné uprchlíky a v zákoně najde výjimku vázanou na § 43 vyhlášky, která už neplatí. Úřad a developer se pak mohou lišit v tom, zda se výjimka vůbec uplatní, a spor oddálí zahájení stavby.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -5997,6 +6213,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Podle § 334 bod 46 stavebního zákona (283/2021 Sb.) byla vyhláška č. 268/2009 Sb. zrušena celá k 1. 1. 2024. Žádný nástupce ani přechodné ustanovení v dokladech není.",
+        "komu_vadi": "Stavebník a stavební úřad, který posuzuje stavby podle zvláštního ukrajinského zákona",
+        "modelovy_priklad": "Modelový příklad: Obec staví provizorní ubytování pro uprchlíky z Ukrajiny a chce vědět, které technické požadavky se na stavbu vztahují. Zákon ji odkáže na paragrafy vyhlášky, která už neplatí, a projektant s úřadem se musí dohadovat, jaká pravidla mají použít.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6070,6 +6295,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 268/2009 Sb. byla zrušena celá stavebním zákonem (§ 334 bod 46) s účinností od 1. 1. 2024. Doklady neukazují žádné přechodné ustanovení ani nástupce.",
+        "komu_vadi": "Stavebník a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Firma přestavuje halu na dočasné ubytování pro ukrajinské rodiny a řídí se odkazem na § 45 odst. 1 vyhlášky. Úřad ale zjistí, že takový předpis už není ve Sbírce platný, a požadavky musí složitě vykládat.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6143,6 +6377,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Cílová vyhláška č. 268/2009 Sb. je podle § 334 bod 46 zákona č. 283/2021 Sb. zrušena celá od 1. 1. 2024. Nástupce v dokladech uveden není.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Projektant připravuje dokumentaci provizorní stavby pro uprchlíky a v zákoně najde odkaz na § 45 odst. 2 vyhlášky. Zjistí, že ustanovení neexistuje, a musí si u úřadu nejdřív ujasnit, co se po něm vlastně chce.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6216,6 +6459,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Podle § 334 bod 46 stavebního zákona byla vyhláška č. 268/2009 Sb. celá zrušena k 1. 1. 2024. Odkaz na její § 45 odst. 5 tedy míří do prázdna.",
+        "komu_vadi": "Stavebník a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Kraj zřizuje dočasné stavby pro přijetí uprchlíků a úředník hledá, co přesně říká § 45 odst. 5 vyhlášky. Ustanovení v platném znění nenajde, a rozhodnutí o výjimce z požadavků se tak opírá o nejasný základ.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6293,6 +6545,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zrušení celé vyhlášky č. 268/2009 Sb. je doloženo v § 334 bodu 46 zákona č. 283/2021 Sb. Doklady nezmiňují nástupce ani přechodné použití.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Soukromý vlastník upravuje rodinný dům pro ubytování ukrajinské rodiny a řídí se odkazem na § 49 odst. 1 vyhlášky. Odkazovaný předpis už neplatí, takže si není jistý, jaké požadavky na stavbu skutečně splnit.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6370,6 +6631,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 268/2009 Sb. byla podle § 334 bodu 46 stavebního zákona zrušena celá s účinností od 1. 1. 2024. Přechodné ustanovení ani nástupce v dokladech nejsou.",
+        "komu_vadi": "Stavebník a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Stavební úřad posuzuje záměr dočasné stavby pro uprchlíky a v zákoně narazí na odkaz na § 49 odst. 5 vyhlášky. Taková vyhláška už neplatí, a úředník proto nemá jasné pravidlo, podle kterého by měl záměr posoudit.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6443,6 +6713,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Podle § 334 bodu 46 zákona č. 283/2021 Sb. je vyhláška č. 268/2009 Sb. zrušena celá od 1. 1. 2024. Doklady neobsahují nástupce ani přechodný režim.",
+        "komu_vadi": "Stavebník a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Nezisková organizace upravuje budovu pro ubytování ukrajinských rodin a vyhledává, co říká § 49 odst. 6 vyhlášky. Zjistí, že předpis byl zrušen, a musí řešit, zda se na stavbu vůbec nějaký požadavek vztahuje.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6520,6 +6799,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 268/2009 Sb. byla zrušena celá stavebním zákonem (§ 334 bod 46) k 1. 1. 2024. V dokladech není žádný nástupce ani výslovné ponechání předpisu v použitelnosti.",
+        "komu_vadi": "Stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Developer připravuje dočasné bydlení pro uprchlíky a v zákoně najde odkaz na § 49 odst. 8 vyhlášky. Ustanovení už neexistuje, a tak se s úřadem dohaduje, jaké technické požadavky se na stavbu uplatní.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6597,6 +6885,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Stavební zákon 283/2021 Sb. v § 334 bod 46 ruší celou vyhlášku 268/2009 Sb. od 1. 1. 2024. Doklady neukazují žádné přechodné ustanovení ani nástupce, který by odkaz zachránil.",
+        "komu_vadi": "Stavebník nezbytné stavby pro uprchlíky, stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Obec chce rychle postavit ubytování pro ukrajinské uprchlíky a zákon jí říká, že se nemusí řídit některými paragrafy vyhlášky o technických požadavcích na stavby. Ta vyhláška už neplatí, takže úřad i projektant musí hádat, jaké požadavky vlastně platí a které se vynechávají.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6670,6 +6967,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Celý starý stavební zákon 183/2006 Sb. je zrušen k 1. 1. 2024 podle § 334 bod 1 zákona 283/2021 Sb. Doklady neobsahují žádné přechodné pravidlo ani nástupce pro společný souhlas podle § 96a.",
+        "komu_vadi": "Stavebník nezbytné stavby, stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Firma chce pro uprchlíky postavit menší ubytovací objekt na základě společného souhlasu. Zákon odkazuje na paragraf zrušeného stavebního zákona, takže stavební úřad ani firma nemají jistotu, jak přesně má řízení probíhat.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6743,6 +7049,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz míří na celý stavební zákon 183/2006 Sb., který ruší § 334 bod 1 zákona 283/2021 Sb. od 1. 1. 2024. Doklady nenabízejí nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Stavebník nezbytné stavby, stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Rodina chce na pozemku postavit nouzové ubytování pro příbuzné z Ukrajiny. Zákon ji odkazuje na zrušený předpis, takže si není jistá, jaký postup má úřad vlastně použít.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6816,6 +7131,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zrušení stavebního zákona 183/2006 Sb. k 1. 1. 2024 je doložené v § 334 bod 1 zákona 283/2021 Sb. Odkaz na § 94j o příslušnosti stavebního úřadu tak míří na neexistující ustanovení.",
+        "komu_vadi": "Stavebník, stavební úřady řešící příslušnost.",
+        "modelovy_priklad": "Modelový příklad: Stavebník podává žádost o společný souhlas a potřebuje zjistit, který stavební úřad je příslušný. Zákon mu poradí odkazem na paragraf zrušeného zákona, takže se musí dohadovat s úřady, které pravidlo použít.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6893,6 +7217,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz míří na celý stavební zákon 183/2006 Sb., který je zrušen k 1. 1. 2024 podle § 334 bod 1 zákona 283/2021 Sb. Doklady neukazují žádný nástupce ani přechodný stav.",
+        "komu_vadi": "Stavebník, stavební úřady řešící příslušnost.",
+        "modelovy_priklad": "Modelový příklad: Dva sousední stavební úřady si nejsou jisté, který z nich má rozhodnout o nezbytné stavbě. Zákon pro určení příslušnosti odkazuje na zrušený paragraf, takže spor řeší výkladem a stavebník čeká déle.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -6966,6 +7299,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Starý stavební zákon 183/2006 Sb. je zrušen k 1. 1. 2024 podle § 334 bod 1 zákona 283/2021 Sb. Odkaz na souhlas k umístění nezbytné stavby podle § 184a proto míří na zrušený paragraf.",
+        "komu_vadi": "Stavebník nezbytné stavby, stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Developer připravuje ubytování pro uprchlíky a v zákoně najde výčet povolení, mezi nimiž je souhlas podle zrušeného § 184a. Neví, zda takový souhlas ještě může získat, nebo zda ho nahradí jiný postup, a projekt se zdrží.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -7039,6 +7381,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz míří na celý stavební zákon 183/2006 Sb., zrušený k 1. 1. 2024 podle § 334 bod 1 zákona 283/2021 Sb. Doklady neobsahují nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Stavebník nezbytné stavby, stavební úřad.",
+        "modelovy_priklad": "Modelový příklad: Obec chce využít zrychlený postup pro nezbytnou stavbu a zákon jí v tomto výčtu uvádí povolení podle zrušeného zákona. Úřednice musí složitě zjišťovat, jak se takový odkaz dnes čte, a může se stát, že každý úřad ho vyloží jinak.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -7323,7 +7674,7 @@
         "kdy": "2004-05-31",
         "cim": null
       },
-      "roky_rozbito": 22.5,
+      "roky_rozbito": 22.6,
       "popis": "Odkaz míří na předpis 147/1996 Sb., který byl zrušen k 31. 5. 2004.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 147/1996 Sb.",
@@ -8316,6 +8667,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon o vlastnictví bytů 72/1994 Sb. byl zrušen k 1. 1. 2014 občanským zákoníkem (§ 3080 bod 60 zákona 89/2012 Sb.). Odkaz na jeho § 8 odst. 2 tak míří na neplatné právo, ale podíl na společných částech domu vyplývá i z úpravy, která se v praxi používá.",
+        "komu_vadi": "Úřady nakládající s majetkem státu, vlastníci jednotek v domech se státním podílem.",
+        "modelovy_priklad": "Modelový příklad: Stát převádí bezúplatně obci podíl na společných částech domu a smlouva cituje zrušený zákon o vlastnictví bytů. Praktický dopad je malý, protože se podíl počítá podle spoluvlastnického podílu a strany ví, co je myšleno, ale odkaz zůstává formálně nesprávný.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -8419,6 +8779,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon o vlastnictví bytů byl zrušen občanským zákoníkem (§ 3080 bod 60) od 1. 1. 2014. Ustanovení ale výslovně míří na dům s byty vzniklými podle tohoto starého zákona, takže jde o historický odkaz na dosud existující jednotky.",
+        "komu_vadi": "Vlastník bytu v domě, kde stát převádí společné části, a úřad, který převod provádí.",
+        "modelovy_priklad": "Modelový příklad: Vlastník bytu, který byl vymezen ještě podle zákona z roku 1994, žádá stát o bezúplatný převod podílu na společných částech domu. Úřad musí vědět, že se odkaz týká starých jednotek, a v praxi to zřejmě bude umět vyložit. Případná nejasnost by ale mohla zdržet vyřízení, kde jde o hodnotný majetek.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -8522,6 +8891,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon č. 72/1994 Sb. byl zrušen k 1. 1. 2014 (§ 3080 bod 60 občanského zákoníku). Text ale vedle něj výslovně uvádí i jednotky podle občanského zákoníku, takže se starý zákon zjevně zmiňuje záměrně pro byty vzniklé za jeho účinnosti.",
+        "komu_vadi": "Úředníci a vlastníci bytů při výkladu pojmu jednotka v zákoně o majetku státu.",
+        "modelovy_priklad": "Modelový příklad: Úředník vykládá, zda se pojem jednotka vztahuje i na byt vymezený podle starého zákona z roku 1994. Text mu odpoví, protože oba druhy jednotek jmenuje vedle sebe. Chyba tedy prakticky nevadí, protože smysl věty je z ní patrný.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -10202,6 +10580,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Věta říká, že příspěvek podle § 42 vyhlášky č. 182/1991 Sb. náleží naposledy za prosinec 2007. Jde o historické ustanovení o ukončení dávky a pozdější zrušení vyhlášky (zákon č. 482/1991 Sb. a navazující předpisy, k 1. 1. 2012) na jeho smysl nemá vliv.",
+        "komu_vadi": "Prakticky nikdo, nanejvýš historik práva nebo úřad řešící dávky za dávná období.",
+        "modelovy_priklad": "Modelový příklad: Důchodce si v roce 2026 čte zákon a všimne si odkazu na vyhlášku, která už neplatí. Dávka skončila v roce 2007 a nic z toho pro něj nevyplývá. Chyba prakticky nevadí, protože věta jen uzavírá dávno ukončenou věc.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -10322,6 +10709,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Odkaz na § 42 vyhlášky č. 182/1991 Sb. slouží jen k určení, která dávka naposledy příslušela za prosinec 2007. Zrušení doložené v zákoně č. 482/1991 Sb. a navazujících předpisech na tento historický význam nic nemění.",
+        "komu_vadi": "Prakticky nikdo, jde o ukončenou dávku z roku 2007.",
+        "modelovy_priklad": "Modelový příklad: Pracovnice úřadu práce hledá, zda někomu ještě náleží příspěvek na zvýšené životní náklady. Zákon jí jasně říká, že skončil prosincem 2007. Chyba v odkazu na zrušenou vyhlášku jí nezpůsobí žádnou potíž.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -13483,6 +13879,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška 123/2012 Sb. byla zrušena s účinností od 1. 1. 2019 vyhláškou 328/2018 Sb. (§ 20 bod 2). Ve Sbírce není doložen žádný nástupce ani přechodné ustanovení, které by ji nechávalo použitelnou.",
+        "komu_vadi": "Laboratoře a firmy, které odebírají a rozebírají odpadní vody, a vodoprávní úřady, které kontrolují plnění povolení k vypouštění.",
+        "modelovy_priklad": "Modelový příklad: Malá laboratoř chce dělat rozbory odpadních vod pro čistírnu a ověřuje si, zda splňuje podmínky oprávněné laboratoře. Vyhláška 428/2001 ji odkazuje na § 2 odst. 1 vyhlášky, která od roku 2019 neexistuje. Laboratoř ani úřad se z textu nedozvědí, jaké podmínky se mají doopravdy splnit, a musí to složitě vykládat.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -13556,6 +13961,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na celou vyhlášku 123/2012 Sb. míří na předpis zrušený k 1. 1. 2019 vyhláškou 328/2018 Sb. (§ 20 bod 2). Nástupce ani přechodné ustanovení nejsou doloženy.",
+        "komu_vadi": "Laboratoře a firmy, které odebírají a rozebírají odpadní vody, a vodoprávní úřady, které kontrolují plnění povolení k vypouštění.",
+        "modelovy_priklad": "Modelový příklad: Provozovatel čistírny odpadních vod si vybírá laboratoř a v předpisu čte, že má jít o oprávněnou laboratoř podle vyhlášky o poplatcích za vypouštění. Ta vyhláška už několik let neplatí, takže neví, podle čeho má oprávnění laboratoře ověřit. Spor s úřadem o to, zda byl rozbor provedený správně, je pak snadno možný.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -16237,6 +16651,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon č. 101/2000 Sb. byl zrušen zákonem č. 110/2019 Sb. k 24. 4. 2019 a v datech není žádné přechodné ustanovení, které by ho nechávalo použitelný. Zákon o ochraně spotřebitele ho přesto dál uvádí jako platný předpis.",
+        "komu_vadi": "Obchodníci, kteří posílají obchodní sdělení, a úřady a soudy, které řeší ochranu spotřebitele a osobních údajů.",
+        "modelovy_priklad": "Modelový příklad: Internetový obchod rozesílá zákazníkům nabídky a v zákoně o ochraně spotřebitele najde odkaz na zákon o ochraně osobních údajů z roku 2000. Ten už neplatí, takže si musí sám dohledat, která pravidla dnes platí. Hrozí, že se bude řídit zrušenou úpravou a dopustí se přestupku.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -23734,7 +24157,7 @@
           "tisk": 270,
           "nazev": "Novela z. o důchodovém pojištění",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 155/1995 Sb., o důchodovém pojištění, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "Senát",
+          "stav": "Sněmovna (Senát)",
           "predlozeno": "2026-07-27",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=270"
@@ -26270,7 +26693,7 @@
           "tisk": 143,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "3. čtení",
+          "stav": "Odesíláno do Senátu",
           "predlozeno": "2026-03-25",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=143"
@@ -26279,7 +26702,7 @@
           "tisk": 210,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony v souvislosti s podporou vyváženého zastoupení žen a mužů ve vedoucích orgánech některých emitentů",
-          "stav": "Senát",
+          "stav": "Prezident",
           "predlozeno": "2026-06-01",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=210"
@@ -26380,7 +26803,7 @@
           "tisk": 143,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "3. čtení",
+          "stav": "Odesíláno do Senátu",
           "predlozeno": "2026-03-25",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=143"
@@ -26389,7 +26812,7 @@
           "tisk": 210,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony v souvislosti s podporou vyváženého zastoupení žen a mužů ve vedoucích orgánech některých emitentů",
-          "stav": "Senát",
+          "stav": "Prezident",
           "predlozeno": "2026-06-01",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=210"
@@ -26490,7 +26913,7 @@
           "tisk": 143,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "3. čtení",
+          "stav": "Odesíláno do Senátu",
           "predlozeno": "2026-03-25",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=143"
@@ -26499,7 +26922,7 @@
           "tisk": 210,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony v souvislosti s podporou vyváženého zastoupení žen a mužů ve vedoucích orgánech některých emitentů",
-          "stav": "Senát",
+          "stav": "Prezident",
           "predlozeno": "2026-06-01",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=210"
@@ -26600,7 +27023,7 @@
           "tisk": 143,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "3. čtení",
+          "stav": "Odesíláno do Senátu",
           "predlozeno": "2026-03-25",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=143"
@@ -26609,7 +27032,7 @@
           "tisk": 210,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony v souvislosti s podporou vyváženého zastoupení žen a mužů ve vedoucích orgánech některých emitentů",
-          "stav": "Senát",
+          "stav": "Prezident",
           "predlozeno": "2026-06-01",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=210"
@@ -26710,7 +27133,7 @@
           "tisk": 143,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "3. čtení",
+          "stav": "Odesíláno do Senátu",
           "predlozeno": "2026-03-25",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=143"
@@ -26719,7 +27142,7 @@
           "tisk": 210,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony v souvislosti s podporou vyváženého zastoupení žen a mužů ve vedoucích orgánech některých emitentů",
-          "stav": "Senát",
+          "stav": "Prezident",
           "predlozeno": "2026-06-01",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=210"
@@ -26820,7 +27243,7 @@
           "tisk": 143,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony",
-          "stav": "3. čtení",
+          "stav": "Odesíláno do Senátu",
           "predlozeno": "2026-03-25",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=143"
@@ -26829,7 +27252,7 @@
           "tisk": 210,
           "nazev": "Novela z. o podnikání na kapitálovém trhu",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů, a další související zákony v souvislosti s podporou vyváženého zastoupení žen a mužů ve vedoucích orgánech některých emitentů",
-          "stav": "Senát",
+          "stav": "Prezident",
           "predlozeno": "2026-06-01",
           "vladni": true,
           "url": "https://www.psp.cz/sqw/historie.sqw?o=10&t=210"
@@ -40289,6 +40712,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Vyhláška č. 146/2024 Sb. se ruší zákonem č. 215/2026 Sb. (čl. 84 bod 10) k 1. 1. 2027 a v datech není uveden nástupce ani přechodné pravidlo. Ustanovení o dávce státní sociální pomoci na ni přitom odkazuje, konkrétně na § 20 odst. 6.",
+        "komu_vadi": "Žadatel o dávku státní sociální pomoci, který bydlí v objektu posuzovaném podle technických požadavků, a úřad práce, který to posuzuje.",
+        "modelovy_priklad": "Modelový příklad: Rodina žádá v lednu 2027 o dávku a úřad práce má ověřit, zda jejich bydlení splňuje technické požadavky na stavby. Zákon ho odkazuje na paragraf vyhlášky, která už neplatí. Úřad nemá jasné měřítko a rodina může čekat na peníze déle nebo dostat zamítnutí.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40358,6 +40790,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Vyhláška č. 146/2024 Sb. je zrušena od 1. 1. 2027 zákonem č. 215/2026 Sb. (čl. 84 bod 10) a data nenabízejí nástupce ani přechodné ustanovení. Odkaz na § 37 odst. 3 tak od toho dne mine cíl.",
+        "komu_vadi": "Žadatel o dávku státní sociální pomoci a úřad práce, který posuzuje splnění technických požadavků na bydlení.",
+        "modelovy_priklad": "Modelový příklad: Žadatel o dávku bydlí v domě, jehož stavební uspořádání má úřad posoudit podle § 37 odst. 3 vyhlášky. Po 1. 1. 2027 takový paragraf už neexistuje. Úředník neví, podle čeho má rozhodnout, a žadatel může kvůli sporu o výklad přijít o dávku nebo na ni čekat.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40427,6 +40868,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Zákon č. 215/2026 Sb. (čl. 84 bod 10) ruší vyhlášku č. 146/2024 Sb. k 1. 1. 2027 a žádný doklad neukazuje na náhradu ani přechodné období. Odkaz na § 38 odst. 1 proto od tohoto data míří na zrušený předpis.",
+        "komu_vadi": "Žadatel o dávku státní sociální pomoci, úřad práce a případně soud, který by rozhodoval o nároku.",
+        "modelovy_priklad": "Modelový příklad: Žena žádá o dávku a úřad po ní chce doložit, že její byt splňuje požadavky podle § 38 odst. 1 vyhlášky o požadavcích na výstavbu. Ten paragraf už ale neplatí. Žadatelka neví, co má dokládat, a může se dostat do sporu s úřadem, který ovlivní výplatu dávky.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40496,6 +40946,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Zákon č. 215/2026 Sb. v čl. 84 bodě 10 ruší celou vyhlášku č. 146/2024 Sb. od 1. 1. 2027. Doklady neuvádějí žádného nástupce ani přechodné ustanovení, které by ji nechalo použitelnou.",
+        "komu_vadi": "Žadatel o dávku, kterému se posuzuje bydlení, a úřad práce, který to posuzuje.",
+        "modelovy_priklad": "Modelový příklad: Rodina požádá v lednu 2027 o dávku a úřad práce má ověřit, že byt splňuje požadavky podle § 47 vyhlášky o požadavcích na výstavbu. Tato vyhláška už ale neplatí, takže úřad neví, podle čeho má byt posuzovat. Žádost se může zdržet nebo ji úřady posoudí každý jinak.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40565,6 +41024,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na bod 1 přílohy č. 3 míří na vyhlášku č. 146/2024 Sb. Ta se ruší celá od 1. 1. 2027 zákonem č. 215/2026 Sb. a doklady neukazují žádnou náhradu.",
+        "komu_vadi": "Žadatel o dávku a úřad práce při posuzování vhodnosti bytu.",
+        "modelovy_priklad": "Modelový příklad: Pronajímatel bytu doloží úřadu práce, že byt vyhovuje příloze č. 3 vyhlášky. V roce 2027 už příloha neexistuje, takže není jasné, co přesně má doložit. Nájemník kvůli tomu může čekat na rozhodnutí o dávce déle.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40634,6 +41102,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz míří na celou vyhlášku č. 146/2024 Sb., kterou čl. 84 bod 10 zákona č. 215/2026 Sb. od 1. 1. 2027 ruší bez náhrady. Žádný doklad nenaznačuje, že by zákon nechal vyhlášku použitelnou.",
+        "komu_vadi": "Žadatelé o dávku, úřady práce a soudy, které by spor o splnění podmínek bydlení řešily.",
+        "modelovy_priklad": "Modelový příklad: Žadatel dostane zamítnuté dávky, protože úřad usoudí, že jeho dům nesplňuje požadavky zrušené vyhlášky. Žadatel se odvolá s tím, že na zrušenou vyhlášku se odkazovat nelze. Spor o to, jak odkaz vykládat, se pak táhne místo rychlého rozhodnutí.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40703,6 +41180,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 19 odst. 1 vyhlášky č. 146/2024 Sb. skončí k 1. 1. 2027, protože celou vyhlášku ruší čl. 84 bod 10 zákona č. 215/2026 Sb. Doklady neobsahují nástupce.",
+        "komu_vadi": "Žadatel o dávku a úřad práce, který posuzuje stavební uspořádání bytu.",
+        "modelovy_priklad": "Modelový příklad: Žadatelka žije v malém bytě a úřad práce zkoumá, zda jeho uspořádání odpovídá § 19 odst. 1 vyhlášky. Od roku 2027 tento paragraf neplatí, takže úřad nemá jistý měřítko. Žadatelka nemůže předem poznat, zda podmínku splní.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40772,6 +41258,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 19 odst. 2 vyhlášky č. 146/2024 Sb. skončí k 1. 1. 2027 zrušením celé vyhlášky podle čl. 84 bodu 10 zákona č. 215/2026 Sb. Ze Sbírky nevyplývá žádná náhrada.",
+        "komu_vadi": "Žadatel o dávku a úřad práce při ověřování podmínek bydlení.",
+        "modelovy_priklad": "Modelový příklad: Majitel domu pronajímá byt příjemci dávek a chce doložit, že splňuje požadavky z § 19 odst. 2. Po zrušení vyhlášky nemá co doložit. Nájemník tak může mít potíže s uznáním nákladů na bydlení.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40841,6 +41336,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 19 odst. 4 vyhlášky č. 146/2024 Sb. po 1. 1. 2027 míří na zrušený předpis. Zrušení celé vyhlášky dokládá čl. 84 bod 10 zákona č. 215/2026 Sb. a nástupce není uveden.",
+        "komu_vadi": "Žadatel o dávku a úřad práce.",
+        "modelovy_priklad": "Modelový příklad: Úřad práce po novém roce vyžaduje u žádosti o dávku posouzení bytu podle § 19 odst. 4 vyhlášky. Stavební úřad odpoví, že tento předpis už neplatí. Žadatel pak koluje mezi úřady a dávka se zdrží.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40910,6 +41414,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 20 odst. 1 míří na vyhlášku č. 146/2024 Sb., kterou od 1. 1. 2027 celou ruší čl. 84 bod 10 zákona č. 215/2026 Sb. Doklady nezmiňují nástupce ani přechodné použití.",
+        "komu_vadi": "Žadatel o dávku a úřad práce při posouzení bytu.",
+        "modelovy_priklad": "Modelový příklad: Matka samoživitelka požádá o dávku a úřad posuzuje, zda její byt splňuje § 20 odst. 1 vyhlášky. Ten už neplatí, takže není jasné, co se po bytě vlastně chce. Rozhodnutí může být nejisté nebo zbytečně dlouhé.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -40979,6 +41492,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 20 odst. 6 vyhlášky č. 146/2024 Sb. skončí k 1. 1. 2027, protože čl. 84 bod 10 zákona č. 215/2026 Sb. ruší celou vyhlášku. Žádný doklad neukazuje náhradu.",
+        "komu_vadi": "Žadatel o dávku a úřad práce.",
+        "modelovy_priklad": "Modelový příklad: Pronajímatel upravuje byt tak, aby vyhověl požadavkům z § 20 odst. 6, protože ho nájemce potřebuje pro dávku. Od roku 2027 se na tento paragraf nedá spolehnout a investice do úprav může být zbytečná. Nájemce zároveň neví, zda dávku dostane.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41048,6 +41570,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Zákon 215/2026 Sb. v čl. 84 bodu 10 ruší celou vyhlášku 146/2024 Sb. od 1. 1. 2027. Doklady neukazují žádného nástupce ani přechodné ustanovení, které by starý předpis nechalo použitelný.",
+        "komu_vadi": "Žadatel o dávku státní sociální pomoci, který bydlí v bytě či domě posuzovaném podle technických požadavků, a úřad práce, který to musí posoudit.",
+        "modelovy_priklad": "Modelový příklad: Rodina žádá v lednu 2027 o dávku a úřad práce má ověřit, zda jejich byt splňuje požadavky podle § 38 odst. 1 vyhlášky o požadavcích na výstavbu. Ta už ale neplatí, takže úřad neví, podle čeho má byt posoudit, a rozhodnutí o dávce se může zdržet nebo dopadnout nejednotně.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41117,6 +41648,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 47 vyhlášky 146/2024 Sb. míří na předpis, který čl. 84 bod 10 zákona 215/2026 Sb. celý ruší od 1. 1. 2027. Doklady nenabízejí nástupce ani výjimku.",
+        "komu_vadi": "Žadatel o dávku a úřad práce, který posuzuje splnění podmínek bydlení.",
+        "modelovy_priklad": "Modelový příklad: Žadatel o dávku bydlí v domě, u kterého se má posoudit splnění požadavků podle § 47 vyhlášky. Po zrušení vyhlášky na 1. 1. 2027 nemá úřad ani žadatel jasné měřítko, takže si může každý úřad podmínku vyložit jinak.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41186,6 +41726,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na bod 1 přílohy č. 3 vyhlášky 146/2024 Sb. ztratí oporu, protože čl. 84 bod 10 zákona 215/2026 Sb. ruší celou vyhlášku včetně příloh od 1. 1. 2027. Žádný nástupce v dokladech není.",
+        "komu_vadi": "Žadatel o dávku, který musí prokázat vhodnost bydlení, a úřad práce.",
+        "modelovy_priklad": "Modelový příklad: Žadatelka doloží, že její byt vyhovuje požadavkům z přílohy č. 3 vyhlášky. Od roku 2027 ale příloha neexistuje, takže úředník nemá s čím porovnávat a žadatelka může dostat výzvu k doplnění, kterou nelze splnit.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41255,6 +41804,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Zákon odkazuje na vyhlášku 146/2024 Sb. jako na celek, ale čl. 84 bod 10 zákona 215/2026 Sb. ji od 1. 1. 2027 celou zrušuje. Doklady neobsahují nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Žadatelé o dávku státní sociální pomoci a úřady práce, které rozhodují o jejich nároku.",
+        "modelovy_priklad": "Modelový příklad: Úřad práce má v únoru 2027 rozhodnout o dávce a zákon mu ukládá posoudit bydlení podle zrušené vyhlášky. Úředník neví, zda má použít její poslední znění, nebo nic, a žadatel čeká na rozhodnutí déle.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41324,6 +41882,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 19 odst. 1 vyhlášky 146/2024 Sb. v § 22 odst. 4 písm. c) míří na předpis, který čl. 84 bod 10 zákona 215/2026 Sb. ruší od 1. 1. 2027. V dokladech není náhrada.",
+        "komu_vadi": "Žadatel o dávku, u něhož se posuzují technické požadavky na bydlení, a úřad práce.",
+        "modelovy_priklad": "Modelový příklad: Rodina s dětmi žádá o dávku v roce 2027 a její byt se posuzuje podle § 19 odst. 1 zrušené vyhlášky. Úřad nemá platné znění, o které by se opřel, a rodina může čekat na peníze déle nebo dostat nesourodé posouzení.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41484,6 +42051,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 19 odst. 2 vyhlášky 146/2024 Sb. ztrácí cíl, protože čl. 84 bod 10 zákona 215/2026 Sb. celou vyhlášku od 1. 1. 2027 ruší. Doklady nezmiňují nástupce.",
+        "komu_vadi": "Žadatel o dávku a úřad práce při ověřování podmínek bydlení.",
+        "modelovy_priklad": "Modelový příklad: Žadatel o dávku bydlí v domě, jehož uspořádání se má posoudit podle § 19 odst. 2 vyhlášky. Po jejím zrušení si úřad musí sám hledat, co zákon vlastně požaduje, a výsledek se může lišit podle úřadu.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41553,6 +42129,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 19 odst. 4 vyhlášky 146/2024 Sb. míří na ustanovení, které zanikne se zrušením celé vyhlášky podle čl. 84 bodu 10 zákona 215/2026 Sb. od 1. 1. 2027. Žádný nástupce nebo přechodné pravidlo není doloženo.",
+        "komu_vadi": "Žadatel o dávku státní sociální pomoci a úřad práce.",
+        "modelovy_priklad": "Modelový příklad: Žadatel doloží stavební uspořádání bytu a úřad má ověřit soulad s § 19 odst. 4 vyhlášky. Protože ustanovení od roku 2027 neexistuje, může být žádost zamítnuta nebo vrácena kvůli nesplnitelné podmínce.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -41622,6 +42207,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Odkaz na § 20 odst. 1 vyhlášky 146/2024 Sb. míří na předpis, který čl. 84 bod 10 zákona 215/2026 Sb. ruší celý od 1. 1. 2027. V dokladech chybí nástupce i přechodné ustanovení.",
+        "komu_vadi": "Žadatel o dávku, jehož bydlení se posuzuje, a úřad práce.",
+        "modelovy_priklad": "Modelový příklad: Žadatel o dávku v roce 2027 bydlí v bytě, který se má posoudit podle § 20 odst. 1 vyhlášky. Úřad práce ale nemá platný předpis, podle kterého by požadavek ověřil, takže se rozhodnutí o dávce zdrží nebo bude nejisté.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -42867,6 +43461,16 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška 157/2024 Sb. bude zrušena zákonem 215/2026 Sb. (čl. 84 bod 12) s účinností od 1. 1. 2027. Žádný nástupce ani přechodné ustanovení, které by ji nechávalo použitelnou, není doložen.",
+        "komu_vadi": "Projektanti, stavebníci a úřady, které při posuzování ovzduší určují druh plochy podle územního plánu.",
+        "modelovy_priklad": "Modelový příklad: Projektant zpracovává posudek znečištění ovzduší pro záměr u plochy bydlení a v předpisu najde odkaz na § 15 vyhlášky 157/2024 Sb. Po 1. 1. 2027 už tato vyhláška platit nebude, takže si nebude jistý, jak plochu bydlení vymezit. Chyba zatím nevadí, protože se projeví až od nového roku.",
+        "komu_vadi_poznamka": "Chyba se projeví až od 1. 1. 2027.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -42936,6 +43540,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na celou vyhlášku 157/2024 Sb. míří na předpis, který zákon 215/2026 Sb. (čl. 84 bod 12) zrušuje od 1. 1. 2027. Nástupce ani přechodné ustanovení doloženy nejsou.",
+        "komu_vadi": "Projektanti, stavebníci a úřady, které při posuzování ovzduší určují druh plochy podle územního plánu.",
+        "modelovy_priklad": "Modelový příklad: Úřad posuzuje žádost o povolení zdroje znečištění v lokalitě s plochami bydlení. Od roku 2027 bude muset vykládat odkaz na vyhlášku, která už neplatí. Do konce roku 2026 žádný praktický problém nevznikne.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -43005,6 +43618,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 17 odst. 4 písm. b) vyhlášky 157/2024 Sb. míří na předpis zrušený zákonem 215/2026 Sb. (čl. 84 bod 12) od 1. 1. 2027. Doklady neukazují žádného nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Projektanti, stavebníci a úřady, které řeší plochy občanského vybavení v okolí zdrojů znečištění.",
+        "modelovy_priklad": "Modelový příklad: Obec plánuje u lázní zdroj vytápění a ověřuje, jaké limity platí pro plochy občanského vybavení. Odkaz v předpisu ji pošle do vyhlášky, která bude od 1. 1. 2027 zrušená. Úředník bude muset hledat, jaká úprava ji nahradila. Do konce roku 2026 chyba prakticky nevadí.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -43074,6 +43696,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 17 odst. 4 písm. e) vyhlášky 157/2024 Sb. míří na předpis zrušený zákonem 215/2026 Sb. (čl. 84 bod 12) od 1. 1. 2027. Nástupce ani přechodné ustanovení nejsou doloženy.",
+        "komu_vadi": "Projektanti, stavebníci a úřady, které řeší plochy občanského vybavení v okolí zdrojů znečištění.",
+        "modelovy_priklad": "Modelový příklad: Projekční kancelář zpracovává dokumentaci pro lázeňskou plochu a v textu najde odkaz na písm. e) paragrafu zrušené vyhlášky. Od roku 2027 nebude z předpisu jasné, co přesně se pod lázeňským vybavením myslí. Do konce roku 2026 chyba nevadí.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -43143,6 +43774,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 20 vyhlášky 157/2024 Sb. míří na předpis, který zákon 215/2026 Sb. (čl. 84 bod 12) zrušuje od 1. 1. 2027. Žádný nástupce ani přechodné ustanovení nejsou doloženy.",
+        "komu_vadi": "Projektanti, stavebníci a úřady, které řeší plochy smíšené obytné v souvislosti s ochranou ovzduší.",
+        "modelovy_priklad": "Modelový příklad: Stavebník chce umístit kotelnu u smíšené obytné zástavby a podle předpisu má zjistit, jaká plocha to je. Odkaz vede na § 20 vyhlášky, která od 1. 1. 2027 neplatí. Úřad a stavebník se mohou rozcházet ve výkladu. Do konce roku 2026 chyba prakticky nevadí.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -43212,6 +43852,15 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 32 odst. 2 písm. a) vyhlášky 157/2024 Sb. míří na předpis zrušený zákonem 215/2026 Sb. (čl. 84 bod 12) od 1. 1. 2027. Doklady neukazují nástupce ani přechodné ustanovení.",
+        "komu_vadi": "Projektanti, stavebníci a úřady, které řeší plochy městské obytné v souvislosti s ochranou ovzduší.",
+        "modelovy_priklad": "Modelový příklad: Developer připravuje městský bytový projekt a odborník na ovzduší si u plochy městské obytné ověřuje, jaký limit se na ni vztahuje. Odkaz míří na ustanovení zrušené vyhlášky, takže od roku 2027 bude muset hledat výklad jinde. Do konce roku 2026 chyba nevadí.",
+        "model": "sonnet",
+        "datum": "2026-12-18"
       }
     },
     {
@@ -47272,7 +47921,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-18"
+    "datum_stavu": "2026-12-19"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -47322,7 +47971,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-18",
+    "datum_dat": "2026-12-19",
     "projednavanych_navrhu": 147,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
@@ -47379,7 +48028,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-18",
+    "datum": "2026-12-19",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
@@ -47397,7 +48046,7 @@
     }
   },
   "rozbor_stav": {
-    "s_rozborem": 281,
-    "bez_rozboru": 467
+    "s_rozborem": 353,
+    "bez_rozboru": 395
   }
 }
