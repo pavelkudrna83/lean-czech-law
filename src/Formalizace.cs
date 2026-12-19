@@ -186,10 +186,29 @@ public static partial class Formalizace
 
     /// <summary>Jsou přijaté všechny kusy předpisu: kusNN.json, nebo obě půlky kusNNa.json a kusNNb.json.</summary>
     public static bool VsechnyKusyPrijate(string slozka, int pocetKusu) => Enumerable.Range(1, pocetKusu).All(i =>
+        Prijaty(i.ToString("00"), c => File.Exists(Path.Combine(slozka, "kusy", $"kus{c}.json"))));
+
+    /// <summary>Kolik znaků textu jde do jednoho dotazu. Nad touto velikostí odpověď často nestihne časový limit.</summary>
+    public const int MaxZnakuDotazu = 2000;
+
+    /// <summary>Jestli je kus přijatý celý, nebo má přijaté obě poloviny. Polovina může být dál rozpůlená.</summary>
+    public static bool Prijaty(string cislo, Func<string, bool> maZaznam) =>
+        maZaznam(cislo) || (cislo.Length < 12 && Prijaty(cislo + "a", maZaznam) && Prijaty(cislo + "b", maZaznam));
+
+    /// <summary>Čísla částí kusu, které mají záznam: celý kus, nebo jeho poloviny v pořadí textu.</summary>
+    public static List<string> Casti(string cislo, Func<string, bool> maZaznam) =>
+        maZaznam(cislo) ? [cislo] : cislo.Length >= 12 ? [] : [.. Casti(cislo + "a", maZaznam), .. Casti(cislo + "b", maZaznam)];
+
+    /// <summary>Jestli se kus má rozpůlit ještě před dotazem. Jediný paragraf se nedělí.</summary>
+    public static bool Rozdelit(Kus kus) => kus.Paragrafy.Count > 1 && kus.Radky.Sum(r => r.Length) > MaxZnakuDotazu;
+
+    /// <summary>Rozpůlí kus podle počtu paragrafů.</summary>
+    public static (Kus A, Kus B) Pulky(Kus kus)
     {
-        string Soubor(string s) => Path.Combine(slozka, "kusy", $"kus{i:00}{s}.json");
-        return File.Exists(Soubor("")) || (File.Exists(Soubor("a")) && File.Exists(Soubor("b")));
-    });
+        var pul = kus.Paragrafy.Count / 2;
+        Kus Cast(List<string> paragrafy) => new(paragrafy, [.. kus.Radky.Where(r => paragrafy.Contains(Paragraf(r.Split('\t')[0])))]);
+        return (Cast([.. kus.Paragrafy.Take(pul)]), Cast([.. kus.Paragrafy.Skip(pul)]));
+    }
 
     /// <summary>Jméno sezení v ClaudePoolu: složka předpisu a kus, aby souběžné převody nesdílely sezení.</summary>
     public static string JmenoSezeni(string slozka, string kus) => $"pravo-formalizace-{Path.GetFileName(slozka.TrimEnd('/'))}-{kus}";
@@ -387,12 +406,27 @@ public static partial class Formalizace
         Prubeh.Zapis(slozka, kusy, "spuštěno, čeká na první kus");
 
         string Zaznam(string c) => Path.Combine(slozka, "kusy", $"kus{c}.json");
-        bool Hotovy(string c) => File.Exists(Zaznam(c)) || (File.Exists(Zaznam(c + "a")) && File.Exists(Zaznam(c + "b")));
+        bool MaZaznam(string c) => File.Exists(Zaznam(c));
 
-        // Zpracuje kus a vrátí, jestli byl přijat. Když ClaudePool nestihne odpovědět, kus rozpůlí a zkusí obě poloviny.
+        // Zpracuje obě poloviny kusu. Když některá neprojde, zapíše to ke kusu, aby se v dalším běhu zkusila znovu.
+        bool ZpracujPulky(Kus kus, string cislo, string popisPoradi)
+        {
+            var (a, b) = Pulky(kus);
+            var okA = Zpracuj(a, cislo + "a", popisPoradi + "a");
+            var okB = Zpracuj(b, cislo + "b", popisPoradi + "b");
+            var soubor = Path.Combine(slozka, "kusy", $"kus{cislo}.chyby.txt");
+            if (okA && okB) File.Delete(soubor);
+            else File.WriteAllText(soubor, "nepřijaté části: " + string.Join(", ", new[] { (okA, cislo + "a"), (okB, cislo + "b") }.Where(x => !x.Item1).Select(x => x.Item2)));
+            Prubeh.Zapis(slozka, kusy, $"kus {cislo} {(okA && okB ? "přijat" : "nepřijat, pokračuje se dalším")}");
+            return okA && okB;
+        }
+
+        // Zpracuje kus a vrátí, jestli byl přijat. Velký kus se půlí předem, menší až když ClaudePool nestihne odpovědět.
         bool Zpracuj(Kus kus, string cislo, string popisPoradi)
         {
             if (File.Exists(Zaznam(cislo))) { Doplnit(Zaznam(cislo), Path.Combine(lean, $"Kus{cislo}.lean")); return true; }
+            // Kus s některou přijatou částí pokračuje po částech, hotová práce se nepřevádí znovu.
+            if (Rozdelit(kus) || (kus.Paragrafy.Count > 1 && Casti(cislo, MaZaznam).Count > 0)) return ZpracujPulky(kus, cislo, popisPoradi);
             var modul = $"Pravo.{predpis.Modul}.Kus{cislo}";
             var jmeno = JmenoSezeni(predpis.Slozka, cislo);
             var paragrafy = Prubeh.Paragrafy(kus.Paragrafy);
@@ -442,15 +476,10 @@ public static partial class Formalizace
             {
                 var soubor = Path.Combine(koren, "lean", modul.Replace('.', '/') + ".lean");
                 if (File.Exists(soubor)) File.Delete(soubor);
-                if (timeout && kus.Paragrafy.Count > 1 && cislo.Length <= 3)
+                if (timeout && kus.Paragrafy.Count > 1)
                 {
-                    var pul = kus.Paragrafy.Count / 2;
-                    var a = new Kus([.. kus.Paragrafy.Take(pul)], [.. kus.Radky.Where(r => kus.Paragrafy.Take(pul).Contains(Paragraf(r.Split('\t')[0])))]);
-                    var b = new Kus([.. kus.Paragrafy.Skip(pul)], [.. kus.Radky.Where(r => kus.Paragrafy.Skip(pul).Contains(Paragraf(r.Split('\t')[0])))]);
                     Console.WriteLine($"  kus {cislo} nestihl odpověď, dělím ho na {cislo}a a {cislo}b");
-                    var okA = Zpracuj(a, cislo + "a", popisPoradi + "a");
-                    var okB = Zpracuj(b, cislo + "b", popisPoradi + "b");
-                    if (okA && okB) { if (File.Exists(chybySoubor)) File.Delete(chybySoubor); return true; }
+                    return ZpracujPulky(kus, cislo, popisPoradi);
                 }
                 File.WriteAllText(chybySoubor, string.Join("\n", posledniChyby));
                 Console.WriteLine($"  kus {cislo} nepřijat, chyby v kus{cislo}.chyby.txt");
@@ -485,10 +514,9 @@ public static partial class Formalizace
         {
             var cislo = (i + 1).ToString("00");
             if (jenKusy is not null && !jenKusy.Contains(cislo)) continue;
-            if (Hotovy(cislo))
+            if (Prijaty(cislo, MaZaznam))
             {
-                foreach (var c in new[] { cislo, cislo + "a", cislo + "b" })
-                    if (File.Exists(Zaznam(c))) Doplnit(Zaznam(c), Path.Combine(lean, $"Kus{c}.lean"));
+                foreach (var c in Casti(cislo, MaZaznam)) Doplnit(Zaznam(c), Path.Combine(lean, $"Kus{c}.lean"));
                 continue;
             }
             zpracovano++;

@@ -41,7 +41,7 @@ trap uklid EXIT
 "$AGE" -d -i "$KLIC" -o "$PRACE/odevzdavka.tar" "$SOUBOR" 2>/dev/null || konec 1 "Odevzdávku nejde dešifrovat naším klíčem."
 
 # Jen povolené cesty, žádné odkazy ani adresáře mimo kusy/ a lean/.
-POVOLENO='^(\./)?(kusy/|lean/|kusy/kus[0-9]{2}[ab]?\.(flowbiz|json)|lean/Kus[0-9]{2}[ab]?\.lean|denik\.json)$'
+POVOLENO='^(\./)?(kusy/|lean/|kusy/kus[0-9]{2}[ab]*\.(flowbiz|json)|lean/Kus[0-9]{2}[ab]*\.lean|denik\.json)$'
 tar -tvf "$PRACE/odevzdavka.tar" | awk '{print substr($1,1,1)}' | grep -qv '[-d]' && konec 1 "Odevzdávka obsahuje odkaz nebo zvláštní soubor."
 nepovolene="$(tar -tf "$PRACE/odevzdavka.tar" | grep -Ev "$POVOLENO" | grep -v '^\./$' || true)"
 [ -z "$nepovolene" ] || konec 1 "Odevzdávka obsahuje nepovolené soubory: $(echo "$nepovolene" | head -5 | tr '\n' ' ')"

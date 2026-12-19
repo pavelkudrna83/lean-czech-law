@@ -131,7 +131,7 @@ public static partial class Delegovani
 
     /// <summary>
     /// kontrola-odevzdavky &lt;úkol.json&gt; &lt;text.tsv&gt; &lt;adresář odevzdávky&gt;: zkontroluje odevzdávku bez spouštění čehokoli z ní.
-    /// Adresář má kusy/kusNN.flowbiz a lean/KusNN.lean (kus rozpůlený na NNa a NNb je v pořádku). Vrátí 1, když něco neprojde.
+    /// Adresář má kusy/kusNN.flowbiz a lean/KusNN.lean (kus rozpůlený na NNa a NNb, i opakovaně, je v pořádku). Vrátí 1, když něco neprojde.
     /// </summary>
     public static int Kontrola(string[] args)
     {
@@ -144,8 +144,9 @@ public static partial class Delegovani
         {
             var kus = kusy[int.Parse(cislo) - 1];
             if (Otisk(kus) != zadani["otisk"]!.GetValue<string>()) { chyby.Add($"kus {cislo}: vstup neodpovídá e-Sbírce"); continue; }
-            var casti = new[] { cislo, cislo + "a", cislo + "b" }.Where(c => File.Exists(Path.Combine(adresar, "kusy", $"kus{c}.flowbiz"))).ToList();
-            if (!casti.Contains(cislo) && !(casti.Contains(cislo + "a") && casti.Contains(cislo + "b"))) { chyby.Add($"kus {cislo}: chybí popis"); continue; }
+            bool MaPopis(string c) => File.Exists(Path.Combine(adresar, "kusy", $"kus{c}.flowbiz"));
+            var casti = Formalizace.Casti(cislo, MaPopis);
+            if (!Formalizace.Prijaty(cislo, MaPopis)) { chyby.Add($"kus {cislo}: chybí popis"); continue; }
             var popis = string.Join("\n", casti.Select(c => File.ReadAllText(Path.Combine(adresar, "kusy", $"kus{c}.flowbiz"))));
             var kotvy = kus.Radky.Select(r => r.Split('\t')[0]).ToHashSet();
             foreach (var c in casti)

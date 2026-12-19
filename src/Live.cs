@@ -325,9 +325,8 @@ public static class Live
         var vysledek = new List<KusLive>();
         foreach (var r in radky)
         {
-            var zaznamy = new[] { r.Kus, r.Kus + "a", r.Kus + "b" }
-                .Select(c => Path.Combine(slozkaPredpisu, "kusy", $"kus{c}.json"))
-                .Where(File.Exists).Select(f => JsonNode.Parse(File.ReadAllText(f))!).ToList();
+            string Zaznam(string c) => Path.Combine(slozkaPredpisu, "kusy", $"kus{c}.json");
+            var zaznamy = Formalizace.Casti(r.Kus, c => File.Exists(Zaznam(c))).Select(c => JsonNode.Parse(File.ReadAllText(Zaznam(c)))!).ToList();
             var (pravidel, scenaru, nalezu, potvrzeno) = Cisla(zaznamy, kontrola);
             vysledek.Add(new(r.Kus, r.Paragrafy, StavKusu(r.Stav), pravidel, scenaru, nalezu, potvrzeno));
         }

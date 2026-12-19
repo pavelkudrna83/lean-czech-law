@@ -102,15 +102,11 @@ public static class Prubeh
         {
             var c = (i + 1).ToString("00");
             var pars = Paragrafy(kusy[i].Paragrafy);
-            var json = Path.Combine(slozkaPredpisu, "kusy", $"kus{c}.json");
+            string Zaznam(string x) => Path.Combine(slozkaPredpisu, "kusy", $"kus{x}.json");
             var chyby = Path.Combine(slozkaPredpisu, "kusy", $"kus{c}.chyby.txt");
             int Nalezu(string f) => (JsonNode.Parse(File.ReadAllText(f))?["nalezy"] as JsonArray)?.Count ?? 0;
-            var pulA = Path.Combine(slozkaPredpisu, "kusy", $"kus{c}a.json");
-            var pulB = Path.Combine(slozkaPredpisu, "kusy", $"kus{c}b.json");
-            if (File.Exists(json))
-                radky.Add(new(c, pars, "prijato", Nalezu(json), ""));
-            else if (File.Exists(pulA) && File.Exists(pulB))
-                radky.Add(new(c, pars, "prijato", Nalezu(pulA) + Nalezu(pulB), ""));
+            if (Formalizace.Prijaty(c, x => File.Exists(Zaznam(x))))
+                radky.Add(new(c, pars, "prijato", Formalizace.Casti(c, x => File.Exists(Zaznam(x))).Sum(x => Nalezu(Zaznam(x))), ""));
             else if (prave.Contains($"kus {c}/"))
                 radky.Add(new(c, pars, "bezi", 0, ""));
             else if (File.Exists(chyby))
