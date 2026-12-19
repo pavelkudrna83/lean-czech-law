@@ -1020,6 +1020,29 @@ public static class Testy
             Rovno(true, Llm.JeUkonceny("""{"error":"Process stdout closed"}"""), "proces modelu ukončený při vypínání je výpadek");
             Rovno(false, Llm.JeVypadek(new AggregateException(new TaskCanceledException())), "vypršení času není výpadek");
             Rovno(500, Llm.ZClaudeJson("nesmysl").Status, "nečitelný výstup");
+
+            // Podvržený ClaudePool: /query vrací předané odpovědi, /alive předané stavy (poslední se opakuje).
+            int Stav((int Kod, string Telo) dotaz, params int[] zivy)
+            {
+                using var http = new HttpClient(new PodvrzenyPool(dotaz, zivy));
+                return Llm.Zeptej(http, "http://pool", "x", "dotaz", "opus").Status;
+            }
+            var rozestup = Llm.Rozestup;
+            Llm.Rozestup = TimeSpan.FromMilliseconds(1);
+            var zavreno = (500, """{"error":"Process stdout closed"}""");
+            Rovno(Llm.Obnoveno, Stav(zavreno, 0, 503, 200), "dotaz přerušený restartem počká na nový ClaudePool");
+            Rovno(Llm.Preruseno, Stav(zavreno, 200), "proces modelu skončil, ClaudePool běží dál");
+            Rovno(Llm.Obnoveno, Stav((0, ""), 0, 200), "spadlé spojení počká na nový ClaudePool");
+            Rovno(504, Stav((504, "timeout"), 200), "vypršení času se nebere jako výpadek");
+            Rovno(500, Stav((500, "jiná chyba"), 200), "jiná chyba se nebere jako výpadek");
+            Llm.Rozestup = rozestup;
+            Rovno(true, Llm.Rozestup >= TimeSpan.FromSeconds(10), "vypínající se ClaudePool má čas skončit");
+
+            var vypadky = new Llm.Preruseni();
+            Rovno(true, Enumerable.Range(0, 10).All(_ => vypadky.Zopakovat(Llm.Obnoveno)), "několik restartů za sebou kus nezahodí");
+            var ukonceni = new Llm.Preruseni();
+            Seznam(["True", "True", "True", "False"], [.. Enumerable.Range(0, 4).Select(_ => ukonceni.Zopakovat(Llm.Preruseno).ToString())], "opakovaně končící proces modelu se vzdá po třech");
+            Rovno(false, new Llm.Preruseni().Zopakovat(504), "vypršení času se neopakuje");
         });
 
         Bezpecne("Delegovani", () =>
@@ -1185,5 +1208,18 @@ public static class Testy
 
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
+    }
+}
+
+/// <summary>ClaudePool pro testy. Stav 0 znamená odmítnuté spojení.</summary>
+sealed class PodvrzenyPool((int Kod, string Telo) dotaz, int[] zivy) : HttpMessageHandler
+{
+    int _poradi;
+
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var (kod, telo) = request.RequestUri!.AbsolutePath == "/query" ? dotaz : (zivy[Math.Min(_poradi++, zivy.Length - 1)], "");
+        if (kod == 0) throw new HttpRequestException("odmítnuto", new System.Net.Sockets.SocketException(61));
+        return Task.FromResult(new HttpResponseMessage((System.Net.HttpStatusCode)kod) { Content = new StringContent(telo) });
     }
 }

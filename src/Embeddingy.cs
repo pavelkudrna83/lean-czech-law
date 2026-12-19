@@ -189,6 +189,7 @@ public static class Embeddingy
             var jmeno = $"pravo-posudek-{i}";
             Brzda.Pockej(http, url);
             var odp = Llm.Zeptej(http, url, jmeno, dotaz.ToString(), "opus");
+            for (var preruseni = new Llm.Preruseni(); preruseni.Zopakovat(odp.Status);) odp = Llm.Zeptej(http, url, jmeno, dotaz.ToString(), "opus");
             Llm.Konec(http, url, jmeno);
             if (odp.Status != 200) { Console.Error.WriteLine($"ClaudePool {odp.Status}: {odp.Text}"); return 1; }
             foreach (var (id, v) in Verdikty(odp.Text)) verdikty[id] = v;

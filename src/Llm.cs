@@ -45,26 +45,58 @@ public static class Llm
     /// <summary>Jestli odpověď s chybou říká, že proces modelu skončil uprostřed práce.</summary>
     public static bool JeUkonceny(string telo) => telo.Contains("Process stdout closed", StringComparison.Ordinal);
 
-    /// <summary>Počká, až ClaudePool po restartu zase odpovídá. Vrací false, když do limitu nenaběhl.</summary>
-    static bool PockejNaPool(HttpClient http, string url, TimeSpan limit)
+    /// <summary>Stav odpovědi, když proces modelu skončil uprostřed práce, ale ClaudePool sám běží dál.</summary>
+    public const int Preruseno = 502;
+
+    /// <summary>Jak dlouho se mezi dotazy na ClaudePool čeká. Vypínající se ClaudePool ještě několik sekund odpovídá.</summary>
+    public static TimeSpan Rozestup { get; set; } = TimeSpan.FromSeconds(15);
+
+    /// <summary>
+    /// Počká, až ClaudePool po restartu zase odpovídá. Vrací, jestli do limitu naběhl a jestli byl mezitím dole.
+    /// První dotaz jde až po <see cref="Rozestup"/>, aby za nový nepovažoval ten, který se teprve vypíná.
+    /// </summary>
+    static (bool Bezi, bool BylDole) PockejNaPool(HttpClient http, string url, TimeSpan limit)
     {
         Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] ClaudePool spadl nebo se restartuje, čekám na něj");
-        for (var konec = DateTime.Now + limit; DateTime.Now < konec; Thread.Sleep(TimeSpan.FromSeconds(10)))
-            try { if (http.GetAsync(url + "/alive").Result.IsSuccessStatusCode) return true; } catch (AggregateException) { }
-        return false;
+        var dole = false;
+        for (var konec = DateTime.Now + limit; DateTime.Now < konec;)
+        {
+            Thread.Sleep(Rozestup);
+            try { if (http.GetAsync(url + "/alive").Result.IsSuccessStatusCode) return (true, dole); } catch (AggregateException) { }
+            dole = true;
+        }
+        return (false, dole);
     }
 
-    /// <summary>Pošle dotaz a vrátí stav (200 v pořádku, 504 vypršel čas, 503 obnoveno po výpadku, jinak chyba) a text odpovědi.</summary>
+    /// <summary>
+    /// Kolik přerušení už jeden dotaz přežil. Výpadek ClaudePoolu nic neříká o dotazu, takže se po něm opakuje skoro
+    /// bez omezení. Když proces modelu končí při běžícím ClaudePoolu, může za to i dotaz sám a stačí tři opakování.
+    /// </summary>
+    public sealed class Preruseni
+    {
+        int _vypadku, _ukonceni;
+
+        /// <summary>Jestli se má dotaz s tímto stavem poslat znovu od začátku.</summary>
+        public bool Zopakovat(int status) => status switch
+        {
+            Obnoveno => ++_vypadku <= 20,
+            Preruseno => ++_ukonceni <= 3,
+            _ => false,
+        };
+    }
+
+    /// <summary>Pošle dotaz a vrátí stav (200 v pořádku, 504 vypršel čas, 503 obnoveno po výpadku, 502 proces modelu skončil, jinak chyba) a text odpovědi.</summary>
     public static Odpoved Zeptej(HttpClient http, string url, string jmeno, string prompt, string model)
     {
         if (!PresClaudeCode)
         {
             HttpResponseMessage odp;
             try { odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = prompt, ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result; }
-            catch (AggregateException e) when (JeVypadek(e) && PockejNaPool(http, url, TimeSpan.FromMinutes(30))) { return new Odpoved(Obnoveno, "ClaudePool se restartoval"); }
+            catch (AggregateException e) when (JeVypadek(e) && PockejNaPool(http, url, TimeSpan.FromMinutes(30)).Bezi) { return new Odpoved(Obnoveno, "ClaudePool se restartoval"); }
             var telo = odp.Content.ReadAsStringAsync().Result;
             // Při vypínání ClaudePoolu skončí rozdělaný dotaz chybou 500, i když spojení ještě drží.
-            if ((int)odp.StatusCode == 500 && JeUkonceny(telo)) return new Odpoved(PockejNaPool(http, url, TimeSpan.FromMinutes(30)) ? Obnoveno : 500, telo);
+            if ((int)odp.StatusCode == 500 && JeUkonceny(telo))
+                return new Odpoved(PockejNaPool(http, url, TimeSpan.FromMinutes(30)) switch { (false, _) => 500, (_, true) => Obnoveno, _ => Preruseno }, telo);
             if (!odp.IsSuccessStatusCode) return new Odpoved((int)odp.StatusCode, telo);
             return new Odpoved(200, JsonNode.Parse(telo)?["result"]?.GetValue<string>() ?? "");
         }

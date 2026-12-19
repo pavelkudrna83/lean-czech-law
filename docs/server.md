@@ -130,7 +130,8 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
   Lean od modelu se překládá v kontejneru OrbStacku bez sítě, bez roota, jen pro čtení a s omezenou pamětí
   (`server/lake-kontejner.sh` místo `lake`, image ze `server/kontejner/`, jeden kus asi deset sekund). Model se
   volá mimo kontejner, do kontejneru jde jen hotový soubor. OrbStack skript zapne, když neběží, a vypne ho, když
-  je fronta hotová. Na timeout ClaudePoolu se kus rozpůlí na `NNa` a `NNb`.
+  je fronta hotová. Na timeout ClaudePoolu se kus rozpůlí na `NNa` a `NNb`. Kus přerušený restartem
+  ClaudePoolu se po jeho naběhnutí pošle hned znovu a do počtu opakování se nepočítá.
 - Po posledním kusu skript pustí `zverejni` (kontrola nálezů druhým modelem do `zverejnit.json`), přijaté kusy
   a moduly zkopíruje do `kod/` a předpis obarví. Denní běh pak nálezy předá webu v `pravo-souhrn.json`.
 - Hlášení (hotový předpis, selhání nejvýš jednou za den) jdou do `/Users/server/pravo-lean/formalizace-hlaseni.jsonl`.

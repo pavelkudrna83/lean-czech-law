@@ -218,7 +218,7 @@ public static partial class Formalizace
                 Brzda.Pockej(http, url);
                 var dotaz = PromptKontroly(predpis, davka, text);
                 var odp = Llm.Zeptej(http, url, jmeno, dotaz, model);
-                if (odp.Status == Llm.Obnoveno) odp = Llm.Zeptej(http, url, jmeno, dotaz, model);
+                for (var preruseni = new Llm.Preruseni(); preruseni.Zopakovat(odp.Status);) odp = Llm.Zeptej(http, url, jmeno, dotaz, model);
                 var vysledek = odp.Text;
                 var a = vysledek.IndexOf('[');
                 var b = vysledek.LastIndexOf(']');
@@ -402,7 +402,7 @@ public static partial class Formalizace
             Vystup? prijaty = null;
             List<string> posledniChyby = [];
             var timeout = false;
-            var vypadku = 0;
+            var preruseni = new Llm.Preruseni();
             try
             {
                 for (var pokus = 1; pokus <= pokusu && prijaty is null; pokus++)
@@ -410,7 +410,7 @@ public static partial class Formalizace
                     if (Brzda.Pockej(http, url, t => Prubeh.Zapis(slozka, kusy, t)))
                         Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
                     var odp = Llm.Zeptej(http, url, jmeno, dotaz, model);
-                    if (odp.Status == Llm.Obnoveno && vypadku++ < 3)
+                    if (preruseni.Zopakovat(odp.Status))
                     {
                         dotaz = Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare);
                         pokus--;
