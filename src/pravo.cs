@@ -23,6 +23,7 @@
 #:include Zakony.cs
 #:include Slovnik.cs
 #:include Llm.cs
+#:include Brzda.cs
 #:include Delegovani.cs
 #:include Embeddingy.cs
 #:include ../tests/Testy.cs

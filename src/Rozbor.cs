@@ -118,6 +118,7 @@ public static class Rozbor
                 var podleId = davka.ToDictionary(n => n["id"]!.GetValue<string>());
                 try
                 {
+                    Brzda.Pockej(http, url);
                     var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = Prompt(davka), ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
                     var telo = odp.Content.ReadAsStringAsync().Result;
                     if (!odp.IsSuccessStatusCode) { Console.WriteLine($"  ClaudePool {(int)odp.StatusCode}: {telo[..Math.Min(200, telo.Length)]}"); continue; }

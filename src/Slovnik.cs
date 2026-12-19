@@ -351,6 +351,7 @@ public static partial class Obarveni
                         ? new JsonObject { ["name"] = "pravo-lean-obarveni", ["prompt"] = Prompt(slovnik, puvodni, radky), ["model"] = model }
                         : new JsonObject { ["model"] = model, ["stream"] = false, ["think"] = false, ["options"] = new JsonObject { ["num_ctx"] = 32768, ["temperature"] = 0, ["num_predict"] = 4096 },
                             ["messages"] = new JsonArray(new JsonObject { ["role"] = "user", ["content"] = Prompt(slovnik, puvodni, radky) }) };
+                    if (ollama is null) Brzda.Pockej(http, url);
                     var odp = http.PostAsync(ollama is null ? url + "/query" : ollama + "/api/chat", new StringContent(dotaz.ToJsonString(), Encoding.UTF8, "application/json")).Result;
                     var telo = odp.Content.ReadAsStringAsync().Result;
                     if (!odp.IsSuccessStatusCode) { Console.WriteLine($"  {jmeno} pokus {pokus}: {(ollama is null ? "ClaudePool" : "Ollama")} {(int)odp.StatusCode}"); continue; }

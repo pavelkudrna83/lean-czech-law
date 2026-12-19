@@ -215,6 +215,7 @@ public static partial class Formalizace
             var jmeno = JmenoSezeni(slozka, "kontrola");
             try
             {
+                Brzda.Pockej(http, url);
                 var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = PromptKontroly(predpis, davka, text), ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
                 var vysledek = JsonNode.Parse(odp.Content.ReadAsStringAsync().Result)?["result"]?.GetValue<string>() ?? "";
                 var a = vysledek.IndexOf('[');
@@ -403,6 +404,8 @@ public static partial class Formalizace
             {
                 for (var pokus = 1; pokus <= pokusu && prijaty is null; pokus++)
                 {
+                    if (Brzda.Pockej(http, url, t => Prubeh.Zapis(slozka, kusy, t)))
+                        Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
                     var odp = Llm.Zeptej(http, url, jmeno, dotaz, model);
                     if (odp.Status != 200)
                     {

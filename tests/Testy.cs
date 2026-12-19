@@ -1037,6 +1037,33 @@ public static class Testy
             Rovno(5, Embeddingy.Vzorek([1, 2, 3, 4, 5], 9, 7).Count, "vzorek větší než seznam vrátí celý seznam");
         });
 
+        Bezpecne("Brzda", () =>
+        {
+            var den = new DateTimeOffset(2026, 12, 18, 12, 2, 0, TimeSpan.FromHours(1));
+            var noc = new DateTimeOffset(2026, 12, 18, 2, 0, 0, TimeSpan.FromHours(1));
+            var obnova5h = den.AddMinutes(78).ToUnixTimeSeconds();
+            var obnovaTyden = den.AddDays(6).ToUnixTimeSeconds();
+            System.Text.Json.Nodes.JsonNode Limity(double pet, long petDo, double tyden, long tydenDo) => System.Text.Json.Nodes.JsonNode.Parse(
+                $$$"""{"utilization":0,"resetsAt":0,"hasData":true,"fiveHour":{"utilization":{{{pet.ToString(System.Globalization.CultureInfo.InvariantCulture)}}},"resetsAt":{{{petDo}}},"status":"allowed"},"sevenDay":{"utilization":{{{tyden.ToString(System.Globalization.CultureInfo.InvariantCulture)}}},"resetsAt":{{{tydenDo}}},"status":"allowed"}}""")!;
+            var v = Brzda.Posud(Limity(0.9, obnova5h, 0.15, obnovaTyden), den, 0.8, 0.95, 0.8);
+            Rovno(true, v.Cekat, "přes den 5h okno nad 80 % brzdí");
+            Rovno(obnova5h, v.Do.ToUnixTimeSeconds(), "čeká do obnovení 5h okna");
+            Rovno(false, Brzda.Posud(Limity(0.79, obnova5h, 0.15, obnovaTyden), den, 0.8, 0.95, 0.8).Cekat, "pod prahem se nebrzdí");
+            Rovno(false, Brzda.Posud(Limity(0.9, noc.AddHours(1).ToUnixTimeSeconds(), 0.15, obnovaTyden), noc, 0.8, 0.95, 0.8).Cekat, "v noci smí 5h okno do 95 %");
+            Rovno(true, Brzda.Posud(Limity(0.96, noc.AddHours(1).ToUnixTimeSeconds(), 0.15, obnovaTyden), noc, 0.8, 0.95, 0.8).Cekat, "v noci nad 95 % brzdí");
+            var tyden = Brzda.Posud(Limity(0.9, obnova5h, 0.85, obnovaTyden), den, 0.8, 0.95, 0.8);
+            Rovno(obnovaTyden, tyden.Do.ToUnixTimeSeconds(), "plný týden čeká do obnovení týdne, ne jen 5h okna");
+            Rovno(true, Brzda.Posud(Limity(0.1, obnova5h, 0.85, obnovaTyden), noc, 0.8, 0.95, 0.8).Cekat, "týden nad 80 % brzdí i v noci");
+            Rovno(false, Brzda.Posud(Limity(0.99, den.AddMinutes(-1).ToUnixTimeSeconds(), 0.15, obnovaTyden), den, 0.8, 0.95, 0.8).Cekat, "okno po obnovení už nebrzdí");
+            Rovno(false, Brzda.Posud(System.Text.Json.Nodes.JsonNode.Parse("""{"utilization":0,"resetsAt":0,"hasData":false}"""), den, 0.8, 0.95, 0.8).Cekat, "bez údajů o oknech se nebrzdí");
+            Rovno(false, Brzda.Posud(null, den, 0.8, 0.95, 0.8).Cekat, "nedostupný ClaudePool nebrzdí");
+            Rovno(true, Brzda.JeDen(den.AddHours(-5)), "7:02 je den");
+            Rovno(false, Brzda.JeDen(den.AddHours(11)), "23:02 je noc");
+            Rovno(true, Brzda.Text(v).StartsWith("čeká na obnovení kvóty Claude do "), "text stavu");
+            Rovno("Správní řád: čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)",
+                Live.Prave("čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)", "Správní řád"), "čekání na kvótu je vidět na živé stránce");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

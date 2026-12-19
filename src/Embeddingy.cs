@@ -187,6 +187,7 @@ public static class Embeddingy
                 dotaz.Append($"\n### Dvojice {j}\nA) {dvojice[j].A}: {T(dvojice[j].A)}\nB) {dvojice[j].B}: {T(dvojice[j].B)}\n");
             }
             var jmeno = $"pravo-posudek-{i}";
+            Brzda.Pockej(http, url);
             var odp = Llm.Zeptej(http, url, jmeno, dotaz.ToString(), "opus");
             Llm.Konec(http, url, jmeno);
             if (odp.Status != 200) { Console.Error.WriteLine($"ClaudePool {odp.Status}: {odp.Text}"); return 1; }
