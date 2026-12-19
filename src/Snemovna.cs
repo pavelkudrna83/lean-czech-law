@@ -32,6 +32,43 @@ public static class Snemovna
     public static string Reseni(string? opravaVeSbirce, bool maTisk) =>
         opravaVeSbirce is "opraveno" or "zrusi_se" ? "opraveno" : maTisk ? "tisk" : opravaVeSbirce == "trva" ? "trva" : "nikdo";
 
+    /// <summary>Fáze projednávání z pohledu poslance: <c>ceka</c> před druhým čtením, <c>ted</c> ve druhém čtení, kdy jde podat
+    /// pozměňovací návrh, <c>po</c> po něm. Garanční výbor (54, 55) jedná o už podaných pozměňovacích návrzích, patří tedy za druhé čtení.
+    /// Neznámý stav se počítá jako <c>ceka</c>.</summary>
+    public static string Faze(int typStavu) => typStavu switch
+    {
+        2 or 3 or 4 or 72 => "ted",
+        5 or 8 or 12 or 13 or 14 or 21 or 54 or 55 or 63 or 64 or 73 or 74 or 75 or 76 => "po",
+        _ => "ceka",
+    };
+
+    /// <summary>Z více tisků rozhoduje ten, u kterého jde ještě něco udělat: druhé čtení, pak návrh, který na něj čeká.</summary>
+    public static string? NejdulezitejsiFaze(IEnumerable<string?> faze)
+    {
+        var vse = faze.ToList();
+        return new[] { "ted", "ceka", "po" }.FirstOrDefault(vse.Contains);
+    }
+
+    /// <summary>Fáze nálezu pro filtr na webu: u nálezu s návrhem ve Sněmovně fáze návrhu, jinak přímo stav řešení.</summary>
+    public static string FazeNalezu(string reseni, IEnumerable<string?> fazeTisku) =>
+        reseni == "tisk" ? NejdulezitejsiFaze(fazeTisku) ?? "ceka" : reseni;
+
+    /// <summary>Garanční výbor každého tisku (id orgánu): přikázaný má přednost před jen doporučeným, novější před starším.
+    /// Sloupce hist_vybory: 1 orgán, 2 druh (1 doporučený, 2 přikázaný garanční, 3 další výbor), 3 řádek historie. Sloupce hist: 0 řádek, 1 tisk.</summary>
+    public static Dictionary<long, int> GarancniVybory(IEnumerable<string[]> hist, IEnumerable<string[]> histVybory)
+    {
+        var tiskPodleRadku = new Dictionary<long, long>();
+        foreach (var r in hist) if (r.Length > 1 && long.TryParse(r[0], out var id) && long.TryParse(r[1], out var tisk)) tiskPodleRadku[id] = tisk;
+        var nejlepsi = new Dictionary<long, (int Druh, long Radek, int Organ)>();
+        foreach (var r in histVybory)
+        {
+            if (r.Length < 4 || !int.TryParse(r[1], out var organ) || !int.TryParse(r[2], out var druh) || druh is not (1 or 2)
+                || !long.TryParse(r[3], out var radek) || !tiskPodleRadku.TryGetValue(radek, out var tisk)) continue;
+            if (!nejlepsi.TryGetValue(tisk, out var n) || (druh, radek).CompareTo((n.Druh, n.Radek)) > 0) nejlepsi[tisk] = (druh, radek, organ);
+        }
+        return nejlepsi.ToDictionary(n => n.Key, n => n.Value.Organ);
+    }
+
     public static int Spust(string slozkaTisku, string nalezySoubor)
     {
         var typStavu = Unl(Path.Combine(slozkaTisku, "typ_stavu.unl")).ToDictionary(r => int.Parse(r[0]), r => r[1]);
@@ -51,6 +88,10 @@ public static class Snemovna
             foreach (var cit in Pravidla.CitovanePredpisy(t.UplnyNazev))
                 (podleCitace.TryGetValue(cit, out var l) ? l : podleCitace[cit] = []).Add(t);
 
+        // Bez souborů historie (starší rozbalená data) se jen neuvede výbor.
+        var histVybory = Path.Combine(slozkaTisku, "hist_vybory.unl");
+        var vybory = File.Exists(histVybory) ? GarancniVybory(Unl(Path.Combine(slozkaTisku, "hist.unl")), Unl(histVybory)) : [];
+
         var doc = JsonNode.Parse(File.ReadAllText(nalezySoubor))!;
         int sTiskem = 0;
         var podleKategorie = new SortedDictionary<string, Dictionary<string, int>>();
@@ -60,6 +101,7 @@ public static class Snemovna
             var maTisk = citace is not null && podleCitace.ContainsKey(citace);
             var reseni = Reseni(n["oprava_ve_sbirce"]?["stav"]?.GetValue<string>(), maTisk);
             n["reseni"] = reseni;
+            n["faze"] = FazeNalezu(reseni, maTisk ? podleCitace[citace!].Select(t => Faze(TypStavu(t))) : []);
             var kat = n["kategorie"]?.GetValue<string>() ?? "";
             var rk = podleKategorie.TryGetValue(kat, out var x) ? x : podleKategorie[kat] = new() { ["opraveno"] = 0, ["tisk"] = 0, ["trva"] = 0, ["nikdo"] = 0 };
             rk[reseni]++;
@@ -72,6 +114,8 @@ public static class Snemovna
                 ["nazev"] = t.Nazev,
                 ["uplny_nazev"] = t.UplnyNazev,
                 ["stav"] = typStavu.GetValueOrDefault(TypStavu(t), ""),
+                ["faze"] = Faze(TypStavu(t)),
+                ["vybor_organ"] = vybory.TryGetValue(t.Id, out var organ) ? organ : null,
                 ["predlozeno"] = t.Predlozeno?.ToString("yyyy-MM-dd"),
                 ["vladni"] = t.Druh == 1,
                 ["url"] = $"https://www.psp.cz/sqw/historie.sqw?o={cisloObdobi}&t={t.Cislo}",

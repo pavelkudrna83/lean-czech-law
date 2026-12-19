@@ -127,6 +127,16 @@ if dotnet run src/souhrn.cs -- "$fx" "$tmp/nenalezeno/s.html" >/dev/null 2>&1; t
 # Snímek HTML výstupu hlídá, že se HTML nemění bez záměru.
 [ "$(jq '.formalizace | length' "$tmp/s.json")" = "1" ] && ok "formalizace v JSON pro web" || bad "formalizace v JSON chybí"
 [ "$(jq -r '.formalizace[0].nalezy[0].typ' "$tmp/s.json")" = "svinarna" ] && ok "nález formalizace nese typ" || bad "typ nálezu formalizace"
+# Příběh jde na web bez pracovního označení.
+mkdir -p "$tmp/pribeh/x"
+jq '.nalezy[0].lean = {veta: "A.b", tvrzeni: "Failing (sviňárna): člověk přijde o práci."}' tests/fixtures/formalizace/500-2004/zverejnit.json > "$tmp/pribeh/x/zverejnit.json"
+PRAVO_FORMALIZACE="$tmp/pribeh" dotnet run src/souhrn.cs -- "$fx" "$tmp/p.html" "$tmp/p.json" >/dev/null
+[ "$(jq -r '.formalizace[0].nalezy[0].lean.tvrzeni' "$tmp/p.json")" = "Člověk přijde o práci." ] && ok "příběh bez pracovního označení" || bad "příběh má pracovní označení"
+# Nález zapsaný dvakrát pod stejným id jde na web jednou.
+cp -R tests/fixtures/formalizace "$tmp/form"
+for f in "$tmp"/form/*/zverejnit.json; do jq '.nalezy += [.nalezy[0]] | .kontrola.celkem += 1 | .kontrola.potvrzeno += 1' "$f" > "$tmp/f" && mv "$tmp/f" "$f"; done
+PRAVO_FORMALIZACE="$tmp/form" dotnet run src/souhrn.cs -- "$fx" "$tmp/d.html" "$tmp/d.json" >/dev/null
+[ "$(jq -c .formalizace "$tmp/d.json")" = "$(jq -c .formalizace "$tmp/s.json")" ] && ok "zdvojený nález se počítá jednou" || bad "zdvojený nález"
 [ "$(jq -r '.formalizace[0].zneniK' "$tmp/s.json")" = "2026-12-15" ] && ok "znění formalizace" || bad "znění formalizace"
 [ "$(jq -r '.pokryti.skupiny[1].vrstvy[0].nazev' "$tmp/s.json")" = "Nejvyšší správní soud" ] && ok "pokrytí vrstev v JSON" || bad "pokrytí vrstev v JSON chybí"
 
@@ -142,6 +152,21 @@ jq '(.nalezy[] | select(.zdroj.citace=="101/2001 Sb.") | .reseni) = "opraveno"' 
 PRAVO_ZAKONY=tests/fixtures/zakony.json dotnet run src/souhrn.cs -- "$tmp/opr.json" "$tmp/opr.html" "$tmp/opr-s.json" >/dev/null || bad "generátor pro opravený zákon selhal"
 jq -e '.zakony[]|select(.citace=="101/2001 Sb.")|.nalezu == 0' "$tmp/opr-s.json" >/dev/null && ok "zákon jen s opravenými nálezy má 0 trvajících" || bad "opravené nálezy se počítají u zákona"
 jq -e '.zakony[]|select(.citace=="500/2004 Sb.")|.nalezu == 0 and (.oblasti|length) == 2' "$tmp/s.json" >/dev/null && ok "zákon bez nálezu má 0 a své oblasti" || bad "zákon bez nálezu nebo oblasti"
+
+# Filtry pro web: fáze a příčina u nálezu, zařazení jen u předpisů se zveřejněným nálezem.
+jq -e '[.oddily[].typy[].predpisy[].nalezy[].faze] | length > 0 and all(IN("nikdo","trva","ceka","ted","po","opraveno"))' "$tmp/s.json" >/dev/null && ok "každý nález má známou fázi" || bad "nález bez fáze nebo neznámá fáze"
+jq -e '.oddily[] | .klic as $k | [.typy[].predpisy[].nalezy[].faze] | if $k=="tisk" then all(IN("ceka","ted","po")) else all(. == $k) end' "$tmp/s.json" | grep -q false && bad "fáze neodpovídá oddílu" || ok "fáze odpovídá oddílu"
+jq -e '[.oddily[].typy[].predpisy[].nalezy[]|select(.pricina=="51/2003 Sb.")]|length > 0' "$tmp/s.json" >/dev/null && ok "příčina je cíl odkazu" || bad "příčina chybí"
+jq -e '.zarazeni.predpisy | has("101/2001 Sb.") and (has("999/2099 Sb.")|not)' "$tmp/s.json" >/dev/null && ok "zařazení jen u předpisů s nálezem" || bad "zařazení předpisů"
+jq -e '.zarazeni.predpisy["500/2004 Sb."].obory == ["urady-a-obce"]' "$tmp/s.json" >/dev/null && ok "zařazený je i předpis převedený do logiky" || bad "převedený předpis nemá zařazení"
+jq 'del(.zarazeni) | del(.nalezy[].faze)' "$fx" > "$tmp/stare.json"
+dotnet run src/souhrn.cs -- "$tmp/stare.json" "$tmp/stare.html" "$tmp/stare-s.json" >/dev/null && jq -e '(has("zarazeni")|not) and ([.oddily[]|select(.klic=="tisk")|.typy[].predpisy[].nalezy[].faze]|all(.=="ceka"))' "$tmp/stare-s.json" >/dev/null && ok "data bez zařazení projdou" || bad "data bez zařazení"
+
+# Předpis, který se už nedá použít na nový případ, není v chybách a má svou skupinu i s dokladem. Nejistý v chybách zůstává.
+jq -e '(.minulost|length)==1 and (.minulost[0]|.citace=="79/2007 Sb." and .pocet==2 and .cile==["242/2004 Sb."] and (.doklad.text|length)>0 and (.doklad.url|endswith("#par_3-odst_6")))' "$tmp/s.json" >/dev/null && ok "předpis jen pro minulost má svou skupinu s dokladem" || bad "skupina minulost"
+jq -e '[.oddily[].typy[].predpisy[].citace]|index("79/2007 Sb.") == null' "$tmp/s.json" >/dev/null && ok "předpis jen pro minulost není v chybách" || bad "předpis jen pro minulost je v chybách"
+jq -e '.nejistePouziti == 1 and ([.oddily[].typy[].predpisy[].nalezy[]|select(.pouziti)]|length) == 1' "$tmp/s.json" >/dev/null && ok "nejistý nález zůstává v chybách a je označený" || bad "nejistý nález"
+[ "$(jq '.nalezuVse' "$tmp/s.json")" = "$(jq '.problemuVcetneOpravenych + .zamernych + ([.minulost[].pocet]|add)' "$tmp/s.json")" ] && ok "všechny nálezy = chyby + záměrné + minulost" || bad "součet skupin nesedí"
 
 # Kontrakt generátor -> web: web testuje načtení JSON vyrobeného z této fixture. Kopie ve webu musí odpovídat výstupu generátoru.
 # Cestu lze změnit proměnnou WEB_FIXTURE, UPDATE_GOLDEN=1 kopii přepíše.

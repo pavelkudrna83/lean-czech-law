@@ -1063,7 +1063,8 @@
         "prechodny_stav": false,
         "duvod": "Vadu řeší připravovaná novela.",
         "nikdo_neresi": false
-      }
+      },
+      "faze": "ted"
     },
     {
       "id": "N0103",
@@ -1114,7 +1115,8 @@
       "dopad": {
         "popis": "Dopad nelze určit.",
         "prechodny_stav": false
-      }
+      },
+      "faze": "po"
     },
     {
       "id": "N0104",
@@ -1230,6 +1232,14 @@
         "prechodny_stav": false,
         "duvod": "Je čas to opravit.",
         "nikdo_neresi": false
+      },
+      "pouziti": {
+        "skupina": "nejiste",
+        "ustanoveni": "§ 1",
+        "text": "Ve věcech finančních náhrad, na které vznikl nárok podle zákona č. 87/1991 Sb., o mimosoudních rehabilitacích",
+        "url": "https://e-sbirka.gov.cz/sb/2001/106#par_1",
+        "vysvetleni": "Zákon určuje úřady pro náhrady podle zákona o mimosoudních rehabilitacích. Z jeho textu nejde poznat, jestli ještě může přijít nová žádost.",
+        "podle": "text"
       }
     },
     {
@@ -1402,6 +1412,956 @@
       "popis": "Smyšlený popis nálezu 111.",
       "typ_odkazu": "predpis",
       "citace_v_textu": "§ 3"
+    },
+    {
+      "id": "NC50BEC83",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "79/2007 Sb.",
+        "nazev": "Nařízení vlády o podmínkách provádění agroenvironmentálních opatření",
+        "druh": "NARIZVLA",
+        "eli": "/eli/cz/sb/2007/79/2023-04-01",
+        "kotva": "par_7-odst_3-pism_c",
+        "ustanoveni": "§ 7 odst. 3 písm. c)",
+        "text": "c) uplatňováno agroenvironmentální opatření podle § 2 odst. 1 písm. a) nebo e) nařízení vlády č. 242/2004 Sb.",
+        "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_7-odst_3-pism_c"
+      },
+      "cil": {
+        "citace": "242/2004 Sb.",
+        "nazev": "Nařízení vlády o podmínkách provádění opatření na podporu rozvoje mimoprodukčních funkcí zemědělství spočívajících v ochraně složek životního prostředí (o provádění agroenvironmentálních opatření)",
+        "druh": "NARIZVLA",
+        "eli": "/eli/cz/sb/2004/242/0000-00-00",
+        "kotva": "par_2-odst_1-pism_a",
+        "ustanoveni": "§ 2 odst. 1 písm. a)",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2004/242/0000-00-00#par_2-odst_1-pism_a"
+      },
+      "zruseno": {
+        "kdy": "2024-01-01",
+        "cim": null
+      },
+      "roky_rozbito": 3,
+      "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "typ_odkazu": "JINEUSTAN",
+      "citace_v_textu": "§ 2 odst. 1 písm. a)",
+      "oprava_ve_sbirce": {
+        "stav": "bez_novely"
+      },
+      "reseni": "nikdo",
+      "dopad": {
+        "od": "2024-01-01",
+        "do": null,
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Opravu nikdo nevyhlásil ani nenavrhl, takže konec není v dohledu.",
+        "prechodny_stav": false,
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Ve Sbírce ani ve Sněmovně se oprava nechystá. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "nikdo_neresi": true
+      },
+      "doklady": {
+        "zruseni": [
+          {
+            "predpis": "276/2023 Sb.",
+            "nazev": "Zákon o zrušení obsoletních právních předpisů",
+            "ucinnost_predpisu": "2024-01-01",
+            "ustanoveni": "§ 1 bod 3863",
+            "cely_predpis": true,
+            "casova_platnost": false,
+            "text": "3863. Nařízení vlády č. 242/2004 Sb., o podmínkách provádění opatření na podporu rozvoje mimoprodukčních funkcí zemědělství spočívajících v ochraně složek životního prostředí (o provádění agroenvironmentálních opatření).",
+            "url": "https://e-sbirka.gov.cz/sb/2023/276/0000-00-00#par_1-bod_3863"
+          }
+        ],
+        "zruseni_stav": "dolozeno",
+        "nastupce": [],
+        "zminky_v_rusicim": [],
+        "pripominkove_rizeni": {
+          "stav": "neovereno",
+          "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
+          "kde_hledat": "https://odok.gov.cz/portal/veklep/"
+        }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Nařízení 242/2004 Sb. zrušil zákon 276/2023 Sb. o zrušení obsoletních předpisů (§ 1 bod 3863) k 1. 1. 2024. Nástupce není uveden a nařízení 79/2007 Sb. se na něj stále odvolává v podmínce pro agroenvironmentální opatření.",
+        "komu_vadi": "Zemědělci žádající o agroenvironmentální dotace a úřady, které žádosti posuzují.",
+        "modelovy_priklad": "Modelový příklad: Zemědělec chce doložit, že na jeho pozemku bylo uplatňováno agroenvironmentální opatření podle § 2 odst. 1 písm. a) zrušeného nařízení. Podmínka míří na paragraf, který už neexistuje, takže úřad musí vykládat, co se tím myslí. Jde ale o dosluhující předpis z dřívějšího programového období, takže dopad bude spíše u starších závazků.",
+        "model": "sonnet",
+        "datum": "2026-12-13"
+      },
+      "pouziti": {
+        "skupina": "minulost",
+        "ustanoveni": "§ 3 odst. 6",
+        "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy",
+        "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
+        "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
+        "podle": "text"
+      }
+    },
+    {
+      "id": "NBFD2EA09",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "79/2007 Sb.",
+        "nazev": "Nařízení vlády o podmínkách provádění agroenvironmentálních opatření",
+        "druh": "NARIZVLA",
+        "eli": "/eli/cz/sb/2007/79/2023-04-01",
+        "kotva": "par_7-odst_3-pism_c",
+        "ustanoveni": "§ 7 odst. 3 písm. c)",
+        "text": "c) uplatňováno agroenvironmentální opatření podle § 2 odst. 1 písm. a) nebo e) nařízení vlády č. 242/2004 Sb.",
+        "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_7-odst_3-pism_c"
+      },
+      "cil": {
+        "citace": "242/2004 Sb.",
+        "nazev": "Nařízení vlády o podmínkách provádění opatření na podporu rozvoje mimoprodukčních funkcí zemědělství spočívajících v ochraně složek životního prostředí (o provádění agroenvironmentálních opatření)",
+        "druh": "NARIZVLA",
+        "eli": "/eli/cz/sb/2004/242/0000-00-00",
+        "kotva": "par_2-odst_1-pism_e",
+        "ustanoveni": "§ 2 odst. 1 písm. e)",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2004/242/0000-00-00#par_2-odst_1-pism_e"
+      },
+      "zruseno": {
+        "kdy": "2024-01-01",
+        "cim": null
+      },
+      "roky_rozbito": 3,
+      "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "typ_odkazu": "JINEUSTAN",
+      "citace_v_textu": "e)",
+      "oprava_ve_sbirce": {
+        "stav": "bez_novely"
+      },
+      "reseni": "nikdo",
+      "dopad": {
+        "od": "2024-01-01",
+        "do": null,
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2024. Opravu nikdo nevyhlásil ani nenavrhl, takže konec není v dohledu.",
+        "prechodny_stav": false,
+        "duvod": "Odkaz míří na zrušený předpis už 2 roky. Ve Sbírce ani ve Sněmovně se oprava nechystá. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "nikdo_neresi": true
+      },
+      "doklady": {
+        "zruseni": [
+          {
+            "predpis": "276/2023 Sb.",
+            "nazev": "Zákon o zrušení obsoletních právních předpisů",
+            "ucinnost_predpisu": "2024-01-01",
+            "ustanoveni": "§ 1 bod 3863",
+            "cely_predpis": true,
+            "casova_platnost": false,
+            "text": "3863. Nařízení vlády č. 242/2004 Sb., o podmínkách provádění opatření na podporu rozvoje mimoprodukčních funkcí zemědělství spočívajících v ochraně složek životního prostředí (o provádění agroenvironmentálních opatření).",
+            "url": "https://e-sbirka.gov.cz/sb/2023/276/0000-00-00#par_1-bod_3863"
+          }
+        ],
+        "zruseni_stav": "dolozeno",
+        "nastupce": [],
+        "zminky_v_rusicim": [],
+        "pripominkove_rizeni": {
+          "stav": "neovereno",
+          "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
+          "kde_hledat": "https://odok.gov.cz/portal/veklep/"
+        }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Nařízení vlády 242/2004 Sb. bylo zrušeno zákonem 276/2023 Sb. (§ 1 bod 3863) k 1. 1. 2024, nástupce ani přechodné ustanovení doklady neuvádějí. Odkaz v § 7 odst. 3 písm. c) nařízení 79/2007 Sb. proto míří na neplatný text.",
+        "komu_vadi": "Zemědělec žádající o agroenvironmentální dotaci, pracovník příslušného úřadu při posuzování žádosti.",
+        "modelovy_priklad": "Modelový příklad: Zemědělec chce v nařízení 79/2007 Sb. ověřit, zda splňuje podmínku, že na jeho pozemku neběží opatření podle nařízení 242/2004 Sb. Takový předpis už od roku 2024 neexistuje, a proto nezjistí, co přesně se po něm chce. V praxi se asi řídí pokyny úřadu, ale z textu předpisu to jasné není.",
+        "model": "sonnet",
+        "datum": "2026-12-13"
+      },
+      "pouziti": {
+        "skupina": "minulost",
+        "ustanoveni": "§ 3 odst. 6",
+        "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy",
+        "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
+        "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
+        "podle": "text"
+      }
     }
-  ]
+  ],
+  "zarazeni": {
+    "obory": [
+      {
+        "klic": "energetika",
+        "nazev": "Energetika"
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Doprava"
+      },
+      {
+        "klic": "stavby-a-bydleni",
+        "nazev": "Stavby a bydlení"
+      },
+      {
+        "klic": "zdravi-a-leky",
+        "nazev": "Zdraví a léky"
+      },
+      {
+        "klic": "zemedelstvi-a-lesy",
+        "nazev": "Zemědělství a lesy"
+      },
+      {
+        "klic": "priroda-voda-ovzdusi",
+        "nazev": "Příroda, voda, ovzduší"
+      },
+      {
+        "klic": "davky-duchody-prace",
+        "nazev": "Dávky, důchody, práce"
+      },
+      {
+        "klic": "skoly-veda-sport",
+        "nazev": "Školy, věda, sport"
+      },
+      {
+        "klic": "dane-finance-sporeni",
+        "nazev": "Daně, finance, spoření"
+      },
+      {
+        "klic": "podnikani-a-spotrebitele",
+        "nazev": "Podnikání a spotřebitelé"
+      },
+      {
+        "klic": "soudy-a-spravedlnost",
+        "nazev": "Soudy a spravedlnost"
+      },
+      {
+        "klic": "policie-a-hasici",
+        "nazev": "Policie a hasiči"
+      },
+      {
+        "klic": "mezinarodni-smlouvy",
+        "nazev": "Mezinárodní smlouvy"
+      },
+      {
+        "klic": "urady-a-obce",
+        "nazev": "Úřady a obce"
+      },
+      {
+        "klic": "telefony-a-internet",
+        "nazev": "Telefony a internet"
+      },
+      {
+        "klic": "kultura-a-media",
+        "nazev": "Kultura a média"
+      },
+      {
+        "klic": "obrana",
+        "nazev": "Obrana"
+      }
+    ],
+    "ministerstva": [
+      {
+        "klic": "zivotni-prostredi",
+        "nazev": "Životní prostředí"
+      },
+      {
+        "klic": "zdravotnictvi",
+        "nazev": "Zdravotnictví"
+      },
+      {
+        "klic": "prace-a-socialni-veci",
+        "nazev": "Práce a sociální věci"
+      },
+      {
+        "klic": "skolstvi",
+        "nazev": "Školství, mládež a sport"
+      },
+      {
+        "klic": "spravedlnost",
+        "nazev": "Spravedlnost"
+      },
+      {
+        "klic": "mistni-rozvoj",
+        "nazev": "Místní rozvoj"
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Doprava"
+      },
+      {
+        "klic": "zemedelstvi",
+        "nazev": "Zemědělství"
+      },
+      {
+        "klic": "finance",
+        "nazev": "Finance"
+      },
+      {
+        "klic": "zahranici",
+        "nazev": "Zahraničí"
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura"
+      },
+      {
+        "klic": "obrana",
+        "nazev": "Obrana"
+      },
+      {
+        "klic": "prumysl-a-obchod",
+        "nazev": "Průmysl a obchod"
+      },
+      {
+        "klic": "vnitro",
+        "nazev": "Vnitro"
+      },
+      {
+        "klic": "ceska-narodni-banka",
+        "nazev": "Česká národní banka"
+      },
+      {
+        "klic": "zememericky-urad",
+        "nazev": "Zeměměřický a katastrální úřad"
+      },
+      {
+        "klic": "telekomunikacni-urad",
+        "nazev": "Telekomunikační úřad"
+      },
+      {
+        "klic": "bansky-urad",
+        "nazev": "Báňský úřad"
+      },
+      {
+        "klic": "statisticky-urad",
+        "nazev": "Statistický úřad"
+      },
+      {
+        "klic": "energeticky-regulacni-urad",
+        "nazev": "Energetický regulační úřad"
+      },
+      {
+        "klic": "jaderna-bezpecnost",
+        "nazev": "Úřad pro jadernou bezpečnost"
+      },
+      {
+        "klic": "kyberneticka-bezpecnost",
+        "nazev": "Úřad pro kybernetickou bezpečnost"
+      }
+    ],
+    "vybory": [
+      {
+        "klic": "hospodarsky",
+        "nazev": "Hospodářský"
+      },
+      {
+        "klic": "rozpoctovy",
+        "nazev": "Rozpočtový"
+      },
+      {
+        "klic": "ustavne-pravni",
+        "nazev": "Ústavně-právní"
+      },
+      {
+        "klic": "socialni-politika",
+        "nazev": "Sociální politika"
+      },
+      {
+        "klic": "zdravotnictvi",
+        "nazev": "Zdravotnictví"
+      },
+      {
+        "klic": "vzdelavani",
+        "nazev": "Věda, vzdělávání, mládež a sport"
+      },
+      {
+        "klic": "zivotni-prostredi",
+        "nazev": "Životní prostředí"
+      },
+      {
+        "klic": "zemedelsky",
+        "nazev": "Zemědělský"
+      },
+      {
+        "klic": "verejna-sprava",
+        "nazev": "Veřejná správa a regionální rozvoj"
+      },
+      {
+        "klic": "bezpecnost",
+        "nazev": "Bezpečnost"
+      },
+      {
+        "klic": "obrana",
+        "nazev": "Obrana"
+      },
+      {
+        "klic": "zahranicni",
+        "nazev": "Zahraniční"
+      },
+      {
+        "klic": "evropske-zalezitosti",
+        "nazev": "Evropské záležitosti"
+      },
+      {
+        "klic": "media-a-kultura",
+        "nazev": "Média a kultura"
+      },
+      {
+        "klic": "lidska-prava",
+        "nazev": "Lidská práva a petice"
+      },
+      {
+        "klic": "kontrolni",
+        "nazev": "Kontrolní"
+      }
+    ],
+    "predpisy": {
+      "101/2001 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "102/2002 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "103/2003 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "104/2004 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "105/2005 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "106/2006 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "107/2007 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "108/2008 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "109/2009 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "110/2010 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "111/2011 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "112/2012 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "113/2013 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "114/2014 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "115/2015 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "116/2016 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "117/2017 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "118/2018 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "119/2019 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "120/2020 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "121/2021 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "122/2022 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "123/2023 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "124/2024 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "125/2025 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "126/2026 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "127/2027 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "128/2028 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "129/2029 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "130/2030 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "201/2010 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "202/2011 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "203/2012 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "204/2013 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "205/2014 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "206/2015 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "207/2016 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "208/2017 Sb.": {
+        "obory": [
+          "energetika",
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "209/2018 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": false,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": false
+      },
+      "210/2019 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "211/2020 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "999/2099 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "500/2004 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": true,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      }
+    }
+  }
 }

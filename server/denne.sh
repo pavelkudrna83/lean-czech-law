@@ -31,6 +31,8 @@ LOG="${LOG:-$HOME/Library/Logs/pravo-lean.log}"
 DRUHY_SIRSI="ZAKON,ZAKONUST,VYHLASKA,NARIZVLA"
 DUMPY=(001PravniAktZneni 003PravniAktZneniFragment 004PravniAktFragment 006PravniAktMetadata 008PravniAktOdkaz
        030CzechVOCKoncept 032CzechVOCTermin 034CzechVOCVazbaHierarchie)
+# Číselník pro zařazení do filtrů na webu. Bez něj kontrola doběhne, proto jeho stažení není podmínkou.
+DUMPY_NEPOVINNE=(020CiselnikSchvalovatel)
 ZDROJ_ESBIRKA="https://opendata.eselpoint.gov.cz/datove-sady-esbirka"
 ZDROJ_TISKY="https://www.psp.cz/eknih/cdrom/opendata/tisky.zip"
 DRZET_BEHU=14
@@ -51,6 +53,8 @@ HOTOVO=0
 BEH_ID="$(date +%Y-%m-%dT%H:%M:%S)"
 START="$BEH_ID"
 KROK="start"
+VAROVANI=""
+POSOUDIT=""
 ZAMEK="$ULOHA/.zamek"
 
 mkdir -p "$(dirname "$LOG")" "$DATA/psp" "$ULOHA/behy" "$ULOHA/rucni"
@@ -77,10 +81,12 @@ zapis_stav() {
     done
     jq -n --arg beh_id "$BEH_ID" --arg start "$START" --arg konec "$konec" --arg vysledek "$vysledek" \
         --arg krok "$KROK" --arg chyba "$chyba" --arg posledni_uspech "$posledni_uspech" --arg den "$DEN" \
-        --arg beh "$BEH" --argjson vzorky "$vzorky" \
+        --arg beh "$BEH" --arg varovani "$VAROVANI" --arg posoudit "$POSOUDIT" --argjson vzorky "$vzorky" \
         '{beh_id: $beh_id, den: $den, start: $start, konec: $konec, vysledek: $vysledek,
           krok_chyby: (if $vysledek == "ok" then null else $krok end), chyba: (if $chyba == "" then null else $chyba end),
           posledni_uspech: (if $posledni_uspech == "" then null else $posledni_uspech end),
+          varovani: (if $varovani == "" then null else $varovani end),
+          posoudit: (if $posoudit == "" then null else $posoudit end),
           vystupy: (if $vysledek == "ok" then $beh else null end), vzorky: $vzorky}' > "$ULOHA/stav.json.tmp" \
         && mv "$ULOHA/stav.json.tmp" "$ULOHA/stav.json"
     jq -c 'del(.vzorky[]?.ukazky_nove, .vzorky[]?.ukazky_zmizele)' "$ULOHA/stav.json" >> "$ULOHA/udalosti.jsonl"
@@ -104,6 +110,20 @@ krok() {
     local kod=$?
     printf '%s\n' "$vystup" | sed 's/^/    /' >> "$LOG"
     [ $kod -eq 0 ] || selhani "$(printf '%s' "$vystup" | tail -3 | tr '\n' ' ' | cut -c1-400) (kód $kod)"
+}
+
+# Krok, bez kterého má výsledek jen méně údajů. Při selhání běh pokračuje a důvod jde do logu a do pole varovani
+# ve stav.json, odkud ho ohlásí laptopový hlídač.
+krok_nepovinny() {
+    KROK="$1"; shift
+    log "krok $KROK (nepovinný)"
+    local vystup
+    vystup="$("$@" 2>&1)"
+    local kod=$?
+    printf '%s\n' "$vystup" | sed 's/^/    /' >> "$LOG"
+    [ $kod -eq 0 ] && return 0
+    log "krok $KROK selhal (kód $kod), běh pokračuje bez něj"
+    VAROVANI="${VAROVANI:+$VAROVANI, }$KROK (kód $kod)"
 }
 
 # Uloží denní výsledek do větve `vysledky` veřejného repa, aby byla vidět historie nálezů. Klon leží mimo kód
@@ -156,6 +176,12 @@ stahni_vse() {
         && touch -r "$DATA/psp/tisky.zip" "$DATA/psp/tisky/tisky.unl"
 }
 
+stahni_nepovinne() {
+    local d kod=0
+    for d in "${DUMPY_NEPOVINNE[@]}"; do stahni "$ZDROJ_ESBIRKA/$d.json.gz" "$DATA/$d.json.gz" || kod=1; done
+    return $kod
+}
+
 pravo() { (cd "$KOD" && "$DOTNET" run src/pravo.cs -- "$@"); }
 
 # Předá souhrn webu: do každého adresáře z PRAVO_WEB_DATA (oddělené dvojtečkou) zapíše pravo-souhrn.json
@@ -193,7 +219,7 @@ PREDCHOZI=""
 [ -L "$ULOHA/posledni" ] && [ -d "$ULOHA/posledni/" ] && PREDCHOZI="$(readlink "$ULOHA/posledni")"
 rm -rf "$PRACE"; mkdir -p "$PRACE"
 
-if [ "${BEZ_STAHOVANI:-0}" != "1" ]; then krok stahovani stahni_vse; fi
+if [ "${BEZ_STAHOVANI:-0}" != "1" ]; then krok stahovani stahni_vse; krok_nepovinny stahovani-ciselniku stahni_nepovinne; fi
 krok testy pravo test
 krok kontrola pravo kontrola "$DATA" "$PRACE/vystup" "$DEN"
 krok kontrola-sirsi env PRAVO_DRUHY="$DRUHY_SIRSI" bash -c 'cd "$1" && "$2" run src/pravo.cs -- kontrola "$3" "$4" "$5"' _ "$KOD" "$DOTNET" "$DATA" "$PRACE/vystup-sirsi" "$DEN"
@@ -211,12 +237,19 @@ krok overeni-vse pravo overeni "$KOD/overeni/nalezy-vse-2026-12-13.json" "$KOD/o
 for v in vystup vystup-sirsi vystup-vse; do
     krok "snemovna-$v" pravo snemovna "$DATA/psp/tisky" "$PRACE/$v/nalezy.json"
 done
+# Obor, ministerstvo a výbor předpisů s nálezem pro filtry na webu. Potřebuje výsledek kroku Sněmovna.
+# Bez něj web ukáže jen záložky Závažnost a Proces.
+krok_nepovinny zarazeni pravo zarazeni "$DATA" "$KOD/zarazeni/prevodnik.json" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
 # Doklady ze Sbírky a z textů tisků (kde se cíl ruší, nástupce, přechodná ustanovení, období bez řešení) pro všechny vzorky naráz.
 krok doklady pravo doklady "$DATA" "$DEN" "$DATA/psp/texty" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
 # Rozbor jazykovým modelem dělá laptop (ClaudePool), sem nahrává cache. Server ji jen přenese k nálezům se stejným otiskem.
 if [ -f "$ULOHA/rucni/rozbor.json" ]; then
     krok rozbor-prenos pravo rozbor "$ULOHA/rucni/rozbor.json" --bez-llm "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
 fi
+# Dá se předpis s nálezem použít na nový případ? Posouzení s doklady je v repu, potřebuje výsledek rozboru.
+krok pouziti pravo pouziti "$KOD/pouziti/predpisy.json" "$DEN" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
+znovu="$(jq -r '.pouziti_stav.znovu_posoudit | join(", ")' "$PRACE/vystup-vse/nalezy.json")"
+[ -z "$znovu" ] || POSOUDIT="$znovu"
 # Seznam platných zákonů s oblastmi práva podle věcného rejstříku e-Sbírky. Souhrn webu k němu doplní počty nálezů.
 krok zakony pravo zakony "$DATA" "$PRACE/vystup-vse/zakony.json"
 # Velikost účinného znění každého zákona, podle ní web odhaduje, kolik času zabere převést zbytek do logiky.

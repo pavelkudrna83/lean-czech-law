@@ -237,9 +237,9 @@
         {
           "nazev": "Veřejný ochránce práv",
           "zavaznost": "Nezávazná doporučení.",
-          "popis": "Zprávy ukazují opakované problémy úřadů.",
-          "zjisteni": "ceka",
-          "zjisteniDetail": "zatím nezjištěno",
+          "popis": "Veřejné zprávy o šetření a případy, kde ombudsman našel chybu úřadu nebo doporučil změnu zákona.",
+          "zjisteni": "castecne",
+          "zjisteniDetail": "vybrané případy jsou veřejné v databázi eso.ochrance.cz, hromadné stažení zatím nemá",
           "kontrola": "ceka",
           "formalizace": "ceka",
           "konflikty": "ceka"

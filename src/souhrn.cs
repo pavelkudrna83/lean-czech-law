@@ -37,8 +37,11 @@ string Verdikt(JsonNode n) => S(n["overeni"]?["verdikt"]);
 // Mimo seznamy zůstávají i nálezy, které doklady nebo rozbor jazykového modelu označily za záměrný odkaz nebo přechodný stav.
 bool NeniProblem(JsonNode n) => Verdikt(n) == "zamerne" || n["dopad"]?["prechodny_stav"]?.GetValue<bool>() == true
     || S(n["rozbor"]?["verdikt"]) is "zamerny_odkaz" or "prechodny_stav";
-var zamerne = vsechny.Where(NeniProblem).ToList();
-var nalezy = vsechny.Where(n => !NeniProblem(n)).ToList();
+// Předpis, který se podle svého textu nedá použít na nový případ (pravo.cs pouziti), se ukazuje zvlášť a jeho odkazy se nepočítají.
+bool JenMinulost(JsonNode n) => S(n["pouziti"]?["skupina"]) == "minulost";
+var minulost = vsechny.Where(JenMinulost).ToList();
+var zamerne = vsechny.Where(n => !JenMinulost(n) && NeniProblem(n)).ToList();
+var nalezy = vsechny.Where(n => !JenMinulost(n) && !NeniProblem(n)).ToList();
 var pok = d["pokryti"]!;
 var vyl = d["vylouceno"]!.AsObject().Select(kv => (kv.Key, L(kv.Value))).ToList();
 var pres = d["presnost"]?.AsObject();
@@ -205,7 +208,7 @@ foreach (var k in kategorie)
     };
     sb.Append($"<tr><td>{H(k.Nazev)}<br><span class=\"drobne\">{H(poznamka)}</span></td><td class=\"c\">{(z > 0 ? N(z) : "–")}</td><td class=\"c\">{(z > 0 ? $"{N(ok)} ({Proc(ok, z)})" : "–")}</td></tr>");
 }
-sb.Append($"</table><p class=\"drobne\">Ověřoval Claude podle úryvků textu, ne právník. {N(zamerne.Count)} nálezů ruční ověření, doklady ze Sbírky nebo rozbor jazykového modelu označily za záměrný odkaz nebo přechodný stav, v seznamech nejsou.</p></div></div>");
+sb.Append($"</table><p class=\"drobne\">Ověřoval Claude podle úryvků textu, ne právník. {N(zamerne.Count)} nálezů ruční ověření, doklady ze Sbírky nebo rozbor jazykového modelu označily za záměrný odkaz nebo přechodný stav, v seznamech nejsou. Dalších {N(minulost.Count)} je v předpisech, které se už nedají použít na nový případ.</p></div></div>");
 
 // Trychtýř vyřazených odkazů, zabalený
 long Sum(params string[] cast) => vyl.Where(v => cast.Any(c => v.Key.Contains(c))).Sum(v => v.Item2);
@@ -411,6 +414,7 @@ sb.Append($$$"""
 <li><b>Jiné cesty ze slepé uličky.</b> Ověříme, jestli odkaz na zrušený předpis neopravuje převodní ustanovení („odkazem na X se rozumí odkaz na Y“) nebo přímo použitelné nařízení EU.</li>
 <li><b>Obecní a krajské vyhlášky.</b> Státní předpisy jsou zkontrolované všechny. Dál přijdou vyhlášky obcí a krajů ze Sbírky právních předpisů územních samosprávných celků, nejdřív vzorek obcí, pak postupně kraj po kraji.</li>
 <li><b>Návrhy v připomínkovém řízení.</b> Zjistíme, jestli opravu nechystá ministerstvo v návrhu, který ještě nedošel do Sbírky ani do Sněmovny.</li>
+<li><b>Veřejné nálezy a případy ombudsmana.</b> Zprávy veřejného ochránce práv přiřadíme k předpisům, kterých se týkají. O data nejdřív požádáme jeho kancelář.</li>
 <li><b>Ruční ověření.</b> Nálezy s vysokou závažností a nejisté nálezy projdeme ručně.</li>
 <li><b>Denní běh.</b> Kontrola poběží každý den a stránka ukáže, co přibylo a co se opravilo.</li>
 </ul>
@@ -443,6 +447,15 @@ JsonObject SouhrnJson()
     JsonObject Rozpis(IEnumerable<JsonNode> ns) => new(oddily.Select(o => KeyValuePair.Create(o.Klic, (JsonNode?)(long)ns.Count(n => Reseni(n) == o.Klic))));
     void Dopln(JsonObject o, string klic, string? hodnota) { if (!string.IsNullOrEmpty(hodnota)) o[klic] = hodnota; }
 
+    JsonObject Doklad(JsonNode p)
+    {
+        var o = new JsonObject { ["vysvetleni"] = S(p["vysvetleni"]), ["url"] = S(p["url"]) };
+        Dopln(o, "ustanoveni", S(p["ustanoveni"]));
+        Dopln(o, "text", S(p["text"]));
+        Dopln(o, "podle", S(p["podle"]));
+        return o;
+    }
+
     JsonObject NalezJson(JsonNode n)
     {
         var z = n["zdroj"]!;
@@ -453,8 +466,14 @@ JsonObject SouhrnJson()
         var text = S(z["text"]);
         if (text.Length > 320) text = text[..320] + "…";
         var o = new JsonObject { ["id"] = S(n["id"]), ["nadpis"] = NadpisNalezu(n), ["typ"] = Kat(n), ["druh"] = S(z["druh"]), ["co"] = UsekyJson(co), ["stav"] = UsekyJson(StavText(n)) };
+        // Filtry na webu: fáze opravy (nikdo, trva, ceka, ted, po, opraveno) a příčina. Chyby stejného typu se stejným cílem mají
+        // v jednom předpisu jednu příčinu, například 35 odkazů na jeden zrušený předpis.
+        o["faze"] = n["faze"] is { } fz ? S(fz) : Reseni(n) == "tisk" ? "ceka" : Reseni(n);
+        Dopln(o, "pricina", S(n["cil"]?["citace"]));
         Dopln(o, "zavaznost", ZavaznostKlic(n));
         Dopln(o, "overeni", OvereniKlic(n));
+        // Z textu nejde poznat, jestli se předpis ještě použije na nový případ.
+        if (S(n["pouziti"]?["skupina"]) == "nejiste") o["pouziti"] = Doklad(n["pouziti"]!);
         Dopln(o, "duvod", S(dopad?["duvod"]));
         if (S(dopad?["duvod"]).Length > 0) o["naleha"] = dopad?["nikdo_neresi"]?.GetValue<bool>() == true;
         // Pole pro řazení na webu: zda to nikdo neřeší a od kdy odkaz míří na zrušený předpis (datum ISO, jen když ho nález má).
@@ -534,7 +553,17 @@ JsonObject SouhrnJson()
     var kdoOpravi = new JsonObject();
     foreach (var dr in nalezy.Select(n => S(n["zdroj"]?["druh"])).Distinct()) kdoOpravi[dr] = Kdo(dr);
 
-    return new JsonObject
+    var formalizace = FormalizaceProWeb(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace");
+
+    // Zařazení předpisů (příkaz pravo.cs zarazeni). Posílají se jen předpisy, které mají zveřejněný nález nebo jsou převedené do logiky.
+    var zarazeni = d["zarazeni"]?.DeepClone().AsObject();
+    if (zarazeni?["predpisy"] is JsonObject zp)
+    {
+        var zverejnene = nalezy.Select(n => S(n["zdroj"]?["citace"])).Concat(formalizace.Select(f => S(f!["predpis"]))).ToHashSet();
+        foreach (var klic in zp.Select(x => x.Key).Where(k => !zverejnene.Contains(k)).ToList()) zp.Remove(klic);
+    }
+
+    var souhrnJson = new JsonObject
     {
         ["datum"] = S(d["datum_stavu"]),
         ["predpisu"] = predpisu,
@@ -543,6 +572,16 @@ JsonObject SouhrnJson()
         ["problemuVcetneOpravenych"] = nalezy.Count,
         ["predpisuSNalezem"] = predpisuSNalezem,
         ["zamernych"] = zamerne.Count,
+        ["nejistePouziti"] = trvajici.Count(n => S(n["pouziti"]?["skupina"]) == "nejiste"),
+        ["minulost"] = new JsonArray(minulost.GroupBy(n => S(n["zdroj"]?["citace"])).OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal).Select(g =>
+        {
+            var z = g.First()["zdroj"]!;
+            return (JsonNode)new JsonObject
+            {
+                ["citace"] = g.Key, ["nazev"] = S(z["nazev"]), ["druh"] = S(z["druh"]), ["pocet"] = g.Count(), ["doklad"] = Doklad(g.First()["pouziti"]!),
+                ["cile"] = new JsonArray(g.Select(n => S(n["cil"]?["citace"])).Where(c => c.Length > 0).Distinct().Order(StringComparer.Ordinal).Select(c => (JsonNode)c).ToArray()),
+            };
+        }).ToArray()),
         ["reseni"] = Rozpis(nalezy),
         ["statistiky"] = new JsonObject { ["typy"] = typyStat, ["druhy"] = druhyStat, ["spolehlivost"] = spolehlivost },
         ["trychtyr"] = new JsonArray(tr.Select(t => (JsonNode)new JsonObject { ["klic"] = t.Klic, ["pocet"] = t.Pocet }).ToArray()),
@@ -550,11 +589,13 @@ JsonObject SouhrnJson()
         ["procVadi"] = vysvetleni,
         ["kdoOpravi"] = kdoOpravi,
         ["oddily"] = oddilyJson,
-        ["formalizace"] = FormalizaceProWeb(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace"),
+        ["formalizace"] = formalizace,
         ["pokryti"] = Path.Combine(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace", "vrstvy.json") is var vrstvy && File.Exists(vrstvy) ? JsonNode.Parse(File.ReadAllText(vrstvy)) : null,
         ["zakony"] = ZakonyProWeb(Environment.GetEnvironmentVariable("PRAVO_ZAKONY") ?? Path.Combine(Path.GetDirectoryName(Path.GetFullPath(vstup))!, "zakony.json"),
             trvajici.GroupBy(n => S(n["zdroj"]?["citace"])).ToDictionary(g => g.Key, g => g.Count())),
     };
+    if (zarazeni is not null) souhrnJson["zarazeni"] = zarazeni;
+    return souhrnJson;
 }
 
 /// <summary>Potvrzené nálezy formalizace (formalizace/&lt;předpis&gt;/zverejnit.json, příkaz pravo.cs zverejni) pro web.</summary>
@@ -565,15 +606,29 @@ static JsonArray FormalizaceProWeb(string slozka)
     foreach (var soubor in Directory.GetDirectories(slozka).Order(StringComparer.Ordinal).Select(d => Path.Combine(d, "zverejnit.json")).Where(File.Exists))
     {
         var z = JsonNode.Parse(File.ReadAllText(soubor))!;
+        // Stejný nález popsaný ve dvou kusech zákona má stejné id, na web jde jednou a jednou se i počítá.
+        var vsechny = z["nalezy"] as JsonArray ?? [];
+        var nalezy = new JsonArray([.. vsechny.DistinctBy(n => n!["id"]?.GetValue<string>()).Select(n => n!.DeepClone())]);
+        foreach (var lean in nalezy.Select(n => n!["lean"]).OfType<JsonObject>())
+            if (lean["tvrzeni"]?.GetValue<string>() is { } tvrzeni) lean["tvrzeni"] = PribehProWeb(tvrzeni);
+        JsonNode? Bez(string pole) => z["kontrola"]?[pole]?.GetValue<int>() - (vsechny.Count - nalezy.Count);
         vysledek.Add(new JsonObject
         {
             ["predpis"] = z["predpis"]?.DeepClone(), ["nazev"] = z["nazev"]?.DeepClone(), ["zneniK"] = z["zneni_k"]?.DeepClone(),
             ["paragrafu"] = z["paragrafu"]?.DeepClone(), ["pravidel"] = z["pravidel"]?.DeepClone(), ["scenaru"] = z["scenaru"]?.DeepClone(),
-            ["zkontrolovano"] = z["kontrola"]?["celkem"]?.DeepClone(), ["potvrzeno"] = z["kontrola"]?["potvrzeno"]?.DeepClone(),
-            ["nalezy"] = z["nalezy"]?.DeepClone() ?? new JsonArray(),
+            ["zkontrolovano"] = Bez("celkem"), ["potvrzeno"] = Bez("potvrzeno"),
+            ["nalezy"] = nalezy,
         });
     }
     return vysledek;
+}
+
+/// <summary>Příběh bez pracovního označení na začátku („Failing (sviňárna): člověk…“ → „Člověk…“). Druh nálezu ukazuje web sám.</summary>
+static string PribehProWeb(string text)
+{
+    const string Druh = "(?:failing|v[ýy]klad|sviňárna|lemplovina|net[aá]hlovina|mezera)";
+    var cisty = System.Text.RegularExpressions.Regex.Replace(text, $@"^\s*{Druh}(?: a {Druh})?(?: \([^)]*\))?:\s*", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    return cisty.Length == 0 ? text : char.ToUpperInvariant(cisty[0]) + cisty[1..];
 }
 
 /// <summary>Úsek textu nálezu: prostý text, nebo odkaz (když je vyplněná adresa).</summary>

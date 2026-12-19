@@ -137,6 +137,18 @@ Stav k 15. 12. 2026 pro odkaz na neexistující ustanovení (všechny předpisy)
 
 Verdikty kontrolního vzorku jsou v `overeni/neexistujici-kontrolni-2026-12-15.json` k nálezům v `overeni/nalezy-vse-2026-12-15.json`. Všech 9 nejistých má v datech prázdný celý cílový paragraf, takže nejde poznat, jestli byl zrušený, nebo jen chybí v datech. Kategorie proto zůstává mimo web. Duplicitní paragrafy jsou v běhu nad všemi předpisy tři a všechny jsou skutečné (dva § 2 ve vyhlášce 10/2012 Sb., dva § 5 ve vyhlášce 49/2011 Sb. a dva § 165 ve vyhlášce 55/2011 Sb.).
 
+## Dá se předpis ještě použít na nový případ
+
+Odkaz na zrušený předpis je chyba tam, kde se podle textu postupuje dnes. Předpis, do kterého už nikdo nový vstoupit nemůže, se použije nejvýš při kontrole starých případů. Krok `pouziti` proto každý nález o odkazu nebo zmocnění zařadí:
+
+| Skupina | Kdy | Co se stane |
+|---|---|---|
+| chyba | nic nebrání použití na nový případ | zůstává v seznamu a v počtech |
+| `minulost` | lhůta pro žádosti podle textu skončila, nebo název předpisu končí „pro rok RRRR“ a ten rok uplynul | nepočítá se mezi chyby, web ho ukazuje zvlášť i s dokladem |
+| `nejiste` | předpis se týká dávné doby, ale konečné datum v textu není, nebo je rok jen částí složeného názvu | zůstává mezi chybami se štítkem |
+
+Posouzené předpisy jsou v `pouziti/predpisy.json`. U každého je ustanovení, doslovný text a datum znění, ke kterému posouzení platí. Když předpis dostane nové znění, posouzení přestane platit, nález se vrátí mezi chyby jako nejistý a denní běh na to upozorní. U dalších ověřených znění se datum doplní do `dalsiZneni`. Jazykový model při rozboru hlásí podezření na použití jen pro minulost, ale kvůli němu se nález z chyb nevyřadí, jen se označí jako nejistý. Něco jiného je verdikt modelu „záměrný odkaz“ nebo „přechodný stav“: takový nález se mezi chyby nepočítá a web to u počtů uvádí. Překlepy, zdvojená čísla a neexistující data se netřídí, protože jsou chybou v textu vždycky.
+
 ## Omezení
 
 - Kategorie „odkaz na zrušený předpis“ je spolehlivá u vyhlášek a nařízení vlády, kde jde téměř vždy o odkaz, který po zrušení cíle nikdo neaktualizoval. U zákonů zůstávají hlavně záměrné odkazy v historických zákonech z let 1990 a 1991 (rehabilitace, restituce, jednorázové úpravy) a v dočasných zákonech, které e-Sbírka nijak neoznačuje.

@@ -278,6 +278,76 @@ public static class Testy
             Rovno(10, Snemovna.CisloObdobiProAdresu(174), "období 174 je v adresách psp.cz 10");
             Rovno(9, Snemovna.CisloObdobiProAdresu(173), "období 173 je 9");
         });
+        Bezpecne("Snemovna.Faze", () =>
+        {
+            foreach (var (typ, faze) in new[] { (1, "ceka"), (7, "ceka"), (17, "ceka"), (40, "ceka"), (2, "ted"), (3, "ted"), (4, "ted"), (21, "po"), (54, "po"), (55, "po"), (5, "po"), (12, "po"), (8, "po"), (999, "ceka"), (-1, "ceka") })
+                Rovno(faze, Snemovna.Faze(typ), $"fáze stavu typu {typ}");
+            Rovno("ted", Snemovna.NejdulezitejsiFaze(["ceka", "po", "ted"]), "druhé čtení má přednost");
+            Rovno("ceka", Snemovna.NejdulezitejsiFaze(["po", "ceka"]), "návrh před druhým čtením má přednost před tím po něm");
+            Rovno<string?>(null, Snemovna.NejdulezitejsiFaze([]), "bez tisku není fáze");
+            Rovno("nikdo", Snemovna.FazeNalezu("nikdo", []), "bez návrhu je fáze stav řešení");
+            Rovno("ted", Snemovna.FazeNalezu("tisk", ["ceka", "ted"]), "s návrhem je fáze návrhu");
+            Rovno("opraveno", Snemovna.FazeNalezu("opraveno", ["ted"]), "opravený nález zůstane opravený, i když Sněmovna předpis mění");
+            Rovno("ceka", Snemovna.FazeNalezu("tisk", [null]), "neznámá fáze tisku čeká");
+        });
+        Bezpecne("Snemovna.GarancniVybory", () =>
+        {
+            string[][] hist = [["100", "7"], ["101", "7"], ["102", "8"], ["103", "8"], ["x"]];
+            string[][] vybory = [["1", "1761", "1", "100"], ["2", "1766", "2", "101"], ["3", "1772", "3", "101"], ["4", "1767", "1", "102"], ["5", "1768", "1", "103"], ["6", "1", "2", "999"], ["", ""]];
+            var v = Snemovna.GarancniVybory(hist, vybory);
+            Rovno(1766, v[7], "přikázaný garanční výbor má přednost před doporučeným, další výbor se nebere");
+            Rovno(1768, v[8], "z doporučení platí nejnovější");
+            Rovno(2, v.Count, "řádek bez tisku se přeskočí");
+        });
+        Bezpecne("Zarazeni", () =>
+        {
+            // Vlastní kopie převodníku, aby úprava ostrého (nové výbory po volbách) neshodila testy v denním běhu.
+            var prevodnik = File.ReadAllText(File.Exists("tests/fixtures/prevodnik.json") ? "tests/fixtures/prevodnik.json" : "fixtures/prevodnik.json");
+            var p = Zarazeni.Nacti(prevodnik);
+            Rovno("zivotni-prostredi", Zarazeni.MinisterstvoPodleNazvu("Ministerstvo vnitra a životního prostředí České republiky", p), "historický název podle dnešního resortu");
+            Rovno("finance", Zarazeni.MinisterstvoPodleNazvu("Federální ministerstvo financí", p), "federální ministerstvo");
+            Rovno("doprava", Zarazeni.MinisterstvoPodleNazvu("Ministerstvo dopravy a spojů", p), "ministerstvo dopravy a spojů");
+            Rovno("bansky-urad", Zarazeni.MinisterstvoPodleNazvu("Český báňský úřad", p), "úřad, který vydává vyhlášky");
+            foreach (var neni in new[] { "Vláda", "Parlament", "Česká národní rada", "Federální shromáždění České a Slovenské Federativní Republiky" })
+                Rovno<string?>(null, Zarazeni.MinisterstvoPodleNazvu(neni, p), $"{neni} není gestor");
+
+            string[] zdravi = ["Správní právo", "Zdravotnictví", "Ochrana veřejného zdraví"], dane = ["Finance", "Daně"], soud = ["Občanské právo", "Občanské právo hmotné"];
+            var vyhlaska = Zarazeni.Zarad("1/2099 Sb.", [zdravi, dane], ["Ministerstvo zdravotnictví"], [], p);
+            Seznam(["zdravi-a-leky"], vyhlaska.Obory, "obecný pojem daně se u určitějšího oboru nepřidá");
+            Seznam(["zdravotnictvi"], vyhlaska.Ministerstva, "ministerstvo ze schvalovatele");
+            Seznam(["zdravotnictvi"], vyhlaska.Vybory, "výbor z oboru");
+            Rovno((false, false, true), (vyhlaska.OboryOrientacni, vyhlaska.MinisterstvaOrientacni, vyhlaska.VyboryOrientacni), "orientační je jen výbor z převodníku");
+
+            var zakon = Zarazeni.Zarad("2/2099 Sb.", [dane, soud], ["Parlament"], [1767, 1767], p);
+            Seznam(["dane-finance-sporeni", "soudy-a-spravedlnost"], zakon.Obory, "bez určitějšího oboru rozhodnou obecné pojmy");
+            Seznam(["finance", "spravedlnost"], zakon.Ministerstva, "zákon dostane ministerstvo z oboru");
+            Rovno(true, zakon.MinisterstvaOrientacni, "ministerstvo zákona je orientační");
+            Seznam(["zdravotnictvi"], zakon.Vybory, "výbor z tisku má přednost a neopakuje se");
+            Rovno(false, zakon.VyboryOrientacni, "výbor z tisku není orientační");
+
+            var rucne = Zarazeni.Zarad("634/2004 Sb.", [zdravi], ["Parlament"], [], p);
+            Seznam(["urady-a-obce", "dane-finance-sporeni"], rucne.Obory, "ruční rozhodnutí má přednost před rejstříkem");
+            Rovno(true, rucne.OboryOrientacni, "ruční obor je orientační");
+            Seznam(["zdravotnictvi"], Zarazeni.Zarad("634/2004 Sb.", [], ["Ministerstvo zdravotnictví"], [], p).Ministerstva, "schvalovatel z e-Sbírky má přednost před ručním ministerstvem");
+
+            var nic = Zarazeni.Zarad("3/2099 Sb.", [], [], [4242], p);
+            Rovno((0, 0, 0), (nic.Obory.Count, nic.Ministerstva.Count, nic.Vybory.Count), "předpis bez údajů a neznámý výbor nikam nepatří a nespadne");
+
+            var klice = p.Obory.Select(o => o.Klic).Concat(p.Ministerstva.Select(m => m.Klic)).Concat(p.Vybory.Select(v => v.Klic));
+            Rovno(true, klice.All(k => System.Text.RegularExpressions.Regex.IsMatch(k, "^[a-z0-9]+(-[a-z0-9]+)*$")), "klíče jsou použitelné v adrese");
+            Rovno(p.Obory.Length, p.Obory.Select(o => o.Klic).Distinct().Count(), "klíče oborů se neopakují");
+            var chyba = "";
+            try { Zarazeni.Nacti(prevodnik.Replace("\"Doprava\": \"doprava\"", "\"Doprava\": \"dopravaa\"")); }
+            catch (InvalidDataException e) { chyba = e.Message; }
+            Rovno(true, chyba.Contains("dopravaa"), "překlep v převodníku běh zastaví a řekne kde");
+
+            var formalizace = Directory.Exists("tests/fixtures/formalizace") ? "tests/fixtures/formalizace" : "fixtures/formalizace";
+            Seznam(["500/2004 Sb."], Zarazeni.PrevedenePredpisy(formalizace), "zařazují se i předpisy převedené do logiky, složky bez zveřejněných nálezů se přeskočí");
+            Seznam([], Zarazeni.PrevedenePredpisy("slozka-ktera-neni"), "bez složky formalizace se nic nepřidá");
+
+            using var proud = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("""{"položky":[{"iri":"a/1","název":{"cs":"Vláda"}},{"iri":"a/2"}]}"""));
+            Rovno("Vláda", Zarazeni.Schvalovatele(proud)["a/1"], "číselník schvalovatelů, položka bez názvu se přeskočí");
+        });
         Bezpecne("Snemovna.Reseni", () =>
         {
             Rovno("opraveno", Snemovna.Reseni("opraveno", true), "vyhlášená oprava má přednost před tiskem");
@@ -425,6 +495,40 @@ public static class Testy
             Rovno("Zákon č. 151/2025 Sb.\n§ 22 odst. 4", Doklady.TextDocx(ms.ToArray()), "odstavce na řádky, běhy slepené");
         });
 
+        Bezpecne("Pouziti", () =>
+        {
+            System.Text.Json.Nodes.JsonNode Nalez(string citace, string zneni, string nazev = "Vyhláška", string kategorie = "odkaz_na_zruseny_predpis", string rozbor = "{}") =>
+                System.Text.Json.Nodes.JsonNode.Parse($$$"""{"kategorie":"{{{kategorie}}}","zdroj":{"citace":"{{{citace}}}","nazev":"{{{nazev}}}","eli":"/eli/cz/sb/x/{{{zneni}}}","url":"https://e-sbirka.gov.cz/sb/x/{{{zneni}}}#par_9"},"rozbor":{{{rozbor}}}}""")!;
+            string Skupina(System.Text.Json.Nodes.JsonObject? z) => z is null ? "chyba" : $"{z["skupina"]}/{z["podle"]}";
+            var posouzene = Pouziti.Nacti("""[{"predpis":"79/2007 Sb.","zneni":"2023-04-01","skupina":"minulost","ustanoveni":"§ 3 odst. 6","kotva":"par_3-odst_6","text":"nelze podat","vysvetleni":"Nejde."}]""");
+            var den = new DateOnly(2026, 12, 19);
+            string Z(System.Text.Json.Nodes.JsonNode n, DateOnly? d = null) => Skupina(Pouziti.Zarad(n, posouzene, d ?? den));
+
+            Rovno("minulost/text", Z(Nalez("79/2007 Sb.", "2023-04-01")), "posouzený předpis ve stejném znění");
+            Rovno("https://e-sbirka.gov.cz/sb/x/2023-04-01#par_3-odst_6", Pouziti.Zarad(Nalez("79/2007 Sb.", "2023-04-01"), posouzene, den)!["url"]!.GetValue<string>(), "odkaz míří na doklad, ne na nález");
+            Rovno("nejiste/zmena", Z(Nalez("79/2007 Sb.", "2027-01-01")), "po novele se posouzení nepřenáší");
+            Rovno("chyba", Z(Nalez("79/2007 Sb.", "2023-04-01", kategorie: "zdvojene_slovo")), "překlep zůstává chybou i ve starém předpisu");
+            Rovno("chyba", Z(Nalez("1/2020 Sb.", "2020-01-01")), "neposouzený předpis zůstává chybou");
+            const string Rok = "Vyhláška o parametrech přerozdělování pro rok 2026";
+            Rovno("chyba", Z(Nalez("107/2025 Sb.", "2025-04-30", Rok)), "předpis pro běžící rok");
+            Rovno("minulost/nazev", Z(Nalez("107/2025 Sb.", "2025-04-30", Rok), new DateOnly(2027, 1, 1)), "předpis pro uplynulý rok");
+            foreach (var slozeny in new[] { "Nařízení vlády o vyměřovacím základu pro rok 2021 a o zvýšení důchodů", "Zákon o rozpočtu pro rok 2004 a o změně některých zákonů", "Vyhláška pro rok 2021 a následující roky" })
+                Rovno("nejiste/nazev", Z(Nalez("1/2021 Sb.", "2021-01-01", slozeny)), $"složený název nález z chyb nevyřadí: {slozeny}");
+            var vicZneni = Pouziti.Nacti("""[{"predpis":"197/2022 Sb.","zneni":"2022-07-01","dalsiZneni":["2027-01-01"],"skupina":"minulost","ustanoveni":"§ 7","kotva":"par_7","text":"t","vysvetleni":"v"}]""");
+            Rovno("minulost/text", Skupina(Pouziti.Zarad(Nalez("197/2022 Sb.", "2027-01-01"), vicZneni, den)), "posouzení platí i pro ověřené další znění");
+            Rovno("nejiste/zmena", Skupina(Pouziti.Zarad(Nalez("197/2022 Sb.", "2028-01-01"), vicZneni, den)), "neověřené další znění je nejisté");
+            Rovno(true, null == Pouziti.RokZNazvu("Nařízení vlády pro rok 2021 a pro rok 2022"), "víc roků v názvu nerozhoduje");
+            Rovno(true, null == Pouziti.RokZNazvu("Vyhláška pro rok 2021 až 2030"), "období víc let nerozhoduje");
+            Rovno(true, null == Pouziti.RokZNazvu("Zákon o sčítání lidu v roce 2001"), "rok bez „pro rok“ nerozhoduje");
+            Rovno("nejiste/model", Z(Nalez("1/2020 Sb.", "2020-01-01", rozbor: """{"pouziti":"minulost","pouziti_duvod":"Lhůta skončila."}""")), "podezření modelu nález z chyb nevyřadí");
+            Rovno("chyba", Z(Nalez("1/2020 Sb.", "2020-01-01", rozbor: """{"pouziti":"novy_pripad"}""")), "model: nový případ");
+            Rovno("chyba", Z(Nalez("1/2020 Sb.", "2020-01-01", rozbor: """{"pouziti":["minulost"]}""")), "nečekaný tvar odpovědi modelu krok neshodí");
+            var bezDokladu = false;
+            try { Pouziti.Nacti("""[{"predpis":"1/2000 Sb.","zneni":"2000-01-01","skupina":"minulost","ustanoveni":"§ 1","kotva":"par_1","text":"","vysvetleni":"x"}]"""); } catch (InvalidDataException) { bezDokladu = true; }
+            Rovno(true, bezDokladu, "posouzení bez doslovného dokladu se nenačte");
+            var ostre = Pouziti.Nacti(File.ReadAllText(File.Exists("pouziti/predpisy.json") ? "pouziti/predpisy.json" : "../pouziti/predpisy.json"));
+            Rovno(true, ostre.Count > 0, "ostrý seznam posouzených předpisů se načte");
+        });
         Bezpecne("Rozbor.Odpoved", () =>
         {
             var odp = "Tady je výsledek:\n```json\n[{\"id\":\"N0001\",\"verdikt\":\"skutecna_chyba\",\"zavaznost\":\"vysoka\",\"zduvodneni\":\"Text.\",\"komu_vadi\":\"žadatelům\",\"modelovy_priklad\":\"Modelový příklad: …\"},{\"id\":\"N0002\",\"verdikt\":\"blbost\"}]\n```";
@@ -911,6 +1015,9 @@ public static class Testy
             var ok = Llm.ZClaudeJson("""{"type":"result","is_error":false,"result":"{\"flowbiz\": \"x\"}","session_id":"s"}""");
             Rovno("200|{\"flowbiz\": \"x\"}", $"{ok.Status}|{ok.Text}", "odpověď Claude Code");
             Rovno(500, Llm.ZClaudeJson("""{"type":"result","is_error":true,"result":"limit"}""").Status, "chyba Claude Code");
+            Rovno(true, Llm.JeVypadek(new AggregateException(new HttpRequestException("x", new System.Net.Sockets.SocketException(61)))), "odmítnuté spojení je výpadek");
+            Rovno(true, Llm.JeVypadek(new AggregateException(new HttpRequestException("x", new HttpIOException(HttpRequestError.ResponseEnded)))), "spojení ukončené uprostřed odpovědi je výpadek");
+            Rovno(false, Llm.JeVypadek(new AggregateException(new TaskCanceledException())), "vypršení času není výpadek");
             Rovno(500, Llm.ZClaudeJson("nesmysl").Status, "nečitelný výstup");
         });
 
@@ -1062,6 +1169,17 @@ public static class Testy
             Rovno(true, Brzda.Text(v).StartsWith("čeká na obnovení kvóty Claude do "), "text stavu");
             Rovno("Správní řád: čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)",
                 Live.Prave("čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)", "Správní řád"), "čekání na kvótu je vidět na živé stránce");
+        });
+
+        Bezpecne("Fronta převodu", () =>
+        {
+            System.Text.Json.Nodes.JsonArray Pole(string j) => System.Text.Json.Nodes.JsonNode.Parse(j)!.AsArray();
+            var predpisy = Pole("""[{"predpis":"48/1997 Sb.","formalizovat":true,"formalizace_do":"2026-12-18"},{"predpis":"1/2020 Sb.","formalizovat":true},{"predpis":"2/2020 Sb.","formalizovat":true,"odlozeno":"2026-12-19"},{"predpis":"3/2020 Sb."}]""");
+            Rovno(1, predpisy.Count(p => Fronta.Ceka(p!)), "čeká jen vybraný, nedokončený a neodložený předpis");
+            var zakony = Pole("""[{"citace":"5/2001 Sb.","nazev":"Zákon o dlouhém","znaku":900},{"citace":"6/2001 Sb.","nazev":"Zákon o krátkém","znaku":100},{"citace":"262/2006 Sb.","nazev":"Zákoník práce","znaku":5000},{"citace":"48/1997 Sb.","nazev":"Pojištění","znaku":10},{"citace":"276/2023 Sb.","nazev":"Zákon o zrušení obsoletních právních předpisů","znaku":10},{"citace":"7/2001 Sb.","nazev":"Zákon bez velikosti"}]""");
+            Seznam(["262/2006 Sb.", "6/2001 Sb.", "5/2001 Sb."], Fronta.Dalsi(predpisy, zakony, ["48/1997 Sb.", "262/2006 Sb."]).Select(z => z.Citace), "pořadí, potom od nejkratšího, bez převedených, rušicích a bez velikosti");
+            var z = Fronta.Zaznam("262/2006 Sb.", "Zákoník práce", new DateOnly(2026, 12, 19));
+            Rovno("262-2006 Zakon262_2006", $"{z["slozka"]} {z["modul"]}", "složka a jméno modulu Lean");
         });
 
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");

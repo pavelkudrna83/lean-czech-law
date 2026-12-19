@@ -78,10 +78,14 @@ public static class Rozbor
         - "komu_vadi": kdo na chybu může narazit (například žadatel o dávku, úřad práce, stavebník), krátce.
         - "modelovy_priklad": dvě až tři věty, začni slovy „Modelový příklad:“. Vymyšlená, ale realistická situace člověka
           nebo firmy, kde by chyba způsobila potíž. Když chyba prakticky nevadí, napiš to a vysvětli proč.
+        - "pouziti": dá se ustanovení použít na nový případ, který vznikne dnes? "novy_pripad" (ano), "minulost" (podle úryvku
+          nebo názvu jen na uzavřené období, například lhůta pro žádosti skončila), "nejiste" (z úryvku to nejde poznat).
+          Že je předpis starý, samo nestačí.
+        - "pouziti_duvod": jedna věta, proč. U "novy_pripad" prázdný text.
 
         Nenavrhuj, jak chybu opravit. Report uvádí jen to, co je doložené.
         Piš srozumitelnou češtinou pro laika, bez středníků. Odpověz jen polem JSON, bez dalšího textu:
-        [{"id": "...", "verdikt": "...", "zavaznost": "...", "zduvodneni": "...", "komu_vadi": "...", "modelovy_priklad": "..."}]
+        [{"id": "...", "verdikt": "...", "zavaznost": "...", "zduvodneni": "...", "komu_vadi": "...", "modelovy_priklad": "...", "pouziti": "...", "pouziti_duvod": "..."}]
 
         Nálezy:
         {{new JsonArray(davka.Select(n => (JsonNode)ProModel(n)).ToArray()).ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping })}}

@@ -26,6 +26,12 @@ Dnes se nález vyřadí jen tehdy, když zákon, který cíl ruší, starý pře
   3. podle výsledku vzorku rozšiřovat postupně po krajích.
   Odkazy tu e-Sbírka nepropojuje, takže je bude potřeba hledat v textu.
 
+- **Veřejné nálezy a případy ombudsmana.** Databáze stanovisek ESO (eso.ochrance.cz) obsahuje vybrané a anonymizované zprávy o šetření, závěrečná stanoviska, sankce, zprávy z návštěv zařízení a výzkumné zprávy. Umí hledat podle předpisu, export nebo otevřená data jsme nenašli. Co z ní chceme:
+  1. přiřadit případy k předpisům s nálezem a ukázat, kde už chyba někomu ublížila,
+  2. vytáhnout doporučení změnit nebo zrušit předpis (§ 22 zákona 349/1999 Sb.) a sledovat, jestli se splnila,
+  3. porovnat případy s nálezy formalizace (skulina v zákoně proti skutečnému sporu).
+  Web ochrance.cz v robots.txt zakazuje roboty umělé inteligence, proto se databáze hromadně nestahuje. Prvním krokem je požádat Kancelář veřejného ochránce práv o data nebo o souhlas. Žádost posílá Pavel.
+
 ## 3. Ověření před zveřejněním
 
 - Ručně projít 28 nálezů s vysokou závažností a 22 nejistých. Rozbor dělal jazykový model, ne právník.

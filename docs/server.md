@@ -108,15 +108,24 @@ Od 18. 12. 2026 běží na serveru mac-mini, aby nestála, když laptop spí. Ja
 ClaudePool, který jede na stejném účtu, takže limit je s laptopem společný.
 
 - Pracovní složka je kopie repa v `/Users/server/pravo-lean/formalizace-prace`, oddělená od `kod/` denního běhu,
-  protože nasazení kódu z laptopu maže v `kod/` všechno, co tam server vyrobil sám. Kopii z laptopu obnoví
+  protože nasazení kódu z laptopu `kod/` zrcadlí (převedené předpisy a jejich moduly jen doplňuje, nemaže je). Kopii z laptopu obnoví
   `server/nasad.sh --formalizace`. Novější soubor vyhrává a nic se nemaže. Kód a nové předpisy v `predpisy.json`
   tedy jdou z laptopu, přijaté kusy a `formalizace_do` vznikají na serveru.
 - Serverové n8n flow `Pravo.FormalizaceServer` ([n8n/Pravo.FormalizaceServer.json](../n8n/Pravo.FormalizaceServer.json))
-  každou hodinu v :10 spustí `server/formalizace-server.sh` přes `sudo -u server -H`. Ten nastaví prostředí serveru
+  každých deset minut spustí `server/formalizace-server.sh` přes `sudo -u server -H`. Ten nastaví prostředí serveru
   (.NET 11, cesty bez brew, `NUGET_SCRATCH`) a pro každý nedokončený předpis zavolá `server/formalizace.sh` (souběžně nejvýš `FORMALIZACE_SOUBEH`,
   výchozí 3). Ten převod předpisu rozjede na pozadí, když neběží a zbývají nepřijaté kusy. Počty čte z
   `formalizace/<předpis>/prubeh.json`, takže si souběžné převody nepřekážejí. Druhá větev flow každé dvě minuty zapíše živý stav do dat webu
   (`formalizace-server.sh live`, místní kopie místo SSH).
+- Fronta se doplňuje sama. Když čeká méně předpisů, než kolik jich smí běžet, příkaz `fronta` (`src/Fronta.cs`) vezme
+  další zákon podle `formalizace/fronta.json`, po vyčerpání pořadí zbylé platné zákony od nejkratšího ze `zakony.json`
+  denního běhu, vytáhne jeho text a zapíše ho do `predpisy.json`. Zákony, které jen něco ruší nebo platily pro jeden rok,
+  vynechává. Nepřijaté kusy se opakují po hodině, po pěti opakováních se předpis odloží (`odlozeno`), nahlásí a jeho
+  místo dostane další zákon. Odložený předpis vrátí do fronty smazání pole `odlozeno` a stavu
+  `~/.local/state/pravo-lean/formalizace-<předpis>.json`.
+- Server nesmí stát, dokud fronta není prázdná. Ve frontě je vždy o jeden zákon víc, než kolik jich smí běžet, po
+  dokončení se další spustí hned a předpis čekající na opakování místo nezabírá. Jediná záměrná pauza je brzda kvóty
+  (`src/Brzda.cs`). Když tři hodiny nepřibude žádný kus a na kvótu se nečeká, přijde hlášení na telefon.
 - Kus se přijme, jen když projde branou (kontrola popisu proti textu zákona, build Leanu, zákaz `sorry` a axiomů).
   Lean od modelu se překládá v kontejneru OrbStacku bez sítě, bez roota, jen pro čtení a s omezenou pamětí
   (`server/lake-kontejner.sh` místo `lake`, image ze `server/kontejner/`, jeden kus asi deset sekund). Model se

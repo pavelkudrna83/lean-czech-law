@@ -8,6 +8,7 @@
 # Hlásí se:
 #   - selhání běhu (jednou za běh),
 #   - úspěšný běh, ve kterém přibyly nebo zmizely nálezy, a první běh (jednou za běh),
+#   - úspěšný běh, kterému selhal nepovinný krok (jednou za týden, dokud to trvá),
 #   - poslední úspěch starší než 26 hodin (jednou za den).
 # Nedostupný server se nehlásí, ten hlídá TrayApp.ServerReachability.
 #
@@ -28,7 +29,7 @@ mkdir -p "$(dirname "$HLIDAC_STAV")"
 case "${1:-}" in
 potvrd)
     klic="${2:?chybí klíč}"
-    jq --arg k "$klic" '.oznameno = ((.oznameno + [$k]) | unique | .[-60:])' "$HLIDAC_STAV" > "$HLIDAC_STAV.tmp" && mv "$HLIDAC_STAV.tmp" "$HLIDAC_STAV"
+    jq --arg k "$klic" '.oznameno = ((.oznameno - [$k]) + [$k] | .[-60:])' "$HLIDAC_STAV" > "$HLIDAC_STAV.tmp" && mv "$HLIDAC_STAV.tmp" "$HLIDAC_STAV"
     echo "{\"potvrzeno\":\"$klic\"}"
     ;;
 zjisti)
@@ -57,6 +58,7 @@ zjisti)
         | ($s.vzorky // {}) as $vz
         | ([$vz[] | .nove + .zmizele] | add // 0) as $zmen
         | ([$vz[] | .prvni_beh] | any) as $prvni
+        | ("varovani-" + ((($ted | cas) / 604800) | floor | tostring) + "-" + ($s.varovani // "")) as $klic_varovani
         | if $s.vysledek != "ok" and ($oznameno | index("chyba-" + $s.beh_id) | not) then
             {notify: true, duvod: "selhani", klic: ("chyba-" + $s.beh_id),
              text: ("Kontrola práva na serveru selhala " + den($s.den) + " v kroku " + ($s.krok_chyby // "?") + ": " + ($s.chyba // "?")
@@ -74,6 +76,14 @@ zjisti)
                           | if length > 0 then " Zmizelé: " + (map(misto) | join("; ")) + "." else "" end)
                       end)
                     + " Přehled: " + $repo + "/vystup-server/vystup/prehled.html")}
+          elif $s.vysledek == "ok" and $s.varovani != null and ($oznameno | index($klic_varovani) | not) then
+            {notify: true, duvod: "varovani", klic: $klic_varovani,
+             text: ("Kontrola práva " + den($s.den) + " doběhla, ale bez kroku " + $s.varovani
+                    + ". Filtry na webu mohou být neúplné. Log je na mac-mini v ~/Library/Logs/pravo-lean.log.")}
+          elif $s.vysledek == "ok" and $s.posoudit != null and ($oznameno | index("posoudit-" + $s.posoudit) | not) then
+            {notify: true, duvod: "posoudit", klic: ("posoudit-" + $s.posoudit),
+             text: ("Kontrola práva " + den($s.den) + ": změnily se předpisy, u kterých jsme posuzovali, jestli se dají použít na nový případ ("
+                    + $s.posoudit + "). Je potřeba je posoudit znovu v pouziti/predpisy.json. Do té doby je web počítá mezi chyby jako nejisté.")}
           elif $hodin > $max and ($oznameno | index("stale-" + $ted[0:10]) | not) then
             {notify: true, duvod: "vynechany_beh", klic: ("stale-" + $ted[0:10]),
              text: ("Kontrola práva na serveru neproběhla úspěšně "

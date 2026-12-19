@@ -12,7 +12,8 @@ public static partial class Zakony
     public sealed record OblastPrava(string Oblast, string Podoblast);
     public sealed record Zakon(string Citace, string Nazev, IReadOnlyList<OblastPrava> Oblasti);
 
-    public static int Spust(string data, string vystup)
+    /// <summary>Věcný rejstřík e-Sbírky: preferovaný název každého pojmu a jeho nadřazené pojmy.</summary>
+    public static (Dictionary<string, string> Nazvy, Dictionary<string, IReadOnlyList<string>> Rodice) Rejstrik(string data)
     {
         var terminy = new Dictionary<string, string>();
         foreach (var p in Zpracovani.Polozky(Path.Combine(data, "032CzechVOCTermin.json.gz"), "termíny rejstříku"))
@@ -34,10 +35,16 @@ public static partial class Zakony
             if (j["vazba-hierarchie-potomek"]?["iri"]?.GetValue<string>() is { } potomek && j["vazba-hierarchie-předek"]?["iri"]?.GetValue<string>() is { } predek)
                 (rodice.TryGetValue(potomek, out var l) ? l : rodice[potomek] = []).Add(predek);
         }
+        return (nazvy, rodice.ToDictionary(k => k.Key, k => (IReadOnlyList<string>)k.Value));
+    }
+
+    public static int Spust(string data, string vystup)
+    {
+        var (nazvy, rodice) = Rejstrik(data);
 
         var metadata = Zpracovani.Polozky(Path.Combine(data, "006PravniAktMetadata.json.gz"), "metadata zákonů",
             r => r.Contains("\"ZAKON\"", StringComparison.Ordinal)).Select(p => p.Json());
-        var zakony = Sestav(metadata, nazvy, rodice.ToDictionary(k => k.Key, k => (IReadOnlyList<string>)k.Value));
+        var zakony = Sestav(metadata, nazvy, rodice);
 
         var json = new JsonArray([.. zakony.Select(z => (JsonNode)new JsonObject
         {
@@ -145,6 +152,15 @@ public static partial class Zakony
 
         static long Id(JsonNode m) => m["metadata-id"]?.GetValue<long>() ?? 0;
         static string? Str(JsonNode m, string klic) => m[klic] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
+    }
+
+    /// <summary>Názvy na cestě od kořene rejstříku k pojmu. Pojem bez názvu se vynechá, kruh v hierarchii cestu ukončí.</summary>
+    public static List<string> Cesta(string pojem, IReadOnlyDictionary<string, string> nazvy, IReadOnlyDictionary<string, IReadOnlyList<string>> rodice)
+    {
+        var cesta = new List<string> { pojem };
+        while (cesta.Count < 50 && rodice.TryGetValue(cesta[^1], out var r) && r.Count > 0 && !cesta.Contains(r[0])) cesta.Add(r[0]);
+        cesta.Reverse();
+        return [.. cesta.Select(c => nazvy.GetValueOrDefault(c)).OfType<string>()];
     }
 
     /// <summary>Oblast a podoblast každého pojmu: kořen rejstříku a jeho první úroveň na cestě k pojmu.</summary>

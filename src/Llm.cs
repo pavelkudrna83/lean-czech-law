@@ -36,12 +36,29 @@ public static class Llm
         catch (JsonException) { return new Odpoved(500, stdout); }
     }
 
-    /// <summary>Pošle dotaz a vrátí stav (200 v pořádku, 504 vypršel čas, jinak chyba) a text odpovědi.</summary>
+    /// <summary>Stav odpovědi, když spojení s ClaudePoolem spadlo a mezitím znovu naběhl. Rozhovor je pryč, dotaz se posílá od začátku.</summary>
+    public const int Obnoveno = 503;
+
+    /// <summary>Jestli chyba znamená spadlé spojení (restart ClaudePoolu při nasazení), ne vypršení času.</summary>
+    public static bool JeVypadek(Exception e) => e.GetBaseException() is System.Net.Sockets.SocketException or HttpRequestException or IOException;
+
+    /// <summary>Počká, až ClaudePool po restartu zase odpovídá. Vrací false, když do limitu nenaběhl.</summary>
+    static bool PockejNaPool(HttpClient http, string url, TimeSpan limit)
+    {
+        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] ClaudePool spadl nebo se restartuje, čekám na něj");
+        for (var konec = DateTime.Now + limit; DateTime.Now < konec; Thread.Sleep(TimeSpan.FromSeconds(10)))
+            try { if (http.GetAsync(url + "/alive").Result.IsSuccessStatusCode) return true; } catch (AggregateException) { }
+        return false;
+    }
+
+    /// <summary>Pošle dotaz a vrátí stav (200 v pořádku, 504 vypršel čas, 503 obnoveno po výpadku, jinak chyba) a text odpovědi.</summary>
     public static Odpoved Zeptej(HttpClient http, string url, string jmeno, string prompt, string model)
     {
         if (!PresClaudeCode)
         {
-            var odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = prompt, ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result;
+            HttpResponseMessage odp;
+            try { odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = prompt, ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result; }
+            catch (AggregateException e) when (JeVypadek(e) && PockejNaPool(http, url, TimeSpan.FromMinutes(30))) { return new Odpoved(Obnoveno, "ClaudePool se restartoval"); }
             var telo = odp.Content.ReadAsStringAsync().Result;
             if (!odp.IsSuccessStatusCode) return new Odpoved((int)odp.StatusCode, telo);
             return new Odpoved(200, JsonNode.Parse(telo)?["result"]?.GetValue<string>() ?? "");

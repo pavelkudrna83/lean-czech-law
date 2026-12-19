@@ -19,13 +19,15 @@ printf '#!/bin/bash\nexit 0\n' > "$TMP/home/.orbstack/bin/docker"
 cat > "$TMP/formalizace.sh" <<EOF
 #!/bin/bash
 echo "predpis \${PREDPIS:-sam}" >> "$TMP/volani"
-echo "{\"notify\":false,\"text\":\"\",\"duvod\":\"\${DUVOD:-spusteno}\"}"
+promenna="DUVOD_\$PREDPIS"
+echo "{\"notify\":false,\"text\":\"\",\"duvod\":\"\${!promenna:-spusteno}\"}"
 EOF
+printf '#!/bin/bash\necho "fronta $*" >> "%s/volani"\n[ -n "$PRIDAT" ] && cp "$PRIDAT" "%s/predpisy.json"\nexit ${FRONTA_KOD:-0}\n' "$TMP" "$TMP" > "$TMP/fronta.sh"; chmod +x "$TMP/fronta.sh"
 chmod +x "$TMP/home/.orbstack/bin/"* "$TMP/formalizace.sh"
 
 spust() {
     echo "$1" > "$TMP/predpisy.json"; : > "$TMP/volani"
-    HOME="$TMP/home" FORMALIZACE_SKRIPT="$TMP/formalizace.sh" PREDPISY_SOUBOR="$TMP/predpisy.json" "${@:2}" \
+    HOME="$TMP/home" FORMALIZACE_FRONTA="$TMP/fronta.sh" ZAKONY_SOUBOR=zakony.json FORMALIZACE_HLASENI="$TMP/hlaseni" FORMALIZACE_SKRIPT="$TMP/formalizace.sh" PREDPISY_SOUBOR="$TMP/predpisy.json" "${@:2}" \
         server/formalizace-server.sh > "$TMP/vystup"
 }
 
@@ -36,12 +38,49 @@ over "výsledek za každý spuštěný předpis" "2" "$(wc -l < "$TMP/vystup" | 
 spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true}]' env FORMALIZACE_SOUBEH=2
 over "souběh je omezený" "predpis b|predpis c" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
 
-spust '[{"slozka":"a","formalizovat":true,"formalizace_do":"2026-12-18"}]' env DUVOD=hotovo_uz_hlaseno
-over "hotová fronta: formalizace.sh si sám vybere poslední dokončený" "predpis sam" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
-over "hotová fronta vypne OrbStack" "1" "$(grep -c 'orbctl stop' "$TMP/volani")"
+spust '[{"slozka":"a","formalizovat":true,"formalizace_do":"2026-12-18"}]' env
+over "bez zbývajících předpisů se vypne OrbStack" "1" "$(grep -c 'orbctl stop' "$TMP/volani")"
 
 spust '[{"slozka":"b","formalizovat":true}]' env
 over "rozpracovaná fronta OrbStack nechá běžet" "0" "$(grep -c 'orbctl stop' "$TMP/volani")"
+
+over "málo čekajících doplní frontu" "1" "$(grep -c '^fronta .*zakony.json formalizace 2' "$TMP/volani")"
+over "zámek po běhu zmizí" "ne" "$([ -e "$TMP/home/.local/state/pravo-lean/formalizace-server.pid" ] && echo ano || echo ne)"
+
+spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true},{"slozka":"f","formalizovat":true}]' env
+over "plná fronta se nedoplňuje" "0" "$(grep -c '^fronta' "$TMP/volani")"
+
+spust '[{"slozka":"b","formalizovat":true,"odlozeno":"2026-12-19"},{"slozka":"c","formalizovat":true}]' env
+over "odložený předpis se nespouští" "predpis c" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
+
+rm -f "$TMP/hlaseni"
+spust '[{"slozka":"b","formalizovat":true}]' env FRONTA_KOD=1
+spust '[{"slozka":"b","formalizovat":true}]' env FRONTA_KOD=1
+over "selhání doplnění se hlásí jednou za den" "1" "$(grep -c 'doplnit frontu' "$TMP/hlaseni")"
+over "selhání doplnění nezastaví rozběhnuté předpisy" "predpis b" "$(grep predpis "$TMP/volani")"
+
+echo '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true}]' > "$TMP/pridano"
+spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true}]' env DUVOD_b=hotovo PRIDAT="$TMP/pridano"
+over "po dokončení se další zákon spustí hned" "predpis b|predpis c|predpis e" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
+spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true},{"slozka":"f","formalizovat":true}]' env DUVOD_b=ceka_na_opakovani
+over "předpis čekající na opakování nezabírá místo" "predpis b|predpis c|predpis e|predpis f" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
+
+hlasi_stani() { rm -f "$TMP/hlaseni" "$TMP/home/.local/state/pravo-lean/stani-hlaseno"; spust '[{"slozka":"b","formalizovat":true}]' env; grep -c 'tři hodiny' "$TMP/hlaseni" 2>/dev/null; }
+mkdir -p "$TMP/b/kusy"; echo '{"prave":"formalizuje se kus 01/3"}' > "$TMP/b/prubeh.json"
+touch -t 202601010000 "$TMP/b/kusy/kus01.json"
+over "stání bez nového kusu se hlásí" "1" "$(hlasi_stani)"
+echo '{"prave":"čeká na obnovení kvóty Claude do 18. 12. 13:20"}' > "$TMP/b/prubeh.json"
+over "čekání na kvótu není stání" "" "$(hlasi_stani)"
+echo '{"prave":"formalizuje se kus 01/3"}' > "$TMP/b/prubeh.json"; touch "$TMP/b/kusy/kus01.json"
+over "čerstvý kus není stání" "" "$(hlasi_stani)"
+
+bash -c 'exec -a formalizace-server sleep 30' & drzi=$!
+sleep 0.3; echo "$drzi" > "$TMP/home/.local/state/pravo-lean/formalizace-server.pid"
+spust '[{"slozka":"b","formalizovat":true}]' env
+over "druhá instance nic nedělá" "bezi_jina_instance" "$(jq -r .duvod "$TMP/vystup")"
+kill "$drzi"; wait "$drzi" 2>/dev/null
+spust '[{"slozka":"b","formalizovat":true}]' env
+over "zámek po mrtvém procesu nepřekáží" "predpis b" "$(grep predpis "$TMP/volani")"
 
 echo "formalizace na serveru: $ok v pořádku, $chyb chyb"
 [ "$chyb" -eq 0 ]

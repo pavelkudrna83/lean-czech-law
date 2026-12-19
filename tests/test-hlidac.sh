@@ -35,6 +35,27 @@ stav ok "2026-12-13T07:45:00" 0 0 true
 over "první běh se hlásí" true "$(zjisti | jq -r .notify)"
 
 rm -f "$TMP/hlidac.json"
+stav ok "2026-12-13T07:45:00" 0 0
+jq '.varovani = "zarazeni (kód 134)"' "$TMP/stav.json" > "$TMP/s" && mv "$TMP/s" "$TMP/stav.json"
+v="$(zjisti)"
+over "selhání nepovinného kroku se hlásí" varovani "$(jq -r .duvod <<< "$v")"
+obsahuje "zpráva jmenuje nepovinný krok" "zarazeni (kód 134)" "$(jq -r .text <<< "$v")"
+STAV_SOUBOR="$TMP/stav.json" HLIDAC_STAV="$TMP/hlidac.json" server/hlidac.sh potvrd "$(jq -r .klic <<< "$v")" >/dev/null
+over "stejné varování se neopakuje" false "$(zjisti | jq -r .notify)"
+for i in $(seq 1 59); do STAV_SOUBOR="$TMP/stav.json" HLIDAC_STAV="$TMP/hlidac.json" server/hlidac.sh potvrd "zkouska-$i" >/dev/null; done
+over "potvrzení drží mezi posledními 60" false "$(zjisti | jq -r .notify)"
+jq '.den = "2026-12-21" | .beh_id = "2026-12-21T07:30:00" | .posledni_uspech = "2026-12-21T07:45:00"' "$TMP/stav.json" > "$TMP/s" && mv "$TMP/s" "$TMP/stav.json"
+over "trvající varování se po týdnu připomene" varovani "$(TED=2026-12-21T09:00:00 zjisti | jq -r .duvod)"
+
+jq '.varovani = null | .posoudit = "79/2007 Sb."' "$TMP/stav.json" > "$TMP/s" && mv "$TMP/s" "$TMP/stav.json"
+v="$(TED=2026-12-21T09:00:00 zjisti)"
+over "změna posouzeného předpisu se hlásí" posoudit "$(jq -r .duvod <<< "$v")"
+obsahuje "zpráva jmenuje předpis" "79/2007 Sb." "$(jq -r .text <<< "$v")"
+over "zpráva nemluví o chybějícím kroku" 0 "$(jq -r .text <<< "$v" | grep -c 'bez kroku')"
+STAV_SOUBOR="$TMP/stav.json" HLIDAC_STAV="$TMP/hlidac.json" server/hlidac.sh potvrd "$(jq -r .klic <<< "$v")" >/dev/null
+over "stejná změna se neopakuje" false "$(TED=2026-12-21T09:00:00 zjisti | jq -r .notify)"
+
+rm -f "$TMP/hlidac.json"
 stav chyba "2026-12-12T07:45:00" 0 0
 v="$(zjisti)"
 over "selhání se hlásí" true "$(jq -r .notify <<< "$v")"

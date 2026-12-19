@@ -21,9 +21,12 @@
 #:include Prubeh.cs
 #:include Live.cs
 #:include Zakony.cs
+#:include Zarazeni.cs
+#:include Pouziti.cs
 #:include Slovnik.cs
 #:include Llm.cs
 #:include Brzda.cs
+#:include Fronta.cs
 #:include Delegovani.cs
 #:include Embeddingy.cs
 #:include ../tests/Testy.cs
@@ -39,6 +42,9 @@
 //   dotnet run src/pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
 //   dotnet run src/pravo.cs -- text <data> "500/2004 Sb." <YYYY-MM-DD> <vystup.tsv>
 //   dotnet run src/pravo.cs -- zakony <data> <zakony.json>
+//   dotnet run src/pravo.cs -- zarazeni <data> <prevodnik.json> <nalezy.json>…   obor, ministerstvo a výbor předpisů s nálezem
+//   dotnet run src/pravo.cs -- pouziti <predpisy.json> <YYYY-MM-DD> <nalezy.json>…   dá se předpis použít na nový případ?
+//   dotnet run src/pravo.cs -- fronta <data> <zakony.json> <složka formalizace> <kolik>   doplní zákony k převodu
 //   dotnet run src/pravo.cs -- obarvi <složka předpisu> [--znovu]   značky slovníku do FlowBizSpec přes ClaudePool
 //   dotnet run src/pravo.cs -- index [známé dvojice.tsv]          kandidáti na konflikt z obarvení
 using PravoLean;
@@ -58,12 +64,15 @@ return prikaz switch
     "rozbor" => Rozbor.Spust(args[1..]),
     "dosie" => Dosie.Spust(args[1], args[2], args[3], args[4..]),
     "text" => Text.Spust(args[1], args[2], DateOnly.Parse(args[3]), args[4]),
+    "fronta" => Fronta.Spust(args[1], args[2], args[3], int.Parse(args[4])),
     "prubeh" => Formalizace.JenPrubeh(args[1], args[2]),
     "zverejni" => Formalizace.Zverejni(args[1], args[2], args[3]),
     "formalizuj" => Formalizace.Spust(args[1..]),
     "flowbiz" => Flowbiz.Spust(args[1], args[2], args[3]),
     "lean" => Lean.Spust(args[1], args[2], args.Length > 3 ? args[3] : "lean"),
     "zakony" => Zakony.Spust(args[1], args[2]),
+    "zarazeni" => Zarazeni.Spust(args[1], args[2], args[3..]),
+    "pouziti" => Pouziti.Spust(args[1], DateOnly.Parse(args[2]), args[3..]),
     "velikosti" => Zakony.Velikosti(args[1], args[2]),
     "obarvi" => Obarveni.Obarvi(args[1..]),
     "index" => Obarveni.Index(args[1..]),

@@ -2,7 +2,7 @@
   "name": "Pravo.FormalizaceServer",
   "nodes": [
     {
-      "name": "Každou hodinu",
+      "name": "Každých deset minut",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
@@ -13,9 +13,8 @@
         "rule": {
           "interval": [
             {
-              "field": "hours",
-              "hoursInterval": 1,
-              "triggerAtMinute": 10
+              "field": "minutes",
+              "minutesInterval": 10
             }
           ]
         }
@@ -29,7 +28,7 @@
         260,
         0
       ],
-      "notes": "Když převod neběží a ve frontě formalizace/predpisy.json něco zbývá, spustí ho na pozadí. Log ~/Library/Logs/pravo-lean-formalizace.log uživatele server, hlášení do /Users/server/pravo-lean/formalizace-hlaseni.jsonl, na telefon je pošle laptopový flow Pravo.Formalizace.",
+      "notes": "Doplní frontu dalších zákonů podle formalizace/fronta.json a převody, které neběží, spustí na pozadí. Log ~/Library/Logs/pravo-lean-formalizace.log uživatele server, hlášení do /Users/server/pravo-lean/formalizace-hlaseni.jsonl, na telefon je pošle laptopový flow Pravo.Formalizace.",
       "parameters": {
         "command": "sudo -u server -H /Users/server/pravo-lean/formalizace-prace/server/formalizace-server.sh"
       }
@@ -68,7 +67,7 @@
     }
   ],
   "connections": {
-    "Každou hodinu": {
+    "Každých deset minut": {
       "main": [
         [
           {
@@ -95,7 +94,7 @@
     "executionOrder": "v1",
     "saveDataErrorExecution": "all",
     "saveDataSuccessExecution": "none",
-    "executionTimeout": 1800,
+    "executionTimeout": 10800,
     "timezone": "Europe/Prague"
   }
 }

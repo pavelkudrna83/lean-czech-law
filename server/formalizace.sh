@@ -81,6 +81,23 @@ fi
 curl -sf -m 5 http://127.0.0.1:8765/alive > /dev/null || selhani "ClaudePool na 127.0.0.1:8765 neodpovídá"
 
 neprijato="$(jq -r '.neprijato | join(", ")' "$prubeh")"
+# Kusy, které brána nepřijala, se zkoušejí znovu nejdřív po hodině. Když ani po pátém opakování neprojdou nejvýš tři
+# kusy, předpis se odloží pro člověka a jeho místo dostane další zákon. Větší počet kusů ukazuje na výpadek, ne na text.
+if [ -n "$neprijato" ]; then
+    ted="$(date +%s)"
+    if [ $((ted - $(jq -r '.opakovano // 0' "$STAV"))) -lt "${FORMALIZACE_ROZESTUP:-3600}" ]; then vysledek false "" "ceka_na_opakovani"; exit 0; fi
+    pokusu="$(jq -r '.opakovani // 0' "$STAV")"
+    if [ "$(jq '.neprijato | length' "$prubeh")" -le 3 ]; then
+        if [ "$pokusu" -ge 5 ]; then
+            jq --arg s "$PREDPIS" --arg d "$DNES" '(.[] | select(.slozka == $s)).odlozeno = $d' "$PREDPISY" > "$PREDPISY.tmp" && mv "$PREDPISY.tmp" "$PREDPISY"
+            log "odloženo: kusy $neprijato neprošly ani po $pokusu opakováních"
+            vysledek true "Formalizace ($NAZEV) je odložená: kusy $neprijato neprošly ani po $pokusu opakováních, přijato je $prijato z $celkem. Server pokračuje dalším zákonem." "odlozeno"
+            exit 0
+        fi
+        pokusu=$((pokusu + 1))
+    fi
+    jq --argjson t "$ted" --argjson n "$pokusu" '.opakovano = $t | .opakovani = $n' "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"
+fi
 log "spouštím formalizaci, přijato $prijato z $celkem${neprijato:+, nepřijaté minule: $neprijato}"
 # Celý podproces jde do logu, takže volající (n8n, $(...)) nečeká, až převod doběhne.
 (cd "$REPO" && trap "" HUP && exec "$DOTNET" run src/pravo.cs -- formalizuj "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 < /dev/null &

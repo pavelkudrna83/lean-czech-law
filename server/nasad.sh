@@ -57,8 +57,11 @@ for f in "$REPO"/lean/Pravo/Spravni/Kus*.lean; do
     c="$(basename "$f" .lean)"; c="${c#Kus}"
     [ -f "$REPO/formalizace/500-2004/kusy/kus$c.json" ] || rozprac+=(--exclude "lean/Pravo/Spravni/Kus$c.lean")
 done
-rsync -a --delete ${rozprac[@]+"${rozprac[@]}"} --exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ --exclude 'lean/Pravo/Gen/' \
-    "$REPO/" "$SERVER:$ULOHA/kod/"
+# Převedené předpisy (složky ve formalizace/, moduly v lean/Pravo/ a predpisy.json) vyrábí server a na laptopu nemusí být
+# celé. Proto se jen doplňují novějšími soubory a nikdy se nemažou. Zbytek kódu se zrcadlí.
+bez=(--exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ --exclude 'lean/Pravo/Gen/')
+rsync -a --delete "${bez[@]}" --exclude '/formalizace/*/' --exclude '/formalizace/predpisy.json' --exclude '/formalizace/prubeh.*' --exclude '/formalizace/*live*.json' --exclude '/delegovani/odevzdani/' --exclude '/lean/Pravo/*/' "$REPO/" "$SERVER:$ULOHA/kod/"
+rsync -aR --update ${rozprac[@]+"${rozprac[@]}"} "${bez[@]}" "$REPO/./formalizace" "$REPO/./lean/Pravo" "$SERVER:$ULOHA/kod/"
 for f in overeni.json nalezy-beh4.json; do
     [ -f "$REPO/vystup/$f" ] && rsync -a "$REPO/vystup/$f" "$SERVER:$ULOHA/rucni/$f"
 done

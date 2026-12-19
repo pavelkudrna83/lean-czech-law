@@ -1,7 +1,7 @@
 #!/bin/bash
 # Formalizace na serveru mac-mini. Volá ho serverové n8n flow Pravo.FormalizaceServer přes sudo -u server -H.
 #
-#   formalizace-server.sh             každou hodinu: spustí server/formalizace.sh pro každý čekající předpis souběžně
+#   formalizace-server.sh             každých deset minut: doplní frontu a spustí server/formalizace.sh pro každý čekající předpis
 #   formalizace-server.sh live        každé dvě minuty: zapíše živý stav převodu do dat webu (server/live.sh)
 #
 # Pracovní složka je kopie repa v /Users/server/pravo-lean/formalizace-prace, oddělená od kódu denního běhu (kod/),
@@ -16,7 +16,7 @@ export DOTNET="/Users/server/dotnet11/dotnet" DOTNET_ROOT="/Users/server/dotnet1
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 NUGET_SCRATCH="$HOME/.nuget/scratch"
 export LAKE="$REPO/server/lake-kontejner.sh"
 export PRAVO_KOD="$ULOHA/kod"
-export FORMALIZACE_HLASENI="$ULOHA/formalizace-hlaseni.jsonl"
+export FORMALIZACE_HLASENI="${FORMALIZACE_HLASENI:-$ULOHA/formalizace-hlaseni.jsonl}"
 
 if [ "${1:-}" = live ]; then
     # Živý stav se skládá z live-predpis.json všech předpisů, formalizace ho přepisuje při každém kusu.
@@ -27,17 +27,69 @@ if ! orbctl status 2>/dev/null | grep -q Running; then
     orbctl start >/dev/null 2>&1
     for _ in $(seq 30); do docker info >/dev/null 2>&1 && break; sleep 2; done
 fi
-# Každý nedokončený předpis s formalizovat: true má vlastní převod, nejvýš FORMALIZACE_SOUBEH najednou. Hotové se
-# nespouštějí. Když nic nečeká, formalizace.sh si vybere poslední dokončený a jeho hotovo jen jednou dohlásí.
+STAVY="$HOME/.local/state/pravo-lean"
+LOG="$HOME/Library/Logs/pravo-lean-formalizace.log"
 SKRIPT="${FORMALIZACE_SKRIPT:-$REPO/server/formalizace.sh}"
 PREDPISY="${PREDPISY_SOUBOR:-$REPO/formalizace/predpisy.json}"
-cekajici="$(jq -r --argjson n "${FORMALIZACE_SOUBEH:-3}" \
-    '[.[] | select(.formalizovat == true and .formalizace_do == null) | .slozka][:$n][]' "$PREDPISY")"
-if [ -z "$cekajici" ]; then
-    vysledek="$(PREDPISY_SOUBOR="$PREDPISY" "$SKRIPT")"
-    echo "$vysledek"
-    # Fronta je hotová a nic neběží, OrbStack pak zbytečně nedrží paměť.
-    [ "$(jq -r .duvod <<< "$vysledek")" = "hotovo_uz_hlaseno" ] && orbctl stop >/dev/null 2>&1
-    exit 0
+SOUBEH="${FORMALIZACE_SOUBEH:-3}"
+mkdir -p "$STAVY" "$(dirname "$LOG")"
+cekajici() { jq -r '.[] | select(.formalizovat == true and .formalizace_do == null and .odlozeno == null) | .slozka' "$PREDPISY"; }
+# Hlášení na telefon, od každého druhu nejvýš jedno za den.
+ohlas() {
+    [ "$(cat "$STAVY/$1-hlaseno" 2>/dev/null)" = "$(date +%F)" ] && return
+    date +%F > "$STAVY/$1-hlaseno"
+    jq -nc --arg cas "$(date +%Y-%m-%dT%H:%M:%S)" --arg t "Převod zákonů do logiky: $2. Log je na mac-mini v ~/Library/Logs/pravo-lean-formalizace.log." \
+        '{cas: $cas, duvod: "selhani", text: $t}' >> "$FORMALIZACE_HLASENI"
+}
+
+# Hlídání stání: když ve frontě něco čeká a tři hodiny nepřibyl žádný kus ani kontrola nálezů, přijde hlášení.
+# Čekání na obnovení kvóty Claude (src/Brzda.cs) je záměr a nehlásí se. Běží před zámkem, aby odhalilo i zaseknutou instanci.
+FORMALIZACE="$(dirname "$PREDPISY")"
+if [ -n "$(cekajici)" ]; then
+    kvota="$(cekajici | while read -r p; do jq -r '.prave // ""' "$FORMALIZACE/$p/prubeh.json" 2>/dev/null; done | grep -c '^čeká na obnovení kvóty')"
+    cerstve="$(find "$FORMALIZACE" -type f \( -path '*/kusy/*' -o -name zverejnit.json -o -name kontrola.json -o -name text.tsv \) -mmin "-${FORMALIZACE_STANI_MINUT:-180}" 2>/dev/null | head -1)"
+    if [ "$kvota" -eq 0 ] && [ -z "$cerstve" ]; then ohlas stani "už tři hodiny nic nepřibylo, i když fronta není prázdná a nečeká se na kvótu"; fi
 fi
-for p in $cekajici; do PREDPIS="$p" PREDPISY_SOUBOR="$PREDPISY" "$SKRIPT"; done
+
+# Běží vždy jen jedna instance: kontrola nálezů velkého zákona trvá déle než rozestup spouštění.
+ZAMEK="$STAVY/formalizace-server.pid"
+if ! (set -o noclobber; echo $$ > "$ZAMEK") 2>/dev/null; then
+    if pid="$(cat "$ZAMEK" 2>/dev/null)" && [ -n "$pid" ] && ps -o command= -p "$pid" 2>/dev/null | grep -q formalizace-server; then
+        echo '{"notify":false,"text":"","duvod":"bezi_jina_instance"}'; exit 0
+    fi
+    echo $$ > "$ZAMEK"
+fi
+trap 'rm -f "$ZAMEK"' EXIT
+
+# Najednou běží nejvýš FORMALIZACE_SOUBEH převodů. Právě dokončený nebo odložený předpis a předpis, jehož nepřijaté kusy
+# čekají na opakování, místo nezabírá a hned se bere další.
+bezi=0; opakuji=0; videne=" "
+projdi() {
+    local p vysledek
+    for p in $(cekajici); do
+        [ "$bezi" -lt "$SOUBEH" ] || return
+        [[ "$videne" == *" $p "* ]] && continue
+        videne+="$p "
+        vysledek="$(PREDPIS="$p" PREDPISY_SOUBOR="$PREDPISY" "$SKRIPT")"
+        echo "$vysledek"
+        case "$(jq -r .duvod <<< "$vysledek")" in
+            hotovo|hotovo_uz_hlaseno|odlozeno) ;;
+            ceka_na_opakovani) opakuji=$((opakuji + 1)) ;;
+            *) bezi=$((bezi + 1)) ;;
+        esac
+    done
+}
+projdi
+# Ve frontě je vždy o jeden zákon víc, než kolik jich smí běžet, aby po dokončení nebylo na co čekat. Další zákony se
+# doplňují podle formalizace/fronta.json ze seznamu platných zákonů, který píše denní běh.
+potreba=$((SOUBEH + 1 + opakuji))
+zakony="${ZAKONY_SOUBOR:-$(ls -d "$ULOHA"/behy/20*/vystup-vse/zakony.json 2>/dev/null | tail -1)}"
+# Příprava textu jednoho zákona trvá asi dvě minuty, proto se přidávají po jednom a každý se spustí hned.
+while ceka="$(cekajici | grep -c .)"; [ "$ceka" -lt "$potreba" ]; do
+    (cd "$REPO" && ${FORMALIZACE_FRONTA:-"$DOTNET" run src/pravo.cs -- fronta} "$ULOHA/data" "$zakony" formalizace "$((ceka + 1))") >> "$LOG" 2>&1 \
+        || { ohlas fronta "nejde doplnit frontu dalších zákonů"; break; }
+    [ "$(cekajici | grep -c .)" -gt "$ceka" ] || break
+    projdi
+done
+# Když nic nezbývá, OrbStack zbytečně nedrží paměť.
+[ -n "$(cekajici)" ] || orbctl stop >/dev/null 2>&1
