@@ -61,7 +61,8 @@ done
 # celé. Proto se jen doplňují novějšími soubory a nikdy se nemažou. Zbytek kódu se zrcadlí.
 bez=(--exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ --exclude 'lean/Pravo/Gen/')
 rsync -a --delete "${bez[@]}" --exclude '/formalizace/*/' --exclude '/formalizace/predpisy.json' --exclude '/formalizace/prubeh.*' --exclude '/formalizace/*live*.json' --exclude '/delegovani/odevzdani/' --exclude '/lean/Pravo/*/' "$REPO/" "$SERVER:$ULOHA/kod/"
-rsync -aR --update ${rozprac[@]+"${rozprac[@]}"} "${bez[@]}" "$REPO/./formalizace" "$REPO/./lean/Pravo" "$SERVER:$ULOHA/kod/"
+# Relativní cesty od kořene repa: rsync v macOS neumí zkrátit cestu značkou /./ a založil by na serveru celou cestu z laptopu.
+(cd "$REPO" && rsync -aR --update ${rozprac[@]+"${rozprac[@]}"} "${bez[@]}" formalizace lean/Pravo "$SERVER:$ULOHA/kod/")
 for f in overeni.json nalezy-beh4.json; do
     [ -f "$REPO/vystup/$f" ] && rsync -a "$REPO/vystup/$f" "$SERVER:$ULOHA/rucni/$f"
 done
