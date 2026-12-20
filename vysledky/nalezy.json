@@ -1,6 +1,6 @@
 {
-  "vygenerovano": "2026-12-19T15:07:11",
-  "datum_stavu": "2026-12-19",
+  "vygenerovano": "2026-12-20T07:56:01",
+  "datum_stavu": "2026-12-20",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
@@ -598,7 +598,7 @@
         "kdy": "2024-04-26",
         "cim": null
       },
-      "roky_rozbito": 2.6,
+      "roky_rozbito": 2.7,
       "popis": "Odkaz míří na předpis 119/2023 Sb., který byl zrušen k 26. 4. 2024.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 119/2023 Sb.",
@@ -704,7 +704,7 @@
         "kdy": "2024-04-26",
         "cim": null
       },
-      "roky_rozbito": 2.6,
+      "roky_rozbito": 2.7,
       "popis": "Odkaz míří na předpis 119/2023 Sb., který byl zrušen k 26. 4. 2024.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 119/2023 Sb.",
@@ -3017,7 +3017,7 @@
         "kdy": "2000-06-01",
         "cim": null
       },
-      "roky_rozbito": 26.5,
+      "roky_rozbito": 26.6,
       "popis": "Odkaz míří na předpis 256/1992 Sb., který byl zrušen k 1. 6. 2000.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 256/1992 Sb.",
@@ -11685,11 +11685,11 @@
         "citace": "282/2006 Sb.",
         "nazev": "Vyhláška, kterou se stanoví vzor služebního průkazu",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2006/282/2006-06-09",
+        "eli": "/eli/cz/sb/2006/282/0000-00-00",
         "kotva": "par_1",
         "ustanoveni": "§ 1",
         "text": "Vzor služebního průkazu, kterým se prokazují zaměstnanci Ministerstva financí, pověření k výkonu činností podle zákona č. 69/2006 Sb., o provádění mezinárodních sankcí, a podle zákona č. 61/1996 Sb., o některých opatřeních proti legalizaci výnosů z trestné činnosti a o změně a doplnění souvisejících zákonů, je uveden v příloze této vyhlášky.",
-        "url": "https://e-sbirka.gov.cz/sb/2006/282/2006-06-09#par_1"
+        "url": "https://e-sbirka.gov.cz/sb/2006/282/0000-00-00#par_1"
       },
       "cil": {
         "citace": "61/1996 Sb.",
@@ -16700,7 +16700,7 @@
         "kdy": "1992-06-01",
         "cim": null
       },
-      "roky_rozbito": 34.5,
+      "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "příloze č. 2",
@@ -16778,7 +16778,7 @@
         "kdy": "1992-06-01",
         "cim": null
       },
-      "roky_rozbito": 34.5,
+      "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády Československé socialistické republiky č. 117/1988 Sb.",
@@ -16856,7 +16856,7 @@
         "kdy": "1992-06-01",
         "cim": null
       },
-      "roky_rozbito": 34.5,
+      "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 5 odst. 1 písm. a) až f)",
@@ -16934,7 +16934,7 @@
         "kdy": "1992-06-01",
         "cim": null
       },
-      "roky_rozbito": 34.5,
+      "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády Československé socialistické republiky č. 117/1988 Sb.",
@@ -32191,21 +32191,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Cvičný poplach „OPUŠTĚNÍ LODĚ“ podle § 4 odst. 1 písm. a) zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_5"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1-pism_a",
         "ustanoveni": "§ 4 odst. 1 písm. a)",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1-pism_a"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1-pism_a"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -32230,21 +32230,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_6",
         "ustanoveni": "§ 6",
         "text": "Cvičný poplach „MUŽ PŘES PALUBU“ podle § 4 odst. 1 zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_6"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_6"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -32269,21 +32269,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_9-odst_2",
         "ustanoveni": "§ 9 odst. 2",
         "text": "(2) Dojde-li během postoje lodě v přístavu k výměně více než 25 % členů posádky lodě, zajistí velitel lodě do 24 hodin po vyplutí lodě z přístavu vyhlášení cvičných poplachů podle § 4 odst. 1.",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_9-odst_2"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_9-odst_2"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -32308,21 +32308,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_10",
         "ustanoveni": "§ 10",
         "text": "Před vyhlášením cvičného poplachu podle § 4 odst. 1 během postoje lodě v přístavu nebo na rejdě zajistí velitel lodě vyvěšení signálních vlajek U a Y podle Mezinárodního signálního kódu a oznámí záměr vyhlásit cvičný poplach radiotelefonem kapitánovi přístavu a v okolí se nacházejícím lodím. K vyhlášení cvičného poplachu během postoje lodě v přístavu nebo na rejdě se použije pouze elektrické zvonk …",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_10"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_10"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -50233,7 +50233,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-19"
+    "datum_stavu": "2026-12-20"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -50283,7 +50283,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-19",
+    "datum_dat": "2026-12-20",
     "projednavanych_navrhu": 147,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
@@ -50663,6 +50663,26 @@
         ],
         "vyboryOrientacni": true
       },
+      "106/1999 Sb.": {
+        "obory": [
+          "podnikani-a-spotrebitele",
+          "urady-a-obce",
+          "soudy-a-spravedlnost"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod",
+          "vnitro",
+          "spravedlnost"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky",
+          "verejna-sprava",
+          "ustavne-pravni"
+        ],
+        "vyboryOrientacni": true
+      },
       "107/1991 Sb.": {
         "obory": [
           "dane-finance-sporeni"
@@ -50771,6 +50791,20 @@
         "vyboryOrientacni": true
       },
       "110/2006 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "111/2006 Sb.": {
         "obory": [
           "davky-duchody-prace"
         ],
@@ -52750,6 +52784,26 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "zemedelsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "329/2011 Sb.": {
+        "obory": [
+          "urady-a-obce",
+          "doprava",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro",
+          "doprava",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava",
+          "hospodarsky",
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -54867,7 +54921,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-19",
+    "datum": "2026-12-20",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
