@@ -249,7 +249,10 @@ public static class Live
         var soubor = Path.Combine(koren, "predpisy.json");
         if (!File.Exists(soubor) || JsonNode.Parse(File.ReadAllText(soubor)) is not JsonArray predpisy) return;
         ZapisCas(predpisy, Path.GetFileName(Path.GetFullPath(slozkaPredpisu).TrimEnd('/')), pole, DateTimeOffset.Now, prepsat);
-        File.WriteAllText(soubor, predpisy.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
+        var novy = predpisy.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n";
+        if (novy == File.ReadAllText(soubor)) return;
+        File.WriteAllText(soubor + ".novy", novy);
+        File.Move(soubor + ".novy", soubor, overwrite: true);
     }
     static string Datum(string iso) => DateOnly.TryParse(iso, out var d) ? $"{d.Day}. {d.Month}. {d.Year}" : iso;
 

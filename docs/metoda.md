@@ -91,6 +91,30 @@ U překlepů se ignoruje zdvojené podstatné jméno, které bývá správně (�
 
 Každé pravidlo vzniklo z konkrétního falešného nálezu a má test v `tests/Testy.cs`.
 
+## Výjimky a čas
+
+Značka `ustanoveni..` v popisu říká jen to, že řádek odkazuje na existující ustanovení. Neříká, že popis pokryl všechno.
+Proto program sám hledá v textu předpisu věty s výjimkou (`nevztahuje se`, `s výjimkou`, `to neplatí` a podobně) a odstavce,
+ke kterým popis nic neříká. Každá věta s výjimkou musí mít v popisu jednu ze značek:
+
+- `vyjimka..<ustanovení>` u řádku, který výjimku popisuje,
+- `// bezvyjimky..<ustanovení> „doslovná citace“ důvod`, když věta výjimkou ve skutečnosti není,
+- `// vynechano..<ustanovení> důvod` u odstavce, který se nepřevádí.
+
+Bez toho brána nově převáděný kus nepřijme. V Leanu má pravidlo s výjimkami tvar `Pravidlo` (`lean/Pravo/Pravidlo.lean`) a
+scénář nálezu musí dokázat, že pravidlo na člověka z příkladu dopadá, tedy že na něj nemíří žádná z výjimek.
+
+Nálezy se kontrolují ve dvou kolech. První rozhodne, jestli je nález skutečný. Druhé dostane potvrzené nálezy s očíslovanými
+větami, které je mohou zužovat, a ke každé se musí vyjádřit. Zúžení se připíše k popisu nálezu větou „Neplatí pro…“, vyvrácený
+nález se zamítne. Nález bez úplného vyjádření na web nejde. Verdikt prvního kola se ve druhém znovu neposuzuje, protože
+opakovaný dotaz na totéž dává u hraničních nálezů různé odpovědi.
+
+Čas má vlastní typy (`lean/Pravo/Cas.lean`): `Lhuta` běží ode dne události a končí podle § 40 správního řádu, `KalendarniRok`,
+`KalendarniMesic` a `KalendarniCtvrtleti` jsou období od prvního do posledního dne. Zaměnit jedno za druhé překladač nedovolí.
+Příklady s přestupným rokem, koncem měsíce a svátky jsou v `lean/Pravo/CasTesty.lean`.
+
+Seznam výjimek a nepokrytých odstavců předpisu vypíše `pravo.cs -- vyjimky <text.tsv> <složka>`.
+
 ## Je oprava na cestě
 
 Ke každému nálezu se zjišťuje:

@@ -1,18 +1,11 @@
-import Pravo.Spravni.Kalendar
+import Pravo.Cas
+import Pravo.Pravidlo
 
 -- Pravidla správního řádu (500/2004 Sb.) pro lhůty, doručení a odvolání. Každá definice v
 -- jmenném prostoru Kroky odpovídá jednomu step.. v popisu odvolani.flowbiz. Dny jsou pořadová
 -- čísla z Kalendar.lean.
 
 namespace Pravo.Spravni
-
-/-- Den, ve kterém lhůta skončí, když ji zákon neposune na pracovní den. -/
-def pridejMesice (n k : Nat) : Nat :=
-  let x := zCisla n
-  let t := x.m - 1 + k
-  let r := x.r + t / 12
-  let m := t % 12 + 1
-  (Datum.mk r m (min x.d (dnuVMesici r m))).cislo
 
 /-- Jak se doručuje písemnost. -/
 inductive Doruceni where
@@ -22,6 +15,19 @@ inductive Doruceni where
   | ulozeno (pripraveno : Nat) (vyzvednuto : Option Nat)
   /-- Adresát po poučení převzetí odmítl nebo neposkytl součinnost. -/
   | znemoznil (den : Nat)
+
+/-- Osoba, které správní orgán rozhodnutí neoznámil (§ 84). Dny jsou pořadová čísla. -/
+structure Neoznameny where
+  /-- Účastník podle § 27 odst. 1: žadatel, nebo ten, komu rozhodnutí přímo dává či bere právo nebo povinnost. -/
+  hlavniUcastnik : Bool
+  /-- Den, kdy se dozvěděl o vydání rozhodnutí a o řešení otázky. -/
+  dozvedel : Nat
+  /-- Den, kdy se s rozhodnutím prokazatelně seznámil. -/
+  seznamil : Option Nat
+  /-- Den oznámení poslednímu z účastníků, kterým bylo oznámeno. -/
+  posledni : Nat
+
+open Pravo.Cas
 
 namespace Kroky
 
@@ -59,10 +65,31 @@ def vcasOdvolaniVadnePouceni (oznameni : Nat) (opravne : Option Nat) (podani : N
   | some o => podani ≤ min (konecDny o 15) strop
   | none => podani ≤ strop
 
-/-- § 84 odst. 1: účastník, kterému rozhodnutí nebylo oznámeno, třicet dnů od chvíle, kdy se
-o něm dozvěděl, nejpozději rok od oznámení poslednímu z účastníků. -/
+/-- § 84 odst. 1: osoba, které rozhodnutí nebylo oznámeno, se může odvolat do třiceti dnů ode dne, kdy se o něm
+dozvěděla, nejpozději do jednoho roku od oznámení poslednímu z účastníků. Následek je poslední den lhůty. -/
+def odvolaniNeoznameneho : Pravidlo Neoznameny Nat where
+  ustanoveni := "par_84-odst_1"
+  plati := fun _ => true
+  vyjimky := [
+    { ustanoveni := "par_84-odst_1"
+      citace := "Ustanovení tohoto odstavce neplatí pro účastníky uvedené v § 27 odst. 1."
+      plati := fun u => u.hlavniUcastnik },
+    { ustanoveni := "par_84-odst_2"
+      citace := "Neoznámení rozhodnutí se nemůže dovolávat ten, kdo se s ním prokazatelně seznámil."
+      plati := fun u => u.seznamil.isSome }]
+  nasledek := fun u => min ((Lhuta.dny 30).konec u.dozvedel) ((Lhuta.roky 1).konec u.posledni)
+
+/-- § 84: odvolání osoby, které rozhodnutí nebylo oznámeno, je včas. Kdo se s rozhodnutím prokazatelně seznámil, na
+toho se hledí jako na doručení s chybějícím poučením podle § 83 odst. 2. Hlavnímu účastníkovi lhůta neběží. -/
+def vcasOdvolaniPodle84 (u : Neoznameny) (podani : Nat) : Bool :=
+  match odvolaniNeoznameneho.pouzij u, u.seznamil with
+  | some konec, _ => podani ≤ konec
+  | none, some den => vcasOdvolaniVadnePouceni den none podani
+  | none, none => true
+
+/-- § 84 odst. 1 pro vedlejšího účastníka (§ 27 odst. 2 a 3), který se s rozhodnutím prokazatelně neseznámil. -/
 def vcasOdvolaniNeoznamene (dozvedel posledni podani : Nat) : Bool :=
-  podani ≤ min (konecDny dozvedel 30) (konecMesice posledni 12)
+  vcasOdvolaniPodle84 ⟨false, dozvedel, none, posledni⟩ podani
 
 end Kroky
 

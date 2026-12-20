@@ -10,6 +10,6 @@ ARG TOOLCHAIN
 RUN curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh \
     && sh elan-init.sh -y --no-modify-path --default-toolchain "$TOOLCHAIN" && rm elan-init.sh
 COPY --chown=lean:lean zaklad /zaklad
-RUN cd /zaklad && ~/.elan/bin/lake build Pravo.Spravni.Kroky Pravo.Audit 2>&1 | tail -2
+RUN cd /zaklad && ~/.elan/bin/lake build Pravo.Spravni.Kroky Pravo.Audit
 COPY --chown=lean:lean over.sh /usr/local/bin/over.sh
 ENTRYPOINT ["/bin/bash", "/usr/local/bin/over.sh"]

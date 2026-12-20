@@ -14,8 +14,8 @@
      "popis": "Když úřad v rozhodnutí chybně poučí o odvolání, má člověk 15 dní od opravy, ale nejpozději 90 dní od doručení. Když úřad chybu opraví až 85. den, zbude člověku 5 dní místo 15. Úřad tak vlastní chybou a pozdní opravou zkracuje lhůtu člověka.",
      "scenar": "failing_opravne_usneseni_pozde", "scenar_popis": "Opravné usnesení oznámené osmdesátý pátý den neprodlouží lhůtu přes devadesát dnů."},
     {"typ": "svinarna", "ustanoveni": ["par_84-odst_1"], "nazev": "Roční strop u neoznámeného rozhodnutí",
-     "popis": "Komu úřad rozhodnutí neoznámil, má 30 dní od chvíle, kdy se o něm dozvěděl, ale nejpozději rok od oznámení ostatním. Kdo se dozví těsně před koncem roku, má jen pár dní a zmeškání nelze prominout, přestože chybu udělal úřad.",
-     "scenar": "failing_neoznamene_rok_od_prestupneho_dne", "scenar_popis": "Rozhodnutí oznámené poslednímu účastníkovi 29. 2. 2028. Neoznámený účastník se dozvěděl 20. 2. 2029 a jeho třicet dnů je useknuto rokem, takže odvolání 1. 3. 2029 je pozdě."}
+     "popis": "Když úřad rozhodnutí neoznámí vedlejšímu účastníkovi, třeba sousedovi u cizí stavby, má soused na odvolání 30 dní od chvíle, kdy se o rozhodnutí dozvěděl, ale nejpozději rok ode dne, kdy bylo oznámeno poslednímu z ostatních. Kdo se to dozví těsně před koncem toho roku, má jen pár dní, a kdo později, žádný. Zmeškání nelze prominout, přestože chybu udělal úřad. Pro hlavní účastníky, například žadatele, roční hranice neplatí. Jinou lhůtu má i ten, kdo se s rozhodnutím prokazatelně seznámil.",
+     "scenar": "failing_rocni_strop_vedlejsiho_ucastnika", "scenar_popis": "Rozhodnutí bylo ostatním oznámeno 10. 3. 2026. Soused, kterému ho úřad neoznámil, se o něm dozvěděl 1. 3. 2027. Třicet dnů by měl do 31. 3., rok od oznámení ale končí už 10. 3. 2027, takže odvolání podané 15. 3. je pozdě."}
   ],
   "odkazy_eu": []
 }

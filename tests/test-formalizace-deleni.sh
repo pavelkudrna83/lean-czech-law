@@ -10,7 +10,7 @@ over() { if [ "$2" = "$3" ]; then ok=$((ok+1)); else chyb=$((chyb+1)); echo "  �
 DOTNET="${DOTNET:-$HOME/.dotnet/dotnet}"; [ -x "$DOTNET" ] || DOTNET=dotnet
 
 # Kus 01 má § 1 až 4 a přes 2 000 znaků, jeho půlky se vejdou. § 1 a 2 se utnou na čas, § 3 a 4 jednou přeruší.
-mkdir -p "$T/formalizace/a" "$T/lean/Pravo"; cp -R "$REPO/lean/Pravo/Spravni" "$T/lean/Pravo/"
+mkdir -p "$T/formalizace/a" "$T/lean/Pravo"; cp -R "$REPO/lean/Pravo/Spravni" "$REPO"/lean/Pravo/{Cas,Pravidlo}.lean "$T/lean/Pravo/"
 echo '[{"slozka":"a","nazev":"A","modul":"Zkouska","predpis":"1/2026 Sb.","vrstva":"Zákony"}]' > "$T/formalizace/predpisy.json"
 for i in 1 2 3 4; do printf 'par_%s\t§ %s %s\n' "$i" "$i" "$(printf 'x%.0s' {1..800})"; done > "$T/formalizace/a/text.tsv"
 cat > "$T/pool.js" <<'JS'

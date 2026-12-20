@@ -721,6 +721,73 @@ public static class Testy
                 Flowbiz.Kontrola("FLOW A ustanoveni..par83-odst1\n  Krok. step..nic\n  FINISH", kotvy, ["vcasOdvolani"]), "nesoulad kroků s Lean");
         });
 
+        Bezpecne("Vyjimky", () =>
+        {
+            string[] radky =
+            [
+                "par_84\t§ 84",
+                "par_84-odst_1\t(1) Osoba může podat odvolání do 30 dnů, nejpozději však do 1 roku; zmeškání úkonu nelze prominout. Ustanovení tohoto odstavce neplatí pro účastníky uvedené v § 27 odst. 1.",
+                "par_84-odst_2\t(2) Neoznámení rozhodnutí se nemůže dovolávat ten, kdo se s ním prokazatelně seznámil.",
+                "par_84-odst_3\t(3) Odkladný účinek lze vyloučit, pokud zvláštní zákon nestanoví jinak.",
+                "par_90\t§ 90 Ustanovení § 83 až 85 se nepoužijí na rozklad.",
+                "par_91-odst_1\t(1) Kromě § 12 platí vše.",
+            ];
+            var mista = Vyjimky.Mista(radky);
+            Seznam(["par_84-odst_1 výjimka", "par_84-odst_2 výjimka", "par_84-odst_3 jiný zákon", "par_90 výjimka", "par_91-odst_1 výjimka"], mista.Select(m => m.Kotva + " " + m.Druh), "věty s výjimkou");
+            Rovno("Ustanovení tohoto odstavce neplatí pro účastníky uvedené v § 27 odst. 1.", mista[0].Veta, "celá věta, zkratka odst. ji nedělí");
+            Rovno(true, Vyjimky.Zminuje("Ustanovení § 83 až 85 se nepoužijí", "par_84") && !Vyjimky.Zminuje("Ustanovení § 83 až 85 se nepoužijí", "par_86"), "rozsah paragrafů");
+
+            var lean = """
+                vyjimky := [
+                  { ustanoveni := "par_84-odst_1"
+                    citace := "Ustanovení tohoto odstavce neplatí pro účastníky uvedené v § 27 odst. 1."
+                    plati := fun u => u.hlavni }]
+                theorem failing_a : strop.dopada soused = true ∧ x = false := by decide +kernel
+                theorem failing_b : x = false := by decide +kernel
+                theorem vyjimka_hlavni : strop.dopada zadatel = false := by decide +kernel
+                """;
+            string[] kus = radky[..3];
+            var popis = "FLOW A ustanoveni..par84-odst1\n  IF je hlavní účastník vyjimka..par84-odst1\n  Krok. ustanoveni..par84-odst2\n  // bezvyjimky..par84-odst2 „Neoznámení rozhodnutí se nemůže dovolávat ten, kdo se s ním prokazatelně seznámil.“ je samostatný krok výš";
+            Seznam([], Vyjimky.Kontrola(kus, popis, lean), "výjimky zpracované");
+            Seznam(["popis nemá řádek se značkou vyjimka..par84-odst1"], Vyjimky.Kontrola(kus, popis.Replace("vyjimka..", "ustanoveni.."), lean), "výjimka jen v Leanu");
+            Seznam(["výjimka v par_84-odst_1 není zpracovaná: „Ustanovení tohoto odstavce neplatí pro účastníky uvedené v § 27 odst. 1.“"],
+                Vyjimky.Kontrola(kus, popis, "theorem happy_a : x := by decide +kernel"), "vynechaná výjimka neprojde");
+            Seznam(["výjimka v Lean: citace „Neplatí pro žadatele.“ není doslova v par_84-odst_1", "výjimka v par_84-odst_1 není zpracovaná: „Ustanovení tohoto odstavce neplatí pro účastníky uvedené v § 27 odst. 1.“"],
+                Vyjimky.Kontrola(kus, popis, lean.Replace("Ustanovení tohoto odstavce neplatí pro účastníky uvedené v § 27 odst. 1.", "Neplatí pro žadatele.")), "vymyšlená citace neprojde");
+            Seznam(["Lean má 1 výjimek, ale jen 0 vět vyjimka_…, které ukazují člověka, na kterého pravidlo nedopadá"], Vyjimky.Kontrola(kus, popis, lean.Replace("theorem vyjimka_hlavni", "theorem happy_hlavni")), "výjimka bez příkladu neprojde");
+            Seznam(["odstavec par_84-odst_2 popis vůbec nezmiňuje"], Vyjimky.Kontrola(["par_84-odst_1\t(1) Text.", "par_84-odst_2\t(2) Text."], "FLOW A ustanoveni..par84-odst1", ""), "vynechaný odstavec neprojde");
+            Seznam([], Vyjimky.Kontrola(["par_84-odst_1\t(1) Text.", "par_84-odst_2\t(2) Text."], "FLOW A ustanoveni..par84-odst1\n// vynechano..par84-odst2 jen zmocnění k vydání vyhlášky", ""), "vynechaný odstavec s důvodem projde");
+            Seznam(["bezvyjimky..par84-odst2: chybí citace v „…“ a za ní důvod"], Vyjimky.Kontrola(["par_84-odst_2\t(2) Text."], "// bezvyjimky..par84-odst2 nic", ""), "odmítnutí bez důvodu neprojde");
+            Seznam(["Lean počítá čas sám („.r * 12“), použij Pravo.Cas (Lhuta, KalendarniRok, KalendarniMesic, KalendarniCtvrtleti)"], Vyjimky.Kontrola([], "", "def m (x : Datum) := x.r * 12 + x.m -- x.r + 1"), "vlastní počítání měsíců neprojde");
+
+            Seznam([], Vyjimky.KontrolaNalezu("N", ["par_84-odst_1"], "failing_a", popis, lean), "nález ověřuje, že pravidlo dopadá");
+            Rovno(1, Vyjimky.KontrolaNalezu("N", ["par_84-odst_1"], "failing_b", popis, lean).Count, "nález bez ověřeného dopadu neprojde");
+            Rovno(1, Vyjimky.KontrolaNalezu("N", ["par_84-odst_1"], "failing_a", popis + "\n// vynechano..par84-odst3 zatím vynecháno z převodu", lean).Count, "nález z paragrafu s vynechaným odstavcem neprojde");
+
+            Rovno("ano ano ne", string.Join(" ", new[] { "par_84", "par_12", "par_2" }.Select(p => Vyjimky.Zminuje("§ 83 a 84 a § 10, 12 a 14 odst. 2 se nepoužijí", p) ? "ano" : "ne")), "výčet paragrafů");
+            string[] sPismeny = ["par_5-odst_3\tOdstavec 1 se nepoužije, pokud člen domácnosti,", "par_5-odst_3-pism_a\ta) studoval, nebo", "par_5-odst_3-pism_b\tb) pečoval.", "par_5-odst_4\tJiné."];
+            Rovno("Odstavec 1 se nepoužije, pokud člen domácnosti, a) studoval, nebo b) pečoval.", Vyjimky.Mista(sPismeny)[0].Cela, "výjimka se čte i s písmeny");
+            Rovno("Na toho, kdo a) nemusí.", Vyjimky.Mista(["par_6\tNa toho, kdo", "par_6-pism_a\ta) nemusí."])[0].Cela.Replace("Na toho, kdo, ", "Na toho, kdo "), "písmeno se čte i s návětím");
+            Rovno("par_7", string.Join(",", Vyjimky.Nezpracovane(["par_7\t§ 7", "par_7\tÚřad rozhodne.", "par_8\t§ 8", "par_8\tNadpis", "par_8-odst_1\tText."], "FLOW A ustanoveni..par8-odst1")), "paragraf bez odstavců nesmí zmizet");
+            var mistaNalezu = Vyjimky.MistaNalezu(["par_84-odst_1"], radky, mista, "FLOW A ustanoveni..par84-odst1");
+            Seznam(["par_84-odst_1 výjimka", "par_84-odst_2 výjimka", "par_90 výjimka", "par_84-odst_3 nezpracované ustanovení"], mistaNalezu.Select(m => m.Kotva + " " + m.Druh), "co může nález přehlédnout");
+            static System.Text.Json.Nodes.JsonObject Json(string j) => (System.Text.Json.Nodes.JsonObject)System.Text.Json.Nodes.JsonNode.Parse(j)!;
+            var potvrzeny = Json("""{"verdikt": "potvrzeno", "duvod": "D", "model": "sonnet"}""");
+            var zuzeny = Json("""{"mista": [{"misto": 1, "jak": "zuzuje"}, {"misto": 2, "jak": "nesouvisi"}], "omezeni": "Neplatí pro žadatele."}""");
+            var dveMista = mista.Take(2).ToList();
+            var zaznam = Formalizace.SVyjimkami(potvrzeny, zuzeny, dveMista);
+            Rovno("potvrzeno D Neplatí pro žadatele.", $"{zaznam?["verdikt"]} {zaznam?["duvod"]} {zaznam?["omezeni"]}", "zúžení se přidá, verdikt zůstane");
+            Rovno(true, Formalizace.VerdiktPlati(zaznam, dveMista) && !Formalizace.VerdiktPlati(zaznam, mista), "nové místo znamená novou kontrolu");
+            Rovno(false, Formalizace.VerdiktPlati(potvrzeny, dveMista), "starý verdikt bez vyjádření k výjimkám neplatí");
+            Rovno(true, Formalizace.VerdiktPlati(potvrzeny, []), "nález bez výjimek platí dál");
+            Rovno(null, Formalizace.SVyjimkami(potvrzeny, zuzeny, mista.Take(3).ToList()), "nevyjádřil se ke všem místům");
+            zuzeny["omezeni"] = "";
+            Rovno(null, Formalizace.SVyjimkami(potvrzeny, zuzeny, dveMista), "zúžení beze slov, koho se netýká, neprojde");
+            var vyvraceny = Json("""{"mista": [{"misto": 1, "jak": "vyvraci"}, {"misto": 2, "jak": "zuzuje"}], "duvod": "Platí opak."}""");
+            Rovno("zamitnuto Platí opak.", Formalizace.SVyjimkami(potvrzeny, vyvraceny, dveMista) is { } zv ? $"{zv["verdikt"]} {zv["duvod"]}" : null, "vyvrácený nález se zamítne");
+            Rovno("", Vyjimky.Otisk([]), "nález bez výjimek se znovu neposuzuje");
+        });
+
         Bezpecne("Formalizace", () =>
         {
             string[] radky =
@@ -813,11 +880,12 @@ public static class Testy
             Rovno(true, System.Text.RegularExpressions.Regex.IsMatch(idA, "^F[0-9A-F]{8}$"), "tvar id nálezu formalizace");
             var verdikty = new Dictionary<string, System.Text.Json.Nodes.JsonObject>
             {
-                [idA] = new() { ["verdikt"] = "potvrzeno", ["duvod"] = "D" },
+                [idA] = new() { ["verdikt"] = "potvrzeno", ["duvod"] = "D", ["omezeni"] = "Neplatí pro žadatele." },
                 [idB] = new() { ["verdikt"] = "zamitnuto", ["duvod"] = "slabé" },
             };
             var z = Formalizace.Zverejnit([kus], verdikty, "500/2004 Sb.", "správní řád", "2026-12-15");
             Rovno(1, z["nalezy"]!.AsArray().Count, "zveřejní se jen potvrzené");
+            Rovno("P Neplatí pro žadatele.", z["nalezy"]![0]!["popis"]!.ToString(), "popis říká i pro koho nález neplatí");
             Rovno(2, z["kontrola"]!["celkem"]!.GetValue<int>(), "kolik nálezů prošlo kontrolou");
             Rovno(1, z["kontrola"]!["potvrzeno"]!.GetValue<int>(), "kolik potvrzeno");
             Rovno(3, z["pravidel"]!.GetValue<int>(), "počet pravidel");

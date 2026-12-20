@@ -126,6 +126,12 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
 - Server nesmí stát, dokud fronta není prázdná. Ve frontě je vždy o jeden zákon víc, než kolik jich smí běžet, po
   dokončení se další spustí hned a předpis čekající na opakování místo nezabírá. Jediná záměrná pauza je brzda kvóty
   (`src/Brzda.cs`). Když tři hodiny nepřibude žádný kus a na kvótu se nečeká, přijde hlášení na telefon.
+- Výjimky hlídá program (`src/Vyjimky.cs`, podrobnosti v [metoda.md](metoda.md)). Hotové předpisy převedené dřív projde
+  `formalizace-server.sh` jeden po druhém na pozadí režimem `formalizace.sh vyjimky`. Posoudí se jen potvrzené nálezy, které
+  mají v okolí výjimku a nemají k ní vyjádření, a výsledek se předá dennímu běhu. Hotovo značí `vyjimky: 1` ve stavu předpisu
+  `~/.local/state/pravo-lean/formalizace-<předpis>.json`, smazáním pole se kontrola zopakuje.
+  Neposouzené nálezy se zkusí znovu za hodinu, po pátém pokusu se stav nastaví na `"odlozeno"`, přijde hlášení a na řadu jde
+  další předpis. Už zveřejněný nález z webu nezmizí, dokud ho kontrola výslovně nezamítne.
 - Kus se přijme, jen když projde branou (kontrola popisu proti textu zákona, build Leanu, zákaz `sorry` a axiomů).
   Lean od modelu se překládá v kontejneru OrbStacku bez sítě, bez roota, jen pro čtení a s omezenou pamětí
   (`server/lake-kontejner.sh` místo `lake`, image ze `server/kontejner/`, jeden kus asi deset sekund). Model se

@@ -35,7 +35,7 @@ public static partial class Delegovani
         bez = Regex.Replace(bez, @"--[^\n]*", "");
         var chyby = NebezpecneRe().Matches(bez).Select(m => "zakázaná konstrukce " + m.Value.Trim()).Distinct().ToList();
         chyby.AddRange(ImportRe().Matches(bez).Select(m => m.Groups[1].Value)
-            .Where(i => !i.StartsWith("Pravo.Spravni.", StringComparison.Ordinal) && i != "Pravo.Spravni")
+            .Where(i => !i.StartsWith("Pravo.Spravni.", StringComparison.Ordinal) && i is not ("Pravo.Spravni" or "Pravo.Cas" or "Pravo.Pravidlo"))
             .Select(i => "nepovolený import " + i));
         chyby.AddRange(Formalizace.Audit(lean).Select(z => "zakázaná konstrukce " + z));
         return chyby;

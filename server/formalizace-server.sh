@@ -47,7 +47,9 @@ ohlas() {
 FORMALIZACE="$(dirname "$PREDPISY")"
 if [ -n "$(cekajici)" ]; then
     kvota="$(cekajici | while read -r p; do jq -r '.prave // ""' "$FORMALIZACE/$p/prubeh.json" 2>/dev/null; done | grep -c '^čeká na obnovení kvóty')"
-    cerstve="$(find "$FORMALIZACE" -type f \( -path '*/kusy/*' -o -name zverejnit.json -o -name kontrola.json -o -name text.tsv \) -mmin "-${FORMALIZACE_STANI_MINUT:-180}" 2>/dev/null | head -1)"
+    cerstve="$(find "$FORMALIZACE" -type f \( -path '*/kusy/*' -o -name text.tsv \) -mmin "-${FORMALIZACE_STANI_MINUT:-180}" 2>/dev/null | head -1)"
+    # Kontrola nálezů se počítá jen u předpisů ve frontě. Dodatečná kontrola hotových předpisů není postup fronty.
+    [ -n "$cerstve" ] || cerstve="$(cekajici | while read -r p; do find "$FORMALIZACE/$p" -maxdepth 1 \( -name zverejnit.json -o -name kontrola.json \) -mmin "-${FORMALIZACE_STANI_MINUT:-180}" 2>/dev/null; done | head -1)"
     if [ "$kvota" -eq 0 ] && [ -z "$cerstve" ]; then ohlas stani "už tři hodiny nic nepřibylo, i když fronta není prázdná a nečeká se na kvótu"; fi
 fi
 
@@ -91,5 +93,18 @@ while ceka="$(cekajici | grep -c .)"; [ "$ceka" -lt "$potreba" ]; do
     [ "$(cekajici | grep -c .)" -gt "$ceka" ] || break
     projdi
 done
+# Hotové předpisy projdou jeden po druhém kontrolou výjimek (formalizace.sh vyjimky). Běží na pozadí, protože kontrola
+# může čekat na obnovení kvóty a fronta převodů na ni čekat nemá.
+KONTROLA="$STAVY/vyjimky.pid"
+if ! { [ -f "$KONTROLA" ] && ps -o command= -p "$(cat "$KONTROLA")" 2>/dev/null | grep -q "vyjimky"; }; then
+    for p in $(jq -r '.[] | select(.formalizace_do != null) | .slozka' "$PREDPISY"); do
+        [ -f "$FORMALIZACE/$p/zverejnit.json" ] || continue
+        # Hotové a odložené se přeskočí, nedokončené se zkouší znovu nejdřív po hodině.
+        [ "$(jq -r --argjson t "$(date +%s)" --argjson r "${FORMALIZACE_ROZESTUP:-3600}" '(.vyjimky // null) != null or $t - (.vyjimky_opakovano // 0) < $r' "$STAVY/formalizace-$p.json" 2>/dev/null)" = true ] && continue
+        PREDPIS="$p" PREDPISY_SOUBOR="$PREDPISY" nohup bash "$SKRIPT" vyjimky >> "$LOG" 2>&1 < /dev/null &
+        echo $! > "$KONTROLA"
+        break
+    done
+fi
 # Když nic nezbývá, OrbStack zbytečně nedrží paměť.
 [ -n "$(cekajici)" ] || orbctl stop >/dev/null 2>&1

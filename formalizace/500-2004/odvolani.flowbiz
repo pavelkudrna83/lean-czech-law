@@ -35,10 +35,18 @@ FLOW Odvolání flow..odvolani actor..ucastnik ustanoveni..par83-odst1
     WAIT UNTIL účastník podá odvolání AT MOST 90 days step..vcasOdvolaniVadnePouceni
     ON TIMEOUT
       FAIL odvolání je opožděné.
-  ELSE IF rozhodnutí nebylo účastníkovi oznámeno ustanoveni..par84-odst1
+  ELSE IF účastník se s neoznámeným rozhodnutím prokazatelně seznámil ustanoveni..par84-odst2 vyjimka..par84-odst2
+    // Hledí se na něj, jako by dostal rozhodnutí s chybějícím poučením podle § 83 odst. 2.
+    WAIT UNTIL účastník podá odvolání AT MOST 90 days step..vcasOdvolaniVadnePouceni
+    ON TIMEOUT
+      FAIL odvolání je opožděné.
+  ELSE IF rozhodnutí nebylo oznámeno hlavnímu účastníkovi podle § 27 odst. 1 ustanoveni..par84-odst1 vyjimka..par84-odst1
+    Třicetidenní lhůta ani roční hranice pro něj neplatí. step..vcasOdvolaniPodle84
+  ELSE IF rozhodnutí nebylo účastníkovi oznámeno ustanoveni..par84-odst1 step..odvolaniNeoznameneho
     WAIT UNTIL účastník podá odvolání AT MOST 30 days step..vcasOdvolaniNeoznamene
     ON TIMEOUT
       FAIL odvolání je opožděné a zmeškání nelze prominout.
+    Při řízení o takovém odvolání správní orgán dbá zájmů účastníků v dobré víře. ustanoveni..par84-odst3
   ELSE
     WAIT UNTIL účastník podá odvolání AT MOST 15 days step..vcasOdvolani
     ON TIMEOUT

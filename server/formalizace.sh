@@ -47,6 +47,49 @@ selhani() {
     exit 0
 }
 
+# Kolik nálezů čeká na kontrolu výjimek. Prázdné, když to nejde zjistit.
+ceka_vyjimky() { (cd "$REPO" && "$DOTNET" run src/pravo.cs -- vyjimky "$SLOZKA/text.tsv" "$SLOZKA" 2>> "$LOG") | sed -n 's/.*na kontrolu výjimek čeká \([0-9]*\)$/\1/p'; }
+stav() { jq "$@" "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"; }
+
+# Nálezy projdou kontrolou druhým modelem (zverejnit.json) a přijaté kusy jdou na server, kde je denní běh předá webu.
+predej() {
+    local zneni; zneni="$(jq -r --arg s "$PREDPIS" --arg d "$DNES" '[.[] | select(.slozka == $s) | .zneni_k][0] // $d' "$PREDPISY")"
+    (cd "$REPO" && "$DOTNET" run src/pravo.cs -- zverejni "$SLOZKA/text.tsv" "$SLOZKA" "$zneni") >> "$LOG" 2>&1 || selhani "kontrola nálezů druhým modelem selhala"
+    # Živý stav pro web se jinak zapisuje jen při přepisu kusů, krok kontroly by zůstal na nule.
+    (cd "$REPO" && "$DOTNET" run src/pravo.cs -- prubeh "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 || log "průběh po kontrole se nepodařilo zapsat"
+    if [ -n "${PRAVO_KOD:-}" ]; then
+        # Na serveru se přijaté kusy, moduly předpisu a společný základ, na kterém stojí, jen zkopírují do kódu denního běhu.
+        local modul; modul="$(jq -r --arg s "$PREDPIS" '.[] | select(.slozka == $s) | .modul' "$PREDPISY")"
+        { rsync -a --exclude '*.pid' "$REPO/formalizace/" "$PRAVO_KOD/formalizace/" \
+            && rsync -a --update "$REPO"/lean/Pravo/*.lean "$PRAVO_KOD/lean/Pravo/" \
+            && rsync -a --update "$REPO/lean/Pravo/Spravni/" "$PRAVO_KOD/lean/Pravo/Spravni/" \
+            && rsync -a "$REPO/lean/Pravo/$modul/" "$PRAVO_KOD/lean/Pravo/$modul/"; } >> "$LOG" 2>&1 || selhani "výsledek se nepodařilo předat dennímu běhu"
+    else
+        "$REPO/server/nasad.sh" --jen-kod >> "$LOG" 2>&1 || selhani "kód se nepodařilo nahrát na server"
+    fi
+}
+
+# Režim vyjimky: hotový předpis projde znovu kontrolou nálezů. Posoudí se jen nálezy, které k výjimkám verdikt nemají.
+# Když některé zbudou, zkusí se znovu za hodinu, po pátém pokusu se to nahlásí a na řadu jde další předpis.
+if [ "${1:-}" = "vyjimky" ]; then
+    log "kontrola výjimek v hotovém předpisu $PREDPIS"
+    stav --argjson t "$(date +%s)" '.vyjimky_opakovano = $t'
+    curl -sf -m 5 http://127.0.0.1:8765/alive > /dev/null || selhani "ClaudePool na 127.0.0.1:8765 neodpovídá"
+    predej
+    ceka="$(ceka_vyjimky)"
+    if [ "$ceka" != 0 ]; then
+        pokusu=$(($(jq -r '.vyjimky_pokusu // 0' "$STAV") + 1))
+        log "na kontrolu výjimek v $PREDPIS dál čeká nálezů: ${ceka:-neznámo}, pokus $pokusu"
+        stav --argjson n "$pokusu" '.vyjimky_pokusu = $n'
+        [ "$pokusu" -ge 5 ] || { vysledek false "" "vyjimky_cekaji"; exit 0; }
+        stav '.vyjimky = "odlozeno"'
+        vysledek true "Kontrola výjimek ($NAZEV): ${ceka:-neznámý počet} nálezů se nepodařilo posoudit ani na pátý pokus. Server pokračuje dalším zákonem." "vyjimky_odlozeno"; exit 0
+    fi
+    stav '.vyjimky = 1'
+    log "výjimky v $PREDPIS zkontrolované"
+    vysledek false "" "vyjimky_hotovo"; exit 0
+fi
+
 if [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; then vysledek false "" "bezi"; exit 0; fi
 pgrep -f "formalizuj $SLOZKA/text.tsv" > /dev/null && { vysledek false "" "bezi"; exit 0; }
 
@@ -56,23 +99,13 @@ celkem="$(jq -r .celkem "$prubeh")"; prijato="$(jq -r .prijato "$prubeh")"; nale
 
 if [ "$prijato" = "$celkem" ]; then
     if [ "$(jq -r .hotovo "$STAV")" != "" ]; then vysledek false "" "hotovo_uz_hlaseno"; exit 0; fi
-    # Nálezy projdou kontrolou druhým modelem (zverejnit.json) a přijaté kusy jdou na server, kde je denní běh předá webu.
-    (cd "$REPO" && "$DOTNET" run src/pravo.cs -- zverejni "$SLOZKA/text.tsv" "$SLOZKA" "$DNES") >> "$LOG" 2>&1 || selhani "kontrola nálezů druhým modelem selhala"
-    # Živý stav pro web se jinak zapisuje jen při přepisu kusů, krok kontroly by zůstal na nule.
-    (cd "$REPO" && "$DOTNET" run src/pravo.cs -- prubeh "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 || log "průběh po kontrole se nepodařilo zapsat"
-    if [ -n "${PRAVO_KOD:-}" ]; then
-        # Na serveru se přijaté kusy a moduly předpisu jen zkopírují do kódu denního běhu.
-        modul="$(jq -r --arg s "$PREDPIS" '.[] | select(.slozka == $s) | .modul' "$PREDPISY")"
-        { rsync -a --exclude '*.pid' "$REPO/formalizace/" "$PRAVO_KOD/formalizace/" \
-            && rsync -a "$REPO/lean/Pravo/$modul/" "$PRAVO_KOD/lean/Pravo/$modul/"; } >> "$LOG" 2>&1 || selhani "výsledek se nepodařilo předat dennímu běhu"
-    else
-        "$REPO/server/nasad.sh" --jen-kod >> "$LOG" 2>&1 || selhani "kód se nepodařilo nahrát na server"
-    fi
+    predej
     # Obarvení slovníkem a index kandidátů na konflikt (docs/index-ustanoveni.md). Selhání převod neshodí, jen se zaloguje.
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- obarvi "$PREDPIS" && "$DOTNET" run src/pravo.cs -- index formalizace/obarveni/zname-odkazy.tsv) >> "$LOG" 2>&1 \
         || log "obarvení $PREDPIS nedoběhlo celé, chybějící kusy doplní další běh obarvi"
     potvrzeno="$(jq -r .kontrola.potvrzeno "$REPO/$SLOZKA/zverejnit.json")"
-    jq --arg d "$DNES" '.hotovo = $d' "$STAV" > "$STAV.tmp" && mv "$STAV.tmp" "$STAV"
+    # Nálezy, které kontrola výjimek nestihla, dobere formalizace-server.sh režimem vyjimky.
+    stav --arg d "$DNES" --arg c "$(ceka_vyjimky)" '.hotovo = $d | if $c == "0" then .vyjimky = 1 else . end'
     log "hotovo: $prijato kusů, $nalezu nálezů, potvrzeno $potvrzeno"
     vysledek true "Formalizace ($NAZEV) je hotová: $prijato kusů, $nalezu nálezů, kontrolou prošlo $potvrzeno. Na web je zítra ráno předá denní běh." "hotovo"
     exit 0

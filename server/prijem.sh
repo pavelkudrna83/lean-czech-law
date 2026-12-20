@@ -69,13 +69,13 @@ if [ -z "$BEZ_KONTEJNERU" ]; then
         for _ in $(seq 30); do "$DOCKER" info >/dev/null 2>&1 && break; sleep 2; done
     fi
     TOOLCHAIN="$(cat lean/lean-toolchain)"
-    otisk="$(cat lean/lakefile.toml lean/Pravo/Audit.lean $(find lean/Pravo/Spravni -maxdepth 1 -name '*.lean' ! -name 'Kus*' | sort) server/kontejner/* | shasum | cut -c1-8)"
+    otisk="$(cat lean/lakefile.toml lean/Pravo/Audit.lean lean/Pravo/Cas.lean lean/Pravo/Pravidlo.lean $(find lean/Pravo/Spravni -maxdepth 1 -name '*.lean' ! -name 'Kus*' | sort) server/kontejner/* | shasum | cut -c1-8)"
     IMAGE="pravo-lean-build:$otisk"
     if ! "$DOCKER" image inspect "$IMAGE" >/dev/null 2>&1; then
         echo "   stavím image $IMAGE (jednou, potřebuje síť)"
         ctx="$PRACE/ctx"; mkdir -p "$ctx/zaklad/Pravo/Spravni"
         cp lean/lakefile.toml lean/lean-toolchain lean/lake-manifest.json "$ctx/zaklad/"
-        cp lean/Pravo/Audit.lean "$ctx/zaklad/Pravo/"
+        cp lean/Pravo/Audit.lean lean/Pravo/Cas.lean lean/Pravo/Pravidlo.lean "$ctx/zaklad/Pravo/"
         find lean/Pravo/Spravni -maxdepth 1 -name '*.lean' ! -name 'Kus*' -exec cp {} "$ctx/zaklad/Pravo/Spravni/" \;
         cp server/kontejner/Dockerfile server/kontejner/over.sh "$ctx/"
         "$DOCKER" build -q --build-arg "TOOLCHAIN=$TOOLCHAIN" -t "$IMAGE" "$ctx" >/dev/null || konec 2 "Image pro build nejde postavit."

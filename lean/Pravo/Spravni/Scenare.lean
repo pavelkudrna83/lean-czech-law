@@ -50,12 +50,28 @@ theorem happy_vadne_pouceni_devadesaty_den :
 theorem failing_opravne_usneseni_pozde :
     vcasOdvolaniVadnePouceni (den 2026 12 1) (some (den 2027 2 24)) (den 2027 3 5) = false := by decide +kernel
 
-/-- Failing: rozhodnutí oznámené poslednímu účastníkovi 29. 2. 2028. Rok končí 28. 2. 2029,
-protože 29. 2. v roce 2029 není. Neoznámený účastník se dozvěděl 20. 2. 2029 a jeho třicet
-dnů je useknuto rokem, takže odvolání 1. 3. 2029 je pozdě. -/
-theorem failing_neoznamene_rok_od_prestupneho_dne :
-    vcasOdvolaniNeoznamene (den 2029 2 20) (den 2028 2 29) (den 2029 3 1) = false ∧
-    vcasOdvolaniNeoznamene (den 2029 2 20) (den 2028 2 29) (den 2029 2 28) = true := by
-  decide +kernel
+/-- Soused, kterému úřad rozhodnutí neoznámil, rozhodnutí samo neviděl. Ostatním bylo oznámeno 10. 3. 2026. -/
+def soused : Neoznameny := ⟨false, den 2027 3 1, none, den 2026 3 10⟩
+
+/-- Failing (sviňárna): rozhodnutí bylo ostatním oznámeno 10. 3. 2026. Soused, kterému ho úřad neoznámil, se o něm dozvěděl
+1. 3. 2027. Třicet dnů by měl do 31. 3., rok od oznámení ale končí už 10. 3. 2027, takže odvolání podané 15. 3. je pozdě. -/
+theorem failing_rocni_strop_vedlejsiho_ucastnika :
+    odvolaniNeoznameneho.dopada soused = true ∧
+    odvolaniNeoznameneho.pouzij soused = some (den 2027 3 10) ∧
+    vcasOdvolaniPodle84 soused (den 2027 3 15) = false := by decide +kernel
+
+/-- Happy: tentýž soused podá odvolání poslední den roční lhůty. -/
+theorem happy_posledni_den_roku : vcasOdvolaniPodle84 soused (den 2027 3 10) = true := by decide +kernel
+
+/-- Výjimka § 84 odst. 1 věta druhá: na žadatele ani jiného hlavního účastníka roční strop nedopadá. -/
+theorem vyjimka_hlavni_ucastnik :
+    odvolaniNeoznameneho.dopada { soused with hlavniUcastnik := true } = false ∧
+    vcasOdvolaniPodle84 { soused with hlavniUcastnik := true } (den 2027 3 15) = true := by decide +kernel
+
+/-- Výjimka § 84 odst. 2: kdo se s rozhodnutím 1. 3. 2027 prokazatelně seznámil, má devadesát dnů jako při chybějícím
+poučení, a odvolání 15. 3. je včas. -/
+theorem vyjimka_prokazatelne_se_seznamil :
+    odvolaniNeoznameneho.dopada { soused with seznamil := some (den 2027 3 1) } = false ∧
+    vcasOdvolaniPodle84 { soused with seznamil := some (den 2027 3 1) } (den 2027 3 15) = true := by decide +kernel
 
 end Pravo.Spravni.Scenare

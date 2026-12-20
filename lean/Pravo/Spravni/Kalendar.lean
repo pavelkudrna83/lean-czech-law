@@ -78,6 +78,14 @@ where
     | 0, n => n
     | k + 1, n => if pracovni n then n else go k (n + 1)
 
+/-- Den, ve kterém lhůta skončí, když ji zákon neposune na pracovní den. -/
+def pridejMesice (n k : Nat) : Nat :=
+  let x := zCisla n
+  let t := x.m - 1 + k
+  let r := x.r + t / 12
+  let m := t % 12 + 1
+  (Datum.mk r m (min x.d (dnuVMesici r m))).cislo
+
 /-- Posun na pracovní den lhůtu nikdy nezkrátí. -/
 theorem dalsiPracovni_ge (n : Nat) : n ≤ dalsiPracovni n := by
   unfold dalsiPracovni

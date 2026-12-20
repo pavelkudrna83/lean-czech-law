@@ -34,7 +34,7 @@ Kontrola popisu: `dotnet run src/pravo.cs -- flowbiz formalizace/500-2004/odvola
 4. **„Pokud zvláštní zákon nestanoví jinak“** (§ 83 odst. 1). Správní řád je obecný předpis a jiné zákony mají vlastní lhůty. To je přesně háček pro vrstvu konfliktů mezi předpisy, v izolovaném zákoně to modelovat nejde.
 5. **„V pochybnostech“** (§ 40 odst. 1 písm. a), § 40 odst. 2) není výpočet, ale pravidlo o důkazním břemenu. Lean ho umí jen jako výchozí hodnotu, když údaj chybí. Potřebuje vlastní značku v popisu.
 6. **Svátky se v čase mění.** Velký pátek je svátkem až od roku 2016. Pro současné lhůty to nevadí, pro staré rozsudky ano. Kalendář musí dostat seznam svátků podle roku.
-7. **Zatím vynechané:** lhůty v hodinách, podání u nepříslušného orgánu (§ 40 odst. 1 písm. d) za středníkem), prominutí zmeškání (§ 24 odst. 2 a § 41), výjimka pro účastníky podle § 27 odst. 1 v § 84.
+7. **Zatím vynechané:** lhůty v hodinách, podání u nepříslušného orgánu (§ 40 odst. 1 písm. d) za středníkem), prominutí zmeškání (§ 24 odst. 2 a § 41).
 
 ## Typy nálezů
 
@@ -47,7 +47,7 @@ Revize 15. 12. 2026 rozlišila tři typy. Názvy jsou Pavlovy, odborný popis je
 Sviňárny v prvním kuse:
 
 1. **Pozdní oprava poučení** (`failing_opravne_usneseni_pozde`). Úřad opraví chybné poučení 85. den a odvolatel má místo 15 dnů jen 5, protože lhůta končí nejpozději 90. den (§ 83 odst. 2). Úřad tak vlastní chybou a pozdní opravou zkracuje lhůtu člověka.
-2. **Roční strop u neoznámeného rozhodnutí** (`failing_neoznamene_rok_od_prestupneho_dne`). Kdo se o rozhodnutí, které mu úřad neoznámil, dozví krátce před uplynutím roku, má místo 30 dnů jen pár dní a zmeškání nelze prominout (§ 84 odst. 1). V příkladu je to 8 dnů.
+2. **Roční strop u neoznámeného rozhodnutí** (`failing_rocni_strop_vedlejsiho_ucastnika`). Vedlejší účastník, který se o rozhodnutí, které mu úřad neoznámil, dozví krátce před uplynutím roku, má místo 30 dnů jen pár dní a zmeškání nelze prominout (§ 84 odst. 1). V příkladu je to 9 dnů. Pro hlavní účastníky a pro toho, kdo se s rozhodnutím prokazatelně seznámil, strop neplatí.
 
 ## Co z toho plyne pro automatizaci
 

@@ -18,7 +18,7 @@ EOF
 printf '#!/bin/bash\nexit 0\n' > "$TMP/home/.orbstack/bin/docker"
 cat > "$TMP/formalizace.sh" <<EOF
 #!/bin/bash
-echo "predpis \${PREDPIS:-sam}" >> "$TMP/volani"
+echo "\${1:-predpis} \${PREDPIS:-sam}" >> "$TMP/volani"
 promenna="DUVOD_\$PREDPIS"
 echo "{\"notify\":false,\"text\":\"\",\"duvod\":\"\${!promenna:-spusteno}\"}"
 EOF
@@ -81,6 +81,23 @@ over "druhá instance nic nedělá" "bezi_jina_instance" "$(jq -r .duvod "$TMP/v
 kill "$drzi"; wait "$drzi" 2>/dev/null
 spust '[{"slozka":"b","formalizovat":true}]' env
 over "zámek po mrtvém procesu nepřekáží" "predpis b" "$(grep predpis "$TMP/volani")"
+
+mkdir -p "$TMP/a" "$TMP/b"; touch "$TMP/a/zverejnit.json" "$TMP/b/zverejnit.json"
+HOTOVE='[{"slozka":"a","formalizace_do":"2026-12-18"},{"slozka":"b","formalizace_do":"2026-12-19"},{"slozka":"c","formalizace_do":"2026-12-19"}]'
+spust "$HOTOVE" env; sleep 1
+over "hotový předpis jde na kontrolu výjimek, vždy jeden" "vyjimky a" "$(grep '^vyjimky' "$TMP/volani" | paste -sd'|' -)"
+echo '{"vyjimky":1}' > "$TMP/home/.local/state/pravo-lean/formalizace-a.json"
+spust "$HOTOVE" env; sleep 1
+over "zkontrolovaný se přeskočí a bere se další" "vyjimky b" "$(grep '^vyjimky' "$TMP/volani" | paste -sd'|' -)"
+echo '{"vyjimky":1}' > "$TMP/home/.local/state/pravo-lean/formalizace-b.json"
+spust "$HOTOVE" env; sleep 1
+over "předpis bez zveřejněných nálezů se nekontroluje" "" "$(grep '^vyjimky' "$TMP/volani" | paste -sd'|' -)"
+
+echo '{"vyjimky":"odlozeno"}' > "$TMP/home/.local/state/pravo-lean/formalizace-a.json"
+echo "{\"vyjimky_opakovano\":$(date +%s)}" > "$TMP/home/.local/state/pravo-lean/formalizace-b.json"
+mkdir -p "$TMP/c"; touch "$TMP/c/zverejnit.json"
+spust "$HOTOVE" env; sleep 1
+over "odložený a čerstvě zkoušený předpis nezdrží další" "vyjimky c" "$(grep '^vyjimky' "$TMP/volani" | paste -sd'|' -)"
 
 echo "formalizace na serveru: $ok v pořádku, $chyb chyb"
 [ "$chyb" -eq 0 ]

@@ -17,6 +17,7 @@
 #:include Rozbor.cs
 #:include Text.cs
 #:include Flowbiz.cs
+#:include Vyjimky.cs
 #:include Formalizace.cs
 #:include Prubeh.cs
 #:include Live.cs
@@ -68,6 +69,7 @@ return prikaz switch
     "prubeh" => Formalizace.JenPrubeh(args[1], args[2]),
     "zverejni" => Formalizace.Zverejni(args[1], args[2], args[3]),
     "formalizuj" => Formalizace.Spust(args[1..]),
+    "vyjimky" => Vyjimky.Prehled(args[1], args[2]),
     "flowbiz" => Flowbiz.Spust(args[1], args[2], args[3]),
     "lean" => Lean.Spust(args[1], args[2], args.Length > 3 ? args[3] : "lean"),
     "zakony" => Zakony.Spust(args[1], args[2]),
