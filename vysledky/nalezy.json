@@ -1,6 +1,6 @@
 {
-  "vygenerovano": "2026-12-20T07:56:01",
-  "datum_stavu": "2026-12-20",
+  "vygenerovano": "2026-12-21T07:49:58",
+  "datum_stavu": "2026-12-21",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
@@ -56,7 +56,7 @@
   },
   "vylouceno": {
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22004,
-    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19350,
+    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19349,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
     "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16038,
     "citace z textu: cílový předpis nemá v datech osnovu": 9930,
@@ -386,7 +386,7 @@
         "kdy": "2020-04-27",
         "cim": null
       },
-      "roky_rozbito": 6.6,
+      "roky_rozbito": 6.7,
       "popis": "Odkaz míří na předpis 102/2019 Sb., který byl zrušen k 27. 4. 2020.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 102/2019 Sb.",
@@ -492,7 +492,7 @@
         "kdy": "2020-04-27",
         "cim": null
       },
-      "roky_rozbito": 6.6,
+      "roky_rozbito": 6.7,
       "popis": "Odkaz míří na předpis 102/2019 Sb., který byl zrušen k 27. 4. 2020.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 102/2019 Sb.",
@@ -8407,7 +8407,7 @@
         "kdy": "2009-01-07",
         "cim": null
       },
-      "roky_rozbito": 17.9,
+      "roky_rozbito": 18,
       "popis": "Odkaz míří na předpis 193/2004 Sb., který byl zrušen k 7. 1. 2009.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 193/2004 Sb.",
@@ -13601,11 +13601,11 @@
         "citace": "39/1990 Sb.",
         "nazev": "Vyhláška federálního ministerstva financí, ministerstva financí, cen a mezd České socialistické republiky a ministerstva financí, cen a mezd Slovenské socialistické republiky, kterou se mění a doplňuje vyhláška č. 231/1988 Sb., o správních poplatcích",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/1990/39/0000-00-00",
+        "eli": "/eli/cz/sb/1990/39/1990-02-20",
         "kotva": "cl_1",
         "ustanoveni": "čl. 1",
         "text": "Vyhláška federálního ministerstva financí, ministerstva financí, cen a mezd České socialistické republiky a ministerstva financí, cen a mezd Slovenské socialistické republiky č. 231/1988 Sb., o správních poplatcích, se v sazebníku správních poplatků mění a doplňuje takto:",
-        "url": "https://e-sbirka.gov.cz/sb/1990/39/0000-00-00#cl_1"
+        "url": "https://e-sbirka.gov.cz/sb/1990/39/1990-02-20#cl_1"
       },
       "cil": {
         "citace": "231/1988 Sb.",
@@ -50233,7 +50233,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-20"
+    "datum_stavu": "2026-12-21"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -50283,7 +50283,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-20",
+    "datum_dat": "2026-12-21",
     "projednavanych_navrhu": 147,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
@@ -50858,18 +50858,18 @@
       },
       "114/1995 Sb.": {
         "obory": [
-          "priroda-voda-ovzdusi",
-          "doprava"
+          "doprava",
+          "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zivotni-prostredi",
-          "doprava"
+          "doprava",
+          "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zivotni-prostredi",
-          "hospodarsky"
+          "hospodarsky",
+          "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
       },
@@ -51099,22 +51099,22 @@
         "obory": [
           "soudy-a-spravedlnost",
           "urady-a-obce",
-          "dane-finance-sporeni",
-          "skoly-veda-sport"
+          "skoly-veda-sport",
+          "dane-finance-sporeni"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
           "spravedlnost",
           "vnitro",
-          "finance",
-          "skolstvi"
+          "skolstvi",
+          "finance"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
           "ustavne-pravni",
           "verejna-sprava",
-          "rozpoctovy",
-          "vzdelavani"
+          "vzdelavani",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -51255,18 +51255,18 @@
       },
       "15/1993 Sb.": {
         "obory": [
-          "obrana",
-          "davky-duchody-prace"
+          "davky-duchody-prace",
+          "obrana"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "obrana",
-          "prace-a-socialni-veci"
+          "prace-a-socialni-veci",
+          "obrana"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "obrana",
-          "socialni-politika"
+          "socialni-politika",
+          "obrana"
         ],
         "vyboryOrientacni": true
       },
@@ -51362,21 +51362,21 @@
       },
       "161/1993 Sb.": {
         "obory": [
-          "zdravi-a-leky",
           "priroda-voda-ovzdusi",
-          "davky-duchody-prace"
+          "davky-duchody-prace",
+          "zdravi-a-leky"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zdravotnictvi",
           "zivotni-prostredi",
-          "prace-a-socialni-veci"
+          "prace-a-socialni-veci",
+          "zdravotnictvi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zdravotnictvi",
           "zivotni-prostredi",
-          "socialni-politika"
+          "socialni-politika",
+          "zdravotnictvi"
         ],
         "vyboryOrientacni": true
       },
@@ -52550,18 +52550,18 @@
       },
       "283/1993 Sb.": {
         "obory": [
-          "soudy-a-spravedlnost",
-          "davky-duchody-prace"
+          "davky-duchody-prace",
+          "soudy-a-spravedlnost"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "spravedlnost",
-          "prace-a-socialni-veci"
+          "prace-a-socialni-veci",
+          "spravedlnost"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "ustavne-pravni",
-          "socialni-politika"
+          "socialni-politika",
+          "ustavne-pravni"
         ],
         "vyboryOrientacni": true
       },
@@ -52612,18 +52612,18 @@
       },
       "290/2002 Sb.": {
         "obory": [
-          "zdravi-a-leky",
-          "skoly-veda-sport"
+          "skoly-veda-sport",
+          "zdravi-a-leky"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zdravotnictvi",
-          "skolstvi"
+          "skolstvi",
+          "zdravotnictvi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zdravotnictvi",
-          "vzdelavani"
+          "vzdelavani",
+          "zdravotnictvi"
         ],
         "vyboryOrientacni": true
       },
@@ -54752,35 +54752,35 @@
       },
       "87/1995 Sb.": {
         "obory": [
-          "dane-finance-sporeni",
-          "podnikani-a-spotrebitele"
+          "podnikani-a-spotrebitele",
+          "dane-finance-sporeni"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "finance",
-          "prumysl-a-obchod"
+          "prumysl-a-obchod",
+          "finance"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "rozpoctovy",
-          "hospodarsky"
+          "hospodarsky",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
       "89/1995 Sb.": {
         "obory": [
-          "dane-finance-sporeni",
-          "urady-a-obce"
+          "urady-a-obce",
+          "dane-finance-sporeni"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "finance",
-          "vnitro"
+          "vnitro",
+          "finance"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "rozpoctovy",
-          "verejna-sprava"
+          "verejna-sprava",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -54921,7 +54921,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-20",
+    "datum": "2026-12-21",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
