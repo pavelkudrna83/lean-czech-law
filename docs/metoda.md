@@ -104,9 +104,11 @@ ke kterým popis nic neříká. Každá věta s výjimkou musí mít v popisu je
 Bez toho brána nově převáděný kus nepřijme. V Leanu má pravidlo s výjimkami tvar `Pravidlo` (`lean/Pravo/Pravidlo.lean`) a
 scénář nálezu musí dokázat, že pravidlo na člověka z příkladu dopadá, tedy že na něj nemíří žádná z výjimek.
 
-Nálezy se kontrolují ve dvou kolech. První rozhodne, jestli je nález skutečný. Druhé dostane potvrzené nálezy s očíslovanými
-větami, které je mohou zužovat, a ke každé se musí vyjádřit. Zúžení se připíše k popisu nálezu větou „Neplatí pro…“, vyvrácený
-nález se zamítne. Nález bez úplného vyjádření na web nejde. Verdikt prvního kola se ve druhém znovu neposuzuje, protože
+Nálezy se kontrolují ve dvou kolech a sporné ještě ve třetím. První rozhodne, jestli je nález skutečný. Druhé dostane potvrzené nálezy s očíslovanými
+větami, které je mohou zužovat, a ke každé se musí vyjádřit. Zúžení se připíše k popisu nálezu větou „Neplatí pro…“.
+Když některá věta nález vyvrací, je to jen námitka. Rozhodne o ní třetí kolo: silnější model dostane nález a text dotčených
+paragrafů, o námitce neví a má říct, jestli následek nastane, a opsat větu zákona, o kterou se opírá. Nález se zamítne, jen když
+se obě posouzení shodnou a opsaná věta v textu opravdu je. Nález bez úplného vyjádření na web nejde. Verdikt prvního kola se ve druhém znovu neposuzuje, protože
 opakovaný dotaz na totéž dává u hraničních nálezů různé odpovědi.
 
 Čas má vlastní typy (`lean/Pravo/Cas.lean`): `Lhuta` běží ode dne události a končí podle § 40 správního řádu, `KalendarniRok`,

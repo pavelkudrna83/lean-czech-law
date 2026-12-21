@@ -22,9 +22,9 @@ spust() {
     echo "$2" > "$STAV"; rm -f "${STAV%.json}.pid"
     HOME="$TMP/home" DOTNET="$TMP/dotnet" PREDPIS=a "$TMP/server/formalizace.sh" | jq -r .duvod
 }
-ted="$(date +%s)"
+nedavno="$(jq -nc --argjson t "$(date +%s)" '{hotovo: "", hlaseno: "", opakovano: $t, opakovani: 1}')"
 
-over "nepřijatý kus se před hodinou neopakuje" "ceka_na_opakovani" "$(spust '["03"]' "{\"hotovo\":\"\",\"hlaseno\":\"\",\"opakovano\":$ted,\"opakovani\":1}")"
+over "nepřijatý kus se před hodinou neopakuje" "ceka_na_opakovani" "$(spust '["03"]' "$nedavno")"
 over "po pátém opakování se předpis odloží" "odlozeno" "$(spust '["03"]' '{"hotovo":"","hlaseno":"","opakovani":5}')"
 over "odložení je zapsané v predpisy.json" "$(date +%F)" "$(jq -r '.[0].odlozeno' "$TMP/formalizace/predpisy.json")"
 spust '["03"]' '{"hotovo":"","hlaseno":"","opakovani":1}' > "$TMP/v1"

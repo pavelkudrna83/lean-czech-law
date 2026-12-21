@@ -32,7 +32,8 @@
           "zjisteniDetail": "41 ústavních zákonů v e-Sbírce",
           "kontrola": "hotovo",
           "formalizace": "ceka",
-          "konflikty": "ceka"
+          "konflikty": "ceka",
+          "celkem": 41
         },
         {
           "nazev": "Ostatní mezinárodní smlouvy",
@@ -42,7 +43,8 @@
           "zjisteniDetail": "3 457 platných smluv v e-Sbírce",
           "kontrola": "castecne",
           "formalizace": "ceka",
-          "konflikty": "ceka"
+          "konflikty": "ceka",
+          "celkem": 3457
         },
         {
           "nazev": "Nařízení EU",
@@ -65,6 +67,16 @@
           "konflikty": "ceka"
         },
         {
+          "nazev": "Rozhodnutí orgánů EU",
+          "zavaznost": "Ten, komu jsou určená.",
+          "popis": "Například rozhodnutí Evropské komise určené Česku nebo konkrétní firmě.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
           "nazev": "Zákony",
           "zavaznost": "Všichni.",
           "popis": "Včetně zákonných opatření Senátu. Formalizace začala správním řádem.",
@@ -72,7 +84,8 @@
           "zjisteniDetail": "3 223 platných zákonů v e-Sbírce, z toho 1 018 bez novel",
           "kontrola": "hotovo",
           "formalizace": "probiha",
-          "konflikty": "ceka"
+          "konflikty": "ceka",
+          "celkem": 1018
         },
         {
           "nazev": "Nařízení vlády",
@@ -82,7 +95,8 @@
           "zjisteniDetail": "1 529 platných nařízení v e-Sbírce",
           "kontrola": "hotovo",
           "formalizace": "ceka",
-          "konflikty": "ceka"
+          "konflikty": "ceka",
+          "celkem": 1529
         },
         {
           "nazev": "Vyhlášky ministerstev a úřadů",
@@ -92,12 +106,63 @@
           "zjisteniDetail": "4 392 platných vyhlášek v e-Sbírce",
           "kontrola": "hotovo",
           "formalizace": "ceka",
-          "konflikty": "ceka"
+          "konflikty": "ceka",
+          "celkem": 4392
         },
         {
           "nazev": "Předpisy krajů a obcí",
           "zavaznost": "Všichni na území kraje nebo obce.",
           "popis": "Obecně závazné vyhlášky a nařízení. Jsou v jiné sbírce než Sbírka zákonů.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Opatření obecné povahy",
+          "zavaznost": "Všichni, koho se týkají.",
+          "popis": "Územní plány, ochranná pásma, dopravní značení nebo mimořádná opatření. Není to zákon ani rozhodnutí o jednom člověku.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Cenové předpisy",
+          "zavaznost": "Prodávající a poskytovatelé služeb, kterých se týkají.",
+          "popis": "Regulované ceny, například ve zdravotnictví a energetice.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Kolektivní smlouvy vyššího stupně",
+          "zavaznost": "Zaměstnavatelé a zaměstnanci, na které se vztahují, u rozšířených smluv i ostatní v oboru.",
+          "popis": "Smlouvy odborů a zaměstnavatelů pro celý obor.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Předpisy profesních komor",
+          "zavaznost": "Členové komory.",
+          "popis": "Například stavovské předpisy advokátů a lékařů.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Usnesení vlády a vnitřní předpisy úřadů",
+          "zavaznost": "Vláda, ministerstva a podřízené úřady. Pro lidi nezávazné.",
+          "popis": "Určují, jak má stát postupovat uvnitř.",
           "zjisteni": "ceka",
           "zjisteniDetail": "zatím nezjištěno",
           "kontrola": "ceka",
@@ -180,6 +245,16 @@
           "konflikty": "ceka"
         },
         {
+          "nazev": "Vrchní soudy",
+          "zavaznost": "Jen účastníci dané věci.",
+          "popis": "Odvolací soudy v závažných trestních věcech, insolvencích a obchodních sporech.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
           "nazev": "Krajské a okresní soudy",
           "zavaznost": "Jen účastníci dané věci.",
           "popis": "Zveřejněná je jen část rozhodnutí. Ukazují, jak se zákon používá v praxi a jestli soudy rozhodují jednotně.",
@@ -235,6 +310,26 @@
           "konflikty": "ceka"
         },
         {
+          "nazev": "Finanční arbitr",
+          "zavaznost": "Strany daného sporu.",
+          "popis": "Rozhoduje spory lidí s bankami, pojišťovnami a dalšími finančními firmami.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Nejvyšší kontrolní úřad",
+          "zavaznost": "Nezávazné závěry.",
+          "popis": "Kontrolní závěry ukazují, kde stát hospodaří špatně nebo kde pravidla nefungují.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "ceka",
+          "konflikty": "ceka"
+        },
+        {
           "nazev": "Veřejný ochránce práv",
           "zavaznost": "Nezávazná doporučení.",
           "popis": "Veřejné zprávy o šetření a případy, kde ombudsman našel chybu úřadu nebo doporučil změnu zákona.",
@@ -252,6 +347,51 @@
           "zjisteniDetail": "zatím nezjištěno",
           "kontrola": "ceka",
           "formalizace": "ceka",
+          "konflikty": "ceka"
+        }
+      ]
+    },
+    {
+      "nazev": "Co se teprve chystá",
+      "vrstvy": [
+        {
+          "nazev": "Návrhy zákonů ve Sněmovně",
+          "zavaznost": "Zatím nikoho.",
+          "popis": "U každého nálezu se hledá, jestli Sněmovna projednává změnu stejného zákona.",
+          "zjisteni": "castecne",
+          "zjisteniDetail": "návrhy z otevřených dat Sněmovny, jen kvůli tomu, jestli je oprava na cestě",
+          "kontrola": "castecne",
+          "formalizace": "nelze",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Návrhy vyhlášek a nařízení v připomínkovém řízení",
+          "zavaznost": "Zatím nikoho.",
+          "popis": "Návrhy, které vláda a ministerstva teprve připravují.",
+          "zjisteni": "castecne",
+          "zjisteniDetail": "veřejné weby automatické dotazy nepovolují, přístup pro programy vyžaduje registraci",
+          "kontrola": "ceka",
+          "formalizace": "nelze",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Důvodové zprávy k zákonům",
+          "zavaznost": "Nezávazné.",
+          "popis": "Vysvětlují, co autor zákona zamýšlel. Pomáhají u nejasných míst.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "nelze",
+          "konflikty": "ceka"
+        },
+        {
+          "nazev": "Návrhy předpisů EU",
+          "zavaznost": "Zatím nikoho.",
+          "popis": "Návrhy nařízení a směrnic, které se časem dotknou českého práva.",
+          "zjisteni": "ceka",
+          "zjisteniDetail": "zatím nezjištěno",
+          "kontrola": "ceka",
+          "formalizace": "nelze",
           "konflikty": "ceka"
         }
       ]

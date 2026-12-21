@@ -155,7 +155,7 @@ public static class Live
 
     /// <summary>
     /// Postup na všech úrovních živého stavu: každá akce napříč právem a každý předpis dostane hotovo z celkem svých
-    /// kroků, celý stav pole <c>postup</c> ze všech kroků akcí, buněk vrstev a kroků předpisů. Kroky, které se netýkají,
+    /// kroků. Pole <c>postup</c> říká, kolik platných předpisů je převedených do logiky. Kroky, které se netýkají,
     /// se nepočítají. Běžící akce, předpis i nehotový celek dostanou opatrný odhad dokončení z historie měření.
     /// </summary>
     public static void DoplnPostup(JsonObject live, JsonObject historie, DateTimeOffset ted)
@@ -167,21 +167,6 @@ public static class Live
         }
         static IEnumerable<string> StavyKroku(JsonNode? uzel) =>
             (uzel?["kroky"] as JsonArray ?? []).Select(k => k?["stav"]?.GetValue<string>() ?? "ceka");
-        // Celkový postup váží krok s počtem jeho počtem (kusy, nálezy), takže roste s každým kusem. Hotový krok se počítá celý.
-        static (int, int) Jednotky(JsonNode? uzel)
-        {
-            int h = 0, c = 0;
-            foreach (var k in (uzel?["kroky"] as JsonArray ?? []).OfType<JsonObject>())
-            {
-                var stav = k["stav"]?.GetValue<string>() ?? "ceka";
-                if (stav == "nelze") continue;
-                var pocet = k["celkem"]?.GetValue<int>() ?? 0;
-                if (pocet > 0) { c += pocet; h += stav == "hotovo" ? pocet : Math.Min(k["hotovo"]?.GetValue<int>() ?? 0, pocet); }
-                else { c++; if (stav == "hotovo") h++; }
-            }
-            return (h, c);
-        }
-
         void Mer(JsonObject uzel, string klic, int hotovo, int celkem, bool odhadovat)
         {
             uzel["hotovo"] = hotovo;
@@ -194,29 +179,38 @@ public static class Live
             if (stoji) uzel["stoji"] = true;
         }
 
-        int vseHotovo = 0, vseCelkem = 0;
         foreach (var a in (live["napric"] as JsonArray ?? []).OfType<JsonObject>())
         {
             var (h, c) = Pocty(StavyKroku(a));
             Mer(a, "akce: " + a["nazev"]!.GetValue<string>(), h, c, a["stav"]?.GetValue<string>() == "probiha");
-            var (ja, jc) = Jednotky(a);
-            vseHotovo += ja; vseCelkem += jc;
         }
+        // Celkový postup je převod práva do logiky proti všem platným předpisům typů se známým rozsahem, stejně jako
+        // procenta u typů norem. Počítá se v tisícinách předpisu, takže rozpracovaný předpis přispívá podílem hotových kusů.
+        int predpisu = 0, platnych = 0;
+        long tisicin = 0;
         foreach (var v in (live["skupiny"] as JsonArray ?? []).SelectMany(g => g!["vrstvy"]!.AsArray()).OfType<JsonObject>())
         {
-            var (hv, cv) = Pocty(BunkyVrstvy.Select(b => v[b]?.GetValue<string>() ?? "ceka"));
-            vseHotovo += hv; vseCelkem += cv;
-            foreach (var p in (v["predpisy"] as JsonArray ?? []).OfType<JsonObject>())
+            var predpisyVrstvy = (v["predpisy"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+            foreach (var p in predpisyVrstvy)
             {
                 var (h, c) = Pocty(StavyKroku(p));
                 Mer(p, "predpis: " + p["predpis"]!.GetValue<string>(), h, c, p["stav"]?.GetValue<string>() == "probiha");
-                var (jp, jc) = Jednotky(p);
-                vseHotovo += jp; vseCelkem += jc;
             }
+            if (v["formalizace"]?.GetValue<string>() == "nelze" || v["celkem"]?.GetValue<int>() is not (> 0 and var celkem)) continue;
+            var hotovych = predpisyVrstvy.Count(Prevedeny);
+            var rozpracovano = predpisyVrstvy.Where(p => !Prevedeny(p)).Sum(p =>
+            {
+                var kusy = (p["kusy"] as JsonArray ?? []).OfType<JsonObject>().ToList();
+                return kusy.Count == 0 ? 0 : 1000L * kusy.Count(k => k["stav"]?.GetValue<string>() == "hotovo") / kusy.Count;
+            });
+            predpisu += Math.Min(hotovych, celkem); platnych += celkem;
+            tisicin += Math.Min(1000L * hotovych + rozpracovano, 1000L * celkem);
         }
         var postup = new JsonObject();
         live["postup"] = postup;
-        Mer(postup, "celkem", vseHotovo, vseCelkem, vseHotovo < vseCelkem);
+        Mer(postup, "predpisy", (int)tisicin, platnych * 1000, tisicin < platnych * 1000L);
+        postup["predpisu"] = predpisu;
+        postup["platnych"] = platnych;
     }
 
     /// <summary>Znaky textu předpisu z řádků text.tsv (text za tabulátorem), stejná míra jako velikost zákonů z e-Sbírky.</summary>
@@ -283,7 +277,12 @@ public static class Live
             foreach (var v in g!["vrstvy"]!.AsArray())
             {
                 var kopie = v!.DeepClone().AsObject();
-                kopie["predpisy"] = new JsonArray([.. podleVrstvy[v["nazev"]!.GetValue<string>()].Select(BezVrstvy)]);
+                var vPraci = podleVrstvy[v["nazev"]!.GetValue<string>()].ToList();
+                kopie["predpisy"] = new JsonArray([.. vPraci.Select(BezVrstvy)]);
+                // Kolik předpisů tohoto typu je převedených. Z kolika, říká pole celkem ve vrstvy.json, když to víme.
+                var hotovo = vPraci.Count(Prevedeny);
+                kopie["hotovo"] = hotovo;
+                if (hotovo > 0 && kopie["formalizace"]?.GetValue<string>() == "ceka") kopie["formalizace"] = "castecne";
                 vs.Add(kopie);
             }
             skupiny.Add(new JsonObject { ["nazev"] = g["nazev"]!.DeepClone(), ["vrstvy"] = vs });
@@ -313,6 +312,23 @@ public static class Live
             ["napric"] = napric?.DeepClone() ?? new JsonArray(),
             ["skupiny"] = skupiny,
         };
+    }
+
+    /// <summary>Je předpis celý převedený do logiky? Má kusy a všechny jsou hotové.</summary>
+    static bool Prevedeny(JsonObject p) => p["kusy"] is JsonArray { Count: > 0 } kusy && kusy.All(k => k!["stav"]!.GetValue<string>() == "hotovo");
+
+    /// <summary>
+    /// Krokům akcí s polem <c>pocet</c> zapíše hotovo a celkem podle klíče, takže se neudržují ručně.
+    /// Klíč <c>slovnik</c> je počet zákonů popsaných společným slovníkem pojmů (složky v obarveni/).
+    /// </summary>
+    public static void DoplnPocty(JsonArray akce, IReadOnlyDictionary<string, (int Hotovo, int Celkem)> pocty)
+    {
+        foreach (var k in akce.OfType<JsonObject>().SelectMany(a => a["kroky"] as JsonArray ?? []).OfType<JsonObject>())
+        {
+            if (k["pocet"]?.GetValue<string>() is not { } klic) continue;
+            k.Remove("pocet");
+            if (pocty.TryGetValue(klic, out var p) && p.Celkem > 0) (k["hotovo"], k["celkem"]) = (p.Hotovo, p.Celkem);
+        }
     }
 
     static JsonNode BezVrstvy(JsonObject p)
@@ -382,8 +398,18 @@ public static class Live
         foreach (var p in predpisy) p.Remove("prave");
         var napric = Nacti(Path.Combine(koren, "napric.json")) as JsonArray;
         var historieAkci = Nacti(Path.Combine(koren, "live-historie.json")) as JsonObject ?? [];
+        var vrstvy = Nacti(Path.Combine(koren, "vrstvy.json"));
+        if (napric is not null)
+        {
+            const string zakony = "Zákony";
+            var platnych = (vrstvy?["skupiny"] as JsonArray ?? []).SelectMany(g => g!["vrstvy"]!.AsArray())
+                .FirstOrDefault(v => v?["nazev"]?.GetValue<string>() == zakony)?["celkem"]?.GetValue<int>() ?? 0;
+            var slovnik = (Nacti(Path.Combine(koren, "predpisy.json")) as JsonArray ?? []).Count(m => m?["vrstva"]?.GetValue<string>() == zakony
+                && m["formalizace_do"] is not null && Directory.Exists(Path.Combine(koren, "obarveni", m["slozka"]!.GetValue<string>())));
+            DoplnPocty(napric, new Dictionary<string, (int, int)> { ["slovnik"] = (slovnik, platnych) });
+        }
         if (napric is not null) DoplnOdhadyAkci(napric, historieAkci, DateTimeOffset.Now);
-        var live = Sestav(napric, Nacti(Path.Combine(koren, "vrstvy.json")), predpisy, bezi, DateTimeOffset.Now);
+        var live = Sestav(napric, vrstvy, predpisy, bezi, DateTimeOffset.Now);
         DoplnPostup(live, historieAkci, DateTimeOffset.Now);
         File.WriteAllText(Path.Combine(koren, "live-historie.json"), historieAkci.ToJsonString());
         var cil = Path.Combine(koren, "pravo-live.json");

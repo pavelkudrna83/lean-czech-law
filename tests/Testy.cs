@@ -784,7 +784,21 @@ public static class Testy
             zuzeny["omezeni"] = "";
             Rovno(null, Formalizace.SVyjimkami(potvrzeny, zuzeny, dveMista), "zúžení beze slov, koho se netýká, neprojde");
             var vyvraceny = Json("""{"mista": [{"misto": 1, "jak": "vyvraci"}, {"misto": 2, "jak": "zuzuje"}], "duvod": "Platí opak."}""");
-            Rovno("zamitnuto Platí opak.", Formalizace.SVyjimkami(potvrzeny, vyvraceny, dveMista) is { } zv ? $"{zv["verdikt"]} {zv["duvod"]}" : null, "vyvrácený nález se zamítne");
+            var namitka = Formalizace.SVyjimkami(potvrzeny, vyvraceny, dveMista)!;
+            Rovno("potvrzeno D Platí opak.", $"{namitka["verdikt"]} {namitka["duvod"]} {namitka["namitka"]}", "námitka sama nález nezamítne");
+            Rovno("True False", $"{Formalizace.CekaNaDruhe(namitka)} {Formalizace.VerdiktPlati(namitka, dveMista)}", "námitka čeká na druhé posouzení");
+            string[] doslova = ["(8) Písemnost je doručena třetím dnem ode dne,  kdy byla odeslána. Jinak platí potvrzení."];
+            string? Druhe(string odpoved) => Formalizace.PoDruhem(namitka, Json(odpoved), doslova) is { } d ? $"{d["verdikt"]} {d["duvod"]} {d["omezeni"]} {Formalizace.VerdiktPlati(d, dveMista)}" : null;
+            Rovno("zamitnuto Nenastane.  True", Druhe("""{"nastane": "ne", "veta": "„Písemnost je doručena třetím dnem ode dne, kdy byla odeslána.“", "duvod": "Nenastane."}"""), "shoda obou posouzení nález zamítne");
+            Rovno("potvrzeno D  True", Druhe("""{"nastane": "ano", "veta": "Písemnost je doručena třetím dnem ode dne, kdy byla odeslána.", "duvod": "Nastane."}"""), "bez shody nález zůstává");
+            Rovno("potvrzeno D Neplatí pro e-mail. True", Druhe("""{"nastane": "nekdy", "veta": "Jinak platí potvrzení.", "omezeni": "Neplatí pro e-mail.", "duvod": "Jen pošta."}"""), "problém jen pro někoho nález zúží");
+            Rovno(null, Druhe("""{"nastane": "nekdy", "veta": "Jinak platí potvrzení.", "omezeni": "", "duvod": "Jen pošta."}"""), "zúžení beze slov neprojde ani podruhé");
+            Rovno(null, Druhe("""{"nastane": "ne", "veta": "Tahle věta v zákoně není.", "duvod": "Nenastane."}"""), "zamítnutí s vymyšlenou citací neprojde");
+            Rovno(null, Druhe("""{"nastane": "ne", "veta": "Písemnost", "duvod": "Nenastane."}"""), "zamítnutí s útržkem citace neprojde");
+            var stary = Formalizace.ObnovNamitku(Json("""{"verdikt": "zamitnuto", "duvod": "Platí opak.", "mista_otisk": "x", "vyvraci": ["par_1"]}"""));
+            Rovno("potvrzeno Platí opak. True", $"{stary["verdikt"]} {stary["namitka"]} {Formalizace.CekaNaDruhe(stary)}", "dřívější zamítnutí jedním dotazem se posoudí podruhé");
+            Rovno("zamitnuto", Formalizace.ObnovNamitku(Json("""{"verdikt": "zamitnuto", "duvod": "D"}"""))["verdikt"]?.ToString(), "zamítnutí prvního kola zůstává");
+            Rovno(false, Formalizace.PromptDruhy(new("s", "500/2004 Sb.", "správní řád", "M", new HashSet<string>()), [("F1", Json("""{"nazev": "N", "popis": "P", "scenar_popis": "S", "ustanoveni": ["par_1"]}"""))], _ => doslova).Contains("Platí opak."), "druhý dotaz námitku neprozradí");
             Rovno("", Vyjimky.Otisk([]), "nález bez výjimek se znovu neposuzuje");
         });
 
@@ -1005,12 +1019,17 @@ public static class Testy
             Rovno("Správní řád: Ruční revize nálezů", s["prave"]?.GetValue<string>(), "bez běhu se ukáže první probíhající nebo čekající krok");
             Rovno(false, s.ToJsonString().Contains("vrstva\""), "pomocné pole vrstvy nejde ven");
 
+            var typy = System.Text.Json.Nodes.JsonNode.Parse("""{"skupiny": [{"nazev": "G", "vrstvy": [{"nazev": "Vyhlášky", "formalizace": "ceka", "celkem": 4392}, {"nazev": "Nálezy", "formalizace": "ceka"}]}]}""")!;
+            System.Text.Json.Nodes.JsonObject VPraci(params string[] stavy) => new() { ["vrstva"] = "Vyhlášky", ["kroky"] = new System.Text.Json.Nodes.JsonArray(), ["kusy"] = new System.Text.Json.Nodes.JsonArray([.. stavy.Select(x => (System.Text.Json.Nodes.JsonNode)new System.Text.Json.Nodes.JsonObject { ["stav"] = x })]), ["pravidel"] = 0, ["scenaru"] = 0, ["nalezu"] = 0, ["potvrzeno"] = 0 };
+            var sTypy = Live.Sestav(null, typy, [VPraci("hotovo", "hotovo"), VPraci("hotovo", "ceka"), VPraci()], null, cas)["skupiny"]![0]!["vrstvy"]!;
+            Rovno("1|4392|castecne", $"{sTypy[0]!["hotovo"]}|{sTypy[0]!["celkem"]}|{sTypy[0]!["formalizace"]}", "typ nese počet celých převedených předpisů ze všech platných");
+            Rovno("0||ceka", $"{sTypy[1]!["hotovo"]}|{sTypy[1]!["celkem"]}|{sTypy[1]!["formalizace"]}", "typ s neznámým rozsahem nemá celkem");
+            var sPocty = System.Text.Json.Nodes.JsonNode.Parse("""[{"nazev": "K", "kroky": [{"text": "S", "stav": "probiha", "pocet": "slovnik"}, {"text": "X", "stav": "ceka", "pocet": "jiny"}]}]""")!.AsArray();
+            Live.DoplnPocty(sPocty, new Dictionary<string, (int, int)> { ["slovnik"] = (13, 1018) });
+            Rovno("""[{"text":"S","stav":"probiha","hotovo":13,"celkem":1018},{"text":"X","stav":"ceka"}]""", sPocty[0]!["kroky"]!.ToJsonString(), "počet kroku akce se dopočítá z dat");
+
             var hPostup = new System.Text.Json.Nodes.JsonObject();
-            Live.Zaznamenej(hPostup, "celkem", 0, 16, t0);
-            Live.Zaznamenej(hPostup, "celkem", 4, 16, t0.AddHours(12));
             Live.DoplnPostup(s, hPostup, t0.AddHours(24));
-            Rovno("14|24", $"{s["postup"]!["hotovo"]}|{s["postup"]!["celkem"]}", "celkový postup ze všech kroků akcí, buněk vrstev a kroků předpisů");
-            Rovno("2026-12-03T10:00:00+01:00", s["postup"]!["odhad"]?.GetValue<string>(), "celkový postup má opatrný odhad");
             Rovno("0|1", $"{s["napric"]![0]!["hotovo"]}|{s["napric"]![0]!["celkem"]}", "postup akce z jejích kroků");
             var predpisVeVrstve = s["skupiny"]![0]!["vrstvy"]![0]!["predpisy"]![0]!;
             Rovno("5|7", $"{predpisVeVrstve["hotovo"]}|{predpisVeVrstve["celkem"]}", "postup předpisu z jeho kroků");
@@ -1026,8 +1045,15 @@ public static class Testy
 
             var jednotky = System.Text.Json.Nodes.JsonNode.Parse("""{"napric": [], "skupiny": [{"vrstvy": [{"nazev": "Zákony", "zjisteni": "hotovo", "kontrola": "ceka", "formalizace": "probiha", "konflikty": "nelze", "predpisy": [{"predpis": "108/2006 Sb.", "stav": "probiha", "kroky": [{"text": "Text", "stav": "hotovo"}, {"text": "Přepis", "stav": "probiha", "hotovo": 25, "celkem": 35}, {"text": "Kontrola", "stav": "hotovo", "hotovo": 3, "celkem": 4}, {"text": "Revize", "stav": "nelze", "hotovo": 0, "celkem": 9}]}]}]}]}""")!.AsObject();
             Live.DoplnPostup(jednotky, new System.Text.Json.Nodes.JsonObject(), t0);
-            Rovno("31|43", $"{jednotky["postup"]!["hotovo"]}|{jednotky["postup"]!["celkem"]}", "celkový postup roste s každým kusem: krok s počtem váží svým počtem, hotový krok celý");
             var predpisJednotky = jednotky["skupiny"]![0]!["vrstvy"]![0]!["predpisy"]![0]!;
+            var vsePlatne = System.Text.Json.Nodes.JsonNode.Parse("""{"napric": [{"nazev": "A", "stav": "probiha", "kroky": [{"text": "x", "stav": "hotovo"}]}], "skupiny": [{"vrstvy": [ {"nazev": "Zákony", "formalizace": "castecne", "celkem": 10, "hotovo": 1, "predpisy": [ {"predpis": "1", "stav": "hotovo", "kroky": [], "kusy": [{"stav": "hotovo"}, {"stav": "hotovo"}]}, {"predpis": "2", "stav": "probiha", "kroky": [], "kusy": [{"stav": "hotovo"}, {"stav": "ceka"}, {"stav": "ceka"}, {"stav": "ceka"}]}]}, {"nazev": "Nálezy", "formalizace": "castecne", "hotovo": 1, "predpisy": [{"predpis": "3", "stav": "hotovo", "kroky": [], "kusy": [{"stav": "hotovo"}]}]}, {"nazev": "Návrhy", "formalizace": "nelze", "celkem": 50}]}]}""")!.AsObject();
+            var hPlatne = new System.Text.Json.Nodes.JsonObject();
+            Live.Zaznamenej(hPlatne, "predpisy", 0, 10000, t0.AddHours(-24));
+            Live.Zaznamenej(hPlatne, "predpisy", 625, 10000, t0.AddHours(-12));
+            Live.DoplnPostup(vsePlatne, hPlatne, t0);
+            Rovno("1250|10000|1|10", $"{vsePlatne["postup"]!["hotovo"]}|{vsePlatne["postup"]!["celkem"]}|{vsePlatne["postup"]!["predpisu"]}|{vsePlatne["postup"]!["platnych"]}",
+                "celkový postup se měří proti všem platným předpisům typů se známým rozsahem, rozpracovaný předpis svým podílem hotových kusů, v tisícinách předpisu");
+            Rovno(true, vsePlatne["postup"]!["odhad"] is not null, "celkový postup má opatrný odhad z měření");
             Rovno("2|3", $"{predpisJednotky["hotovo"]}|{predpisJednotky["celkem"]}", "postup předpisu dál z jeho kroků");
 
             Rovno(13L, Live.ZnakuTextu(["par_1\t§ 1", "par_1-odst_1\t(1) Text x", "bez tabulatoru"]), "znaky textu předpisu z text.tsv");

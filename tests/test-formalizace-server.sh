@@ -16,6 +16,8 @@ echo "orbctl \$*" >> "$TMP/volani"
 exit 0
 EOF
 printf '#!/bin/bash\nexit 0\n' > "$TMP/home/.orbstack/bin/docker"
+# n8n spouští skript bez konzole a nohup z macOS tam hned skončí chybou.
+printf '#!/bin/bash\nexit 127\n' > "$TMP/home/.orbstack/bin/nohup"
 cat > "$TMP/formalizace.sh" <<EOF
 #!/bin/bash
 echo "\${1:-predpis} \${PREDPIS:-sam}" >> "$TMP/volani"

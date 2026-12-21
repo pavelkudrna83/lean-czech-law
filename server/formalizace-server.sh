@@ -101,7 +101,7 @@ if ! { [ -f "$KONTROLA" ] && ps -o command= -p "$(cat "$KONTROLA")" 2>/dev/null 
         [ -f "$FORMALIZACE/$p/zverejnit.json" ] || continue
         # Hotové a odložené se přeskočí, nedokončené se zkouší znovu nejdřív po hodině.
         [ "$(jq -r --argjson t "$(date +%s)" --argjson r "${FORMALIZACE_ROZESTUP:-3600}" '(.vyjimky // null) != null or $t - (.vyjimky_opakovano // 0) < $r' "$STAVY/formalizace-$p.json" 2>/dev/null)" = true ] && continue
-        PREDPIS="$p" PREDPISY_SOUBOR="$PREDPISY" nohup bash "$SKRIPT" vyjimky >> "$LOG" 2>&1 < /dev/null &
+        (trap "" HUP; export PREDPIS="$p" PREDPISY_SOUBOR="$PREDPISY"; exec bash "$SKRIPT" vyjimky) >> "$LOG" 2>&1 < /dev/null &
         echo $! > "$KONTROLA"
         break
     done

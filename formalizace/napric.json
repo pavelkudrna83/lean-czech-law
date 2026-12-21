@@ -1,7 +1,7 @@
 [
-  { "nazev": "Konflikty mezi zákony", "popis": "Další na řadě. Kde dva předpisy pro stejnou situaci dávají různý výsledek.", "stav": "ceka", "kroky": [
-    { "text": "Vybrat dvojice předpisů, které na sebe odkazují, z odkazů denní kontroly", "stav": "ceka" },
-    { "text": "Sjednotit společné pojmy a lhůty v Lean 4", "stav": "ceka" },
+  { "nazev": "Konflikty mezi zákony", "popis": "Kde dva předpisy pro stejnou situaci dávají různý výsledek.", "stav": "probiha", "kroky": [
+    { "text": "Popsat zákony společným slovníkem pojmů a lhůt", "stav": "probiha", "detail": "u každého zákona hned po jeho převodu do logiky", "pocet": "slovnik" },
+    { "text": "Vybrat dvojice ustanovení, která mluví o stejné situaci", "stav": "castecne", "detail": "první výběr z převedených předpisů" },
     { "text": "Hledat příběhy, kde dva předpisy dávají různý výsledek", "stav": "ceka" },
     { "text": "Kontrola druhým modelem", "stav": "ceka" },
     { "text": "Ruční revize", "stav": "ceka" },
@@ -12,8 +12,8 @@
     { "text": "Najít, co se nepřevzalo nebo převzalo jinak", "stav": "ceka" },
     { "text": "Kontrola druhým modelem a ruční revize", "stav": "ceka" },
     { "text": "Zveřejnění", "stav": "ceka" } ] },
-  { "nazev": "Mezinárodní úmluvy a lidská práva", "popis": "Úmluvy mají přednost před zákonem.", "stav": "probiha", "kroky": [
-    { "text": "Seznam vyhlášených úmluv", "stav": "probiha", "detail": "jen ty vyhlášené ve Sbírce zákonů do roku 1999" },
+  { "nazev": "Mezinárodní úmluvy a lidská práva", "popis": "Úmluvy mají přednost před zákonem.", "stav": "ceka", "kroky": [
+    { "text": "Seznam vyhlášených úmluv", "stav": "ceka", "detail": "zatím jen ty vyhlášené ve Sbírce zákonů do roku 1999" },
     { "text": "Práva z úmluv jako podmínky v Lean 4", "stav": "ceka" },
     { "text": "Hledat předpisy, které je porušují", "stav": "ceka" },
     { "text": "Zveřejnění", "stav": "ceka" } ] },
