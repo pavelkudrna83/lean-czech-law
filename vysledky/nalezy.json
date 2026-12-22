@@ -1,17 +1,17 @@
 {
-  "vygenerovano": "2026-12-21T07:49:58",
-  "datum_stavu": "2026-12-21",
+  "vygenerovano": "2026-12-22T07:41:14",
+  "datum_stavu": "2026-12-22",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
-    "predpisu_v_ucinnosti": 20045,
-    "zkontrolovano_predpisu": 15112,
+    "predpisu_v_ucinnosti": 20048,
+    "zkontrolovano_predpisu": 15114,
     "podle_druhu": {
       "OZNAMENI": 5634,
       "VYHLASKA": 2722,
-      "SDELENI": 2564,
+      "SDELENI": 2565,
       "ZAKON": 788,
-      "NARIZVLA": 715,
+      "NARIZVLA": 716,
       "USNESENI": 679,
       "NALEZ": 619,
       "ZNENIUPL": 366,
@@ -39,11 +39,11 @@
       "VYZVA": 1,
       "OPATRSEN": 1
     },
-    "vynechano_novel": 4933,
+    "vynechano_novel": 4934,
     "vynechano_slovenskych": 848,
     "vynechano_jednorazovych": 122,
-    "zkontrolovano_odkazu": 275160,
-    "statickych_odkazu_vynechano": 39140
+    "zkontrolovano_odkazu": 275167,
+    "statickych_odkazu_vynechano": 39135
   },
   "souhrn": {
     "odkaz_na_zruseny_predpis": 245,
@@ -59,12 +59,12 @@
     "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19349,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
     "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16038,
-    "citace z textu: cílový předpis nemá v datech osnovu": 9930,
-    "citace z textu: relativní odkaz nejde vztáhnout k místu": 7569,
+    "citace z textu: cílový předpis nemá v datech osnovu": 9931,
+    "citace z textu: relativní odkaz nejde vztáhnout k místu": 7570,
     "předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku": 6372,
     "citace z textu: záměrný odkaz na dřívější znění": 4460,
     "předpis se nenovelizuje (nález, úplné znění, sdělení, oznámení, usnesení, rozhodnutí, opatření), odkaz odpovídá době vydání": 3386,
-    "citace z textu: mimo normativní část (přílohy, úvod)": 2284,
+    "citace z textu: mimo normativní část (přílohy, úvod)": 2282,
     "citace z textu: ustanovení je v textu paragrafu, v osnově dat chybí jako uzel": 1992,
     "cíl byl zrušený už při účinnosti zdroje, odkaz na staré právo je vědomý": 974,
     "cíl je novela, citace je historický výčet změn": 931,
@@ -17098,7 +17098,7 @@
           "tisk": 311,
           "nazev": "Novela z. o daních z příjmů",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů",
-          "stav": "Senát",
+          "stav": "Sněmovna (Senát)",
           "faze": "po",
           "vybor_organ": 1772,
           "predlozeno": "2026-09-22",
@@ -32191,21 +32191,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Cvičný poplach „OPUŠTĚNÍ LODĚ“ podle § 4 odst. 1 písm. a) zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_5"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1-pism_a",
         "ustanoveni": "§ 4 odst. 1 písm. a)",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1-pism_a"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1-pism_a"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -32230,21 +32230,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_6",
         "ustanoveni": "§ 6",
         "text": "Cvičný poplach „MUŽ PŘES PALUBU“ podle § 4 odst. 1 zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_6"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_6"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -32269,21 +32269,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_9-odst_2",
         "ustanoveni": "§ 9 odst. 2",
         "text": "(2) Dojde-li během postoje lodě v přístavu k výměně více než 25 % členů posádky lodě, zajistí velitel lodě do 24 hodin po vyplutí lodě z přístavu vyhlášení cvičných poplachů podle § 4 odst. 1.",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_9-odst_2"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_9-odst_2"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -32308,21 +32308,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_10",
         "ustanoveni": "§ 10",
         "text": "Před vyhlášením cvičného poplachu podle § 4 odst. 1 během postoje lodě v přístavu nebo na rejdě zajistí velitel lodě vyvěšení signálních vlajek U a Y podle Mezinárodního signálního kódu a oznámí záměr vyhlásit cvičný poplach radiotelefonem kapitánovi přístavu a v okolí se nacházejícím lodím. K vyhlášení cvičného poplachu během postoje lodě v přístavu nebo na rejdě se použije pouze elektrické zvonk …",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_10"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_10"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -38386,7 +38386,7 @@
           "tisk": 311,
           "nazev": "Novela z. o daních z příjmů",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů",
-          "stav": "Senát",
+          "stav": "Sněmovna (Senát)",
           "faze": "po",
           "vybor_organ": 1772,
           "predlozeno": "2026-09-22",
@@ -38559,7 +38559,7 @@
           "tisk": 311,
           "nazev": "Novela z. o daních z příjmů",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů",
-          "stav": "Senát",
+          "stav": "Sněmovna (Senát)",
           "faze": "po",
           "vybor_organ": 1772,
           "predlozeno": "2026-09-22",
@@ -38732,7 +38732,7 @@
           "tisk": 311,
           "nazev": "Novela z. o daních z příjmů",
           "uplny_nazev": "Vládní návrh zákona, kterým se mění zákon č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů",
-          "stav": "Senát",
+          "stav": "Sněmovna (Senát)",
           "faze": "po",
           "vybor_organ": 1772,
           "predlozeno": "2026-09-22",
@@ -50233,7 +50233,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-21"
+    "datum_stavu": "2026-12-22"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -50283,7 +50283,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-21",
+    "datum_dat": "2026-12-22",
     "projednavanych_navrhu": 147,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
@@ -54921,7 +54921,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-21",
+    "datum": "2026-12-22",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
