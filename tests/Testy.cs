@@ -1119,6 +1119,8 @@ public static class Testy
             Seznam(["-p", "--output-format", "json", "--model", "opus", "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--session-id", "11111111-1111-1111-1111-111111111111"],
                 Llm.ClaudeArgumenty(Guid.Parse("11111111-1111-1111-1111-111111111111"), pokracovani: false, "opus"), "první dotaz na Claude Code zakládá sezení bez nástrojů");
             Rovno(true, Llm.ClaudeArgumenty(Guid.Empty, pokracovani: true, "opus").Contains("--resume"), "oprava po bráně pokračuje ve stejném sezení");
+            Rovno("""{"name":"k","prompt":"p","model":"opus"}""", Llm.TeloDotazu("k", "p", "opus", bezNastroju: false, cwd: null).ToJsonString(), "dotaz na ClaudePool s nástroji jako dřív");
+            Rovno("""{"name":"k","prompt":"p","model":"opus","noTools":true,"cwd":"/x"}""", Llm.TeloDotazu("k", "p", "opus", bezNastroju: true, cwd: "/x").ToJsonString(), "dotaz na ClaudePool bez nástrojů a s vlastní pracovní složkou");
             var ok = Llm.ZClaudeJson("""{"type":"result","is_error":false,"result":"{\"flowbiz\": \"x\"}","session_id":"s"}""");
             Rovno("200|{\"flowbiz\": \"x\"}", $"{ok.Status}|{ok.Text}", "odpověď Claude Code");
             Rovno(500, Llm.ZClaudeJson("""{"type":"result","is_error":true,"result":"limit"}""").Status, "chyba Claude Code");

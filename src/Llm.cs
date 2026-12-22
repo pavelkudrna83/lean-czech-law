@@ -36,6 +36,18 @@ public static class Llm
         catch (JsonException) { return new Odpoved(500, stdout); }
     }
 
+    /// <summary>S PRAVO_BEZ_NASTROJU=1 odpovídá worker ClaudePoolu jedním voláním jen ze zadání, bez nástrojů a bez MCP.</summary>
+    public static bool BezNastroju => Environment.GetEnvironmentVariable("PRAVO_BEZ_NASTROJU") == "1";
+
+    /// <summary>Tělo dotazu na ClaudePool. Pracovní složka (PRAVO_CWD) určuje, čí CLAUDE.md worker načte.</summary>
+    public static JsonObject TeloDotazu(string jmeno, string prompt, string model, bool bezNastroju, string? cwd)
+    {
+        var o = new JsonObject { ["name"] = jmeno, ["prompt"] = prompt, ["model"] = model };
+        if (bezNastroju) o["noTools"] = true;
+        if (!string.IsNullOrEmpty(cwd)) o["cwd"] = cwd;
+        return o;
+    }
+
     /// <summary>Stav odpovědi, když spojení s ClaudePoolem spadlo a mezitím znovu naběhl. Rozhovor je pryč, dotaz se posílá od začátku.</summary>
     public const int Obnoveno = 503;
 
@@ -91,7 +103,7 @@ public static class Llm
         if (!PresClaudeCode)
         {
             HttpResponseMessage odp;
-            try { odp = http.PostAsync(url + "/query", new StringContent(new JsonObject { ["name"] = jmeno, ["prompt"] = prompt, ["model"] = model }.ToJsonString(), Encoding.UTF8, "application/json")).Result; }
+            try { odp = http.PostAsync(url + "/query", new StringContent(TeloDotazu(jmeno, prompt, model, BezNastroju, Environment.GetEnvironmentVariable("PRAVO_CWD")).ToJsonString(), Encoding.UTF8, "application/json")).Result; }
             catch (AggregateException e) when (JeVypadek(e) && PockejNaPool(http, url, TimeSpan.FromMinutes(30)).Bezi) { return new Odpoved(Obnoveno, "ClaudePool se restartoval"); }
             var telo = odp.Content.ReadAsStringAsync().Result;
             // Při vypínání ClaudePoolu skončí rozdělaný dotaz chybou 500, i když spojení ještě drží.
