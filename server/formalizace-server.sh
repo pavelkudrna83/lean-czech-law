@@ -17,6 +17,8 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 NUGET_SCRATCH="$HOME/.nuget
 export LAKE="$REPO/server/lake-kontejner.sh"
 export PRAVO_KOD="$ULOHA/kod"
 export FORMALIZACE_HLASENI="${FORMALIZACE_HLASENI:-$ULOHA/formalizace-hlaseni.jsonl}"
+# Převod smí brát limit Claude až do 95 % pětihodinového i týdenního okna, zbytek zůstává Pavlovi (rozhodnutí 22. 12. 2026).
+export BRZDA_DEN="${BRZDA_DEN:-0.95}" BRZDA_NOC="${BRZDA_NOC:-0.95}" BRZDA_TYDEN="${BRZDA_TYDEN:-0.95}"
 
 if [ "${1:-}" = live ]; then
     # Živý stav se skládá z live-predpis.json všech předpisů, formalizace ho přepisuje při každém kusu.
@@ -31,7 +33,7 @@ STAVY="$HOME/.local/state/pravo-lean"
 LOG="$HOME/Library/Logs/pravo-lean-formalizace.log"
 SKRIPT="${FORMALIZACE_SKRIPT:-$REPO/server/formalizace.sh}"
 PREDPISY="${PREDPISY_SOUBOR:-$REPO/formalizace/predpisy.json}"
-SOUBEH="${FORMALIZACE_SOUBEH:-3}"
+SOUBEH="${FORMALIZACE_SOUBEH:-6}"
 mkdir -p "$STAVY" "$(dirname "$LOG")"
 cekajici() { jq -r '.[] | select(.formalizovat == true and .formalizace_do == null and .odlozeno == null) | .slozka' "$PREDPISY"; }
 # Hlášení na telefon, od každého druhu nejvýš jedno za den.

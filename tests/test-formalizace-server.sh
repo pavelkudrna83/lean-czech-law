@@ -49,7 +49,7 @@ over "rozpracovaná fronta OrbStack nechá běžet" "0" "$(grep -c 'orbctl stop'
 over "málo čekajících doplní frontu" "1" "$(grep -c '^fronta .*zakony.json formalizace 2' "$TMP/volani")"
 over "zámek po běhu zmizí" "ne" "$([ -e "$TMP/home/.local/state/pravo-lean/formalizace-server.pid" ] && echo ano || echo ne)"
 
-spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true},{"slozka":"f","formalizovat":true}]' env
+spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true},{"slozka":"f","formalizovat":true}]' env FORMALIZACE_SOUBEH=3
 over "plná fronta se nedoplňuje" "0" "$(grep -c '^fronta' "$TMP/volani")"
 
 spust '[{"slozka":"b","formalizovat":true,"odlozeno":"2026-12-19"},{"slozka":"c","formalizovat":true}]' env
