@@ -41,6 +41,7 @@ if [ "${1:-}" = "--formalizace" ]; then
     "${SSH[@]}" "mkdir -p $ULOHA/formalizace-prace ~/Library/Logs"
     rsync -a --update --exclude .git --exclude 'data/' --exclude 'vystup*/' --exclude bin/ --exclude obj/ --exclude .lake/ \
         --exclude 'lean/Pravo/Gen/' --exclude 'delegovani/' --exclude '*.pid' "$REPO/" "$SERVER:$ULOHA/formalizace-prace/"
+    "${SSH[@]}" "touch $ULOHA/formalizace-prace/src/*.cs"
     echo "== flow Pravo.FormalizaceServer na serveru"
     nasad_flow Pravo.FormalizaceServer
     echo "== flow Pravo.Formalizace v lokálním n8n (hlídač serverové formalizace)"
@@ -67,6 +68,9 @@ for f in overeni.json nalezy-beh4.json; do
     [ -f "$REPO/vystup/$f" ] && rsync -a "$REPO/vystup/$f" "$SERVER:$ULOHA/rucni/$f"
 done
 [ -f "$HOME/.local/state/pravo-lean/rozbor.json" ] && rsync -a "$HOME/.local/state/pravo-lean/rozbor.json" "$SERVER:$ULOHA/rucni/rozbor.json"
+# rsync zachová časy z laptopu. Když jsou starší než poslední sestavení na serveru, dotnet run by pustil starou
+# zkompilovanou verzi, proto se zdrojáky po nahrání označí jako změněné.
+"${SSH[@]}" "touch $ULOHA/kod/src/*.cs"
 [ "${1:-}" = "--jen-kod" ] && { echo "hotovo (jen kód)"; exit 0; }
 
 echo "== prostředí na serveru"
