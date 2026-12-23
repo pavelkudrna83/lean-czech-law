@@ -1,5 +1,5 @@
 {
-  "vygenerovano": "2026-12-23T07:45:31",
+  "vygenerovano": "2026-12-23T12:39:13",
   "datum_stavu": "2026-12-23",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
@@ -176,7 +176,8 @@
         "text": "použité pro výpočet vypočítaných parametrů přerozdělování účinných od 1. ledna 2025 do 31. prosince 2025",
         "url": "https://e-sbirka.gov.cz/sb/2024/103/2024-04-30#pril_1",
         "vysvetleni": "Vyhláška určuje výpočet jen pro rok 2025. Na každý další rok vychází nová.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -274,7 +275,8 @@
         "text": "použité pro výpočet vypočítaných parametrů přerozdělování účinných od 1. ledna 2025 do 31. prosince 2025",
         "url": "https://e-sbirka.gov.cz/sb/2024/103/2024-04-30#pril_1",
         "vysvetleni": "Vyhláška určuje výpočet jen pro rok 2025. Na každý další rok vychází nová.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -461,7 +463,8 @@
         "text": "pro rok 2020",
         "url": "https://e-sbirka.gov.cz/sb/2019/114/2019-04-30",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2020.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -567,7 +570,8 @@
         "text": "pro rok 2020",
         "url": "https://e-sbirka.gov.cz/sb/2019/114/2019-04-30",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2020.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -673,7 +677,8 @@
         "text": "použité pro výpočet vypočítaných parametrů přerozdělování účinných od 1. ledna 2024 do 31. prosince 2024",
         "url": "https://e-sbirka.gov.cz/sb/2023/118/2023-04-30#pril_1",
         "vysvetleni": "Vyhláška určuje výpočet jen pro rok 2024. Na každý další rok vychází nová.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -779,7 +784,8 @@
         "text": "použité pro výpočet vypočítaných parametrů přerozdělování účinných od 1. ledna 2024 do 31. prosince 2024",
         "url": "https://e-sbirka.gov.cz/sb/2023/118/2023-04-30#pril_1",
         "vysvetleni": "Vyhláška určuje výpočet jen pro rok 2024. Na každý další rok vychází nová.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -4547,12 +4553,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -4638,12 +4644,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -4729,12 +4735,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -4820,12 +4826,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -4911,12 +4917,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5002,12 +5008,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5093,12 +5099,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5184,12 +5190,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5275,12 +5281,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5366,12 +5372,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5457,12 +5463,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5548,12 +5554,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5639,12 +5645,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5730,12 +5736,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5825,12 +5831,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -5916,12 +5922,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6007,12 +6013,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6098,12 +6104,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6193,12 +6199,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6284,12 +6290,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6375,12 +6381,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6466,12 +6472,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6557,12 +6563,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6648,12 +6654,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6739,12 +6745,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6830,12 +6836,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -6921,12 +6927,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7012,12 +7018,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7107,12 +7113,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7202,12 +7208,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7293,12 +7299,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7388,12 +7394,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7483,12 +7489,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7574,12 +7580,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7665,12 +7671,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7756,12 +7762,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7851,12 +7857,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -7942,12 +7948,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -8033,12 +8039,12 @@
         "datum": "2026-12-18"
       },
       "pouziti": {
-        "skupina": "minulost",
-        "ustanoveni": "§ 7 odst. 1",
-        "text": "(dále jen „společné oznámení nezbytné stavby“) lze podat do 1 roku ode dne nabytí účinnosti tohoto zákona.",
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Zákon platí od 1. července 2022, takže novou stavbu pro uprchlíky z Ukrajiny podle něj šlo oznámit jen do poloviny roku 2023. Dál se týká jen staveb, které tak vznikly.",
-        "podle": "text"
+        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "novela"
       }
     },
     {
@@ -9144,7 +9150,8 @@
         "text": "pro rok 2021",
         "url": "https://e-sbirka.gov.cz/sb/2020/216/2020-04-30",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2021.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -9242,7 +9249,8 @@
         "text": "pro rok 2021",
         "url": "https://e-sbirka.gov.cz/sb/2020/216/2020-04-30",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2021.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -15401,7 +15409,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -15500,7 +15509,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -15589,7 +15599,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -15678,7 +15689,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -15767,7 +15779,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -15856,7 +15869,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -15945,7 +15959,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16038,7 +16053,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16127,7 +16143,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16216,7 +16233,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16305,7 +16323,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16398,7 +16417,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16487,7 +16507,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16576,7 +16597,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -16669,7 +16691,8 @@
         "text": "Tento zákon se použije na pracovněprávní vztahy trvající v období od 12. března 2020 do 30. června 2021.",
         "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19#par_2",
         "vysvetleni": "Zákon prodlužoval platnost školení a kvalifikací za epidemie covidu. Po 30. červnu 2021 už neupravuje nic nového.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -17449,7 +17472,8 @@
         "text": "Žádost podle odstavce 2 nelze Fondu podat počínaje dnem 1. dubna 2015.",
         "url": "https://e-sbirka.gov.cz/sb/2012/60/2017-03-01#par_2-odst_4",
         "vysvetleni": "Novou žádost nejde podat od 1. dubna 2015, takže se nařízení týká jen starších plateb a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -18211,7 +18235,8 @@
         "text": "pro rok 2019",
         "url": "https://e-sbirka.gov.cz/sb/2018/71/2018-05-01",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2019.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -18325,7 +18350,8 @@
         "text": "pro rok 2019",
         "url": "https://e-sbirka.gov.cz/sb/2018/71/2018-05-01",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2019.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -18749,7 +18775,8 @@
         "text": "Žadatel doručí Fondu žádost o podporu na Fondem vydaném formuláři nejpozději do 15. dubna 2010.",
         "url": "https://e-sbirka.gov.cz/sb/2010/77/2010-04-01#par_2-odst_2",
         "vysvetleni": "Lhůta pro žádost skončila 15. dubna 2010 a podpora byla jen za mléko dodané na konci roku 2009.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -18838,7 +18865,8 @@
         "text": "Žadatel doručí Fondu žádost o podporu na Fondem vydaném formuláři nejpozději do 15. dubna 2010.",
         "url": "https://e-sbirka.gov.cz/sb/2010/77/2010-04-01#par_2-odst_2",
         "vysvetleni": "Lhůta pro žádost skončila 15. dubna 2010 a podpora byla jen za mléko dodané na konci roku 2009.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -18931,7 +18959,8 @@
         "text": "Žadatel doručí Fondu žádost o podporu na Fondem vydaném formuláři nejpozději do 15. dubna 2010.",
         "url": "https://e-sbirka.gov.cz/sb/2010/77/2010-04-01#par_2-odst_2",
         "vysvetleni": "Lhůta pro žádost skončila 15. dubna 2010 a podpora byla jen za mléko dodané na konci roku 2009.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -19020,7 +19049,8 @@
         "text": "Žadatel doručí Fondu žádost o podporu na Fondem vydaném formuláři nejpozději do 15. dubna 2010.",
         "url": "https://e-sbirka.gov.cz/sb/2010/77/2010-04-01#par_2-odst_2",
         "vysvetleni": "Lhůta pro žádost skončila 15. dubna 2010 a podpora byla jen za mléko dodané na konci roku 2009.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -19109,7 +19139,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19198,7 +19237,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19288,7 +19336,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19381,7 +19438,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19470,7 +19536,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19559,7 +19634,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19648,7 +19732,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19737,7 +19830,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19826,7 +19928,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -19915,7 +20026,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20004,7 +20124,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20093,7 +20222,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20182,7 +20320,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20271,7 +20418,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20360,7 +20516,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20449,7 +20614,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20538,7 +20712,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20627,7 +20810,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20716,7 +20908,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20805,7 +21006,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20894,7 +21104,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -20983,7 +21202,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21072,7 +21300,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21161,7 +21398,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21250,7 +21496,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21339,7 +21594,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21429,7 +21693,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21518,7 +21791,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21607,7 +21889,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21696,7 +21987,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21785,7 +22085,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21874,7 +22183,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -21963,7 +22281,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -22052,7 +22379,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -22141,7 +22477,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -22230,7 +22575,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -22319,7 +22673,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -22408,7 +22771,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -22497,7 +22869,16 @@
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1. Žádost podle odstavců 1 a 2 o zařazení do titulu zatravňování orné půdy podle § 2 písm. c) bodu 1 nelze Fondu podat pro období počínající rokem 2014 a pro období následující.",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
         "vysvetleni": "Nového žadatele už do podpory zařadit nejde. U zatravňování orné půdy je hranicí rok 2014. Zařazovalo se na pět let, takže se nařízení týká jen starých závazků a jejich kontroly.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "po-uprave",
+        "odkazujici": [
+          "331/2019 Sb.",
+          "479/2009 Sb.",
+          "50/2015 Sb.",
+          "75/2007 Sb.",
+          "75/2015 Sb.",
+          "76/2015 Sb."
+        ]
       }
     },
     {
@@ -22841,7 +23222,8 @@
         "text": "pro rok 2023",
         "url": "https://e-sbirka.gov.cz/sb/2022/99/2022-04-30",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2023.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -22930,7 +23312,8 @@
         "text": "pro rok 2023",
         "url": "https://e-sbirka.gov.cz/sb/2022/99/2022-04-30",
         "vysvetleni": "Předpis byl podle svého názvu vydaný jen pro rok 2023.",
-        "podle": "nazev"
+        "podle": "nazev",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -46958,7 +47341,8 @@
         "text": "Dodatečně zjištěné rozdíly z přepočtu k 28. prosinci 1990, nejpozději však zjištěné do 31. prosince 1994, organizace vypořádají takto:",
         "url": "https://e-sbirka.gov.cz/sb/1991/107/1991-04-01#par_7",
         "vysvetleni": "Vyhláška upravuje jednorázový přepočet pohledávek a závazků k 28. prosinci 1990. Poslední rozdíly se vypořádaly podle stavu do konce roku 1994.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -47047,7 +47431,8 @@
         "text": "Dodatečně zjištěné rozdíly z přepočtu k 28. prosinci 1990, nejpozději však zjištěné do 31. prosince 1994, organizace vypořádají takto:",
         "url": "https://e-sbirka.gov.cz/sb/1991/107/1991-04-01#par_7",
         "vysvetleni": "Vyhláška upravuje jednorázový přepočet pohledávek a závazků k 28. prosinci 1990. Poslední rozdíly se vypořádaly podle stavu do konce roku 1994.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -47136,7 +47521,8 @@
         "text": "Dodatečně zjištěné rozdíly z přepočtu k 28. prosinci 1990, nejpozději však zjištěné do 31. prosince 1994, organizace vypořádají takto:",
         "url": "https://e-sbirka.gov.cz/sb/1991/107/1991-04-01#par_7",
         "vysvetleni": "Vyhláška upravuje jednorázový přepočet pohledávek a závazků k 28. prosinci 1990. Poslední rozdíly se vypořádaly podle stavu do konce roku 1994.",
-        "podle": "text"
+        "podle": "text",
+        "zruseni": "bez-dopadu"
       }
     },
     {
@@ -52713,6 +53099,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "301/2000 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
       "306/2016 Sb.": {
         "obory": [
           "dane-finance-sporeni"
@@ -53813,6 +54213,38 @@
           "ustavne-pravni"
         ],
         "vyboryOrientacni": false
+      },
+      "455/1991 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost",
+          "policie-a-hasici",
+          "stavby-a-bydleni",
+          "obrana",
+          "priroda-voda-ovzdusi",
+          "davky-duchody-prace",
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost",
+          "vnitro",
+          "mistni-rozvoj",
+          "obrana",
+          "zivotni-prostredi",
+          "prace-a-socialni-veci",
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni",
+          "bezpecnost",
+          "verejna-sprava",
+          "obrana",
+          "zivotni-prostredi",
+          "socialni-politika",
+          "zahranicni"
+        ],
+        "vyboryOrientacni": true
       },
       "458/2000 Sb.": {
         "obory": [
@@ -55028,8 +55460,8 @@
     "bez_rozboru": 395
   },
   "pouziti_stav": {
-    "minulost": 113,
-    "nejiste": 34,
+    "minulost": 74,
+    "nejiste": 73,
     "znovu_posoudit": []
   }
 }
