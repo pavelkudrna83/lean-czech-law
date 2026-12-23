@@ -28,6 +28,7 @@
 #:include Llm.cs
 #:include Brzda.cs
 #:include Fronta.cs
+#:include Predpisy.cs
 #:include Delegovani.cs
 #:include Embeddingy.cs
 #:include ../tests/Testy.cs
@@ -75,6 +76,8 @@ return prikaz switch
     "zakony" => Zakony.Spust(args[1], args[2]),
     "zarazeni" => Zarazeni.Spust(args[1], args[2], args[3..]),
     "pouziti" => Pouziti.Spust(args[1], DateOnly.Parse(args[2]), args[3..]),
+    "pouziti-fakta" => Pouziti.Fakta(args[1..]),
+    "pouziti-zavazky" => Pouziti.ZavazkyPrikaz(args[1..]),
     "velikosti" => Zakony.Velikosti(args[1], args[2]),
     "obarvi" => Obarveni.Obarvi(args[1..]),
     "index" => Obarveni.Index(args[1..]),

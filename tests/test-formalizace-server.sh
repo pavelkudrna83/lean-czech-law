@@ -40,6 +40,9 @@ over "výsledek za každý spuštěný předpis" "2" "$(wc -l < "$TMP/vystup" | 
 spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true}]' env FORMALIZACE_SOUBEH=2
 over "souběh je omezený" "predpis b|predpis c" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
 
+spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true}]' env FORMALIZACE_SOUBEH=2 DUVOD_b=dokoncuje
+over "dokončovaný předpis místo nezabírá" "predpis b|predpis c|predpis e" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
+
 spust '[{"slozka":"a","formalizovat":true,"formalizace_do":"2026-12-18"}]' env
 over "bez zbývajících předpisů se vypne OrbStack" "1" "$(grep -c 'orbctl stop' "$TMP/volani")"
 

@@ -48,8 +48,23 @@ over "po pátém pokusu se kontrola odloží a nahlásí" "vyjimky_odlozeno odlo
 over "posouzený předpis je hotový" "vyjimky_hotovo 1" "$(vyjimky vyjimky 0 '{"hlaseno":""}') $(jq -r .vyjimky "$STAV")"
 over "znění je den, ke kterému se text stáhl" "2026-12-15" "$(cat "$TMP/zneni")"
 over "dennímu běhu se předá i společný základ" "základ" "$(cat "$TMP/kod/lean/Pravo/Cas.lean")"
-over "nový předpis s čekajícími nálezy se za zkontrolovaný neoznačí" "hotovo null" "$(vyjimky "" 3 '{"hotovo":"","hlaseno":""}') $(jq -r .vyjimky "$STAV")"
-over "nový předpis bez čekajících nálezů ano" "hotovo 1" "$(vyjimky "" 0 '{"hotovo":"","hlaseno":""}') $(jq -r .vyjimky "$STAV")"
+over "nový předpis s čekajícími nálezy se za zkontrolovaný neoznačí" "hotovo null" "$(vyjimky dokonci 3 '{"hotovo":"","hlaseno":""}') $(jq -r .vyjimky "$STAV")"
+over "nový předpis bez čekajících nálezů ano" "hotovo 1" "$(vyjimky dokonci 0 '{"hotovo":"","hlaseno":""}') $(jq -r .vyjimky "$STAV")"
+
+# Hotový předpis se dokončuje na pozadí, aby hlavní cyklus mohl hned spouštět další převody.
+printf '#!/bin/bash\n[ "$4" = zverejni ] && sleep 3\nexit 0\n' > "$TMP/dotnet-pomaly"; chmod +x "$TMP/dotnet-pomaly"
+dokonci() {
+    echo '[{"slozka":"a","nazev":"A","modul":"A","zneni_k":"2026-12-15","formalizovat":true}]' > "$TMP/formalizace/predpisy.json"
+    echo '{"celkem":1,"prijato":1,"nalezu":9,"neprijato":[]}' > "$TMP/formalizace/a/prubeh.json"
+    HOME="$TMP/home" DOTNET="$TMP/dotnet-pomaly" PRAVO_KOD="$TMP/kod" PREDPIS=a "$TMP/server/formalizace.sh" | jq -r .duvod
+}
+echo '{"hotovo":"","hlaseno":""}' > "$STAV"; rm -f "${STAV%.json}.pid" "${STAV%.json}.dokonceni.pid"
+zacatek=$(date +%s)
+over "hotový předpis se začne dokončovat na pozadí" "dokoncuje" "$(dokonci)"
+over "volající na dokončení nečeká" "ano" "$([ $(( $(date +%s) - zacatek )) -lt 3 ] && echo ano || echo ne)"
+over "běžící dokončení se nespouští podruhé" "dokoncuje 1" "$(dokonci) $(pgrep -f "formalizace.sh dokonci" | wc -l | tr -d ' ')"
+for _ in $(seq 40); do [ "$(jq -r .hotovo "$STAV")" != "" ] && break; sleep 0.25; done
+over "dokončení na pozadí zapíše hotovo" "$(date +%F)" "$(jq -r .hotovo "$STAV")"
 
 echo "opakování kusů: $ok v pořádku, $chyb chyb"
 [ "$chyb" -eq 0 ]

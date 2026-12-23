@@ -175,6 +175,14 @@ Odkaz na zrušený předpis je chyba tam, kde se podle textu postupuje dnes. Př
 
 Posouzené předpisy jsou v `pouziti/predpisy.json`. U každého je ustanovení, doslovný text a datum znění, ke kterému posouzení platí. Když předpis dostane nové znění, posouzení přestane platit, nález se vrátí mezi chyby jako nejistý a denní běh na to upozorní. U dalších ověřených znění se datum doplní do `dalsiZneni`. Jazykový model při rozboru hlásí podezření na použití jen pro minulost, ale kvůli němu se nález z chyb nevyřadí, jen se označí jako nejistý. Něco jiného je verdikt modelu „záměrný odkaz“ nebo „přechodný stav“: takový nález se mezi chyby nepočítá a web to u počtů uvádí. Překlepy, zdvojená čísla a neexistující data se netřídí, protože jsou chybou v textu vždycky.
 
+Skupinu „jen pro minulost“ dál zpřesňují tři kontroly (od 23. 12. 2026). Krok `pouziti-fakta` je spočítá z e-Sbírky při každém denním běhu, verdikt o závazcích je uložený v `pouziti/zavazky.json`.
+
+1. **Novely.** Když stát předpis změnil samostatnou novelou až po skončení lhůty (`konec` v `pouziti/predpisy.json`, u předpisů „pro rok“ konec roku), nebo už vyhlásil novelu, která teprve nabude účinnosti, předpis ze skupiny vypadne mezi nejisté. Hromadné novely („kterým se mění některá nařízení“) a nové úpravy, které starý předpis jen mění „a o změně nařízení č. X“, se nepočítají, protože obvykle jen přepisují odkazy dobíhajících případů. Samostatné novely pozná krok jen s konsolidačními vazbami (`007PravniAktKonsolidacniVazba`), budoucí znění vždy.
+2. **Kdo na předpis věcně odkazuje.** Počítají se odkazy z normy dnes účinného znění jiných předpisů (`008PravniAktOdkaz`). Poznámky pod čarou a odkazy ze spotřebovaných novel se nepočítají. Předpis s věcnými odkazy patří do skupiny „lze zrušit po úpravě navazujících předpisů“.
+3. **Co z předpisu ještě běží.** Jazykový model (`pouziti-zavazky`) přečte celý text a najde, co trvá i po skončení lhůty, například trvání staveb, zákazy převodu, uchovávání záznamů nebo vracení podpor. Spočítá nejzazší den. Když je ještě před námi, předpis patří do skupiny „ještě doběhne“ a web u něj píše, že je to verdikt modelu. Předpis bez posouzení je „zatím neprověřený“.
+
+Zbylé předpisy jsou „lze zrušit bez dopadu“. Web je přesto vede jen jako kandidáty na prověření, protože odkazy jen názvem a odkazy z unijního práva v datech e-Sbírky chybí. Vzorem pro testy je dvanáct předpisů ručně ověřených 22. 12. 2026. Zákon 197/2022 Sb. vypadne kvůli vyhlášené novele 215/2026 Sb., nařízení 79/2007 Sb. jde zrušit až po úpravě navazujících nařízení a ostatních deset zůstává bez dopadu.
+
 ## Omezení
 
 - Kategorie „odkaz na zrušený předpis“ je spolehlivá u vyhlášek a nařízení vlády, kde jde téměř vždy o odkaz, který po zrušení cíle nikdo neaktualizoval. U zákonů zůstávají hlavně záměrné odkazy v historických zákonech z let 1990 a 1991 (rehabilitace, restituce, jednorázové úpravy) a v dočasných zákonech, které e-Sbírka nijak neoznačuje.

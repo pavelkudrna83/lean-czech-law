@@ -17,8 +17,8 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 NUGET_SCRATCH="$HOME/.nuget
 export LAKE="$REPO/server/lake-kontejner.sh"
 export PRAVO_KOD="$ULOHA/kod"
 export FORMALIZACE_HLASENI="${FORMALIZACE_HLASENI:-$ULOHA/formalizace-hlaseni.jsonl}"
-# Převod smí brát limit Claude až do 95 % pětihodinového i týdenního okna, zbytek zůstává Pavlovi (rozhodnutí 22. 12. 2026).
-export BRZDA_DEN="${BRZDA_DEN:-0.95}" BRZDA_NOC="${BRZDA_NOC:-0.95}" BRZDA_TYDEN="${BRZDA_TYDEN:-0.95}"
+# Převod smí brát limit Claude do 90 % pětihodinového a 95 % týdenního okna, zbytek zůstává Pavlovi (rozhodnutí 22. 12. 2026).
+export BRZDA_DEN="${BRZDA_DEN:-0.90}" BRZDA_NOC="${BRZDA_NOC:-0.90}" BRZDA_TYDEN="${BRZDA_TYDEN:-0.95}"
 
 if [ "${1:-}" = live ]; then
     # Živý stav se skládá z live-predpis.json všech předpisů, formalizace ho přepisuje při každém kusu.
@@ -65,9 +65,9 @@ if ! (set -o noclobber; echo $$ > "$ZAMEK") 2>/dev/null; then
 fi
 trap 'rm -f "$ZAMEK"' EXIT
 
-# Najednou běží nejvýš FORMALIZACE_SOUBEH převodů. Právě dokončený nebo odložený předpis a předpis, jehož nepřijaté kusy
-# čekají na opakování, místo nezabírá a hned se bere další.
-bezi=0; opakuji=0; videne=" "
+# Najednou běží nejvýš FORMALIZACE_SOUBEH převodů. Právě dokončený, dokončovaný (kontrola nálezů na pozadí) nebo odložený
+# předpis a předpis, jehož nepřijaté kusy čekají na opakování, místo nezabírá a hned se bere další.
+bezi=0; opakuji=0; dokoncuji=0; videne=" "
 projdi() {
     local p vysledek
     for p in $(cekajici); do
@@ -79,6 +79,7 @@ projdi() {
         case "$(jq -r .duvod <<< "$vysledek")" in
             hotovo|hotovo_uz_hlaseno|odlozeno) ;;
             ceka_na_opakovani) opakuji=$((opakuji + 1)) ;;
+            dokoncuje) dokoncuji=$((dokoncuji + 1)) ;;
             *) bezi=$((bezi + 1)) ;;
         esac
     done
@@ -86,7 +87,7 @@ projdi() {
 projdi
 # Ve frontě je vždy o jeden zákon víc, než kolik jich smí běžet, aby po dokončení nebylo na co čekat. Další zákony se
 # doplňují podle formalizace/fronta.json ze seznamu platných zákonů, který píše denní běh.
-potreba=$((SOUBEH + 1 + opakuji))
+potreba=$((SOUBEH + 1 + opakuji + dokoncuji))
 zakony="${ZAKONY_SOUBOR:-$(ls -d "$ULOHA"/behy/20*/vystup-vse/zakony.json 2>/dev/null | tail -1)}"
 # Příprava textu jednoho zákona trvá asi dvě minuty, proto se přidávají po jednom a každý se spustí hned.
 while ceka="$(cekajici | grep -c .)"; [ "$ceka" -lt "$potreba" ]; do

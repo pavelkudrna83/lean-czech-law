@@ -526,6 +526,53 @@ public static class Testy
             var bezDokladu = false;
             try { Pouziti.Nacti("""[{"predpis":"1/2000 Sb.","zneni":"2000-01-01","skupina":"minulost","ustanoveni":"§ 1","kotva":"par_1","text":"","vysvetleni":"x"}]"""); } catch (InvalidDataException) { bezDokladu = true; }
             Rovno(true, bezDokladu, "posouzení bez doslovného dokladu se nenačte");
+            // Zpřesnění skupiny minulost: příchozí odkazy, novely a běžící závazky. Vzor je dvanáct předpisů ručně ověřených 22. 12. 2026.
+            {
+                FaktaPredpisu F(string p, string[]? odk = null, string[]? nov = null, string? bud = null) => new(p, odk ?? [], nov ?? [], bud);
+                Zavazky Zv(string p, string? doDne, string co = "nic netrvá") => new(p, "x", doDne, co, "sonnet", "2026-12-22");
+                var fakta = new[]
+                {
+                    F("197/2022 Sb.", bud: "215/2026 Sb."),
+                    F("79/2007 Sb.", odk: ["75/2015 Sb.", "50/2015 Sb.", "75/2007 Sb."]),
+                    F("539/2020 Sb."), F("77/2010 Sb."), F("107/1991 Sb."), F("103/2024 Sb."), F("118/2023 Sb."),
+                    F("99/2022 Sb."), F("216/2020 Sb."), F("114/2019 Sb."), F("71/2018 Sb."), F("60/2012 Sb."),
+                }.ToDictionary(f => f.Predpis);
+                var zavazky = new[]
+                {
+                    Zv("197/2022 Sb.", "2032-12-31", "stavby smí stát, dokud se nerozhodne o trvalé stavbě"),
+                    Zv("79/2007 Sb.", "2019-12-31"), Zv("539/2020 Sb.", null), Zv("77/2010 Sb.", null), Zv("107/1991 Sb.", null),
+                    Zv("103/2024 Sb.", null), Zv("118/2023 Sb.", null), Zv("99/2022 Sb.", null), Zv("216/2020 Sb.", null),
+                    Zv("114/2019 Sb.", null), Zv("71/2018 Sb.", "2019-12-31"), Zv("60/2012 Sb.", "2019-12-31"),
+                }.ToDictionary(z => z.Predpis);
+                string Zr(string p)
+                {
+                    var minulost = Pouziti.Zapis(Pouziti.Minulost, "§ 1", "t", "u", "v", "text");
+                    var z = Pouziti.Zpresni(minulost, p, fakta, zavazky, den);
+                    return $"{z["skupina"]}/{z["zruseni"]?.GetValue<string>() ?? z["podle"]!.GetValue<string>()}";
+                }
+                Rovno("nejiste/novela", Zr("197/2022 Sb."), "vyhlášená budoucí novela předpis z minulosti vyřadí");
+                Rovno("minulost/po-uprave", Zr("79/2007 Sb."), "věcně citovaný předpis jde zrušit až po úpravě navazujících");
+                foreach (var p in new[] { "539/2020 Sb.", "77/2010 Sb.", "107/1991 Sb.", "103/2024 Sb.", "118/2023 Sb.", "99/2022 Sb.", "216/2020 Sb.", "114/2019 Sb.", "71/2018 Sb.", "60/2012 Sb." })
+                    Rovno("minulost/bez-dopadu", Zr(p), $"bez odkazů a doběhlý: {p}");
+                Rovno("nejiste/novela", Pouziti.Zpresni(Pouziti.Zapis(Pouziti.Minulost, "", "", "u", "v", "text"), "60/2012 Sb.",
+                    new Dictionary<string, FaktaPredpisu> { ["60/2012 Sb."] = F("60/2012 Sb.", nov: ["1/2020 Sb."]) }, zavazky, den) is var x ? $"{x["skupina"]}/{x["podle"]}" : "", "samostatná novela po skončení lhůty vyřadí");
+                Rovno("minulost/dobehne", Pouziti.Zpresni(Pouziti.Zapis(Pouziti.Minulost, "", "", "u", "v", "text"), "77/2010 Sb.", fakta,
+                    new Dictionary<string, Zavazky> { ["77/2010 Sb."] = Zv("77/2010 Sb.", "2027-06-30", "záznamy se uchovávají") }, den) is var y ? $"{y["skupina"]}/{y["zruseni"]}" : "", "závazek po dnešku: ještě doběhne");
+                Rovno(true, Pouziti.Zpresni(Pouziti.Zapis(Pouziti.Minulost, "", "", "u", "v", "text"), "77/2010 Sb.", fakta,
+                    new Dictionary<string, Zavazky> { ["77/2010 Sb."] = Zv("77/2010 Sb.", "2027-06-30", "záznamy se uchovávají") }, den)["vysvetleni"]!.GetValue<string>().Contains("jazykový model"), "u závazků je napsané, že je to verdikt modelu");
+                Rovno("minulost/neovereno", Pouziti.Zpresni(Pouziti.Zapis(Pouziti.Minulost, "", "", "u", "v", "text"), "77/2010 Sb.", fakta, new Dictionary<string, Zavazky>(), den) is var w ? $"{w["skupina"]}/{w["zruseni"]}" : "", "bez posouzení závazků se o zrušení nerozhoduje");
+                Rovno("nejiste/model", Skupina(Pouziti.Zpresni(Pouziti.Zapis(Pouziti.Nejiste, "", "", "u", "v", "model"), "1/2020 Sb.", fakta, zavazky, den)), "nejisté zůstává nejisté");
+                Rovno(true, Pouziti.Odkaz.Vecny("esel-esb:eli/cz/sb/2015/75/2023-04-01/dokument/norma/par_12/odst_3", "Nařízení vlády o podmínkách provádění agroenvironmentálně-klimatických opatření"), "odkaz z normy platného předpisu je věcný");
+                Rovno(false, Pouziti.Odkaz.Vecny("esel-esb:eli/cz/sb/1997/252/2014-05-01/dokument/poznamkypodcarou/ppc_31", "Zákon o zemědělství"), "poznámka pod čarou není věcný odkaz");
+                Rovno(false, Pouziti.Odkaz.Vecny("esel-esb:eli/cz/sb/2013/400/2014-01-01/dokument/norma/cl_1/bod_3", "Nařízení vlády, kterým se mění některá nařízení vlády"), "spotřebovaná novela není věcný odkaz");
+                var odp = Pouziti.ZavazkyZOdpovedi("Rozbor…\n```json\n{\"do\": \"neurcito\", \"co\": \"Stavby stojí, dokud se nerozhodne.\"}\n```", "197/2022 Sb.", "2022-07-01", "sonnet", new DateOnly(2026, 12, 22));
+                Rovno("9999-12-31|Stavby stojí, dokud se nerozhodne.", $"{odp!.Do}|{odp.Co}", "bez pevného konce běží pořád");
+                Rovno(true, Pouziti.ZavazkyZOdpovedi("{\"do\": null, \"co\": \"Nic.\"}", "77/2010 Sb.", "", "sonnet", new DateOnly(2026, 12, 22))!.Do is null, "nic neběží");
+                Rovno(true, Pouziti.ZavazkyZOdpovedi("nevím", "77/2010 Sb.", "", "sonnet", new DateOnly(2026, 12, 22)) is null, "nesrozumitelná odpověď se nezapíše");
+                Rovno(true, Pouziti.Odkaz.SamostatnaNovela("Nařízení vlády, kterým se mění nařízení vlády č. 60/2012 Sb., o zvláštní podpoře", "60/2012 Sb."), "novela jen tohoto předpisu");
+                Rovno(false, Pouziti.Odkaz.SamostatnaNovela("Nařízení vlády, kterým se mění některá nařízení vlády v souvislosti s přijetím nařízení vlády provádějících Strategický plán", "79/2007 Sb."), "hromadná novela odkazů není znamení, že předpis žije");
+                Rovno(false, Pouziti.Odkaz.SamostatnaNovela("Nařízení vlády o podmínkách provádění agroenvironmentálně-klimatických opatření a o změně nařízení vlády č. 79/2007 Sb.", "79/2007 Sb."), "nová úprava s přechodnou změnou starého předpisu");
+            }
             var ostre = Pouziti.Nacti(File.ReadAllText(File.Exists("pouziti/predpisy.json") ? "pouziti/predpisy.json" : "../pouziti/predpisy.json"));
             Rovno(true, ostre.Count > 0, "ostrý seznam posouzených předpisů se načte");
         });
@@ -1055,6 +1102,19 @@ public static class Testy
                 "celkový postup se měří proti všem platným předpisům typů se známým rozsahem, rozpracovaný předpis svým podílem hotových kusů, v tisícinách předpisu");
             Rovno(true, vsePlatne["postup"]!["odhad"] is not null, "celkový postup má opatrný odhad z měření");
             Rovno("2|3", $"{predpisJednotky["hotovo"]}|{predpisJednotky["celkem"]}", "postup předpisu dál z jeho kroků");
+
+            var korenSeznamu = Path.Combine(Path.GetTempPath(), $"pravo-seznam-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(Path.Combine(korenSeznamu, "a"));
+            File.WriteAllText(Path.Combine(korenSeznamu, "predpisy.json"), """[{"slozka": "a"}]""");
+            Parallel.For(0, 16, i =>
+            {
+                if (i == 0) Live.ZapisCasDoSouboru(Path.Combine(korenSeznamu, "a"), "formalizace_do", prepsat: false);
+                else Predpisy.Uprav(korenSeznamu, seznam => seznam.Add(new System.Text.Json.Nodes.JsonObject { ["slozka"] = $"n{i}" }));
+            });
+            var seznamPo = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(korenSeznamu, "predpisy.json")))!.AsArray();
+            Rovno("16|True", $"{seznamPo.Count}|{seznamPo[0]!["formalizace_do"] is not null}",
+                "souběžné zápisy do predpisy.json se nepřepisují: každý pod zámkem znovu načte čerstvý seznam");
+            Directory.Delete(korenSeznamu, true);
 
             Rovno(13L, Live.ZnakuTextu(["par_1\t§ 1", "par_1-odst_1\t(1) Text x", "bez tabulatoru"]), "znaky textu předpisu z text.tsv");
             var tsv = Path.Combine(Path.GetTempPath(), $"pravo-test-{Guid.NewGuid():N}.tsv");

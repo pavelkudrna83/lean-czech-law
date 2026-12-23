@@ -31,8 +31,9 @@ LOG="${LOG:-$HOME/Library/Logs/pravo-lean.log}"
 DRUHY_SIRSI="ZAKON,ZAKONUST,VYHLASKA,NARIZVLA"
 DUMPY=(001PravniAktZneni 003PravniAktZneniFragment 004PravniAktFragment 006PravniAktMetadata 008PravniAktOdkaz
        030CzechVOCKoncept 032CzechVOCTermin 034CzechVOCVazbaHierarchie)
-# Číselník pro zařazení do filtrů na webu. Bez něj kontrola doběhne, proto jeho stažení není podmínkou.
-DUMPY_NEPOVINNE=(020CiselnikSchvalovatel)
+# Číselník pro zařazení do filtrů na webu a konsolidační vazby, podle kterých se poznají novely předpisů jen pro minulost.
+# Bez nich kontrola doběhne, proto jejich stažení není podmínkou.
+DUMPY_NEPOVINNE=(020CiselnikSchvalovatel 007PravniAktKonsolidacniVazba)
 ZDROJ_ESBIRKA="https://opendata.eselpoint.gov.cz/datove-sady-esbirka"
 ZDROJ_TISKY="https://www.psp.cz/eknih/cdrom/opendata/tisky.zip"
 DRZET_BEHU=14
@@ -247,7 +248,9 @@ if [ -f "$ULOHA/rucni/rozbor.json" ]; then
     krok rozbor-prenos pravo rozbor "$ULOHA/rucni/rozbor.json" --bez-llm "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
 fi
 # Dá se předpis s nálezem použít na nový případ? Posouzení s doklady je v repu, potřebuje výsledek rozboru.
-krok pouziti pravo pouziti "$KOD/pouziti/predpisy.json" "$DEN" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
+# Kdo na předpisy jen pro minulost věcně odkazuje a jestli je stát novelizuje. Zpřesní skupinu minulost na tři skupiny zrušení.
+krok_nepovinny pouziti-fakta pravo pouziti-fakta "$DATA" "$DEN" "$KOD/pouziti/predpisy.json" "$PRACE/vystup-vse/pouziti-fakta.json" "$PRACE/vystup-vse/nalezy.json"
+krok pouziti pravo pouziti "$KOD/pouziti/predpisy.json" "$DEN" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json" --fakta "$PRACE/vystup-vse/pouziti-fakta.json"
 znovu="$(jq -r '.pouziti_stav.znovu_posoudit | join(", ")' "$PRACE/vystup-vse/nalezy.json")"
 [ -z "$znovu" ] || POSOUDIT="$znovu"
 # Seznam platných zákonů s oblastmi práva podle věcného rejstříku e-Sbírky. Souhrn webu k němu doplní počty nálezů.

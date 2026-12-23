@@ -72,9 +72,8 @@ public static class Fronta
             }
             else chybi--;
             predpisy.Add(zaznam);
-            // Zápis přes dočasný soubor, aby ho živý stav webu nikdy nečetl napůl hotový.
-            File.WriteAllText(soubor + ".tmp", predpisy.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
-            File.Move(soubor + ".tmp", soubor, overwrite: true);
+            // Stažení textu trvá minuty a mezitím do seznamu zapisují i převody. Záznam se proto přidá do čerstvě načteného seznamu.
+            Predpisy.Uprav(koren, seznam => seznam.Add(zaznam.DeepClone()));
             Console.WriteLine($"Fronta: přidán {citace} {nazev}, kusů {kusu}");
         }
         if (chybi > 0) Console.WriteLine("Fronta: další zákony k převodu nejsou.");

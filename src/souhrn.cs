@@ -579,6 +579,9 @@ JsonObject SouhrnJson()
             return (JsonNode)new JsonObject
             {
                 ["citace"] = g.Key, ["nazev"] = S(z["nazev"]), ["druh"] = S(z["druh"]), ["pocet"] = g.Count(), ["doklad"] = Doklad(g.First()["pouziti"]!),
+                ["zruseni"] = S(g.First()["pouziti"]?["zruseni"]) is { Length: > 0 } zr ? zr : null,
+                ["odkazujici"] = g.First()["pouziti"]?["odkazujici"]?.DeepClone(),
+                ["zavazky"] = g.First()["pouziti"]?["zavazky"] is JsonObject zv ? new JsonObject { ["do"] = S(zv["do"]), ["co"] = S(zv["co"]) } : null,
                 ["cile"] = new JsonArray(g.Select(n => S(n["cil"]?["citace"])).Where(c => c.Length > 0).Distinct().Order(StringComparer.Ordinal).Select(c => (JsonNode)c).ToArray()),
             };
         }).ToArray()),

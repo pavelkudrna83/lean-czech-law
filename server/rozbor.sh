@@ -48,7 +48,9 @@ curl -sf -m 5 http://127.0.0.1:8765/alive > /dev/null || selhani "ClaudePool na 
 
 log "rozbor ${soubory[*]}"
 (cd "$REPO" && "$DOTNET" run src/pravo.cs -- rozbor "$CACHE" "${soubory[@]}") >> "$LOG" 2>&1 || selhani "příkaz rozbor skončil chybou"
-(cd "$REPO" && "$DOTNET" run src/pravo.cs -- pouziti pouziti/predpisy.json "$DNES" "${soubory[@]}") >> "$LOG" 2>&1 || selhani "příkaz pouziti skončil chybou"
+# Fakta o předpisech jen pro minulost spočítal denní běh na serveru a leží vedle nálezů.
+fakta=(); [ -f "$VYSTUP/vystup-vse/pouziti-fakta.json" ] && fakta=(--fakta "$VYSTUP/vystup-vse/pouziti-fakta.json")
+(cd "$REPO" && "$DOTNET" run src/pravo.cs -- pouziti pouziti/predpisy.json "$DNES" "${soubory[@]}" ${fakta[@]+"${fakta[@]}"}) >> "$LOG" 2>&1 || selhani "příkaz pouziti skončil chybou"
 for v in vystup vystup-sirsi vystup-vse; do
     [ -f "$VYSTUP/$v/nalezy.json" ] || continue
     (cd "$REPO" && "$DOTNET" run src/prehled.cs -- "$VYSTUP/$v/nalezy.json" "$VYSTUP/$v/prehled.html" \

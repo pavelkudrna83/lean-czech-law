@@ -240,13 +240,8 @@ public static class Live
     public static void ZapisCasDoSouboru(string slozkaPredpisu, string pole, bool prepsat)
     {
         var koren = Path.GetDirectoryName(Path.GetFullPath(slozkaPredpisu).TrimEnd('/'))!;
-        var soubor = Path.Combine(koren, "predpisy.json");
-        if (!File.Exists(soubor) || JsonNode.Parse(File.ReadAllText(soubor)) is not JsonArray predpisy) return;
-        ZapisCas(predpisy, Path.GetFileName(Path.GetFullPath(slozkaPredpisu).TrimEnd('/')), pole, DateTimeOffset.Now, prepsat);
-        var novy = predpisy.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n";
-        if (novy == File.ReadAllText(soubor)) return;
-        File.WriteAllText(soubor + ".novy", novy);
-        File.Move(soubor + ".novy", soubor, overwrite: true);
+        var slozka = Path.GetFileName(Path.GetFullPath(slozkaPredpisu).TrimEnd('/'));
+        Predpisy.Uprav(koren, predpisy => ZapisCas(predpisy, slozka, pole, DateTimeOffset.Now, prepsat));
     }
     static string Datum(string iso) => DateOnly.TryParse(iso, out var d) ? $"{d.Day}. {d.Month}. {d.Year}" : iso;
 

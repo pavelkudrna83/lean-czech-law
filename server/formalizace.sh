@@ -3,6 +3,7 @@
 # na serveru volá každou hodinu server/formalizace-server.sh z flow Pravo.FormalizaceServer.
 #
 # Když formalizace neběží a zbývají nepřijaté kusy, spustí ji na pozadí (pravo.cs -- formalizuj). Když běží, nedělá nic.
+# Hotový předpis dokončí (kontrola nálezů, předání, obarvení) také na pozadí, režimem dokonci.
 # Průběh je ve formalizace/prubeh.html (obnovuje se každou minutu) a formalizace/prubeh.json.
 #
 # Vypíše jeden JSON objekt {notify, text, duvod}. Hotovou formalizaci hlásí jednou, selhání nejvýš jednou za den.
@@ -90,8 +91,12 @@ if [ "${1:-}" = "vyjimky" ]; then
     vysledek false "" "vyjimky_hotovo"; exit 0
 fi
 
-if [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; then vysledek false "" "bezi"; exit 0; fi
-pgrep -f "formalizuj $SLOZKA/text.tsv" > /dev/null && { vysledek false "" "bezi"; exit 0; }
+DOKONCENI="${PID%.pid}.dokonceni.pid"
+if [ "${1:-}" != "dokonci" ]; then
+    if [ -f "$DOKONCENI" ] && kill -0 "$(cat "$DOKONCENI")" 2>/dev/null; then vysledek false "" "dokoncuje"; exit 0; fi
+    if [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; then vysledek false "" "bezi"; exit 0; fi
+    pgrep -f "formalizuj $SLOZKA/text.tsv" > /dev/null && { vysledek false "" "bezi"; exit 0; }
+fi
 
 (cd "$REPO" && "$DOTNET" run src/pravo.cs -- prubeh "$SLOZKA/text.tsv" "$SLOZKA") >> "$LOG" 2>&1 || selhani "nejde vygenerovat průběh"
 prubeh="$REPO/$SLOZKA/prubeh.json"
@@ -99,6 +104,14 @@ celkem="$(jq -r .celkem "$prubeh")"; prijato="$(jq -r .prijato "$prubeh")"; nale
 
 if [ "$prijato" = "$celkem" ]; then
     if [ "$(jq -r .hotovo "$STAV")" != "" ]; then vysledek false "" "hotovo_uz_hlaseno"; exit 0; fi
+    # Kontrola nálezů a obarvení trvají desítky minut. Běží proto ve vlastním procesu (režim dokonci), aby
+    # formalizace-server.sh mezitím spouštěl další převody. Výsledek a hlášení jdou z něj do logu a do FORMALIZACE_HLASENI.
+    if [ "${1:-}" != "dokonci" ]; then
+        log "dokončuji $PREDPIS na pozadí: kontrola nálezů, předání a obarvení"
+        (trap "" HUP; PREDPIS="$PREDPIS" "$0" dokonci; rm -f "$DOKONCENI") >> "$LOG" 2>&1 < /dev/null &
+        echo $! > "$DOKONCENI"
+        vysledek false "" "dokoncuje"; exit 0
+    fi
     predej
     # Obarvení slovníkem a index kandidátů na konflikt (docs/index-ustanoveni.md). Selhání převod neshodí, jen se zaloguje.
     (cd "$REPO" && "$DOTNET" run src/pravo.cs -- obarvi "$PREDPIS" && "$DOTNET" run src/pravo.cs -- index formalizace/obarveni/zname-odkazy.tsv) >> "$LOG" 2>&1 \
@@ -114,6 +127,7 @@ fi
 curl -sf -m 5 http://127.0.0.1:8765/alive > /dev/null || selhani "ClaudePool na 127.0.0.1:8765 neodpovídá"
 
 neprijato="$(jq -r '.neprijato | join(", ")' "$prubeh")"
+[ "${1:-}" = "dokonci" ] && { vysledek false "" "nedokonceno"; exit 0; }
 # Kusy, které brána nepřijala, se zkoušejí znovu nejdřív po hodině. Když ani po pátém opakování neprojdou nejvýš tři
 # kusy, předpis se odloží pro člověka a jeho místo dostane další zákon. Větší počet kusů ukazuje na výpadek, ne na text.
 if [ -n "$neprijato" ]; then
