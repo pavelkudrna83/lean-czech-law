@@ -1424,6 +1424,11 @@ public static class Testy
             Rovno(3, Obarveni.Kandidati(vse, s, 1).VeSkupinach, "na úrovni 1 se doručení fikcí s doručením nepotká");
             Rovno(1, Obarveni.Kandidati(vse, s, 2).VeSkupinach, "na úrovni 2 zůstane jen dvojice úřadu práce");
 
+            const string SKostrou = "FLOW A ustanoveni..par1 kdo..organ-prvniho-stupne\n  Doručí. ustanoveni..par1 kdo..organ modalita..musi ukon..dorucit predmet..pisemnost komu..osoba cas..do-15-dnu step..doruci";
+            const string BezKostry = "FLOW A ustanoveni..par1\n  Doručí. ustanoveni..par1 komu..osoba cas..do-15-dnu step..doruci";
+            Rovno(BezKostry, Obarveni.Podklad(SKostrou), "podklad obarvení je bez značek větné kostry");
+            Rovno(true, Obarveni.JenPridaneZnacky(Obarveni.Podklad(SKostrou), Obarveni.Podklad(SKostrou) + " ukon..dorucit predmet..rozhodnuti"), "obarvení kusu s kostrou projde kontrolou");
+            Rovno("FLOW A actor..urad\n  Krok.", Obarveni.Podklad("FLOW A actor..urad\n  Krok."), "kus bez kostry se nemění");
             Rovno(true, Obarveni.JenPridaneZnacky("FLOW A ustanoveni..par1\n  Krok.", "FLOW A ustanoveni..par1\n  Krok. ukon..dorucit predmet..pisemnost  "), "obarvení jen přidalo značky slovníku");
             Rovno(false, Obarveni.JenPridaneZnacky("FLOW A ustanoveni..par1\n  Krok.", "FLOW A ustanoveni..par1\n  Jiný krok. ukon..dorucit"), "obarvení změnilo text");
             Rovno(false, Obarveni.JenPridaneZnacky("FLOW A ustanoveni..par1\n  Krok.", "FLOW A ustanoveni..par2\n  Krok."), "obarvení změnilo jinou značku");

@@ -164,6 +164,10 @@ public static partial class Obarveni
         return r.TrimEnd();
     }
 
+    /// <summary>Popis, do kterého obarvení doplňuje značky. Kus s větnou kostrou je už má, ale z jiného slovníku (slovnik-kostra.json),
+    /// proto se před obarvením vynechají a index zůstává v jednom slovníku.</summary>
+    public static string Podklad(string popis) => string.Join('\n', popis.TrimEnd('\n').Split('\n').Select(BezZnacek));
+
     /// <summary>Ověří, že obarvený popis se od původního liší jen přidanými značkami slovníku.</summary>
     /// <summary>Řádky popisu s pořadovým číslem od jedné, pro řádkový formát obarvení.</summary>
     public static string Ocislovane(string popis) =>
@@ -345,7 +349,7 @@ public static partial class Obarveni
             var jmeno = Path.GetFileName(kus);
             var cil = Path.Combine(vystup, jmeno);
             if (!znovu && File.Exists(cil)) continue;
-            var puvodni = File.ReadAllText(kus).TrimEnd('\n');
+            var puvodni = Podklad(File.ReadAllText(kus));
             string? obarveny = null;
             for (var pokus = 1; pokus <= 2 && obarveny is null; pokus++)
             {
