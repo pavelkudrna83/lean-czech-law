@@ -26,6 +26,7 @@
 #:include Pouziti.cs
 #:include Slovnik.cs
 #:include Llm.cs
+#:include Rozhovor.cs
 #:include Brzda.cs
 #:include Fronta.cs
 #:include Predpisy.cs

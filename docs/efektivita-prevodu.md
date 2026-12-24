@@ -1,6 +1,6 @@
 ---
 created: 2026-12-21
-status: ceka-na-pokus
+status: zmereno-ceka-na-rozhodnuti
 tags: [pravo-lean, formalizace, claudepool, limit]
 obdobi_mereni: 2026-12-18 az 2026-12-20
 zdroj: server ~/claudepool/data/claude-cost.jsonl, ~/.claude-pool/claude-pool2026*.log, přepisy sezení ~/.claude/projects/-Users-server-claudepool-workspace
@@ -103,3 +103,85 @@ Týdenní okno je teď na 81 %, takže s modelem nic nezkouším. Po obnovení:
 
 1. Souhlas s nasazením nového ClaudePoolu na server (restart poolu, běžící převody se po něm samy navážou).
 2. Souhlas s pokusem po 24. 12. 19:00 v rozsahu asi 10 % týdenního okna.
+
+## Srovnání Sonnetu a Opusu (páka 4, změřeno 23. 12. 2026)
+
+18 kusů z devíti zákonů (424 až 5 340 znaků, náhodně se seedem 42), stejné zadání i brána jako v ostrém provozu. Každý
+kus má tři převody: ostrý Opus, nový Opus a Sonnet. Druhý Opus ukazuje, nakolik se liší dva běhy téhož modelu.
+
+| | Opus ostrý | Opus podruhé | Sonnet |
+|---|---|---|---|
+| Prošlo bránou napoprvé | 16 z 18 | 16 z 18 | 11 z 18 |
+| Prošlo celkem | 18 | 18 | 18 |
+| Kol celkem | 20 | 20 | 26 |
+| Pravidel na kus / na 1 000 znaků | 7,6 / 3,6 | 7,9 / 3,7 | 7,0 / 3,3 |
+| Scénářů celkem | 173 | 183 | 150 |
+| Nálezů na kus / na 1 000 znaků | 1,7 / 0,80 | 1,8 / 0,83 | 1,9 / 0,88 |
+| Nálezů potvrzených slepým posudkem | 29 z 31 | 29 z 32 | 29 z 34 |
+| Nálezů shodných s ostrým Opusem | | 22 z 32 | 15 z 34 |
+| Vážné věcné chyby | 3 | 2 | 4 |
+| Drobné věcné chyby | 6 | 9 | 22 |
+| Cena na kus | 0,80 $ | 0,69 $ | 0,31 $ |
+
+- **Cena:** Sonnet je o 55 % levnější než Opus ze stejného dne a o 61 % levnější než ostrý převod. Dolary jsou měřítko,
+  skutečný podíl na limitu předplatného u jednotlivých modelů log neukazuje.
+- **Brána rozdíl v kvalitě nevidí.** Sonnetu pustila všech 18 kusů, i ty s chybami. „Opus, když neprojde“ by se tu
+  nespustil ani jednou, takže by to v praxi znamenalo převod jen Sonnetem.
+- **Vážné chyby Sonnetu** (ověřené proti textu): 359/1999 § 49 odst. 5 bez slova „pravomocně“, 455/1991 § 46 odst. 1
+  písm. b) vždy chce doklad zástupce, 592/1992 § 21b má v popisu 31 dnů místo 25. dne měsíce a 15 dnů místo 15 pracovních.
+  Často je Lean správně a chyba je jen v popisu, takže si obě části odporují.
+- **Opus si při převodu čte zdrojáky brány** (`Vyjimky.cs`, `Flowbiz.cs`), v pokusu u 8 z 18 kusů, Sonnet ani jednou.
+  Hotové řešení stejného kusu nečetl nikdo.
+- **Omezení:** 18 kusů je málo na rozdíl ve vážných chybách (4 proti 2 a 3). Posudek psal naslepo Opus, který může
+  mít blíž k vlastnímu stylu. Rozdíl v drobných chybách je ale příliš velký na náhodu.
+- Posudky byly opravdu slepé: soudce nástroje sice měl (nový ClaudePool s `noTools` na serveru ještě není), ale v žádném
+  z 18 posudků je nepoužil.
+- Pokus stál asi 25 $ (převody 17,9, kontrola nálezů 2,9, posudky 4,5). Data jsou na serveru v `~/pravo-lean/pokus-modely`.
+
+**Závěr:** „Sonnet nejdřív, Opus když neprojde bránou“ nezavádět. Lepší je varianta s revizí, změřená níže.
+
+## Sonnet převádí, Opus kontroluje (změřeno 23. 12. 2026)
+
+Stejných 18 kusů. Sonnet převede kus až po přijetí bránou, Opus ho jednou přečte proti zákonu a vrátí výtky, Sonnet je
+opraví a výsledek jde znovu branou. Slepý posudek pak porovnal tři verze každého kusu.
+
+| | Opus sám | Sonnet před revizí | Sonnet po revizi |
+|---|---|---|---|
+| Vážné věcné chyby | 5 | 13 | 0 |
+| Drobné věcné chyby | 13 | 17 | 9 |
+| Podstatné věci, které chybí | 1 | 6 | 2 |
+| Kusů bez jediné chyby | 7 | 4 | 11 |
+| Nálezů, které obstály | 30 z 32 | 36 z 41 | 36 z 41 |
+| Cena na kus | 0,69 $ | | 0,51 $ |
+
+- **Cena:** 0,39 $ Sonnet s opravami (17 kusů, u jednoho záznam chybí) a 0,12 $ kontrola Opusem. To je o 26 % méně než Opus
+  ze stejného dne (0,69 $) a o 36 % méně než ostrý převod (0,80 $).
+- **Revize:** výtky dostalo 11 kusů z 18, celkem 29 výtek. Všechny opravené kusy prošly bránou hned napoprvé. Nálezy zůstaly.
+- **Ověřeno proti textu:** 359/1999 § 49 odst. 5 má „pravomocně“ v Lean i v popisu, 592/1992 § 21b má 25. den měsíce
+  a 15 pracovních dnů.
+- **Omezení:** reviduje i soudí Opus, takže co přehlédne jednou, může přehlédnout i podruhé. „0 vážných“ proto neznamená
+  bez chyb. Soudce kolísá: u stejných převodů Opusu našel poprvé 2 vážné chyby, podruhé 5. Část rozdílu proti samotnému
+  Opusu dělá revize jako taková, Opus s revizí se neměřil a stál by asi 0,80 $.
+- **Opakované kusy:** 150/2002 kus 07a (souběh tří převodů nad jedním souborem průběhu) a 120/2001 kus 08aab (ztráta
+  kontextu, viz níže) napoprvé selhaly kvůli pokusu a běžely znovu.
+- Pokus stál asi 13,50 $, z toho posudky 4,40 $.
+
+**Doporučení:** zavést. Vychází levněji a podle posudku přesněji než Opus sám.
+
+### Ztráta kontextu při čekání na kvótu
+
+ClaudePool zavírá sezení, které je pár minut bez práce (v logu 6 minut). Když kus čeká na brzdu mezi pokusy, další dotaz
+dostane nové sezení, které nezná zadání ani svůj převod. V ostrém provozu se to stalo u 9 kusů. Všechny jsou nakonec přijaté,
+většinou proto, že si model zadání dohledal nástroji ve starých záznamech, 372/2011 kus 06a až při opakování. S `noTools` by to nešlo vůbec.
+Oprava: po čekání poslat celé zadání, poslední převod a výtky znovu (`src/Rozhovor.cs`).
+
+### Ověření hotového kódu na skutečných kusech (23. 12. 2026 v noci)
+
+Pět kusů mimo ostrou složku, na serveru: 589/1992 02a, 372/2011 06a, 592/1992 10a, 359/1999 11a a 150/2002 07a.
+
+- **Přijato je všech pět.** Revize měla výtky u tří (1, 4 a 4) a opravy prošly bránou napoprvé. Porovnané se zákonem sedí:
+  „pravomocně“, měsíční lhůta, dvacátý pátý den měsíce a 15 pracovních dnů.
+- **Zaniklé sezení:** u 359/1999 bylo sezení po prvním převodu zavřeno. Pokyn šel znovu s celým zadáním a oprava prošla.
+- **Přednost vývoje:** obyčejný převod spuštěný vedle vývojové úlohy čekal a rozjel se dvě sekundy po jejím konci.
+- **Souběh nad `pravo-live.json`:** 372/2011 napoprvé spadl, protože dva převody zapisovaly živý stav přes stejný dočasný
+  soubor (`Live.Zapis`). V ostrém logu je stejná chyba dvakrát. Opravené to není.

@@ -62,9 +62,10 @@ public static class Brzda
 
     /// <summary>
     /// Počká, dokud je kvóta nad prahem. Ptá se každých pět minut, protože okna mohou hlásit i jiné dotazy do ClaudePoolu.
+    /// Když má kvóta místo, ustoupí ještě přihlášené vývojové úloze (<see cref="Prednost"/>).
     /// Stav hlásí přes <paramref name="stav"/> při každé změně textu. Vrací, jestli se čekalo.
     /// </summary>
-    public static bool Pockej(HttpClient http, string url, Action<string>? stav = null)
+    public static bool Pockej(HttpClient http, string url, Action<string>? stav = null, TimeSpan? rozestup = null)
     {
         if (Environment.GetEnvironmentVariable("PRAVO_BRZDA") == "0" || Llm.PresClaudeCode) return false;
         var cekalo = false;
@@ -72,17 +73,75 @@ public static class Brzda
         while (true)
         {
             var v = Posud(Limity(http, url), DateTimeOffset.Now, PrahDen, PrahNoc, PrahTyden);
-            if (!v.Cekat) return cekalo;
+            DateTimeOffset? ustupujeDo = null;
+            if (Prednost.Vyvoj)
+            {
+                // Úloha čekající na kvótu přednost nedrží, aby po obnovení nezdržovala ostatní déle, než pracuje.
+                if (v.Cekat) Prednost.Odhlas(Prednost.Slozka); else Prednost.Prihlas(Prednost.Slozka);
+            }
+            else if (!v.Cekat) ustupujeDo = Prednost.Do(Prednost.Slozka, DateTimeOffset.Now);
+            if (!v.Cekat && ustupujeDo is null) return cekalo;
             cekalo = true;
-            var text = Text(v);
+            var text = ustupujeDo is { } konec ? $"ustupuje vývojové úloze, nejdéle do {konec.ToLocalTime():HH:mm}" : Text(v);
             if (text != posledni)
             {
                 Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] brzda: {text}");
                 stav?.Invoke(text);
                 posledni = text;
             }
+            if (ustupujeDo is not null) { Thread.Sleep(rozestup ?? TimeSpan.FromSeconds(30)); continue; }
             var zbyva = v.Do - DateTimeOffset.Now + TimeSpan.FromMinutes(1);
             Thread.Sleep(zbyva < TimeSpan.FromMinutes(5) ? (zbyva > TimeSpan.Zero ? zbyva : TimeSpan.FromSeconds(30)) : TimeSpan.FromMinutes(5));
         }
+    }
+}
+
+/// <summary>
+/// Přednost vývojových úloh před ostrými převody. Úloha spuštěná s PRAVO_PREDNOST=1 se při prvním dotazu přihlásí souborem
+/// se svým PID a ostatní převody před dalším dotazem počkají, dokud běží, nejdéle dvě hodiny. Rozdělaný dotaz se nepřerušuje.
+/// Kvótu přednost nezvyšuje, prahy brzdy platí pro všechny. Soubory jsou v BRZDA_PREDNOST, výchozí ~/.local/state/pravo-lean/prednost.
+/// </summary>
+public static class Prednost
+{
+    public static readonly TimeSpan Nejdele = TimeSpan.FromHours(2);
+
+    public static bool Vyvoj => Environment.GetEnvironmentVariable("PRAVO_PREDNOST") == "1";
+
+    public static string Slozka => Environment.GetEnvironmentVariable("BRZDA_PREDNOST") is { Length: > 0 } s ? s
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "state", "pravo-lean", "prednost");
+
+    static string Soubor(string slozka) => Path.Combine(slozka, Environment.ProcessId.ToString());
+
+    /// <summary>Přihlásí tento proces. Opakované přihlášení čas nemění, aby dvě hodiny běžely od začátku.</summary>
+    public static void Prihlas(string slozka)
+    {
+        Directory.CreateDirectory(slozka);
+        if (!File.Exists(Soubor(slozka))) File.WriteAllText(Soubor(slozka), "");
+    }
+
+    public static void Odhlas(string slozka)
+    {
+        if (File.Exists(Soubor(slozka))) File.Delete(Soubor(slozka));
+    }
+
+    /// <summary>Do kdy nejdéle se ustupuje živé vývojové úloze, null když žádná není.</summary>
+    public static DateTimeOffset? Do(string slozka, DateTimeOffset ted)
+    {
+        if (!Directory.Exists(slozka)) return null;
+        DateTimeOffset? nejdele = null;
+        foreach (var soubor in Directory.GetFiles(slozka))
+        {
+            if (!int.TryParse(Path.GetFileName(soubor), out var pid) || !Bezi(pid)) continue;
+            var konec = new DateTimeOffset(File.GetLastWriteTimeUtc(soubor), TimeSpan.Zero) + Nejdele;
+            if (konec > ted && (nejdele is null || konec > nejdele)) nejdele = konec;
+        }
+        return nejdele;
+    }
+
+    static bool Bezi(int pid)
+    {
+        try { using var p = System.Diagnostics.Process.GetProcessById(pid); return !p.HasExited; }
+        catch (ArgumentException) { return false; }
+        catch (InvalidOperationException) { return false; }
     }
 }

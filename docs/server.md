@@ -117,6 +117,14 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
   výchozí 3). Ten převod předpisu rozjede na pozadí, když neběží a zbývají nepřijaté kusy. Počty čte z
   `formalizace/<předpis>/prubeh.json`, takže si souběžné převody nepřekážejí. Druhá větev flow každé dvě minuty zapíše živý stav do dat webu
   (`formalizace-server.sh live`, místní kopie místo SSH).
+- Převádí Sonnet. Převod, který projde bránou, jednou přečte Opus proti zákonu a jeho výtky Sonnet opraví (`Preved`
+  v `src/Formalizace.cs`). Bez vyjádření revize nebo s neopravenou výtkou se kus nepřijme a opakuje se jako každý jiný.
+  Model převodu a výtky jsou u kusu v `kusy/kusNN.json` (`model`, `revize`).
+- Modely se přepínají bez změny kódu souborem `/Users/server/pravo-lean/nastaveni.env`, který nasazení nepřepisuje.
+  `FORMALIZACE_MODEL=opus` vrátí samotný Opus bez revize, `REVIZE_MODEL=0` revizi vypne. Platí pro předpisy spuštěné
+  po změně, běžící doběhnou s původním nastavením. Kontrolu nálezů řídí `KONTROLA_MODEL` a `KONTROLA_MODEL_DRUHY`.
+- ClaudePool zavře sezení, které je pět minut bez práce, tedy i při čekání na kvótu. `src/Rozhovor.cs` to pozná podle
+  `GET /sessions` a id sezení v odpovědi a pokyn k opravě pak pošle znovu se zadáním a posledním převodem.
 - Fronta se doplňuje sama. Když čeká méně předpisů, než kolik jich smí běžet, příkaz `fronta` (`src/Fronta.cs`) vezme
   další zákon podle `formalizace/fronta.json`, po vyčerpání pořadí zbylé platné zákony od nejkratšího ze `zakony.json`
   denního běhu, vytáhne jeho text a zapíše ho do `predpisy.json`. Zákony, které jen něco ruší nebo platily pro jeden rok,
@@ -126,6 +134,11 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
 - Server nesmí stát, dokud fronta není prázdná. Ve frontě je vždy o jeden zákon víc, než kolik jich smí běžet, po
   dokončení se další spustí hned a předpis čekající na opakování místo nezabírá. Jediná záměrná pauza je brzda kvóty
   (`src/Brzda.cs`). Když tři hodiny nepřibude žádný kus a na kvótu se nečeká, přijde hlášení na telefon.
+- Vývojové úlohy mají přednost. Příkaz spuštěný na serveru s `PRAVO_PREDNOST=1` se přihlásí v
+  `~/.local/state/pravo-lean/prednost/` a ostré převody před dalším dotazem počkají, dokud běží, nejdéle dvě hodiny
+  (`Prednost` v `src/Brzda.cs`). Rozdělaný dotaz se dokončí. Kvóta je pro server i laptop společná, proto ostré
+  převody končí na 80 % pětihodinového okna a vývojové úlohy se pouštějí s `BRZDA_DEN=0.90 BRZDA_NOC=0.90
+  BRZDA_TYDEN=0.95`. Práh ostrých převodů jde změnit v `nastaveni.env` stejnými proměnnými.
 - Výjimky hlídá program (`src/Vyjimky.cs`, podrobnosti v [metoda.md](metoda.md)). Hotové předpisy převedené dřív projde
   `formalizace-server.sh` jeden po druhém na pozadí režimem `formalizace.sh vyjimky`. Posoudí se jen potvrzené nálezy, které
   mají v okolí výjimku a nemají k ní vyjádření, a výsledek se předá dennímu běhu. Hotovo značí `vyjimky: 1` ve stavu předpisu

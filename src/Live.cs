@@ -249,7 +249,7 @@ public static class Live
     public static string? Prave(string prave, string nazevPredpisu)
     {
         const string prefix = "formalizuje se kus ";
-        if (prave.StartsWith("čeká na obnovení kvóty", StringComparison.Ordinal)) return $"{nazevPredpisu}: {prave}";
+        if (prave.StartsWith("čeká na obnovení kvóty", StringComparison.Ordinal) || prave.StartsWith("ustupuje vývojové úloze", StringComparison.Ordinal)) return $"{nazevPredpisu}: {prave}";
         if (!prave.StartsWith(prefix, StringComparison.Ordinal)) return null;
         var zbytek = prave[prefix.Length..];
         var dvojtecka = zbytek.IndexOf(": ", StringComparison.Ordinal);

@@ -17,8 +17,13 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 NUGET_SCRATCH="$HOME/.nuget
 export LAKE="$REPO/server/lake-kontejner.sh"
 export PRAVO_KOD="$ULOHA/kod"
 export FORMALIZACE_HLASENI="${FORMALIZACE_HLASENI:-$ULOHA/formalizace-hlaseni.jsonl}"
-# Převod smí brát limit Claude do 90 % pětihodinového a 95 % týdenního okna, zbytek zůstává Pavlovi (rozhodnutí 22. 12. 2026).
-export BRZDA_DEN="${BRZDA_DEN:-0.90}" BRZDA_NOC="${BRZDA_NOC:-0.90}" BRZDA_TYDEN="${BRZDA_TYDEN:-0.95}"
+# Nastavení převodu bez změny kódu: proměnné z nastaveni.env vedle repa, nasazení ho nepřepisuje. FORMALIZACE_MODEL=opus
+# vrátí samotný Opus, REVIZE_MODEL=0 vypne revizi. Bez souboru převádí Sonnet a Opus ho reviduje (src/Formalizace.cs, Modely).
+NASTAVENI="${FORMALIZACE_NASTAVENI:-$ULOHA/nastaveni.env}"
+if [ -f "$NASTAVENI" ]; then set -a; . "$NASTAVENI"; set +a; fi
+# Ostrý převod smí brát limit Claude do 80 % pětihodinového a 95 % týdenního okna. Vývojové úlohy (PRAVO_PREDNOST=1)
+# smějí do 90 %, posledních 10 % zůstává Pavlovi (rozhodnutí 22. a 23. 12. 2026).
+export BRZDA_DEN="${BRZDA_DEN:-0.80}" BRZDA_NOC="${BRZDA_NOC:-0.80}" BRZDA_TYDEN="${BRZDA_TYDEN:-0.95}"
 
 if [ "${1:-}" = live ]; then
     # Živý stav se skládá z live-predpis.json všech předpisů, formalizace ho přepisuje při každém kusu.

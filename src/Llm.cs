@@ -12,7 +12,8 @@ namespace PravoLean;
 /// </summary>
 public static class Llm
 {
-    public sealed record Odpoved(int Status, string Text);
+    /// <summary>Stav a text odpovědi. Sezení je id rozhovoru v ClaudePoolu, podle něj se pozná, že mezitím začal nový.</summary>
+    public sealed record Odpoved(int Status, string Text, string? Sezeni = null);
 
     public static bool PresClaudeCode => Environment.GetEnvironmentVariable("PRAVO_LLM") == "claude";
 
@@ -98,19 +99,20 @@ public static class Llm
     }
 
     /// <summary>Pošle dotaz a vrátí stav (200 v pořádku, 504 vypršel čas, 503 obnoveno po výpadku, 502 proces modelu skončil, jinak chyba) a text odpovědi.</summary>
-    public static Odpoved Zeptej(HttpClient http, string url, string jmeno, string prompt, string model)
+    public static Odpoved Zeptej(HttpClient http, string url, string jmeno, string prompt, string model, bool bezNastroju = false)
     {
         if (!PresClaudeCode)
         {
             HttpResponseMessage odp;
-            try { odp = http.PostAsync(url + "/query", new StringContent(TeloDotazu(jmeno, prompt, model, BezNastroju, Environment.GetEnvironmentVariable("PRAVO_CWD")).ToJsonString(), Encoding.UTF8, "application/json")).Result; }
+            try { odp = http.PostAsync(url + "/query", new StringContent(TeloDotazu(jmeno, prompt, model, bezNastroju || BezNastroju, Environment.GetEnvironmentVariable("PRAVO_CWD")).ToJsonString(), Encoding.UTF8, "application/json")).Result; }
             catch (AggregateException e) when (JeVypadek(e) && PockejNaPool(http, url, TimeSpan.FromMinutes(30)).Bezi) { return new Odpoved(Obnoveno, "ClaudePool se restartoval"); }
             var telo = odp.Content.ReadAsStringAsync().Result;
             // Při vypínání ClaudePoolu skončí rozdělaný dotaz chybou 500, i když spojení ještě drží.
             if ((int)odp.StatusCode == 500 && JeUkonceny(telo))
                 return new Odpoved(PockejNaPool(http, url, TimeSpan.FromMinutes(30)) switch { (false, _) => 500, (_, true) => Obnoveno, _ => Preruseno }, telo);
             if (!odp.IsSuccessStatusCode) return new Odpoved((int)odp.StatusCode, telo);
-            return new Odpoved(200, JsonNode.Parse(telo)?["result"]?.GetValue<string>() ?? "");
+            var n = JsonNode.Parse(telo);
+            return new Odpoved(200, n?["result"]?.GetValue<string>() ?? "", n?["sessionId"]?.GetValue<string>());
         }
         var pokracovani = Sezeni.TryGetValue(jmeno, out var id);
         if (!pokracovani) Sezeni[jmeno] = id = Guid.NewGuid();

@@ -548,6 +548,115 @@ public static partial class Formalizace
         return 0;
     }
 
+    /// <summary>
+    /// Model převodu (FORMALIZACE_MODEL, výchozí sonnet) a model, který převod přečte proti zákonu (REVIZE_MODEL, výchozí
+    /// opus, 0 revizi vypne). Bez REVIZE_MODEL se převod nereviduje stejným modelem, takže FORMALIZACE_MODEL=opus znamená
+    /// samotný Opus. U dobrovolníka se reviduje jen na výslovné přání.
+    /// </summary>
+    public static (string Prevod, string? Revize) Modely(string? prevod, string? revize, bool dobrovolnik)
+    {
+        var model = string.IsNullOrEmpty(prevod) ? "sonnet" : prevod;
+        if (revize == "0") return (model, null);
+        if (!string.IsNullOrEmpty(revize)) return (model, revize);
+        return (model, dobrovolnik || model == "opus" ? null : "opus");
+    }
+
+    /// <summary>Výsledek převodu kusu. Výtky jsou null, když k revizi nedošlo.</summary>
+    public sealed record Prevod(Vystup? Prijaty, List<string> Chyby, List<string>? Vytky, bool Timeout);
+
+    /// <summary>
+    /// Převod kusu: model odpovídá, dokud výstup neprojde bránou, nejvýš <paramref name="pokusu"/>krát. Přijatý výstup jednou
+    /// přečte revize a její výtky model opraví, na to má stejný počet pokusů. Kus, ke kterému se revize nevyjádřila nebo
+    /// jehož oprava neprošla, se nepřijme a zkusí se při dalším běhu znovu.
+    /// </summary>
+    public static Prevod Preved(Rozhovor rozhovor, int pokusu, Func<Vystup, List<string>> brana, Func<Vystup, List<string>?>? revize)
+    {
+        List<string> chyby = [];
+        List<string>? vytky = null;
+        string? pokyn = null;
+        for (var pokus = 1; pokus <= pokusu; pokus++)
+        {
+            var odp = rozhovor.Zeptej(pokyn);
+            if (odp.Status != 200)
+            {
+                Console.WriteLine($"  model {odp.Status}: {odp.Text[..Math.Min(200, odp.Text.Length)]}");
+                return new Prevod(null, [$"model {odp.Status}"], vytky, odp.Status == 504);
+            }
+            var v = ParseOdpoved(odp.Text);
+            chyby = v is null ? ["odpověď není objekt JSON s poli flowbiz a lean"] : brana(v);
+            Console.WriteLine($"  pokus {pokus}: {(chyby.Count == 0 ? "přijato" : $"{chyby.Count} chyb")}");
+            if (chyby.Count == 0)
+            {
+                if (revize is null || vytky is not null) return new Prevod(v, [], vytky, false);
+                vytky = revize(v!);
+                if (vytky is null) return new Prevod(null, ["revize převodu neodpověděla"], null, false);
+                Console.WriteLine($"  revize: {vytky.Count} výtek");
+                if (vytky.Count == 0) return new Prevod(v, [], vytky, false);
+                pokyn = PokynRevize(vytky);
+                pokus = 0;
+                continue;
+            }
+            foreach (var c in chyby.Take(5)) Console.WriteLine("    " + c.Split('\n')[0]);
+            pokyn = "Brána výstup nepřijala. Oprav tyto chyby a pošli znovu celý objekt JSON:\n" + string.Join("\n", chyby)
+                + (vytky is null ? "" : "\n\nDál platí výtky, které má převod vyřešit.\n" + PokynRevize(vytky));
+        }
+        return new Prevod(null, chyby, vytky, false);
+    }
+
+    static string PokynRevize(List<string> vytky) =>
+        "Kontrolor porovnal tvůj převod s textem zákona a našel tyto chyby. Každou ověř proti textu. Oprávněnou oprav v Lean i v popisu, "
+        + "ať si obě části neodporují. Neoprávněnou nech být. Nic jiného neměň. Pošli znovu celý objekt JSON:\n"
+        + string.Join("\n", vytky.Select((x, i) => $"{i + 1}. {x}"));
+
+    /// <summary>Výtky z odpovědi revize. Prázdné pole znamená převod bez chyb, null nečitelnou odpověď.</summary>
+    public static List<string>? ParseVytky(string odpoved)
+    {
+        var a = odpoved.IndexOf('[');
+        var b = odpoved.LastIndexOf(']');
+        if (a < 0 || b <= a) return null;
+        try { return [.. (JsonNode.Parse(odpoved[a..(b + 1)]) as JsonArray ?? []).Select(x => x?.ToString() ?? "").Where(x => x.Length > 0)]; }
+        catch (JsonException) { return null; }
+    }
+
+    /// <summary>Výtky k převodu od jiného modelu. Každý pokus je nové sezení s celým zadáním. Null, když ani třetí odpověď nejde přečíst.</summary>
+    static List<string>? Revize(HttpClient http, string url, string jmeno, string zadani, string model, Action pockej)
+    {
+        for (var pokus = 1; pokus <= 3; pokus++)
+        {
+            try
+            {
+                var odp = new Rozhovor(http, url, jmeno, zadani, model, pockej, bezNastroju: true).Zeptej();
+                if (odp.Status == 200 && ParseVytky(odp.Text) is { } vytky) return vytky;
+                Console.WriteLine($"  revize {odp.Status}: {odp.Text[..Math.Min(200, odp.Text.Length)]}");
+            }
+            finally { Llm.Konec(http, url, jmeno); }
+        }
+        return null;
+    }
+
+    public static string PromptRevize(Kus kus, Vystup v) => $$"""
+        Zkontroluj převod kusu českého zákona do Lean 4 a do popisu FlowBizSpec. Najdi místa, kde převod říká něco jiného než zákon.
+        Projdi text větu po větě a u každé ověř v Lean i v popisu: koho se týká, podmínky (i slova jako pravomocně, popřípadě, dále),
+        lhůty a jejich jednotky, rozhodné dny, částky, výjimky a jestli jsou výčty vedle sebe, nebo se vylučují. Zkontroluj, že si Lean
+        a popis neodporují. Ověř i nálezy: hlas nález, který text nedokládá.
+        Lhůtu v pracovních dnech nebo do určitého dne měsíce popis nesmí zapsat jako AT MOST s jiným počtem dnů, má ji říct slovy.
+        Styl, délku a zjednodušení, které nemění výsledek, neřeš. Když je převod správně, vrať prázdné pole. Nepoužívej nástroje.
+
+        TEXT ZÁKONA (kotva, tabulátor, text):
+        {{string.Join("\n", kus.Radky)}}
+
+        LEAN:
+        {{v.Lean}}
+
+        POPIS:
+        {{v.Flowbiz}}
+
+        NÁLEZY:
+        {{string.Join("\n", v.Nalezy.Select(n => $"[{n["typ"]}] {n["nazev"]}: {n["popis"]}"))}}
+
+        Odpověz jen polem JSON s krátkými pokyny k opravě: ["<kotva>: <co je špatně a co říká zákon>"]
+        """;
+
     /// <summary>formalizuj &lt;text.tsv&gt; &lt;složka výstupu&gt; [--max N] [--kusy 01,02]: projde kusy, které ještě nemají přijatý výstup.
     /// S PRAVO_LLM=claude se ptá Claude Code dobrovolníka místo ClaudePoolu.</summary>
     public static int Spust(string[] args)
@@ -560,7 +669,7 @@ public static partial class Formalizace
         var koren = Directory.GetCurrentDirectory();
         var lake = Environment.GetEnvironmentVariable("LAKE") ?? "/opt/homebrew/bin/lake";
         var url = Environment.GetEnvironmentVariable("CLAUDEPOOL") ?? "http://127.0.0.1:8765";
-        var model = Environment.GetEnvironmentVariable("FORMALIZACE_MODEL") ?? "opus";
+        var (model, modelRevize) = Modely(Environment.GetEnvironmentVariable("FORMALIZACE_MODEL"), Environment.GetEnvironmentVariable("REVIZE_MODEL"), Llm.PresClaudeCode);
         const int pokusu = 4;
         Directory.CreateDirectory(Path.Combine(slozka, "kusy"));
         Live.ZapisCasDoSouboru(slozka, "formalizace_od", prepsat: false);
@@ -572,7 +681,7 @@ public static partial class Formalizace
         var vzorKroky = File.ReadAllText(Path.Combine(vzory, "Kroky.lean"));
         var vzorScenare = VzorScenaru(File.ReadAllText(Path.Combine(vzory, "Scenare.lean")));
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
-        Console.WriteLine($"Kusů: {kusy.Count}, model {model}");
+        Console.WriteLine($"Kusů: {kusy.Count}, model {model}, {(modelRevize is null ? "bez revize" : $"revize {modelRevize}")}");
         Prubeh.Zapis(slozka, kusy, "spuštěno, čeká na první kus");
 
         string Zaznam(string c) => Path.Combine(slozka, "kusy", $"kus{c}.json");
@@ -602,39 +711,20 @@ public static partial class Formalizace
             var paragrafy = Prubeh.Paragrafy(kus.Paragrafy);
             Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] kus {popisPoradi}: {paragrafy}");
             Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
-            var dotaz = Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare);
             Vystup? prijaty = null;
             List<string> posledniChyby = [];
+            List<string>? vytky = null;
             var timeout = false;
-            var preruseni = new Llm.Preruseni();
+            void Pockej()
+            {
+                if (Brzda.Pockej(http, url, t => Prubeh.Zapis(slozka, kusy, t)))
+                    Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
+            }
             try
             {
-                for (var pokus = 1; pokus <= pokusu && prijaty is null; pokus++)
-                {
-                    if (Brzda.Pockej(http, url, t => Prubeh.Zapis(slozka, kusy, t)))
-                        Prubeh.Zapis(slozka, kusy, $"formalizuje se kus {popisPoradi}: {paragrafy}");
-                    var odp = Llm.Zeptej(http, url, jmeno, dotaz, model);
-                    if (preruseni.Zopakovat(odp.Status))
-                    {
-                        dotaz = Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare);
-                        pokus--;
-                        continue;
-                    }
-                    if (odp.Status != 200)
-                    {
-                        Console.WriteLine($"  model {odp.Status}: {odp.Text[..Math.Min(200, odp.Text.Length)]}");
-                        timeout = odp.Status == 504;
-                        posledniChyby = [$"model {odp.Status}"];
-                        break;
-                    }
-                    var vysledek = odp.Text;
-                    var v = ParseOdpoved(vysledek);
-                    posledniChyby = v is null ? ["odpověď není objekt JSON s poli flowbiz a lean"] : Brana(v, kus, modul, koren, lake);
-                    Console.WriteLine($"  pokus {pokus}: {(posledniChyby.Count == 0 ? "přijato" : $"{posledniChyby.Count} chyb")}");
-                    if (posledniChyby.Count == 0) { prijaty = v; break; }
-                    foreach (var c in posledniChyby.Take(5)) Console.WriteLine("    " + c.Split('\n')[0]);
-                    dotaz = "Brána výstup nepřijala. Oprav tyto chyby a pošli znovu celý objekt JSON:\n" + string.Join("\n", posledniChyby);
-                }
+                var rozhovor = new Rozhovor(http, url, jmeno, Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare), model, Pockej);
+                (prijaty, posledniChyby, vytky, timeout) = Preved(rozhovor, pokusu, v => Brana(v, kus, modul, koren, lake),
+                    modelRevize is null ? null : v => Revize(http, url, jmeno + "-revize", PromptRevize(kus, v), modelRevize, Pockej));
             }
             catch (Exception e) { Console.WriteLine($"  selhalo: {e.GetBaseException().Message}"); posledniChyby = [e.GetBaseException().Message]; }
             finally
@@ -668,6 +758,7 @@ public static partial class Formalizace
                 ["pravidel"] = Flowbiz.LeanKroky(prijaty.Lean).Count,
                 ["scenaru"] = PocetVet(prijaty.Lean),
                 ["model"] = model,
+                ["revize"] = modelRevize is null ? null : new JsonObject { ["model"] = modelRevize, ["vytky"] = new JsonArray([.. (vytky ?? []).Select(x => (JsonNode)x)]) },
                 ["datum"] = DateTime.Now.ToString("yyyy-MM-dd"),
                 ["nalezy"] = new JsonArray([.. prijaty.Nalezy]),
                 ["odkazy_eu"] = new JsonArray([.. prijaty.OdkazyEu.Select(s => (JsonNode)s)]),

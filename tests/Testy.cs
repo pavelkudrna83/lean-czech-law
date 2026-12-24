@@ -1214,6 +1214,64 @@ public static class Testy
             Rovno(false, new Llm.Preruseni().Zopakovat(504), "vypršení času se neopakuje");
         });
 
+        Bezpecne("Rozhovor a revize", () =>
+        {
+            static string Objekt(string f) => new System.Text.Json.Nodes.JsonObject { ["flowbiz"] = f, ["lean"] = "def x := 1" }.ToJsonString();
+            static List<string> Brana(Formalizace.Vystup v) => v.Flowbiz.StartsWith("vadny") ? ["popis: vada"] : [];
+            (Formalizace.Prevod P, PoolSeSezenimi Pool) Beh(string[] odpovedi, int[] zavritPred, Func<Formalizace.Vystup, List<string>?>? revize = null, int[]? zavritTesnePred = null, int[]? spadnout = null)
+            {
+                var pool = new PoolSeSezenimi(odpovedi, zavritTesnePred ?? [], spadnout ?? []);
+                using var http = new HttpClient(pool);
+                // Čekání na kvótu: ClaudePool mezitím zavře sezení, které nic nedělá.
+                var rozhovor = new Rozhovor(http, "http://pool", "k", "ZADANI", "sonnet", () => { if (zavritPred.Contains(pool.Dotazy.Count + 1)) pool.Zavri(); });
+                return (Formalizace.Preved(rozhovor, 4, Brana, revize), pool);
+            }
+
+            var (p1, zivy) = Beh([Objekt("vadny"), Objekt("ok")], []);
+            Rovno("ok", p1.Prijaty?.Flowbiz, "oprava po bráně");
+            Rovno(false, zivy.Dotazy[1].Contains("ZADANI"), "živé sezení dostane jen chyby brány");
+
+            var (p2, zavreny) = Beh([Objekt("vadny"), Objekt("ok")], [2]);
+            Rovno("ok", p2.Prijaty?.Flowbiz, "oprava po zavřeném sezení");
+            Rovno("True|True|True", $"{zavreny.Dotazy[1].Contains("ZADANI")}|{zavreny.Dotazy[1].Contains("vadny")}|{zavreny.Dotazy[1].Contains("popis: vada")}", "po zavřeném sezení jde zadání, poslední převod i chyby brány");
+
+            var (p3, tesne) = Beh([Objekt("vadny"), "nemám zadání", Objekt("ok")], [], zavritTesnePred: [2]);
+            Rovno("ok|3", $"{p3.Prijaty?.Flowbiz}|{tesne.Dotazy.Count}", "sezení zavřené těsně před dotazem se pozná z odpovědi");
+            Rovno(true, tesne.Dotazy[^1].Contains("ZADANI"), "dotaz do cizího sezení se zopakuje celý");
+
+            var (_, limit) = Beh([Objekt("vadny"), "You've hit your 5-hour limit", Objekt("ok")], [3]);
+            Rovno("True|False", $"{limit.Dotazy[2].Contains("vadny")}|{limit.Dotazy[2].Contains("5-hour")}", "posílá se poslední převod, ne odpověď bez převodu");
+
+            var rozestup = Llm.Rozestup;
+            Llm.Rozestup = TimeSpan.FromMilliseconds(1);
+            var (p4, spadly) = Beh([Objekt("vadny"), Objekt("ok")], [], spadnout: [2]);
+            Llm.Rozestup = rozestup;
+            Rovno("ok|True|True", $"{p4.Prijaty?.Flowbiz}|{spadly.Dotazy[^1].Contains("ZADANI")}|{spadly.Dotazy[^1].Contains("popis: vada")}", "po restartu ClaudePoolu se pokračuje od posledního převodu");
+
+            var (r1, sVytkou) = Beh([Objekt("prvni"), Objekt("opraveny")], [2], _ => ["par_1: chybí pravomocně"]);
+            Rovno("opraveny|1", $"{r1.Prijaty?.Flowbiz}|{r1.Vytky?.Count}", "výtky revize se opraví");
+            Rovno("True|True|True", $"{sVytkou.Dotazy[1].Contains("ZADANI")}|{sVytkou.Dotazy[1].Contains("prvni")}|{sVytkou.Dotazy[1].Contains("chybí pravomocně")}", "výtky po zavřeném sezení jdou se zadáním i převodem");
+            var revizi = 0;
+            var (r2, bezVytek) = Beh([Objekt("prvni")], [], _ => { revizi++; return []; });
+            Rovno("prvni|1|1", $"{r2.Prijaty?.Flowbiz}|{bezVytek.Dotazy.Count}|{revizi}", "bez výtek platí první převod");
+            var (r3, vadnaOprava) = Beh([Objekt("prvni"), Objekt("vadny 2"), Objekt("opraveny")], [], _ => { revizi++; return ["par_1: vada"]; });
+            Rovno("opraveny|2", $"{r3.Prijaty?.Flowbiz}|{revizi}", "oprava jde znovu branou, ale podruhé se nereviduje");
+            Rovno(true, vadnaOprava.Dotazy[2].Contains("par_1: vada"), "výtky platí i po vrácení bránou");
+            Rovno(true, Beh([Objekt("prvni"), Objekt("vadny")], [], _ => ["x"]).P is { Prijaty: null, Chyby.Count: > 0 }, "převod s neopravenými výtkami se nepřijme");
+            Rovno(true, Beh([Objekt("prvni")], [], _ => null).P is { Prijaty: null, Chyby.Count: 1 }, "bez vyjádření revize se převod nepřijme");
+            Rovno(true, Beh([Objekt("prvni")], []).P is { Prijaty: not null, Vytky: null }, "bez revize jako dřív");
+
+            Rovno("0", Formalizace.ParseVytky("[]")?.Count.ToString(), "převod bez výtek");
+            Seznam(["par_1: a"], Formalizace.ParseVytky("Výtky:\n```json\n[\"par_1: a\"]\n```") ?? [], "výtky v bloku kódu");
+            Rovno(true, Formalizace.ParseVytky("Nemůžu.") is null && Formalizace.ParseVytky("[\"a") is null, "nečitelná revize není souhlas");
+
+            Rovno(("sonnet", "opus"), Formalizace.Modely(null, null, false), "výchozí je Sonnet s revizí Opusem");
+            Rovno(("opus", (string?)null), Formalizace.Modely("opus", null, false), "FORMALIZACE_MODEL=opus vrátí samotný Opus");
+            Rovno(("sonnet", (string?)null), Formalizace.Modely("sonnet", "0", false), "revize jde vypnout");
+            Rovno(("opus", "opus"), Formalizace.Modely("opus", "opus", false), "Opus jde revidovat na přání");
+            Rovno(("sonnet", (string?)null), Formalizace.Modely("sonnet", null, true), "dobrovolník převádí bez revize");
+        });
+
         Bezpecne("Delegovani", () =>
         {
             var kus = new Formalizace.Kus(["par_1", "par_2"], ["par_1\t§ 1", "par_1-odst_1\t(1) aaaa", "par_2\t§ 2"]);
@@ -1357,11 +1415,54 @@ public static class Testy
             Rovno(false, Brzda.Posud(Limity(0.99, den.AddMinutes(-1).ToUnixTimeSeconds(), 0.15, obnovaTyden), den, 0.8, 0.95, 0.8).Cekat, "okno po obnovení už nebrzdí");
             Rovno(false, Brzda.Posud(System.Text.Json.Nodes.JsonNode.Parse("""{"utilization":0,"resetsAt":0,"hasData":false}"""), den, 0.8, 0.95, 0.8).Cekat, "bez údajů o oknech se nebrzdí");
             Rovno(false, Brzda.Posud(null, den, 0.8, 0.95, 0.8).Cekat, "nedostupný ClaudePool nebrzdí");
+            System.Text.Json.Nodes.JsonNode JenTyden(double tyden) => System.Text.Json.Nodes.JsonNode.Parse(
+                $$$"""{"utilization":{{{tyden.ToString(System.Globalization.CultureInfo.InvariantCulture)}}},"resetsAt":{{{obnovaTyden}}},"hasData":true,"fiveHour":null,"sevenDay":{"utilization":{{{tyden.ToString(System.Globalization.CultureInfo.InvariantCulture)}}},"resetsAt":{{{obnovaTyden}}},"status":"allowed"}}""")!;
+            Rovno(false, Brzda.Posud(JenTyden(0.94), den, 0.8, 0.8, 0.95).Cekat, "chybějící 5h okno převod pod týdenním stropem nezablokuje");
+            Rovno(obnovaTyden, Brzda.Posud(JenTyden(0.95), den, 0.8, 0.8, 0.95) is { Cekat: true } plny ? plny.Do.ToUnixTimeSeconds() : 0, "bez 5h okna dál platí týdenní strop 95 %");
             Rovno(true, Brzda.JeDen(den.AddHours(-5)), "7:02 je den");
             Rovno(false, Brzda.JeDen(den.AddHours(11)), "23:02 je noc");
             Rovno(true, Brzda.Text(v).StartsWith("čeká na obnovení kvóty Claude do "), "text stavu");
             Rovno("Správní řád: čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)",
                 Live.Prave("čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)", "Správní řád"), "čekání na kvótu je vidět na živé stránce");
+        });
+
+        Bezpecne("Přednost vývoje", () =>
+        {
+            var slozka = Path.Combine(Path.GetTempPath(), "pravo-prednost-" + Guid.NewGuid().ToString("N"));
+            var puvodni = (Environment.GetEnvironmentVariable("BRZDA_PREDNOST"), Environment.GetEnvironmentVariable("PRAVO_PREDNOST"));
+            try
+            {
+                Environment.SetEnvironmentVariable("BRZDA_PREDNOST", slozka);
+                Environment.SetEnvironmentVariable("PRAVO_PREDNOST", null);
+                var ted = DateTimeOffset.Now;
+                Rovno<DateTimeOffset?>(null, Prednost.Do(slozka, ted), "bez přihlášené vývojové úlohy se neustupuje");
+                Prednost.Prihlas(slozka);
+                Rovno(true, Prednost.Do(slozka, ted) > ted, "živá vývojová úloha má přednost");
+                Rovno<DateTimeOffset?>(null, Prednost.Do(slozka, ted + Prednost.Nejdele + TimeSpan.FromMinutes(1)), "přednost po dvou hodinách vyprší");
+                File.WriteAllText(Path.Combine(slozka, "999999"), "");
+                Prednost.Odhlas(slozka);
+                Rovno<DateTimeOffset?>(null, Prednost.Do(slozka, ted), "úloha, jejíž proces už neběží, přednost nemá");
+
+                using var http = new HttpClient();
+                const string nikde = "http://127.0.0.1:9";
+                Prednost.Prihlas(slozka);
+                var hlaseni = new List<string>();
+                var uvolni = Task.Run(() => { Thread.Sleep(700); Prednost.Odhlas(slozka); });
+                Rovno(true, Brzda.Pockej(http, nikde, hlaseni.Add, TimeSpan.FromMilliseconds(100)), "ostrý převod vývojové úloze ustoupí a po ní pokračuje");
+                uvolni.Wait();
+                Rovno(true, hlaseni.Count == 1 && hlaseni[0].StartsWith("ustupuje vývojové úloze"), "ustoupení je vidět v průběhu a hlásí se jednou");
+
+                Environment.SetEnvironmentVariable("PRAVO_PREDNOST", "1");
+                Rovno(false, Brzda.Pockej(http, nikde, null, TimeSpan.FromMilliseconds(100)), "vývojová úloha sama sobě neustupuje");
+                Rovno(true, Prednost.Do(slozka, DateTimeOffset.Now) is not null, "vývojová úloha se při dotazu sama přihlásí");
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("BRZDA_PREDNOST", puvodni.Item1);
+                Environment.SetEnvironmentVariable("PRAVO_PREDNOST", puvodni.Item2);
+                if (Directory.Exists(slozka)) Directory.Delete(slozka, true);
+            }
+            Rovno("Správní řád: ustupuje vývojové úloze, nejdéle do 12:00", Live.Prave("ustupuje vývojové úloze, nejdéle do 12:00", "Správní řád"), "ustoupení je vidět na živé stránce");
         });
 
         Bezpecne("Fronta převodu", () =>
@@ -1390,5 +1491,39 @@ sealed class PodvrzenyPool((int Kod, string Telo) dotaz, int[] zivy) : HttpMessa
         var (kod, telo) = request.RequestUri!.AbsolutePath == "/query" ? dotaz : (zivy[Math.Min(_poradi++, zivy.Length - 1)], "");
         if (kod == 0) throw new HttpRequestException("odmítnuto", new System.Net.Sockets.SocketException(61));
         return Task.FromResult(new HttpResponseMessage((System.Net.HttpStatusCode)kod) { Content = new StringContent(telo) });
+    }
+}
+
+/// <summary>
+/// ClaudePool se sezeními: každá odpověď nese id sezení a zavřené sezení nahradí při dalším dotazu nové.
+/// Dotaz s pořadím z <c>zavritPred</c> už do starého sezení nedorazí, dotaz ze <c>spadnout</c> skončí restartem.
+/// </summary>
+sealed class PoolSeSezenimi(string[] odpovedi, int[] zavritPred, int[] spadnout) : HttpMessageHandler
+{
+    int _sezeni, _odpoved;
+    bool _zije, _dole;
+
+    public List<string> Dotazy { get; } = [];
+
+    public void Zavri() => _zije = false;
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        static HttpResponseMessage Json(int kod, string telo) => new((System.Net.HttpStatusCode)kod) { Content = new StringContent(telo) };
+        switch (request.RequestUri!.AbsolutePath)
+        {
+            case "/alive":
+                var kod = _dole ? 503 : 200;
+                _dole = false;
+                return Json(kod, "");
+            case "/sessions":
+                return Json(200, _zije ? $$"""{"live":[{"name":"k","sessionId":"s{{_sezeni}}"}],"history":[]}""" : """{"live":[],"history":[]}""");
+        }
+        Dotazy.Add(System.Text.Json.Nodes.JsonNode.Parse(await request.Content!.ReadAsStringAsync(ct))!["prompt"]!.GetValue<string>());
+        if (spadnout.Contains(Dotazy.Count)) { _zije = false; _dole = true; return Json(500, """{"error":"Process stdout closed"}"""); }
+        if (zavritPred.Contains(Dotazy.Count)) _zije = false;
+        if (!_zije) { _sezeni++; _zije = true; }
+        var text = odpovedi[Math.Min(_odpoved++, odpovedi.Length - 1)];
+        return Json(200, new System.Text.Json.Nodes.JsonObject { ["result"] = text, ["sessionId"] = $"s{_sezeni}" }.ToJsonString());
     }
 }

@@ -21,6 +21,7 @@ printf '#!/bin/bash\nexit 127\n' > "$TMP/home/.orbstack/bin/nohup"
 cat > "$TMP/formalizace.sh" <<EOF
 #!/bin/bash
 echo "\${1:-predpis} \${PREDPIS:-sam}" >> "$TMP/volani"
+echo "model \${FORMALIZACE_MODEL:-vychozi} \${REVIZE_MODEL:-vychozi}" >> "$TMP/volani"
 promenna="DUVOD_\$PREDPIS"
 echo "{\"notify\":false,\"text\":\"\",\"duvod\":\"\${!promenna:-spusteno}\"}"
 EOF
@@ -36,6 +37,11 @@ spust() {
 spust '[{"slozka":"a","formalizovat":true,"formalizace_do":"2026-12-18"},{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"d"}]' env
 over "čekající předpisy běží souběžně, hotové a nevybrané ne" "predpis b|predpis c" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
 over "výsledek za každý spuštěný předpis" "2" "$(wc -l < "$TMP/vystup" | tr -d ' ')"
+
+over "bez nastavení platí výchozí modely" "model vychozi vychozi" "$(grep -m1 model "$TMP/volani")"
+echo 'FORMALIZACE_MODEL=opus' > "$TMP/nastaveni.env"
+spust '[{"slozka":"b","formalizovat":true}]' env FORMALIZACE_NASTAVENI="$TMP/nastaveni.env"
+over "model se přepne souborem nastavení" "model opus vychozi" "$(grep -m1 model "$TMP/volani")"
 
 spust '[{"slozka":"b","formalizovat":true},{"slozka":"c","formalizovat":true},{"slozka":"e","formalizovat":true}]' env FORMALIZACE_SOUBEH=2
 over "souběh je omezený" "predpis b|predpis c" "$(grep predpis "$TMP/volani" | paste -sd'|' -)"
