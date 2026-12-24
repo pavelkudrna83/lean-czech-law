@@ -25,6 +25,8 @@
 #:include Zarazeni.cs
 #:include Pouziti.cs
 #:include Slovnik.cs
+#:include Kostra.cs
+#:include Rozpor.cs
 #:include Llm.cs
 #:include Rozhovor.cs
 #:include Brzda.cs
@@ -50,6 +52,9 @@
 //   dotnet run src/pravo.cs -- fronta <data> <zakony.json> <složka formalizace> <kolik>   doplní zákony k převodu
 //   dotnet run src/pravo.cs -- obarvi <složka předpisu> [--znovu]   značky slovníku do FlowBizSpec přes ClaudePool
 //   dotnet run src/pravo.cs -- index [známé dvojice.tsv]          kandidáti na konflikt z obarvení
+//   dotnet run src/pravo.cs -- kostra-porovnej <složka A> <složka B> [slovník]   shoda větné kostry dvou převodů
+//   dotnet run src/pravo.cs -- kostra-dvojice <výstup.tsv> <složka zákona>…   věty různých zákonů o téže situaci
+//   dotnet run src/pravo.cs -- rozpor <zadání.json> <výstup.json>   srovnání dvou převedených kusů v Leanu
 using PravoLean;
 
 var prikaz = args.Length > 0 ? args[0] : "test";
@@ -82,6 +87,9 @@ return prikaz switch
     "velikosti" => Zakony.Velikosti(args[1], args[2]),
     "obarvi" => Obarveni.Obarvi(args[1..]),
     "index" => Obarveni.Index(args[1..]),
+    "kostra-porovnej" => Kostra.PorovnejPrikaz(args[1..]),
+    "rozpor" => Rozpor.Spust(args[1..]),
+    "kostra-dvojice" => Kostra.DvojicePrikaz(args[1..]),
     "ukol" => Delegovani.Ukol(args[1..]),
     "kontrola-odevzdavky" => Delegovani.Kontrola(args[1..]),
     "porovnej-odevzdavky" => Delegovani.PorovnejOdevzdavky(args[1..]),

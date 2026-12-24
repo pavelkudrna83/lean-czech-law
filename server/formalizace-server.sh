@@ -21,6 +21,8 @@ export FORMALIZACE_HLASENI="${FORMALIZACE_HLASENI:-$ULOHA/formalizace-hlaseni.js
 # vrátí samotný Opus, REVIZE_MODEL=0 vypne revizi. Bez souboru převádí Sonnet a Opus ho reviduje (src/Formalizace.cs, Modely).
 NASTAVENI="${FORMALIZACE_NASTAVENI:-$ULOHA/nastaveni.env}"
 if [ -f "$NASTAVENI" ]; then set -a; . "$NASTAVENI"; set +a; fi
+# Nové převody píšou větnou kostru ze společného slovníku (docs/kostra.md). PRAVO_KOSTRA=0 v nastaveni.env ji vypne.
+export PRAVO_KOSTRA="${PRAVO_KOSTRA:-1}"
 # Ostrý převod smí brát limit Claude do 80 % pětihodinového a 95 % týdenního okna. Vývojové úlohy (PRAVO_PREDNOST=1)
 # smějí do 90 %, posledních 10 % zůstává Pavlovi (rozhodnutí 22. a 23. 12. 2026).
 export BRZDA_DEN="${BRZDA_DEN:-0.80}" BRZDA_NOC="${BRZDA_NOC:-0.80}" BRZDA_TYDEN="${BRZDA_TYDEN:-0.95}"

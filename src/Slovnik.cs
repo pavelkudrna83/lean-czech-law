@@ -16,14 +16,18 @@ public sealed class Slovnik
 
     readonly Dictionary<string, Dictionary<string, string?>> osy;
 
-    Slovnik(Dictionary<string, Dictionary<string, string?>> osy) => this.osy = osy;
+    /// <summary>Vysvětlení atomů, které by šly pochopit různě (osa → atom → věta). Je jen v zadání, otisk nemění.</summary>
+    readonly Dictionary<string, Dictionary<string, string>> popisy;
+
+    Slovnik(Dictionary<string, Dictionary<string, string?>> osy, Dictionary<string, Dictionary<string, string>> popisy) => (this.osy, this.popisy) = (osy, popisy);
 
     public static Slovnik Z(JsonNode json)
     {
         var osy = new Dictionary<string, Dictionary<string, string?>>();
         foreach (var (osa, atomy) in json["osy"]!.AsObject())
             osy[osa] = atomy!.AsObject().ToDictionary(a => a.Key, a => a.Value?.GetValue<string>());
-        return new Slovnik(osy);
+        var popisy = (json["popisy"] as JsonObject ?? []).ToDictionary(o => o.Key, o => o.Value!.AsObject().ToDictionary(a => a.Key, a => a.Value!.GetValue<string>()));
+        return new Slovnik(osy, popisy);
     }
 
     public static Slovnik Nacti(string soubor) => Z(JsonNode.Parse(File.ReadAllText(soubor))!);
@@ -73,7 +77,7 @@ public sealed class Slovnik
         foreach (var (osa, atomy) in osy)
         {
             sb.Append("## ").Append(osa).Append('\n');
-            foreach (var (atom, nad) in atomy) sb.Append("- ").Append(atom).Append(nad is null ? "" : $" (pod {nad})").Append('\n');
+            foreach (var (atom, nad) in atomy) sb.Append("- ").Append(atom).Append(nad is null ? "" : $" (pod {nad})").Append(popisy.GetValueOrDefault(osa)?.GetValueOrDefault(atom) is { } p ? ": " + p : "").Append('\n');
         }
         return sb.ToString();
     }

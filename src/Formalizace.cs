@@ -327,8 +327,9 @@ public static partial class Formalizace
         return (Cast([.. kus.Paragrafy.Take(pul)]), Cast([.. kus.Paragrafy.Skip(pul)]));
     }
 
-    /// <summary>Jméno sezení v ClaudePoolu: složka předpisu a kus, aby souběžné převody nesdílely sezení.</summary>
-    public static string JmenoSezeni(string slozka, string kus) => $"pravo-formalizace-{Path.GetFileName(slozka.TrimEnd('/'))}-{kus}";
+    /// <summary>Jméno sezení v ClaudePoolu: složka předpisu a kus, aby souběžné převody nesdílely sezení. Dva převody
+    /// téhož kusu naráz odliší PRAVO_SEZENI.</summary>
+    public static string JmenoSezeni(string slozka, string kus) => $"{(Environment.GetEnvironmentVariable("PRAVO_SEZENI") is { Length: > 0 } s ? s : "pravo-formalizace")}-{Path.GetFileName(slozka.TrimEnd('/'))}-{kus}";
 
     /// <summary>zverejni &lt;text.tsv&gt; &lt;složka&gt; &lt;znění k&gt;: kontrola nálezů druhým modelem a zápis zverejnit.json.</summary>
     public static int Zverejni(string textSoubor, string slozka, string zneniK)
@@ -416,7 +417,7 @@ public static partial class Formalizace
 
         """;
 
-    public static string Prompt(PredpisFormalizace predpis, string modul, Kus kus, string vzorKalendar, string vzorKroky, string vzorScenare) => $$"""
+    public static string Prompt(PredpisFormalizace predpis, string modul, Kus kus, string vzorKalendar, string vzorKroky, string vzorScenare, Slovnik? kostra = null) => $$"""
         Formalizuješ český předpis {{predpis.Citace}} ({{predpis.Nazev}}) do Lean 4 a do popisu ve FlowBizSpec.
         Cílem je najít v textu tři typy problémů:
         - "lemplovina": text jde číst dvojím způsobem a výsledek se liší (nejasnost).
@@ -436,6 +437,8 @@ public static partial class Formalizace
         Každý řádek musí mít ustanoveni.. vlastní nebo zděděné z nadřazeného bloku a smí odkazovat jen na kotvy z textu kusu.
         Každá definice v namespace Kroky musí mít v popisu svůj step.. a každý step.. musí mít definici. Komentář začíná //.
         Velkými písmeny na začátku řádku smí být jen klíčová slova.
+
+        {{(kostra is null ? "" : Kostra.VZadani(kostra))}}
 
         VÝJIMKY. Nic z textu nesmí zmizet mlčky. Program v textu kusu najde každý odstavec a každou větu s výjimkou
         (neplatí, nevztahuje se, nepoužije se, s výjimkou, ledaže, nejde-li, hledí se, považuje se, nevyžaduje se, jako by a podobně) a výstup vrátí,
@@ -501,11 +504,12 @@ public static partial class Formalizace
     }
 
     /// <summary>Chyby brány: kontrola popisu, audit a build modulu.</summary>
-    static List<string> Brana(Vystup v, Kus kus, string modul, string koren, string lake)
+    static List<string> Brana(Vystup v, Kus kus, string modul, string koren, string lake, Slovnik? kostra = null)
     {
         var chyby = new List<string>();
         var kotvy = kus.Radky.Select(r => r.Split('\t')[0]).ToHashSet();
         chyby.AddRange(Flowbiz.Kontrola(v.Flowbiz, kotvy, Flowbiz.LeanKroky(v.Lean)).Select(c => "popis: " + c));
+        if (kostra is not null) chyby.AddRange(Kostra.Kontrola(v.Flowbiz, kostra).Select(c => "kostra: " + c));
         chyby.AddRange(Audit(v.Lean).Select(z => "Lean: zakázaná konstrukce " + z));
         chyby.AddRange(Vyjimky.Kontrola(kus.Radky, v.Flowbiz, v.Lean));
         foreach (var n in v.Nalezy)
@@ -634,13 +638,14 @@ public static partial class Formalizace
         return null;
     }
 
-    public static string PromptRevize(Kus kus, Vystup v) => $$"""
+    public static string PromptRevize(Kus kus, Vystup v, Slovnik? kostra = null) => $$"""
         Zkontroluj převod kusu českého zákona do Lean 4 a do popisu FlowBizSpec. Najdi místa, kde převod říká něco jiného než zákon.
         Projdi text větu po větě a u každé ověř v Lean i v popisu: koho se týká, podmínky (i slova jako pravomocně, popřípadě, dále),
         lhůty a jejich jednotky, rozhodné dny, částky, výjimky a jestli jsou výčty vedle sebe, nebo se vylučují. Zkontroluj, že si Lean
         a popis neodporují. Ověř i nálezy: hlas nález, který text nedokládá.
         Lhůtu v pracovních dnech nebo do určitého dne měsíce popis nesmí zapsat jako AT MOST s jiným počtem dnů, má ji říct slovy.
         Styl, délku a zjednodušení, které nemění výsledek, neřeš. Když je převod správně, vrať prázdné pole. Nepoužívej nástroje.
+        {{(kostra is null ? "" : "Zkontroluj i značky kdo, modalita, ukon, predmet, komu a cas: jestli říkají totéž co věta zákona. Vytkni jen značku, která mění význam, ne méně přesný atom.")}}
 
         TEXT ZÁKONA (kotva, tabulátor, text):
         {{string.Join("\n", kus.Radky)}}
@@ -680,6 +685,7 @@ public static partial class Formalizace
         var vzorKalendar = string.Join("\n", new[] { "Spravni/Kalendar.lean", "Cas.lean", "Pravidlo.lean" }.Select(f => File.ReadAllText(Path.Combine(koren, "lean", "Pravo", f))));
         var vzorKroky = File.ReadAllText(Path.Combine(vzory, "Kroky.lean"));
         var vzorScenare = VzorScenaru(File.ReadAllText(Path.Combine(vzory, "Scenare.lean")));
+        var kostra = Kostra.Zapnuta ? Slovnik.Nacti(Path.Combine(koren, "formalizace", "slovnik-kostra.json")) : null;
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(20) };
         Console.WriteLine($"Kusů: {kusy.Count}, model {model}, {(modelRevize is null ? "bez revize" : $"revize {modelRevize}")}");
         Prubeh.Zapis(slozka, kusy, "spuštěno, čeká na první kus");
@@ -722,9 +728,9 @@ public static partial class Formalizace
             }
             try
             {
-                var rozhovor = new Rozhovor(http, url, jmeno, Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare), model, Pockej);
-                (prijaty, posledniChyby, vytky, timeout) = Preved(rozhovor, pokusu, v => Brana(v, kus, modul, koren, lake),
-                    modelRevize is null ? null : v => Revize(http, url, jmeno + "-revize", PromptRevize(kus, v), modelRevize, Pockej));
+                var rozhovor = new Rozhovor(http, url, jmeno, Prompt(predpis, modul, kus, vzorKalendar, vzorKroky, vzorScenare, kostra), model, Pockej);
+                (prijaty, posledniChyby, vytky, timeout) = Preved(rozhovor, pokusu, v => Brana(v, kus, modul, koren, lake, kostra),
+                    modelRevize is null ? null : v => Revize(http, url, jmeno + "-revize", PromptRevize(kus, v, kostra), modelRevize, Pockej));
             }
             catch (Exception e) { Console.WriteLine($"  selhalo: {e.GetBaseException().Message}"); posledniChyby = [e.GetBaseException().Message]; }
             finally
@@ -759,6 +765,7 @@ public static partial class Formalizace
                 ["scenaru"] = PocetVet(prijaty.Lean),
                 ["model"] = model,
                 ["revize"] = modelRevize is null ? null : new JsonObject { ["model"] = modelRevize, ["vytky"] = new JsonArray([.. (vytky ?? []).Select(x => (JsonNode)x)]) },
+                ["kostra"] = kostra is null ? null : new JsonObject { ["pravidla"] = Kostra.Otisk(kostra), ["navrhy"] = new JsonArray([.. Kostra.Navrhy(prijaty.Flowbiz).Select(x => (JsonNode)x)]) },
                 ["datum"] = DateTime.Now.ToString("yyyy-MM-dd"),
                 ["nalezy"] = new JsonArray([.. prijaty.Nalezy]),
                 ["odkazy_eu"] = new JsonArray([.. prijaty.OdkazyEu.Select(s => (JsonNode)s)]),

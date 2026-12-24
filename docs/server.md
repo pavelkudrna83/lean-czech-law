@@ -122,7 +122,7 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
   Model převodu a výtky jsou u kusu v `kusy/kusNN.json` (`model`, `revize`).
 - Modely se přepínají bez změny kódu souborem `/Users/server/pravo-lean/nastaveni.env`, který nasazení nepřepisuje.
   `FORMALIZACE_MODEL=opus` vrátí samotný Opus bez revize, `REVIZE_MODEL=0` revizi vypne. Platí pro předpisy spuštěné
-  po změně, běžící doběhnou s původním nastavením. Kontrolu nálezů řídí `KONTROLA_MODEL` a `KONTROLA_MODEL_DRUHY`.
+  po změně, běžící doběhnou s původním nastavením. `PRAVO_KOSTRA=0` vypne větnou kostru ([kostra.md](kostra.md)). Kontrolu nálezů řídí `KONTROLA_MODEL` a `KONTROLA_MODEL_DRUHY`.
 - ClaudePool zavře sezení, které je pět minut bez práce, tedy i při čekání na kvótu. `src/Rozhovor.cs` to pozná podle
   `GET /sessions` a id sezení v odpovědi a pokyn k opravě pak pošle znovu se zadáním a posledním převodem.
 - Fronta se doplňuje sama. Když čeká méně předpisů, než kolik jich smí běžet, příkaz `fronta` (`src/Fronta.cs`) vezme

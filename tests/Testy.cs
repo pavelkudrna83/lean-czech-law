@@ -1292,6 +1292,90 @@ public static class Testy
             Rovno("par1:True,False,True,True|par2:False", $"{s[0].Paragraf}:{s[0].Pokryti},{s[0].Lhuty},{s[0].Akteri},{s[0].Vetveni}|{s[1].Paragraf}:{s[1].Pokryti}", "jiná lhůta a chybějící paragraf");
         });
 
+        Bezpecne("Kostra", () =>
+        {
+            var s = Slovnik.Z(System.Text.Json.Nodes.JsonNode.Parse("""
+                { "osy": {
+                    "kdo": { "organ": null, "urad": "organ", "soud": "organ", "osoba": null, "ucastnik": "osoba" },
+                    "ukon": { "dorucit": null, "dorucit-fikci": "dorucit", "podat": null, "byt": null, "zaniknout": "byt" },
+                    "predmet": { "pisemnost": null, "rozhodnuti": "pisemnost", "lhuta": null },
+                    "modalita": { "musi": null, "smi": null, "nesmi": null, "plati": null, "neplati": null },
+                    "zpusob": { "pisemne": null } },
+                  "popisy": { "ukon": { "podat": "podání úřadu" } } }
+                """)!);
+            Rovno(true, s.VPromptu().Contains("- podat: podání úřadu"), "vysvětlení atomu je v zadání");
+
+            var popis = """
+                // Komentář kostru nemá.
+                FLOW Doručení ustanoveni..par24 kdo..urad
+                  STARTS WHEN vydá rozhodnutí.
+                  Úřad doručí rozhodnutí. ustanoveni..par24-odst1 modalita..musi ukon..dorucit predmet..rozhodnuti komu..ucastnik cas..do-15-dnu
+                  IF adresát není doma
+                    WAIT UNTIL si ji vyzvedne AT MOST 10 days ustanoveni..par24-odst2 kdo..ucastnik modalita..smi ukon..novy-vyzvednout predmet..pisemnost
+                    FAIL
+                  Lhůta končí dnem doručení. ustanoveni..par24-odst2-pisma modalita..plati ukon..zaniknout predmet..lhuta cas..po-1-dnu
+                """;
+            Seznam([], Kostra.Kontrola(popis, s), "úplná kostra projde, kdo se dědí z bloku jen tam, kde někdo něco dělá");
+            Seznam(["par24-odst1|kdo..urad", "par24-odst2|kdo..ucastnik", "par24-odst2-pisma|kdo.."], Kostra.Vety(popis).Select(v => $"{v.Ustanoveni}|kdo..{v["kdo"]}"), "věty kostry s ustanovením a aktérem");
+            Seznam(["ukon..vyzvednout"], Kostra.Navrhy(popis), "návrhy na doplnění slovníku");
+
+            const string Zacatek = "FLOW A ustanoveni..par1\n  ";
+            List<string> K(string radek) => Kostra.Kontrola(Zacatek + radek + " ustanoveni..par1", s);
+            Seznam(["2: řádek s kostrou nemá vlastní ustanoveni.."], Kostra.Kontrola(Zacatek + "Doručí. kdo..urad modalita..musi ukon..dorucit predmet..pisemnost", s), "řádek bez vlastního ustanovení");
+            Rovno(1, K("Lhůta končí. kdo..urad modalita..plati ukon..zaniknout predmet..lhuta").Count, "věta, která jen něco určuje, nemá aktéra");
+            Rovno(1, K("Lhůta končí. modalita..neplati ukon..dorucit predmet..lhuta").Count, "k neplati patří jen úkon ze skupiny byt");
+            Rovno(1, K("Úřad zanikne. kdo..urad modalita..musi ukon..zaniknout predmet..lhuta").Count, "úkon ze skupiny byt nemůže být povinnost");
+            Seznam(["2: řádek nemá kdo.., modalita.., ukon.., predmet.."], K("Úřad doručí."), "řádek bez kostry");
+            Seznam(["2: řádek nemá kdo.."], K("Doručí se. modalita..musi ukon..dorucit predmet..pisemnost"), "řádek bez aktéra");
+            Rovno(1, K("Doručí. kdo..spravniOrgan modalita..musi ukon..dorucit predmet..pisemnost").Count, "atom mimo slovník");
+            Rovno(1, K("Doručí. kdo..urad modalita..novy-muze ukon..dorucit predmet..pisemnost").Count, "modalita je uzavřená, návrh nejde");
+            Rovno(1, K("Doručí. kdo..urad modalita..musi ukon..dorucit predmet..pisemnost cas..patnact-dnu").Count, "čas mimo pevný tvar");
+            foreach (var c in new[] { "do-15-dnu", "nejmene-3-mesicu", "pred-5-pracovnich-dnu", "bezodkladne" }) Rovno(true, Kostra.PlatnyCas(c), "tvar času " + c);
+            foreach (var c in new[] { "15-dnu", "do-dnu", "do-15-dni" }) Rovno(false, Kostra.PlatnyCas(c), "neplatný tvar času " + c);
+
+            var stejna = Kostra.Porovnej(popis, popis, s);
+            Rovno((3, 3, 1.0), (stejna.VetA, stejna.Cele, stejna.CelePodil), "převod se shoduje sám se sebou");
+            string V(string telo) => Zacatek + telo;
+            var a = V("Doručí. ustanoveni..par1-odst1 kdo..urad modalita..musi ukon..dorucit predmet..rozhodnuti\n  Podá. ustanoveni..par1-odst2 kdo..ucastnik modalita..smi ukon..podat predmet..pisemnost");
+            var b = V("Podá. ustanoveni..par1-odst2 kdo..ucastnik modalita..smi ukon..podat predmet..pisemnost\n  Doručí. ustanoveni..par1-odst1 kdo..soud modalita..musi ukon..dorucit-fikci predmet..rozhodnuti");
+            var ab = Kostra.Porovnej(a, b, s);
+            Rovno((2, 1, 2), (ab.Paru, ab.Cele, ab.CeleKoren), "pořadí vět nevadí, jiný atom pod stejným kořenem se počítá jen na kořeni");
+            Rovno((1, 2, 2), ab.Osy["kdo"], "shoda osy kdo");
+            Rovno(0, Kostra.Porovnej(a, V("Jiné. ustanoveni..par1-odst1 kdo..ucastnik modalita..smi ukon..podat predmet..lhuta"), s).Paru, "věty bez společné osy se nepárují");
+            Rovno(0, Kostra.Porovnej(a, a.Replace("-odst1", "-odst3").Replace("-odst2", "-odst4"), s).Paru, "věty z různých odstavců se nepárují");
+            Rovno(2, Kostra.Porovnej(a, a.Replace("-odst1", "-odst3").Replace("-odst2", "-odst4"), s, poOdstavcich: false).Paru, "po paragrafech se párují");
+
+            var vx = Kostra.Vety(V("Doručí do 15 dnů. kdo..urad modalita..musi ukon..dorucit predmet..rozhodnuti cas..do-15-dnu"))[0];
+            var vy = Kostra.Vety(V("Doručí do 30 dnů. kdo..organ modalita..musi ukon..dorucit predmet..pisemnost cas..do-30-dnu"))[0];
+            var vz = Kostra.Vety(V("Nesmí doručit. kdo..urad modalita..nesmi ukon..dorucit predmet..rozhodnuti"))[0];
+            var vo = Kostra.Vety(V("Doručí. kdo..osoba modalita..musi ukon..dorucit predmet..rozhodnuti"))[0];
+            var dv = Kostra.Dvojicky([("A", vx), ("B", vy), ("C", vz), ("D", vo), ("A", vz)], s);
+            Seznam(["AC modalita 3", "CA  3", "AB čas 1", "BC modalita 1", "BA modalita 1"], dv.Select(d => $"{d.ZakonA}{d.ZakonB} {d.Duvod} {d.Skore}"), "dvojice s příbuzným aktérem, úkonem a předmětem, jen z různých zákonů");
+            var vp = Kostra.Vety(V("Zanikne po třech měsících. modalita..plati ukon..zaniknout predmet..lhuta cas..po-3-mesicu\n  Nezanikne. modalita..neplati ukon..byt predmet..lhuta"));
+            Seznam(["modalita"], Kostra.Dvojicky([("A", vp[0]), ("B", vp[1]), ("C", vx)], s).Select(d => d.Duvod), "platí proti neplatí, s povinností se určující věta nepáruje");
+
+            var predpis = new Formalizace.PredpisFormalizace("1-2000", "1/2000 Sb.", "Zkušební", "Zk", new HashSet<string>());
+            var kus = new Formalizace.Kus(["par_1"], ["par_1\tText."]);
+            Rovno(true, Formalizace.Prompt(predpis, "Pravo.Zk.Kus01", kus, "", "", "", s).Contains("VĚTNÁ KOSTRA"), "zadání s kostrou");
+            Rovno(false, Formalizace.Prompt(predpis, "Pravo.Zk.Kus01", kus, "", "", "").Contains("VĚTNÁ KOSTRA"), "zadání bez kostry");
+            Rovno(12, Kostra.Otisk(s).Length, "verze pravidel kostry");
+        });
+
+        Bezpecne("Rozpor", () =>
+        {
+            var a = new Rozpor.Strana("1/2000 Sb.", "Pravo.A.Kus01", "", ["par_1\tA"], "§ 1");
+            var b = new Rozpor.Strana("2/2000 Sb.", "Pravo.B.Kus02", "", ["par_2\tB"], "§ 2");
+            const string Lean = "import Pravo.A.Kus01\nimport Pravo.B.Kus02\nnamespace M\ntheorem rozpor_lhuta : Pravo.A.Kus01.Kroky.f 1 = 15 ∧ Pravo.B.Kus02.Kroky.g 1 = 30 := by decide +kernel\nend M";
+            Seznam([], Rozpor.Kontrola(new("rozpor", "", Lean, ""), a, b), "most, který volá pravidla obou zákonů");
+            Rovno(1, Rozpor.Kontrola(new("rozpor", "", Lean.Replace("Pravo.B.Kus02.Kroky.g 1", "30"), ""), a, b).Count, "most, který pravidlo druhého zákona nahradil číslem");
+            Rovno(1, Rozpor.Kontrola(new("soulad", "", Lean.Replace("theorem", "def"), ""), a, b).Count, "most bez věty");
+            Rovno(1, Rozpor.Kontrola(new("rozpor", "", Lean.Replace("by decide +kernel", "by sorry"), ""), a, b).Count, "most se sorry");
+            Rovno(1, Rozpor.Kontrola(new("nejde_zapsat", "", "", "nic"), a, b).Count, "nejde_zapsat musí říct, co chybí");
+            Seznam([], Rozpor.Kontrola(new("nesouvisi", "", "", ""), a, b), "nesouvisející dvojice most nepotřebuje");
+            Rovno("soulad", Rozpor.Parse("Tady: {\"verdikt\": \"soulad\", \"lean\": \"x\"}")?.Verdikt, "verdikt z odpovědi");
+            Rovno<Rozpor.Most?>(null, Rozpor.Parse("{\"verdikt\": \"asi\"}"), "neznámý verdikt");
+        });
+
         Bezpecne("Slovnik", () =>
         {
             var s = Slovnik.Z(System.Text.Json.Nodes.JsonNode.Parse("""
