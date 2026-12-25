@@ -1,17 +1,17 @@
 {
-  "vygenerovano": "2026-12-23T12:39:13",
-  "datum_stavu": "2026-12-23",
+  "vygenerovano": "2026-12-25T07:39:03",
+  "datum_stavu": "2026-12-25",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
-    "predpisu_v_ucinnosti": 20049,
-    "zkontrolovano_predpisu": 15114,
+    "predpisu_v_ucinnosti": 20057,
+    "zkontrolovano_predpisu": 15121,
     "podle_druhu": {
       "OZNAMENI": 5634,
-      "VYHLASKA": 2722,
+      "VYHLASKA": 2724,
       "SDELENI": 2565,
-      "ZAKON": 788,
-      "NARIZVLA": 716,
+      "ZAKON": 790,
+      "NARIZVLA": 719,
       "USNESENI": 679,
       "NALEZ": 619,
       "ZNENIUPL": 366,
@@ -39,10 +39,10 @@
       "VYZVA": 1,
       "OPATRSEN": 1
     },
-    "vynechano_novel": 4935,
+    "vynechano_novel": 4936,
     "vynechano_slovenskych": 848,
     "vynechano_jednorazovych": 122,
-    "zkontrolovano_odkazu": 275167,
+    "zkontrolovano_odkazu": 275169,
     "statickych_odkazu_vynechano": 39135
   },
   "souhrn": {
@@ -58,8 +58,8 @@
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22004,
     "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19350,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
-    "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16038,
-    "citace z textu: cílový předpis nemá v datech osnovu": 9931,
+    "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16039,
+    "citace z textu: cílový předpis nemá v datech osnovu": 9937,
     "citace z textu: relativní odkaz nejde vztáhnout k místu": 7570,
     "předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku": 6372,
     "citace z textu: záměrný odkaz na dřívější znění": 4460,
@@ -3720,11 +3720,11 @@
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/1991-05-24",
+        "eli": "/eli/cz/sb/1991/174/0000-00-00",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -3834,26 +3834,26 @@
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "§ 2",
-        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
-        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
-        "podle": "text"
+        "ustanoveni": "",
+        "text": "",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
+        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "zmena"
       }
     },
     {
       "id": "N132D3788",
       "kategorie": "odkaz_na_zruseny_predpis",
-      "stupen": "pravdepodobny",
+      "stupen": "overeny",
       "zdroj": {
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/1991-05-24",
+        "eli": "/eli/cz/sb/1991/174/0000-00-00",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -3879,6 +3879,10 @@
       "lean": {
         "veta": "Pravo.Gen.n132d3788",
         "tvrzeni": "Předpis 100/1988 Sb. je mezi zrušenými předpisy."
+      },
+      "overeni": {
+        "verdikt": "spravne",
+        "duvod": "Nařízení odkazuje na zákon o sociálním zabezpečení zrušený v roce 2012, celé nařízení je přežité."
       },
       "reseni": "nikdo",
       "faze": "nikdo",
@@ -3963,11 +3967,11 @@
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "§ 2",
-        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
-        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
-        "podle": "text"
+        "ustanoveni": "",
+        "text": "",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
+        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "zmena"
       }
     },
     {
@@ -4557,7 +4561,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -4648,7 +4652,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -4739,7 +4743,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -4830,7 +4834,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -4921,7 +4925,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5012,7 +5016,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5103,7 +5107,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5194,7 +5198,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5285,7 +5289,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5376,7 +5380,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5467,7 +5471,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5558,7 +5562,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5649,7 +5653,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5740,7 +5744,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5835,7 +5839,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -5926,7 +5930,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6017,7 +6021,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6108,7 +6112,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6203,7 +6207,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6294,7 +6298,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6385,7 +6389,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6476,7 +6480,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6567,7 +6571,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6658,7 +6662,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6749,7 +6753,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6840,7 +6844,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -6931,7 +6935,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7022,7 +7026,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7117,7 +7121,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7212,7 +7216,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7303,7 +7307,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7398,7 +7402,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7493,7 +7497,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7584,7 +7588,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7675,7 +7679,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7766,7 +7770,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7861,7 +7865,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -7952,7 +7956,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -8043,7 +8047,7 @@
         "ustanoveni": "",
         "text": "",
         "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_7-odst_1",
-        "vysvetleni": "Stát předpis dál mění, vyšla novela znění účinné od 1. 1. 2027, která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "vysvetleni": "Stát předpis dál mění, vyšla novela 215/2026 Sb., která teprve nabude účinnosti. Za mrtvý ho tedy nepovažuje a jestli se dá použít na nový případ, je potřeba ověřit znovu.",
         "podle": "novela"
       }
     },
@@ -9083,7 +9087,7 @@
         "kdy": "2021-04-30",
         "cim": null
       },
-      "roky_rozbito": 5.6,
+      "roky_rozbito": 5.7,
       "popis": "Odkaz míří na předpis 170/2020 Sb., který byl zrušen k 30. 4. 2021.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 170/2020 Sb.",
@@ -9182,7 +9186,7 @@
         "kdy": "2021-04-30",
         "cim": null
       },
-      "roky_rozbito": 5.6,
+      "roky_rozbito": 5.7,
       "popis": "Odkaz míří na předpis 170/2020 Sb., který byl zrušen k 30. 4. 2021.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 170/2020 Sb.",
@@ -11693,11 +11697,11 @@
         "citace": "282/2006 Sb.",
         "nazev": "Vyhláška, kterou se stanoví vzor služebního průkazu",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2006/282/0000-00-00",
+        "eli": "/eli/cz/sb/2006/282/2006-06-09",
         "kotva": "par_1",
         "ustanoveni": "§ 1",
         "text": "Vzor služebního průkazu, kterým se prokazují zaměstnanci Ministerstva financí, pověření k výkonu činností podle zákona č. 69/2006 Sb., o provádění mezinárodních sankcí, a podle zákona č. 61/1996 Sb., o některých opatřeních proti legalizaci výnosů z trestné činnosti a o změně a doplnění souvisejících zákonů, je uveden v příloze této vyhlášky.",
-        "url": "https://e-sbirka.gov.cz/sb/2006/282/0000-00-00#par_1"
+        "url": "https://e-sbirka.gov.cz/sb/2006/282/2006-06-09#par_1"
       },
       "cil": {
         "citace": "61/1996 Sb.",
@@ -14141,7 +14145,7 @@
         "kdy": "2000-05-01",
         "cim": null
       },
-      "roky_rozbito": 26.6,
+      "roky_rozbito": 26.7,
       "popis": "Odkaz míří na předpis 174/1950 Sb., který byl zrušen k 1. 5. 2000.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 174/1950 Sb.",
@@ -23164,7 +23168,7 @@
         "kdy": "2023-04-30",
         "cim": null
       },
-      "roky_rozbito": 3.6,
+      "roky_rozbito": 3.7,
       "popis": "Odkaz míří na předpis 98/2022 Sb., který byl zrušen k 30. 4. 2023.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 98/2022 Sb.",
@@ -23254,7 +23258,7 @@
         "kdy": "2023-04-30",
         "cim": null
       },
-      "roky_rozbito": 3.6,
+      "roky_rozbito": 3.7,
       "popis": "Odkaz míří na předpis 98/2022 Sb., který byl zrušen k 30. 4. 2023.",
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 98/2022 Sb.",
@@ -23348,6 +23352,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "218/2025 Sb.",
+        "ucinnost_od": "2025-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 34",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 218/2025 Sb. s účinností od 1. 7. 2025."
+      },
       "lean": {
         "veta": "Pravo.Gen.n8e1f523e",
         "tvrzeni": "§ 34 odst. 5 v osnově účinného znění předpisu 100/2004 Sb. není."
@@ -23386,6 +23398,14 @@
       "citace_v_textu": "§ 131 odst. 1 písm. b)].",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "16/2015 Sb.",
+        "ucinnost_od": "2015-02-19",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 131",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 16/2015 Sb. s účinností od 19. 2. 2015."
       },
       "lean": {
         "veta": "Pravo.Gen.ne9d41438",
@@ -23467,6 +23487,14 @@
         "zneni_od": "2029-01-01",
         "eli": "/eli/cz/sb/2006/108/2029-01-01"
       },
+      "puvod": {
+        "predpis": "313/2013 Sb.",
+        "ucinnost_od": "2014-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 85 odst. 7",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 313/2013 Sb., který s účinností od 1. 1. 2014 vložil sousední § 85 odst. 7."
+      },
       "lean": {
         "veta": "Pravo.Gen.na8b10c0d",
         "tvrzeni": "§ 85 odst. 7 v osnově účinného znění předpisu 108/2006 Sb. není."
@@ -23507,6 +23535,14 @@
         "stav": "trva",
         "zneni_od": "2029-01-01",
         "eli": "/eli/cz/sb/2006/108/2029-01-01"
+      },
+      "puvod": {
+        "predpis": "261/2007 Sb.",
+        "ucinnost_od": "2007-10-16",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 110 odst. 4 písm. d)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 261/2007 Sb., který s účinností od 16. 10. 2007 vložil sousední § 110 odst. 4 písm. d)."
       },
       "lean": {
         "veta": "Pravo.Gen.n92bcbd74",
@@ -23549,6 +23585,14 @@
         "zneni_od": "2029-01-01",
         "eli": "/eli/cz/sb/2006/108/2029-01-01"
       },
+      "puvod": {
+        "predpis": "261/2007 Sb.",
+        "ucinnost_od": "2007-10-16",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 110 odst. 4 písm. d)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 261/2007 Sb., který s účinností od 16. 10. 2007 vložil sousední § 110 odst. 4 písm. d)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n51e82c1f",
         "tvrzeni": "§ 110 odst. 4 písm. d) v osnově účinného znění předpisu 108/2006 Sb. není."
@@ -23587,6 +23631,14 @@
       "citace_v_textu": "odstavce 6 přílohy č. 5 k této vyhlášce, než byla doposud po",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "413/2025 Sb.",
+        "ucinnost_od": "2025-10-29",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 10a odst. 1",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 413/2025 Sb., který s účinností od 29. 10. 2025 vložil sousední § 10a odst. 1."
       },
       "lean": {
         "veta": "Pravo.Gen.nb470d0bb",
@@ -23666,6 +23718,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "174/2021 Sb.",
+        "ucinnost_od": "2021-05-12",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 13e",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 174/2021 Sb. s účinností od 12. 5. 2021."
+      },
       "lean": {
         "veta": "Pravo.Gen.n6f6d344f",
         "tvrzeni": "§ 13e odst. 6 v osnově účinného znění předpisu 110/1997 Sb. není."
@@ -23704,6 +23764,14 @@
       "citace_v_textu": "odstavci 1 písm. g) nebo z), v odstavci 4 nebo v odstavci 5,",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "183/2017 Sb.",
+        "ucinnost_od": "2017-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 17 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 183/2017 Sb. s účinností od 1. 7. 2017."
       },
       "lean": {
         "veta": "Pravo.Gen.nbd7eaf9e",
@@ -23744,6 +23812,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "306/2000 Sb.",
+        "ucinnost_od": "2001-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 1 písm. m)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 306/2000 Sb., který s účinností od 1. 1. 2001 vložil sousední § 3 odst. 1 písm. m)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n14224859",
         "tvrzeni": "§ 3 odst. 1 písm. t) v osnově účinného znění předpisu 110/1997 Sb. není."
@@ -23783,6 +23859,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "471/2022 Sb.",
+        "ucinnost_od": "2023-04-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 52b odst. 4",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 471/2022 Sb. s účinností od 1. 4. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.n67813d0a",
         "tvrzeni": "§ 52b odst. 4 písm. m) v osnově účinného znění předpisu 111/2009 Sb. není."
@@ -23821,6 +23905,14 @@
       "citace_v_textu": "písmen a), d) a k). Agentura na základě oznámení zapíše orgá",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "471/2022 Sb.",
+        "ucinnost_od": "2023-04-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 52b odst. 4",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 471/2022 Sb. s účinností od 1. 4. 2023."
       },
       "lean": {
         "veta": "Pravo.Gen.ne02f401c",
@@ -23862,6 +23954,14 @@
         "stav": "opraveno",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/114/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "123/2017 Sb.",
+        "ucinnost_od": "2017-06-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 79a odst. 2 písm. b)",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 123/2017 Sb. s účinností od 1. 6. 2017."
       },
       "lean": {
         "veta": "Pravo.Gen.nc5e884a4",
@@ -23928,6 +24028,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1995/114/2027-01-01"
       },
+      "puvod": {
+        "predpis": "372/2022 Sb.",
+        "ucinnost_od": "2023-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 26",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 372/2022 Sb. s účinností od 1. 3. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.n45742b02",
         "tvrzeni": "§ 26 odst. 1 v osnově účinného znění předpisu 114/1995 Sb. není."
@@ -23968,6 +24076,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1995/114/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "372/2022 Sb.",
+        "ucinnost_od": "2023-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 8 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 372/2022 Sb. s účinností od 1. 3. 2023."
       },
       "lean": {
         "veta": "Pravo.Gen.ne3eec338",
@@ -24010,6 +24126,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1995/114/2027-01-01"
       },
+      "puvod": {
+        "predpis": "372/2022 Sb.",
+        "ucinnost_od": "2023-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 8 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 372/2022 Sb. s účinností od 1. 3. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.n3163c14e",
         "tvrzeni": "§ 8 odst. 1 písm. j) v osnově účinného znění předpisu 114/1995 Sb. není."
@@ -24050,6 +24174,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1995/114/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "372/2022 Sb.",
+        "ucinnost_od": "2023-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 8 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 372/2022 Sb. s účinností od 1. 3. 2023."
       },
       "lean": {
         "veta": "Pravo.Gen.n6920278d",
@@ -24092,6 +24224,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1995/114/2027-01-01"
       },
+      "puvod": {
+        "predpis": "372/2022 Sb.",
+        "ucinnost_od": "2023-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 8 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 372/2022 Sb. s účinností od 1. 3. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.n9e4d7828",
         "tvrzeni": "§ 8 odst. 1 písm. l) v osnově účinného znění předpisu 114/1995 Sb. není."
@@ -24132,6 +24272,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1995/114/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "372/2022 Sb.",
+        "ucinnost_od": "2023-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 8 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 372/2022 Sb. s účinností od 1. 3. 2023."
       },
       "lean": {
         "veta": "Pravo.Gen.n4e1d961f",
@@ -24474,6 +24622,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "468/2011 Sb.",
+        "ucinnost_od": "2012-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 88 odst. 4",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 468/2011 Sb., který s účinností od 1. 1. 2012 vložil sousední § 88 odst. 4."
+      },
       "lean": {
         "veta": "Pravo.Gen.n4fb32922",
         "tvrzeni": "§ 88 odst. 7 v osnově účinného znění předpisu 127/2005 Sb. není."
@@ -24512,6 +24668,14 @@
       "citace_v_textu": "§ 42 odst. 2,",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "468/2011 Sb.",
+        "ucinnost_od": "2012-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 42",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 468/2011 Sb. s účinností od 1. 1. 2012."
       },
       "lean": {
         "veta": "Pravo.Gen.ndd9940ec",
@@ -24552,6 +24716,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "311/2019 Sb.",
+        "ucinnost_od": "2020-04-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 57 odst. 4",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 311/2019 Sb. s účinností od 1. 4. 2020."
+      },
       "lean": {
         "veta": "Pravo.Gen.n3900591a",
         "tvrzeni": "§ 57 odst. 4 v osnově účinného znění předpisu 127/2005 Sb. není."
@@ -24590,6 +24762,14 @@
       "citace_v_textu": "§ 129 odst. 6 obdobně.",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "23/2025 Sb.",
+        "ucinnost_od": "2025-07-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 129 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 23/2025 Sb., který s účinností od 1. 7. 2025 vložil sousední § 129 odst. 8."
       },
       "lean": {
         "veta": "Pravo.Gen.n207219cc",
@@ -24631,6 +24811,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/2000/128/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "313/2002 Sb.",
+        "ucinnost_od": "2003-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 105 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 313/2002 Sb. s účinností od 1. 1. 2003."
       },
       "lean": {
         "veta": "Pravo.Gen.n991dcd24",
@@ -24751,6 +24939,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/2000/128/2027-01-01"
       },
+      "puvod": {
+        "predpis": "303/2013 Sb.",
+        "ucinnost_od": "2014-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 133",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 303/2013 Sb. s účinností od 1. 1. 2014."
+      },
       "lean": {
         "veta": "Pravo.Gen.nea76268b",
         "tvrzeni": "§ 133 odst. 1 v osnově účinného znění předpisu 128/2000 Sb. není."
@@ -24870,6 +25066,14 @@
         "zneni_od": "2029-01-01",
         "eli": "/eli/cz/sb/1997/13/2029-01-01"
       },
+      "puvod": {
+        "predpis": "225/2017 Sb.",
+        "ucinnost_od": "2018-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 40 odst. 2 písm. k)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 225/2017 Sb., který s účinností od 1. 1. 2018 vložil sousední § 40 odst. 2 písm. k)."
+      },
       "lean": {
         "veta": "Pravo.Gen.nfd09cd7e",
         "tvrzeni": "§ 40 odst. 2 písm. i) v osnově účinného znění předpisu 13/1997 Sb. není."
@@ -24951,6 +25155,14 @@
         "stav": "zrusi_se",
         "zneni_od": "2027-01-01"
       },
+      "puvod": {
+        "predpis": "110/2009 Sb.",
+        "ucinnost_od": "2009-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 17 odst. 2 písm. g)",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 110/2009 Sb. s účinností od 1. 7. 2009."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb507d068",
         "tvrzeni": "§ 17 odst. 2 písm. g) v osnově účinného znění předpisu 130/2002 Sb. není."
@@ -24990,6 +25202,14 @@
       "oprava_ve_sbirce": {
         "stav": "zrusi_se",
         "zneni_od": "2027-01-01"
+      },
+      "puvod": {
+        "predpis": "194/2016 Sb.",
+        "ucinnost_od": "2016-07-02",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 17 odst. 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 194/2016 Sb. s účinností od 2. 7. 2016."
       },
       "lean": {
         "veta": "Pravo.Gen.na74215a3",
@@ -25460,6 +25680,14 @@
       "citace_v_textu": "odstavce 9.",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "279/2013 Sb.",
+        "ucinnost_od": "2014-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 5 odst. 7",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 279/2013 Sb., který s účinností od 1. 1. 2014 vložil sousední § 5 odst. 7."
       },
       "lean": {
         "veta": "Pravo.Gen.nc0a0e375",
@@ -26025,6 +26253,14 @@
         "zneni_od": "2027-07-01",
         "eli": "/eli/cz/sb/1995/155/2027-07-01"
       },
+      "puvod": {
+        "predpis": "417/2024 Sb.",
+        "ucinnost_od": "2026-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 67 odst. 14",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 417/2024 Sb., který s účinností od 1. 1. 2026 vložil sousední § 67 odst. 14."
+      },
       "lean": {
         "veta": "Pravo.Gen.n8d9bed7e",
         "tvrzeni": "§ 67 odst. 16 v osnově účinného znění předpisu 155/1995 Sb. není."
@@ -26203,6 +26439,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/2006/159/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "14/2017 Sb.",
+        "ucinnost_od": "2017-09-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 9 písm. e)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 14/2017 Sb., který s účinností od 1. 9. 2017 vložil sousední § 9 písm. e)."
       },
       "lean": {
         "veta": "Pravo.Gen.n0e1700f7",
@@ -26384,6 +26628,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "64/2014 Sb.",
+        "ucinnost_od": "2014-05-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 13",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 64/2014 Sb. s účinností od 1. 5. 2014."
+      },
       "lean": {
         "veta": "Pravo.Gen.nc1ec679f",
         "tvrzeni": "§ 13 odst. 1 v osnově účinného znění předpisu 162/2003 Sb. není."
@@ -26422,6 +26674,14 @@
       "citace_v_textu": "§ 13 odst. 1).",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "64/2014 Sb.",
+        "ucinnost_od": "2014-05-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 13",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 64/2014 Sb. s účinností od 1. 5. 2014."
       },
       "lean": {
         "veta": "Pravo.Gen.n425d124c",
@@ -26618,6 +26878,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "189/2008 Sb.",
+        "ucinnost_od": "2008-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 9",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 189/2008 Sb. s účinností od 1. 7. 2008."
+      },
       "lean": {
         "veta": "Pravo.Gen.ne8d07483",
         "tvrzeni": "§ 9 v osnově účinného znění předpisu 18/2004 Sb. není."
@@ -26657,6 +26925,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "515/2002 Sb.",
+        "ucinnost_od": "2003-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "čl. 87 odst. 1 písm. l)",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 515/2002 Sb. s účinností od 1. 3. 2003."
+      },
       "lean": {
         "veta": "Pravo.Gen.nfa1dadb5",
         "tvrzeni": "čl. 87 odst. 1 písm. l) v osnově účinného znění předpisu 1/1993 Sb. není."
@@ -26695,6 +26971,14 @@
       "citace_v_textu": "čl. 87 odst. 1 písm. m) Ústavy,",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "515/2002 Sb.",
+        "ucinnost_od": "2003-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "čl. 87 odst. 1 písm. m)",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 515/2002 Sb. s účinností od 1. 3. 2003."
       },
       "lean": {
         "veta": "Pravo.Gen.n04dc7d8f",
@@ -26853,6 +27137,14 @@
       "citace_v_textu": "odstavce 7,",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "183/2017 Sb.",
+        "ucinnost_od": "2017-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 10b",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 183/2017 Sb. s účinností od 1. 7. 2017."
       },
       "lean": {
         "veta": "Pravo.Gen.neb0f67ad",
@@ -27207,6 +27499,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "432/2013 Sb.",
+        "ucinnost_od": "2014-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 13 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 432/2013 Sb. s účinností od 1. 1. 2014."
+      },
       "lean": {
         "veta": "Pravo.Gen.nd6a3ead2",
         "tvrzeni": "§ 13 odst. 3 v osnově účinného znění předpisu 196/2001 Sb. není."
@@ -27363,6 +27663,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "344/2025 Sb.",
+        "ucinnost_od": "2025-12-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 35",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 344/2025 Sb. s účinností od 1. 12. 2025."
+      },
       "lean": {
         "veta": "Pravo.Gen.n7476546f",
         "tvrzeni": "§ 35 odst. 6 v osnově účinného znění předpisu 206/2015 Sb. není."
@@ -27401,6 +27709,14 @@
       "citace_v_textu": "§ 35 odst. 6,",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "344/2025 Sb.",
+        "ucinnost_od": "2025-12-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 35",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 344/2025 Sb. s účinností od 1. 12. 2025."
       },
       "lean": {
         "veta": "Pravo.Gen.nd0c5a362",
@@ -27441,6 +27757,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "344/2025 Sb.",
+        "ucinnost_od": "2025-12-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 35",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 344/2025 Sb. s účinností od 1. 12. 2025."
+      },
       "lean": {
         "veta": "Pravo.Gen.n5c95ac92",
         "tvrzeni": "§ 35 odst. 6 v osnově účinného znění předpisu 206/2015 Sb. není."
@@ -27479,6 +27803,14 @@
       "citace_v_textu": "§ 35 odst. 6, nebo",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "344/2025 Sb.",
+        "ucinnost_od": "2025-12-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 35",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 344/2025 Sb. s účinností od 1. 12. 2025."
       },
       "lean": {
         "veta": "Pravo.Gen.n5ba6bf03",
@@ -27560,6 +27892,14 @@
         "zneni_od": "3000-01-27",
         "eli": "/eli/cz/sb/1992/21/3000-01-27"
       },
+      "puvod": {
+        "predpis": "135/2014 Sb.",
+        "ucinnost_od": "2014-07-22",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 26c odst. 10",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 135/2014 Sb., který s účinností od 22. 7. 2014 vložil sousední § 26c odst. 10."
+      },
       "lean": {
         "veta": "Pravo.Gen.nd5f27f5a",
         "tvrzeni": "§ 26c odst. 9 v osnově účinného znění předpisu 21/1992 Sb. není."
@@ -27598,6 +27938,14 @@
       "citace_v_textu": "§ 32 odst. 3, jestliže návrh na zrušení rozhodčího nálezu po",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "19/2012 Sb.",
+        "ucinnost_od": "2012-04-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 32 odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 19/2012 Sb., který s účinností od 1. 4. 2012 vložil sousední § 32 odst. 3."
       },
       "lean": {
         "veta": "Pravo.Gen.n8e1499f2",
@@ -27703,6 +28051,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "254/2002 Sb.",
+        "ucinnost_od": "2002-06-28",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 134 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 254/2002 Sb. s účinností od 28. 6. 2002."
+      },
       "lean": {
         "veta": "Pravo.Gen.n267caf6d",
         "tvrzeni": "§ 134 odst. 1 v osnově účinného znění předpisu 221/1999 Sb. není."
@@ -27741,6 +28097,14 @@
       "citace_v_textu": "§ 32 odst. 2 a § 42 až 44.",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "314/2015 Sb.",
+        "ucinnost_od": "2015-12-18",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 32 odst. 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 314/2015 Sb. s účinností od 18. 12. 2015."
       },
       "lean": {
         "veta": "Pravo.Gen.nb0e7fbf9",
@@ -27859,6 +28223,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "371/2012 Sb.",
+        "ucinnost_od": "2012-11-09",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 6 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 371/2012 Sb. s účinností od 9. 11. 2012."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb1561779",
         "tvrzeni": "§ 6 odst. 3 v osnově účinného znění předpisu 177/2009 Sb. není."
@@ -27897,6 +28269,14 @@
       "citace_v_textu": "§ 4 odst. 2 a 6.",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "219/2022 Sb.",
+        "ucinnost_od": "2022-08-10",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 4 odst. 6",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 219/2022 Sb., který s účinností od 10. 8. 2022 vložil sousední § 4 odst. 6."
       },
       "lean": {
         "veta": "Pravo.Gen.na8c45502",
@@ -27939,6 +28319,14 @@
         "zneni_od": "2028-01-10",
         "eli": "/eli/cz/sb/2013/240/2028-01-10"
       },
+      "puvod": {
+        "predpis": "119/2020 Sb.",
+        "ucinnost_od": "2020-05-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 166",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 119/2020 Sb. s účinností od 1. 5. 2020."
+      },
       "lean": {
         "veta": "Pravo.Gen.n492e2707",
         "tvrzeni": "§ 166 odst. 1 v osnově účinného znění předpisu 240/2013 Sb. není."
@@ -27979,6 +28367,14 @@
         "stav": "trva",
         "zneni_od": "2028-01-10",
         "eli": "/eli/cz/sb/2013/240/2028-01-10"
+      },
+      "puvod": {
+        "predpis": "336/2014 Sb.",
+        "ucinnost_od": "2015-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 456",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 336/2014 Sb. s účinností od 1. 1. 2015."
       },
       "lean": {
         "veta": "Pravo.Gen.nfac5a703",
@@ -28140,6 +28536,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "432/2021 Sb.",
+        "ucinnost_od": "2022-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 57 odst. 1 písm. k)",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 432/2021 Sb. s účinností od 1. 1. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb2eb9aed",
         "tvrzeni": "§ 57 odst. 1 písm. k) v osnově účinného znění předpisu 243/2013 Sb. není."
@@ -28296,6 +28700,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "320/2008 Sb.",
+        "ucinnost_od": "2008-09-08",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 320/2008 Sb. s účinností od 8. 9. 2008."
+      },
       "lean": {
         "veta": "Pravo.Gen.n57369fe8",
         "tvrzeni": "§ 2 v osnově účinného znění předpisu 245/2004 Sb. není."
@@ -28335,6 +28747,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "320/2008 Sb.",
+        "ucinnost_od": "2008-09-08",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 320/2008 Sb. s účinností od 8. 9. 2008."
+      },
       "lean": {
         "veta": "Pravo.Gen.n78d7a7d6",
         "tvrzeni": "§ 2 v osnově účinného znění předpisu 245/2004 Sb. není."
@@ -28373,6 +28793,14 @@
       "citace_v_textu": "§ 2 a § 6 až 8, k níž se vztahuje povinnost podávat formulář",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "320/2008 Sb.",
+        "ucinnost_od": "2008-09-08",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 320/2008 Sb. s účinností od 8. 9. 2008."
       },
       "lean": {
         "veta": "Pravo.Gen.ne0c95f46",
@@ -28414,6 +28842,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/246/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "77/2006 Sb.",
+        "ucinnost_od": "2006-03-15",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 21 odst. 3 písm. b)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 77/2006 Sb., který s účinností od 15. 3. 2006 vložil sousední § 21 odst. 3 písm. b)."
       },
       "lean": {
         "veta": "Pravo.Gen.n2ffaf62d",
@@ -28477,6 +28913,14 @@
       "citace_v_textu": "odstavců 3 až 5 podle povahy změny statutu standardního fond",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "178/2024 Sb.",
+        "ucinnost_od": "2024-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 22",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 178/2024 Sb. s účinností od 1. 7. 2024."
       },
       "lean": {
         "veta": "Pravo.Gen.n7037bcf8",
@@ -28635,6 +29079,14 @@
         "stav": "trva",
         "zneni_od": "2030-01-10",
         "eli": "/eli/cz/sb/2004/256/2030-01-10"
+      },
+      "puvod": {
+        "predpis": "96/2022 Sb.",
+        "ucinnost_od": "2022-05-29",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 28 odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 96/2022 Sb., který s účinností od 29. 5. 2022 vložil sousední § 28 odst. 3."
       },
       "lean": {
         "veta": "Pravo.Gen.nc22b06cd",
@@ -28873,6 +29325,14 @@
         "stav": "trva",
         "zneni_od": "2030-01-10",
         "eli": "/eli/cz/sb/2004/256/2030-01-10"
+      },
+      "puvod": {
+        "predpis": "230/2008 Sb.",
+        "ucinnost_od": "2008-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 57",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 230/2008 Sb. s účinností od 1. 7. 2008."
       },
       "lean": {
         "veta": "Pravo.Gen.n8c0fe715",
@@ -29835,6 +30295,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "161/2021 Sb.",
+        "ucinnost_od": "2021-04-10",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 19 odst. 2",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 161/2021 Sb., který s účinností od 10. 4. 2021 vložil sousední § 19 odst. 2."
+      },
       "lean": {
         "veta": "Pravo.Gen.n61a9511e",
         "tvrzeni": "§ 19 odst. 3 v osnově účinného znění předpisu 280/1992 Sb. není."
@@ -29999,6 +30467,14 @@
         "zneni_od": "2030-01-01",
         "eli": "/eli/cz/sb/1995/289/2030-01-01"
       },
+      "puvod": {
+        "predpis": "250/2025 Sb.",
+        "ucinnost_od": "2026-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 37 odst. 10",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 250/2025 Sb. s účinností od 1. 1. 2026."
+      },
       "lean": {
         "veta": "Pravo.Gen.n291be81b",
         "tvrzeni": "§ 37 odst. 10 písm. l) v osnově účinného znění předpisu 289/1995 Sb. není."
@@ -30040,6 +30516,14 @@
         "zneni_od": "2030-01-01",
         "eli": "/eli/cz/sb/1995/289/2030-01-01"
       },
+      "puvod": {
+        "predpis": "250/2025 Sb.",
+        "ucinnost_od": "2026-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 37 odst. 10",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 250/2025 Sb. s účinností od 1. 1. 2026."
+      },
       "lean": {
         "veta": "Pravo.Gen.ne1785f2c",
         "tvrzeni": "§ 37 odst. 10 písm. l) v osnově účinného znění předpisu 289/1995 Sb. není."
@@ -30080,6 +30564,14 @@
         "stav": "trva",
         "zneni_od": "2030-01-01",
         "eli": "/eli/cz/sb/1995/289/2030-01-01"
+      },
+      "puvod": {
+        "predpis": "62/2017 Sb.",
+        "ucinnost_od": "2017-05-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 27 odst. 5",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 62/2017 Sb., který s účinností od 1. 5. 2017 vložil sousední § 27 odst. 5."
       },
       "lean": {
         "veta": "Pravo.Gen.nf3037886",
@@ -30159,6 +30651,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
+      },
       "lean": {
         "veta": "Pravo.Gen.n36b4365b",
         "tvrzeni": "§ 3 odst. 1 v osnově účinného znění předpisu 298/2022 Sb. není."
@@ -30197,6 +30697,14 @@
       "citace_v_textu": "§ 3 odst. 2 se vztahuje na veškeré dodávky plynu do odběrnéh",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
       },
       "lean": {
         "veta": "Pravo.Gen.nca80bb02",
@@ -30237,6 +30745,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
+      },
       "lean": {
         "veta": "Pravo.Gen.n0df37da0",
         "tvrzeni": "§ 3 odst. 2 v osnově účinného znění předpisu 298/2022 Sb. není."
@@ -30275,6 +30791,14 @@
       "citace_v_textu": "§ 3 odst. 5 se cena elektřiny dosažená na denním trhu s elek",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
       },
       "lean": {
         "veta": "Pravo.Gen.n43257acf",
@@ -30315,6 +30839,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
+      },
       "lean": {
         "veta": "Pravo.Gen.nf8f88782",
         "tvrzeni": "§ 3 odst. 1 v osnově účinného znění předpisu 298/2022 Sb. není."
@@ -30353,6 +30885,14 @@
       "citace_v_textu": "§ 3 odst. 1 na stanovenou hodnotu odběru elektřiny v odběrné",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
       },
       "lean": {
         "veta": "Pravo.Gen.n44e55457",
@@ -30393,6 +30933,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
+      },
       "lean": {
         "veta": "Pravo.Gen.nc8850643",
         "tvrzeni": "§ 3 odst. 5 v osnově účinného znění předpisu 298/2022 Sb. není."
@@ -30431,6 +30979,14 @@
       "citace_v_textu": "§ 3 odst. 2 na stanovenou hodnotu odběru plynu v odběrném mí",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
       },
       "lean": {
         "veta": "Pravo.Gen.n27bc2ef5",
@@ -30471,6 +31027,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
+      },
       "lean": {
         "veta": "Pravo.Gen.n3e88a2f9",
         "tvrzeni": "§ 3 odst. 2 v osnově účinného znění předpisu 298/2022 Sb. není."
@@ -30510,6 +31074,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
+      },
       "lean": {
         "veta": "Pravo.Gen.ne7ca7899",
         "tvrzeni": "§ 3 odst. 2 v osnově účinného znění předpisu 298/2022 Sb. není."
@@ -30548,6 +31120,14 @@
       "citace_v_textu": "§ 3 odst. 1 zákazníkovi je poskytnutí prohlášení podle odsta",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "343/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 343/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 3 odst. 8."
       },
       "lean": {
         "veta": "Pravo.Gen.n1ebab33a",
@@ -30705,6 +31285,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "70/2011 Sb.",
+        "ucinnost_od": "2011-03-31",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 21 odst. 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 70/2011 Sb. s účinností od 31. 3. 2011."
+      },
       "lean": {
         "veta": "Pravo.Gen.nbfb101c5",
         "tvrzeni": "§ 21 odst. 2 v osnově účinného znění předpisu 311/2007 Sb. není."
@@ -30743,6 +31331,14 @@
       "citace_v_textu": "§ 21 odst. 2.",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "70/2011 Sb.",
+        "ucinnost_od": "2011-03-31",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 21 odst. 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 70/2011 Sb. s účinností od 31. 3. 2011."
       },
       "lean": {
         "veta": "Pravo.Gen.n8460ac19",
@@ -30901,6 +31497,14 @@
         "stav": "zrusi_se",
         "zneni_od": "2027-01-01"
       },
+      "puvod": {
+        "predpis": "64/2014 Sb.",
+        "ucinnost_od": "2014-05-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 21",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 64/2014 Sb. s účinností od 1. 5. 2014."
+      },
       "lean": {
         "veta": "Pravo.Gen.n0e920cfa",
         "tvrzeni": "§ 21 v osnově účinného znění předpisu 320/2001 Sb. není."
@@ -30940,6 +31544,14 @@
       "oprava_ve_sbirce": {
         "stav": "zrusi_se",
         "zneni_od": "2027-01-01"
+      },
+      "puvod": {
+        "predpis": "64/2014 Sb.",
+        "ucinnost_od": "2014-05-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 21",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 64/2014 Sb. s účinností od 1. 5. 2014."
       },
       "lean": {
         "veta": "Pravo.Gen.na74a116c",
@@ -31019,6 +31631,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "256/2011 Sb.",
+        "ucinnost_od": "2011-09-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 24 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 256/2011 Sb. s účinností od 1. 9. 2011."
+      },
       "lean": {
         "veta": "Pravo.Gen.nda43203a",
         "tvrzeni": "§ 24 odst. 1 v osnově účinného znění předpisu 321/2004 Sb. není."
@@ -31097,6 +31717,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "227/2009 Sb.",
+        "ucinnost_od": "2010-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 9a",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 227/2009 Sb. s účinností od 1. 7. 2010."
+      },
       "lean": {
         "veta": "Pravo.Gen.n372aa9d3",
         "tvrzeni": "§ 9a odst. 1 písm. a) v osnově účinného znění předpisu 89/1995 Sb. není."
@@ -31136,6 +31764,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "227/2009 Sb.",
+        "ucinnost_od": "2010-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 9a",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 227/2009 Sb. s účinností od 1. 7. 2010."
+      },
       "lean": {
         "veta": "Pravo.Gen.n5bf00497",
         "tvrzeni": "§ 9a odst. 1 písm. b) v osnově účinného znění předpisu 89/1995 Sb. není."
@@ -31174,6 +31810,14 @@
       "citace_v_textu": "§ 9a odst. 1 písm. c) zákona č. 89/1995 Sb., o státní statis",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "227/2009 Sb.",
+        "ucinnost_od": "2010-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 9a",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 227/2009 Sb. s účinností od 1. 7. 2010."
       },
       "lean": {
         "veta": "Pravo.Gen.na3c4afd5",
@@ -31528,6 +32172,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/338/2027-01-01"
       },
+      "puvod": {
+        "predpis": "349/2023 Sb.",
+        "ucinnost_od": "2024-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 11",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 349/2023 Sb. s účinností od 1. 1. 2024."
+      },
       "lean": {
         "veta": "Pravo.Gen.n2bed4041",
         "tvrzeni": "§ 11 odst. 1 písm. i) v osnově účinného znění předpisu 338/1992 Sb. není."
@@ -31568,6 +32220,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/338/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "349/2023 Sb.",
+        "ucinnost_od": "2024-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 11",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 349/2023 Sb. s účinností od 1. 1. 2024."
       },
       "lean": {
         "veta": "Pravo.Gen.n14b81516",
@@ -31610,6 +32270,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/338/2027-01-01"
       },
+      "puvod": {
+        "predpis": "349/2023 Sb.",
+        "ucinnost_od": "2024-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 11",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 349/2023 Sb. s účinností od 1. 1. 2024."
+      },
       "lean": {
         "veta": "Pravo.Gen.ne8fc02c2",
         "tvrzeni": "§ 11 odst. 1 písm. j) v osnově účinného znění předpisu 338/1992 Sb. není."
@@ -31651,6 +32319,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/338/2027-01-01"
       },
+      "puvod": {
+        "predpis": "349/2023 Sb.",
+        "ucinnost_od": "2024-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 11",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 349/2023 Sb. s účinností od 1. 1. 2024."
+      },
       "lean": {
         "veta": "Pravo.Gen.n85ccc753",
         "tvrzeni": "§ 11 odst. 1 písm. h) v osnově účinného znění předpisu 338/1992 Sb. není."
@@ -31691,6 +32367,14 @@
         "stav": "trva",
         "zneni_od": "2030-01-10",
         "eli": "/eli/cz/sb/2006/340/2030-01-10"
+      },
+      "puvod": {
+        "predpis": "165/2019 Sb.",
+        "ucinnost_od": "2019-07-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 10g odst. 5",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 165/2019 Sb., který s účinností od 1. 7. 2019 vložil sousední § 10g odst. 5."
       },
       "lean": {
         "veta": "Pravo.Gen.n66819687",
@@ -31859,6 +32543,14 @@
         "zneni_od": "2031-01-01",
         "eli": "/eli/cz/sb/2003/353/2031-01-01"
       },
+      "puvod": {
+        "predpis": "179/2022 Sb.",
+        "ucinnost_od": "2023-02-13",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 8",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 179/2022 Sb. s účinností od 13. 2. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.n119b4e34",
         "tvrzeni": "§ 8 odst. 2 v osnově účinného znění předpisu 353/2003 Sb. není."
@@ -31923,6 +32615,14 @@
         "stav": "trva",
         "zneni_od": "2031-01-01",
         "eli": "/eli/cz/sb/2003/353/2031-01-01"
+      },
+      "puvod": {
+        "predpis": "93/2022 Sb.",
+        "ucinnost_od": "2022-04-27",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 93 odst. 4",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 93/2022 Sb., který s účinností od 27. 4. 2022 vložil sousední § 93 odst. 4."
       },
       "lean": {
         "veta": "Pravo.Gen.nd2b6f394",
@@ -31989,6 +32689,14 @@
         "zneni_od": "2031-01-01",
         "eli": "/eli/cz/sb/2003/353/2031-01-01"
       },
+      "puvod": {
+        "predpis": "93/2022 Sb.",
+        "ucinnost_od": "2022-04-27",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 93 odst. 4",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 93/2022 Sb., který s účinností od 27. 4. 2022 vložil sousední § 93 odst. 4."
+      },
       "lean": {
         "veta": "Pravo.Gen.n1c3c97d2",
         "tvrzeni": "§ 93 odst. 30 v osnově účinného znění předpisu 353/2003 Sb. není."
@@ -32054,6 +32762,14 @@
         "zneni_od": "2031-01-01",
         "eli": "/eli/cz/sb/2003/353/2031-01-01"
       },
+      "puvod": {
+        "predpis": "93/2022 Sb.",
+        "ucinnost_od": "2022-04-27",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 93 odst. 4",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 93/2022 Sb., který s účinností od 27. 4. 2022 vložil sousední § 93 odst. 4."
+      },
       "lean": {
         "veta": "Pravo.Gen.nc76c5af3",
         "tvrzeni": "§ 93 odst. 52 v osnově účinného znění předpisu 353/2003 Sb. není."
@@ -32117,6 +32833,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "218/2025 Sb.",
+        "ucinnost_od": "2025-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 22",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 218/2025 Sb. s účinností od 1. 7. 2025."
+      },
       "lean": {
         "veta": "Pravo.Gen.ne30e2853",
         "tvrzeni": "§ 22 odst. 4 v osnově účinného znění předpisu 355/2014 Sb. není."
@@ -32157,6 +32881,14 @@
         "stav": "trva",
         "zneni_od": "2028-01-01",
         "eli": "/eli/cz/sb/1999/359/2028-01-01"
+      },
+      "puvod": {
+        "predpis": "401/2012 Sb.",
+        "ucinnost_od": "2013-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 52 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 401/2012 Sb. s účinností od 1. 1. 2013."
       },
       "lean": {
         "veta": "Pravo.Gen.n3597550f",
@@ -32221,6 +32953,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "191/2025 Sb.",
+        "ucinnost_od": "2025-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 18 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 191/2025 Sb. s účinností od 1. 7. 2025."
+      },
       "lean": {
         "veta": "Pravo.Gen.n194d7a0f",
         "tvrzeni": "§ 18 odst. 1 písm. a) v osnově účinného znění předpisu 359/2016 Sb. není."
@@ -32261,6 +33001,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/360/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "189/2008 Sb.",
+        "ucinnost_od": "2008-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 30n",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 189/2008 Sb. s účinností od 1. 7. 2008."
       },
       "lean": {
         "veta": "Pravo.Gen.nc172fd05",
@@ -32754,6 +33502,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "66/2017 Sb.",
+        "ucinnost_od": "2022-02-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 57",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 66/2017 Sb. s účinností od 1. 2. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.n4400338b",
         "tvrzeni": "§ 57 odst. 2 v osnově účinného znění předpisu 378/2007 Sb. není."
@@ -32792,6 +33548,14 @@
       "citace_v_textu": "písmen c), e), g), písm. j) bodu 3, písm. k) až n), pokud jd",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "70/2013 Sb.",
+        "ucinnost_od": "2013-04-02",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 28 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 70/2013 Sb. s účinností od 2. 4. 2013."
       },
       "lean": {
         "veta": "Pravo.Gen.n18881e69",
@@ -32832,6 +33596,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "70/2013 Sb.",
+        "ucinnost_od": "2013-04-02",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 28 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 70/2013 Sb. s účinností od 2. 4. 2013."
+      },
       "lean": {
         "veta": "Pravo.Gen.ne876ab58",
         "tvrzeni": "§ 28 odst. 3 písm. g) v osnově účinného znění předpisu 378/2007 Sb. není."
@@ -32870,6 +33642,14 @@
       "citace_v_textu": "§ 26 odst. 5 písm. a), c) až h), k), o), p) a t) a výsledky ",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "70/2013 Sb.",
+        "ucinnost_od": "2013-04-02",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 26 odst. 5 písm. i)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 70/2013 Sb., který s účinností od 2. 4. 2013 vložil sousední § 26 odst. 5 písm. i)."
       },
       "lean": {
         "veta": "Pravo.Gen.ne90bf95d",
@@ -32910,6 +33690,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "66/2017 Sb.",
+        "ucinnost_od": "2022-02-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 56",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 66/2017 Sb. s účinností od 1. 2. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.n4981f8ba",
         "tvrzeni": "§ 56 odst. 13 v osnově účinného znění předpisu 378/2007 Sb. není."
@@ -32948,6 +33736,14 @@
       "citace_v_textu": "§ 96 odst. 5 ve stanovených lhůtách, nebo",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "314/2022 Sb.",
+        "ucinnost_od": "2022-12-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 96",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 314/2022 Sb. s účinností od 1. 12. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.n53c60147",
@@ -33027,6 +33823,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "66/2017 Sb.",
+        "ucinnost_od": "2022-02-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 56",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 66/2017 Sb. s účinností od 1. 2. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.nd644370b",
         "tvrzeni": "§ 56 odst. 13 v osnově účinného znění předpisu 378/2007 Sb. není."
@@ -33104,6 +33908,14 @@
       "citace_v_textu": "písmenech k) a l), považují se jeho emise za ověřené, pokud ",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "481/2024 Sb.",
+        "ucinnost_od": "2025-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 15 odst. 4",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 481/2024 Sb. s účinností od 1. 1. 2025."
       },
       "lean": {
         "veta": "Pravo.Gen.n6ede507e",
@@ -33185,6 +33997,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/2000/406/2027-01-01"
       },
+      "puvod": {
+        "predpis": "183/2017 Sb.",
+        "ucinnost_od": "2017-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 12",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 183/2017 Sb. s účinností od 1. 7. 2017."
+      },
       "lean": {
         "veta": "Pravo.Gen.ndd4dd349",
         "tvrzeni": "§ 12 odst. 11 v osnově účinného znění předpisu 406/2000 Sb. není."
@@ -33225,6 +34045,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/2000/406/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "3/2020 Sb.",
+        "ucinnost_od": "2020-01-25",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 12a odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 3/2020 Sb., který s účinností od 25. 1. 2020 vložil sousední § 12a odst. 3."
       },
       "lean": {
         "veta": "Pravo.Gen.n11c5705e",
@@ -33303,6 +34131,14 @@
       "citace_v_textu": "písmen c), d) a g) a jemuž byla Komorou podle zvláštního prá",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "189/2008 Sb.",
+        "ucinnost_od": "2008-07-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 9 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 189/2008 Sb. s účinností od 1. 7. 2008."
       },
       "lean": {
         "veta": "Pravo.Gen.n94fa6f40",
@@ -33538,6 +34374,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "297/1992 Sb.",
+        "ucinnost_od": "1992-06-23",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 28a",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 297/1992 Sb. s účinností od 23. 6. 1992."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb3dfeb10",
         "tvrzeni": "§ 28a odst. 2 v osnově účinného znění předpisu 42/1992 Sb. není."
@@ -33616,6 +34460,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "306/2025 Sb.",
+        "ucinnost_od": "2026-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 306/2025 Sb. s účinností od 1. 1. 2026."
+      },
       "lean": {
         "veta": "Pravo.Gen.n2ec287fa",
         "tvrzeni": "§ 1 odst. 1 v osnově účinného znění předpisu 422/2023 Sb. není."
@@ -33654,6 +34506,14 @@
       "citace_v_textu": "§ 1 odst. 1. Součástí informací bude začátek a konec lhůty p",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "306/2025 Sb.",
+        "ucinnost_od": "2026-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 306/2025 Sb. s účinností od 1. 1. 2026."
       },
       "lean": {
         "veta": "Pravo.Gen.n3b8c067c",
@@ -33772,6 +34632,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "57/2025 Sb.",
+        "ucinnost_od": "2025-03-07",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 4",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 57/2025 Sb., který s účinností od 7. 3. 2025 vložil sousední § 3 odst. 4."
+      },
       "lean": {
         "veta": "Pravo.Gen.n7e7dacfe",
         "tvrzeni": "§ 3 odst. 5 v osnově účinného znění předpisu 236/1995 Sb. není."
@@ -33810,6 +34678,14 @@
       "citace_v_textu": "§ 29 odst. 1 písm. b).",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "377/2015 Sb.",
+        "ucinnost_od": "2018-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 29 odst. 1",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 377/2015 Sb. s účinností od 1. 1. 2018."
       },
       "lean": {
         "veta": "Pravo.Gen.n1ef8ab96",
@@ -34045,6 +34921,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "443/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 písm. c)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 443/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 2 písm. c)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n7137ab6b",
         "tvrzeni": "§ 2 písm. d) v osnově účinného znění předpisu 432/2005 Sb. není."
@@ -34083,6 +34967,14 @@
       "citace_v_textu": "§ 2 písm. b), c), d), f), g) a i) je uveden v příloze č. 1 k",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "443/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 písm. c)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 443/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 2 písm. c)."
       },
       "lean": {
         "veta": "Pravo.Gen.n7bd10916",
@@ -34123,6 +35015,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "443/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 písm. c)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 443/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 2 písm. c)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n0fb50eed",
         "tvrzeni": "§ 2 písm. g) v osnově účinného znění předpisu 432/2005 Sb. není."
@@ -34161,6 +35061,14 @@
       "citace_v_textu": "§ 2 písm. b), c), d), f), g) a i) je uveden v příloze č. 1 k",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "443/2022 Sb.",
+        "ucinnost_od": "2023-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 písm. c)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 443/2022 Sb., který s účinností od 1. 1. 2023 vložil sousední § 2 písm. c)."
       },
       "lean": {
         "veta": "Pravo.Gen.n92fbdf88",
@@ -34434,6 +35342,14 @@
       "citace_v_textu": "§ 44 odst. 2.",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "87/2006 Sb.",
+        "ucinnost_od": "2006-04-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 44 odst. 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 87/2006 Sb. s účinností od 1. 4. 2006."
       },
       "lean": {
         "veta": "Pravo.Gen.n69d23456",
@@ -35236,6 +36152,14 @@
         "zneni_od": "2028-01-01",
         "eli": "/eli/cz/sb/2000/458/2028-01-01"
       },
+      "puvod": {
+        "predpis": "87/2025 Sb.",
+        "ucinnost_od": "2025-08-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 49a odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 87/2025 Sb., který s účinností od 1. 8. 2025 vložil sousední § 49a odst. 3."
+      },
       "lean": {
         "veta": "Pravo.Gen.n9d895776",
         "tvrzeni": "§ 49a odst. 4 v osnově účinného znění předpisu 458/2000 Sb. není."
@@ -35318,6 +36242,14 @@
         "stav": "trva",
         "zneni_od": "2028-01-01",
         "eli": "/eli/cz/sb/2000/458/2028-01-01"
+      },
+      "puvod": {
+        "predpis": "87/2025 Sb.",
+        "ucinnost_od": "2025-08-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 49a odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 87/2025 Sb., který s účinností od 1. 8. 2025 vložil sousední § 49a odst. 3."
       },
       "lean": {
         "veta": "Pravo.Gen.na4c93aa8",
@@ -35402,6 +36334,14 @@
         "zneni_od": "2028-01-01",
         "eli": "/eli/cz/sb/2000/458/2028-01-01"
       },
+      "puvod": {
+        "predpis": "87/2025 Sb.",
+        "ucinnost_od": "2025-08-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 91 odst. 4 písm. za)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 87/2025 Sb., který s účinností od 1. 8. 2025 vložil sousední § 91 odst. 4 písm. za)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n39a1a823",
         "tvrzeni": "§ 91 odst. 4 písm. zc) v osnově účinného znění předpisu 458/2000 Sb. není."
@@ -35485,6 +36425,14 @@
         "zneni_od": "2028-01-01",
         "eli": "/eli/cz/sb/2000/458/2028-01-01"
       },
+      "puvod": {
+        "predpis": "87/2025 Sb.",
+        "ucinnost_od": "2025-08-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 49a odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 87/2025 Sb., který s účinností od 1. 8. 2025 vložil sousední § 49a odst. 3."
+      },
       "lean": {
         "veta": "Pravo.Gen.nccd225a1",
         "tvrzeni": "§ 49a odst. 4 v osnově účinného znění předpisu 458/2000 Sb. není."
@@ -35567,6 +36515,14 @@
         "stav": "trva",
         "zneni_od": "2028-01-01",
         "eli": "/eli/cz/sb/2000/458/2028-01-01"
+      },
+      "puvod": {
+        "predpis": "87/2025 Sb.",
+        "ucinnost_od": "2025-08-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 49a odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 87/2025 Sb., který s účinností od 1. 8. 2025 vložil sousední § 49a odst. 3."
       },
       "lean": {
         "veta": "Pravo.Gen.nf7895eaf",
@@ -35922,6 +36878,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.n59c9539d",
         "tvrzeni": "§ 45 odst. 6 v osnově účinného znění předpisu 477/2001 Sb. není."
@@ -36002,6 +36966,14 @@
       "citace_v_textu": "odstavce 2 písm. a), c) až f), j), o) nebo p), odstavce 3 pí",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.n95838e6f",
@@ -36084,6 +37056,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.nf5deb09c",
         "tvrzeni": "§ 45 odst. 2 písm. j) v osnově účinného znění předpisu 477/2001 Sb. není."
@@ -36164,6 +37144,14 @@
       "citace_v_textu": "odstavce 2 písm. a), c) až f), j), o) nebo p), odstavce 3 pí",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.nc86e7b07",
@@ -36246,6 +37234,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.n2d850669",
         "tvrzeni": "§ 45 odst. 5 v osnově účinného znění předpisu 477/2001 Sb. není."
@@ -36326,6 +37322,14 @@
       "citace_v_textu": "odstavce 2 písm. i), m), q) nebo r) anebo podle odstavce 3 p",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.n8caafb3f",
@@ -36408,6 +37412,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.n9a73c0fe",
         "tvrzeni": "§ 45 odst. 3 písm. p) v osnově účinného znění předpisu 477/2001 Sb. není."
@@ -36488,6 +37500,14 @@
       "citace_v_textu": "odstavce 3 písm. p), r) nebo s),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.n83c8de34",
@@ -36570,6 +37590,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.n9eda3122",
         "tvrzeni": "§ 45 odst. 2 písm. n) v osnově účinného znění předpisu 477/2001 Sb. není."
@@ -36650,6 +37678,14 @@
       "citace_v_textu": "odstavce 2 písm. b), g), k), l) nebo s), odstavce 3 písm. a)",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.n982e5a69",
@@ -36732,6 +37768,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.n0fd29d10",
         "tvrzeni": "§ 45 odst. 2 písm. k) v osnově účinného znění předpisu 477/2001 Sb. není."
@@ -36812,6 +37856,14 @@
       "citace_v_textu": "odstavce 2 písm. b), g), k), l) nebo s), odstavce 3 písm. a)",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.naae63c93",
@@ -36894,6 +37946,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
+      },
       "lean": {
         "veta": "Pravo.Gen.nf534565c",
         "tvrzeni": "§ 45 odst. 3 písm. n) v osnově účinného znění předpisu 477/2001 Sb. není."
@@ -36974,6 +38034,14 @@
       "citace_v_textu": "odstavce 4.",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "244/2022 Sb.",
+        "ucinnost_od": "2022-10-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 45",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 244/2022 Sb. s účinností od 1. 10. 2022."
       },
       "lean": {
         "veta": "Pravo.Gen.n6e0aec6b",
@@ -37097,6 +38165,14 @@
         "zneni_od": "2029-01-01",
         "eli": "/eli/cz/sb/1997/48/2029-01-01"
       },
+      "puvod": {
+        "predpis": "371/2021 Sb.",
+        "ucinnost_od": "2022-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 40 odst. 17",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 371/2021 Sb., který s účinností od 1. 1. 2022 vložil sousední § 40 odst. 17."
+      },
       "lean": {
         "veta": "Pravo.Gen.nad288912",
         "tvrzeni": "§ 40 odst. 12 v osnově účinného znění předpisu 48/1997 Sb. není."
@@ -37135,6 +38211,14 @@
       "citace_v_textu": "písmen a) a g). Časový rozsah regionálního vysílání zpravoda",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "119/2025 Sb.",
+        "ucinnost_od": "2025-05-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 12 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 119/2025 Sb. s účinností od 1. 5. 2025."
       },
       "lean": {
         "veta": "Pravo.Gen.nf5543ce2",
@@ -37198,6 +38282,14 @@
       "citace_v_textu": "písmen a), b) a f).",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "79/2015 Sb.",
+        "ucinnost_od": "2015-05-02",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 12 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 79/2015 Sb. s účinností od 2. 5. 2015."
       },
       "lean": {
         "veta": "Pravo.Gen.nf3250208",
@@ -37263,6 +38355,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1997/49/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "127/2014 Sb.",
+        "ucinnost_od": "2015-02-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 99",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 127/2014 Sb. s účinností od 1. 2. 2015."
       },
       "lean": {
         "veta": "Pravo.Gen.n15833318",
@@ -37394,6 +38494,14 @@
         "zneni_od": "2035-01-01",
         "eli": "/eli/cz/sb/2012/496/2035-01-01"
       },
+      "puvod": {
+        "predpis": "480/2024 Sb.",
+        "ucinnost_od": "2025-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 14 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 480/2024 Sb. s účinností od 1. 1. 2025."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb3859a8e",
         "tvrzeni": "§ 14 odst. 3 písm. d) v osnově účinného znění předpisu 496/2012 Sb. není."
@@ -37435,6 +38543,14 @@
         "zneni_od": "2035-01-01",
         "eli": "/eli/cz/sb/2012/496/2035-01-01"
       },
+      "puvod": {
+        "predpis": "480/2024 Sb.",
+        "ucinnost_od": "2025-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 14 odst. 3",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 480/2024 Sb. s účinností od 1. 1. 2025."
+      },
       "lean": {
         "veta": "Pravo.Gen.n8edebb42",
         "tvrzeni": "§ 14 odst. 3 písm. g) v osnově účinného znění předpisu 496/2012 Sb. není."
@@ -37473,6 +38589,14 @@
       "citace_v_textu": "§ 24 odst. 3 písm. a) bodu 1 v případě přeshraniční přeměny,",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "250/2015 Sb.",
+        "ucinnost_od": "2016-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 24",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 250/2015 Sb. s účinností od 1. 1. 2016."
       },
       "lean": {
         "veta": "Pravo.Gen.nc8ebb103",
@@ -37513,6 +38637,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "474/2003 Sb.",
+        "ucinnost_od": "2004-01-01",
+        "typ": "ZRUSCAST",
+        "ustanoveni": "§ 34 odst. 1",
+        "stupen": 1,
+        "popis": "Ustanovení zrušil předpis 474/2003 Sb. s účinností od 1. 1. 2004."
+      },
       "lean": {
         "veta": "Pravo.Gen.n3f131522",
         "tvrzeni": "§ 34 odst. 1 v osnově účinného znění předpisu 502/2002 Sb. není."
@@ -37551,6 +38683,14 @@
       "citace_v_textu": "§ 70 vyhlášky č. 501/2002 Sb., kterou se provádějí některá u",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "473/2003 Sb.",
+        "ucinnost_od": "2004-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 70",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 473/2003 Sb. s účinností od 1. 1. 2004."
       },
       "lean": {
         "veta": "Pravo.Gen.n1c650095",
@@ -37879,6 +39019,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "124/2022 Sb.",
+        "ucinnost_od": "2023-08-22",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 50",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 124/2022 Sb. s účinností od 22. 8. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.n5231839e",
         "tvrzeni": "§ 50 odst. 1 písm. a) v osnově účinného znění předpisu 55/1996 Sb. není."
@@ -37918,6 +39066,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "124/2022 Sb.",
+        "ucinnost_od": "2023-08-22",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 50",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 124/2022 Sb. s účinností od 22. 8. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.nec87725d",
         "tvrzeni": "§ 50 odst. 1 písm. d) v osnově účinného znění předpisu 55/1996 Sb. není."
@@ -37956,6 +39112,14 @@
       "citace_v_textu": "§ 7 odst. 6 zřídí nebo provozuje poskytovatele, nebo podniká",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "289/2025 Sb.",
+        "ucinnost_od": "2026-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 7 odst. 5",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 289/2025 Sb., který s účinností od 1. 1. 2026 vložil sousední § 7 odst. 5."
       },
       "lean": {
         "veta": "Pravo.Gen.n2320c94b",
@@ -38075,6 +39239,14 @@
         "stav": "trva",
         "zneni_od": "2029-09-01",
         "eli": "/eli/cz/sb/2004/561/2029-09-01"
+      },
+      "puvod": {
+        "predpis": "267/2025 Sb.",
+        "ucinnost_od": "2025-09-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 152",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 267/2025 Sb. s účinností od 1. 9. 2025."
       },
       "lean": {
         "veta": "Pravo.Gen.n02bf1d30",
@@ -38562,6 +39734,14 @@
         "zneni_od": "2028-06-01",
         "eli": "/eli/cz/sb/1991/582/2028-06-01"
       },
+      "puvod": {
+        "predpis": "412/2023 Sb.",
+        "ucinnost_od": "2024-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 6 odst. 3 písm. z)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 412/2023 Sb., který s účinností od 1. 1. 2024 vložil sousední § 6 odst. 3 písm. z)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n2004ddc1",
         "tvrzeni": "§ 6 odst. 3 písm. s) v osnově účinného znění předpisu 582/1991 Sb. není."
@@ -38627,6 +39807,14 @@
         "zneni_od": "2028-06-01",
         "eli": "/eli/cz/sb/1991/582/2028-06-01"
       },
+      "puvod": {
+        "predpis": "412/2023 Sb.",
+        "ucinnost_od": "2024-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3 odst. 3 písm. d)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 412/2023 Sb., který s účinností od 1. 1. 2024 vložil sousední § 3 odst. 3 písm. d)."
+      },
       "lean": {
         "veta": "Pravo.Gen.ncf789304",
         "tvrzeni": "§ 3 odst. 3 písm. g) v osnově účinného znění předpisu 582/1991 Sb. není."
@@ -38691,6 +39879,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/586/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "261/2007 Sb.",
+        "ucinnost_od": "2008-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 34 odst. 12",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 261/2007 Sb., který s účinností od 1. 1. 2008 vložil sousední § 34 odst. 12."
       },
       "lean": {
         "veta": "Pravo.Gen.nb5bb4e7a",
@@ -38864,6 +40060,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1992/586/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "261/2007 Sb.",
+        "ucinnost_od": "2008-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 34 odst. 12",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 261/2007 Sb., který s účinností od 1. 1. 2008 vložil sousední § 34 odst. 12."
       },
       "lean": {
         "veta": "Pravo.Gen.ne532ded0",
@@ -39209,6 +40413,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "383/2022 Sb.",
+        "ucinnost_od": "2023-03-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 6 odst. 2",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 383/2022 Sb. s účinností od 1. 3. 2023."
+      },
       "lean": {
         "veta": "Pravo.Gen.ncfd46802",
         "tvrzeni": "§ 6 odst. 2 písm. b) v osnově účinného znění předpisu 594/2004 Sb. není."
@@ -39250,6 +40462,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1993/6/2027-01-01"
       },
+      "puvod": {
+        "predpis": "227/2013 Sb.",
+        "ucinnost_od": "2013-08-17",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 44a odst. 5",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 227/2013 Sb., který s účinností od 17. 8. 2013 vložil sousední § 44a odst. 5."
+      },
       "lean": {
         "veta": "Pravo.Gen.ne36fbfd2",
         "tvrzeni": "§ 44a odst. 4 v osnově účinného znění předpisu 6/1993 Sb. není."
@@ -39290,6 +40510,14 @@
         "stav": "opraveno",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/1993/6/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "227/2013 Sb.",
+        "ucinnost_od": "2013-08-17",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 44a odst. 5",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 227/2013 Sb., který s účinností od 17. 8. 2013 vložil sousední § 44a odst. 5."
       },
       "lean": {
         "veta": "Pravo.Gen.nfd4fac6e",
@@ -39453,6 +40681,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "75/2006 Sb.",
+        "ucinnost_od": "2007-01-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 13 odst. 5",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 75/2006 Sb., který s účinností od 1. 1. 2007 vložil sousední § 13 odst. 5."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb7512a83",
         "tvrzeni": "§ 13 odst. 5 v osnově účinného znění předpisu 61/1997 Sb. není."
@@ -39491,6 +40727,14 @@
       "citace_v_textu": "§ 86, 89, 90, 108, 111, 112, 116 a 117 zákona č. 582/1991 Sb",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "189/2006 Sb.",
+        "ucinnost_od": "2009-01-01",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 108",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 189/2006 Sb. s účinností od 1. 1. 2009."
       },
       "lean": {
         "veta": "Pravo.Gen.n8ac47918",
@@ -39815,6 +41059,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "291/2009 Sb.",
+        "ucinnost_od": "2009-10-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3i písm. i)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 291/2009 Sb., který s účinností od 1. 10. 2009 vložil sousední § 3i písm. i)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n88676dc3",
         "tvrzeni": "§ 3i písm. b) v osnově účinného znění předpisu 252/1997 Sb. není."
@@ -39853,6 +41105,14 @@
       "citace_v_textu": "§ 3i písm. b) zákona č. 252/1997 Sb., ve znění zákona č. 128",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "291/2009 Sb.",
+        "ucinnost_od": "2009-10-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3i písm. i)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 291/2009 Sb., který s účinností od 1. 10. 2009 vložil sousední § 3i písm. i)."
       },
       "lean": {
         "veta": "Pravo.Gen.n217fc378",
@@ -40088,6 +41348,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "298/2013 Sb.",
+        "ucinnost_od": "2013-10-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 5 odst. 5 písm. i)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 298/2013 Sb., který s účinností od 1. 10. 2013 vložil sousední § 5 odst. 5 písm. i)."
+      },
       "lean": {
         "veta": "Pravo.Gen.nc2da6bad",
         "tvrzeni": "§ 5 odst. 5 písm. i) v osnově účinného znění předpisu 79/2007 Sb. není."
@@ -40126,6 +41394,14 @@
       "citace_v_textu": "§ 3i písm. b) zákona č. 252/1997 Sb., ve znění zákona č. 128",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "291/2009 Sb.",
+        "ucinnost_od": "2009-10-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3i písm. i)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 291/2009 Sb., který s účinností od 1. 10. 2009 vložil sousední § 3i písm. i)."
       },
       "lean": {
         "veta": "Pravo.Gen.n81b0bb92",
@@ -40166,6 +41442,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "291/2009 Sb.",
+        "ucinnost_od": "2009-10-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 3i písm. i)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 291/2009 Sb., který s účinností od 1. 10. 2009 vložil sousední § 3i písm. i)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n18b5f057",
         "tvrzeni": "§ 3i písm. e) v osnově účinného znění předpisu 252/1997 Sb. není."
@@ -40204,6 +41488,14 @@
       "citace_v_textu": "§ 56, pokud podmínkou jejich výkonu je oprávnění vykonávat a",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "228/2002 Sb.",
+        "ucinnost_od": "2002-06-04",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 56",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 228/2002 Sb. s účinností od 4. 6. 2002."
       },
       "lean": {
         "veta": "Pravo.Gen.nfc5fe516",
@@ -40441,6 +41733,14 @@
         "zneni_od": "3000-01-29",
         "eli": "/eli/cz/sb/1995/87/3000-01-29"
       },
+      "puvod": {
+        "predpis": "41/2011 Sb.",
+        "ucinnost_od": "2011-02-28",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 25h",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 41/2011 Sb. s účinností od 28. 2. 2011."
+      },
       "lean": {
         "veta": "Pravo.Gen.nd6112b8e",
         "tvrzeni": "§ 25h v osnově účinného znění předpisu 87/1995 Sb. není."
@@ -40603,6 +41903,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "224/1994 Sb.",
+        "ucinnost_od": "1994-12-06",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 45 odst. 8",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 224/1994 Sb., který s účinností od 6. 12. 1994 vložil sousední § 45 odst. 8."
+      },
       "lean": {
         "veta": "Pravo.Gen.n207c2fc5",
         "tvrzeni": "§ 45 odst. 7 v osnově účinného znění předpisu 92/1991 Sb. není."
@@ -40642,6 +41950,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "210/1993 Sb.",
+        "ucinnost_od": "1993-08-13",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 24",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 210/1993 Sb. s účinností od 13. 8. 1993."
+      },
       "lean": {
         "veta": "Pravo.Gen.nc9a7d5ae",
         "tvrzeni": "§ 24 odst. 3 písm. c) v osnově účinného znění předpisu 92/1991 Sb. není."
@@ -40680,6 +41996,14 @@
       "citace_v_textu": "§ 24 odst. 3 písm. c) zapíše ministerstvo financí investiční",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "210/1993 Sb.",
+        "ucinnost_od": "1993-08-13",
+        "typ": "UPRAVUJE",
+        "ustanoveni": "§ 24",
+        "stupen": 3,
+        "popis": "Ustanovení naposledy změnil předpis 210/1993 Sb. s účinností od 13. 8. 1993."
       },
       "lean": {
         "veta": "Pravo.Gen.nda420623",
@@ -40759,6 +42083,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n39c0bd15",
         "tvrzeni": "§ 2 odst. 2 písm. a) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -40797,6 +42129,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. a), b), e), i), pokud k nedodržení mimořád",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n31c6bbdd",
@@ -40837,6 +42177,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n53dab2d8",
         "tvrzeni": "§ 2 odst. 2 písm. e) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -40875,6 +42223,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. a), b), e), i), pokud k nedodržení mimořád",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.nc8d93799",
@@ -40915,6 +42271,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.na2134d58",
         "tvrzeni": "§ 2 odst. 2 písm. d) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -40953,6 +42317,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f), g), o), p), q), s) nebo t),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.nd2747767",
@@ -40993,6 +42365,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.nbe6712ef",
         "tvrzeni": "§ 2 odst. 2 písm. f) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41031,6 +42411,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f), g), o), p), q), s) nebo t),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n09f7b808",
@@ -41071,6 +42459,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n6e998a6d",
         "tvrzeni": "§ 2 odst. 2 písm. o) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41109,6 +42505,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f), g), o), p), q), s) nebo t),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n1a01e668",
@@ -41149,6 +42553,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.nd6812398",
         "tvrzeni": "§ 2 odst. 2 písm. q) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41187,6 +42599,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f), g), o), p), q), s) nebo t),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n9b294a32",
@@ -41227,6 +42647,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n20785cbb",
         "tvrzeni": "§ 2 odst. 2 písm. t) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41265,6 +42693,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. i) v jiných případech než uvedených v písm",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.ned8fe885",
@@ -41305,6 +42741,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n05c7cced",
         "tvrzeni": "§ 2 odst. 2 písm. h) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41343,6 +42787,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. h) nebo j),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.nd57d1f9b",
@@ -41422,6 +42874,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n16e19b16",
         "tvrzeni": "§ 2 odst. 2 písm. a) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41460,6 +42920,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. a), b), e), i), pokud k nedodržení mimořád",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.nce33c178",
@@ -41500,6 +42968,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n917a0701",
         "tvrzeni": "§ 2 odst. 2 písm. e) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41538,6 +43014,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. a), b), e), i), pokud k nedodržení mimořád",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.nf51f141e",
@@ -41578,6 +43062,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n89d3ea22",
         "tvrzeni": "§ 2 odst. 2 písm. d) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41616,6 +43108,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f) nebo g), o), p), q), s) nebo v),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.ne7ff879d",
@@ -41656,6 +43156,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n7f25f409",
         "tvrzeni": "§ 2 odst. 2 písm. f) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41694,6 +43202,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f) nebo g), o), p), q), s) nebo v),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n87913cb6",
@@ -41734,6 +43250,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.nc4816139",
         "tvrzeni": "§ 2 odst. 2 písm. o) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41772,6 +43296,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f) nebo g), o), p), q), s) nebo v),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n270fa1c4",
@@ -41812,6 +43344,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb2447258",
         "tvrzeni": "§ 2 odst. 2 písm. q) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41850,6 +43390,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. c), f) nebo g), o), p), q), s) nebo v),",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.na2e0b31e",
@@ -41890,6 +43438,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.nb4d6f259",
         "tvrzeni": "§ 2 odst. 2 písm. v) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -41928,6 +43484,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. h), j), l) nebo m), nebo n), nebo",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n682719f9",
@@ -41968,6 +43532,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.ncda5c85f",
         "tvrzeni": "§ 2 odst. 2 písm. j) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -42006,6 +43578,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. h), j), l) nebo m), nebo n), nebo",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n2252c01d",
@@ -42046,6 +43626,14 @@
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
+      },
       "lean": {
         "veta": "Pravo.Gen.n0d3aeb2f",
         "tvrzeni": "§ 2 odst. 2 písm. m) v osnově účinného znění předpisu 94/2021 Sb. není."
@@ -42084,6 +43672,14 @@
       "citace_v_textu": "§ 2 odst. 2 písm. i) v jiných případech než uvedených v písm",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
+      },
+      "puvod": {
+        "predpis": "39/2022 Sb.",
+        "ucinnost_od": "2022-02-26",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 2 odst. 2 písm. s)",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 39/2022 Sb., který s účinností od 26. 2. 2022 vložil sousední § 2 odst. 2 písm. s)."
       },
       "lean": {
         "veta": "Pravo.Gen.n17cde722",
@@ -42165,6 +43761,14 @@
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/2004/95/2027-01-01"
       },
+      "puvod": {
+        "predpis": "67/2017 Sb.",
+        "ucinnost_od": "2017-07-01",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 20 odst. 9",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 67/2017 Sb., který s účinností od 1. 7. 2017 vložil sousední § 20 odst. 9."
+      },
       "lean": {
         "veta": "Pravo.Gen.n57a8d19e",
         "tvrzeni": "§ 20 odst. 9 v osnově účinného znění předpisu 95/2004 Sb. není."
@@ -42229,6 +43833,14 @@
         "stav": "trva",
         "zneni_od": "2027-01-01",
         "eli": "/eli/cz/sb/2004/95/2027-01-01"
+      },
+      "puvod": {
+        "predpis": "346/2011 Sb.",
+        "ucinnost_od": "2011-11-29",
+        "typ": "VKLADA",
+        "ustanoveni": "§ 18 odst. 3",
+        "stupen": 2,
+        "popis": "Číslování posunul předpis 346/2011 Sb., který s účinností od 29. 11. 2011 vložil sousední § 18 odst. 3."
       },
       "lean": {
         "veta": "Pravo.Gen.n7867a58a",
@@ -50619,12 +52231,12 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-23"
+    "datum_stavu": "2026-12-25"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
-      "zkontrolovano": 29,
-      "spravne": 19,
+      "zkontrolovano": 30,
+      "spravne": 20,
       "zamerne": 9,
       "chyba_dat": 0,
       "nejiste": 1
@@ -50669,7 +52281,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-23",
+    "datum_dat": "2026-12-25",
     "projednavanych_navrhu": 145,
     "menenych_predpisu": 109,
     "nalezu_s_navrhem": 92,
@@ -51001,18 +52613,18 @@
       },
       "100/2004 Sb.": {
         "obory": [
-          "zemedelstvi-a-lesy",
-          "priroda-voda-ovzdusi"
+          "priroda-voda-ovzdusi",
+          "zemedelstvi-a-lesy"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zemedelstvi",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zemedelstvi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zemedelsky",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zemedelsky"
         ],
         "vyboryOrientacni": true
       },
@@ -51051,21 +52663,21 @@
       },
       "106/1999 Sb.": {
         "obory": [
+          "soudy-a-spravedlnost",
           "podnikani-a-spotrebitele",
-          "urady-a-obce",
-          "soudy-a-spravedlnost"
+          "urady-a-obce"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
+          "spravedlnost",
           "prumysl-a-obchod",
-          "vnitro",
-          "spravedlnost"
+          "vnitro"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
+          "ustavne-pravni",
           "hospodarsky",
-          "verejna-sprava",
-          "ustavne-pravni"
+          "verejna-sprava"
         ],
         "vyboryOrientacni": true
       },
@@ -51158,20 +52770,20 @@
       },
       "110/1997 Sb.": {
         "obory": [
-          "zemedelstvi-a-lesy",
           "zdravi-a-leky",
+          "zemedelstvi-a-lesy",
           "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zemedelstvi",
           "zdravotnictvi",
+          "zemedelstvi",
           "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zemedelsky",
           "zdravotnictvi",
+          "zemedelsky",
           "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
@@ -51187,6 +52799,29 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "111/1998 Sb.": {
+        "obory": [
+          "davky-duchody-prace",
+          "zdravi-a-leky",
+          "policie-a-hasici",
+          "skoly-veda-sport"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci",
+          "zdravotnictvi",
+          "vnitro",
+          "skolstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika",
+          "zdravotnictvi",
+          "bezpecnost",
+          "vzdelavani"
         ],
         "vyboryOrientacni": true
       },
@@ -51463,21 +53098,21 @@
       },
       "13/1997 Sb.": {
         "obory": [
-          "soudy-a-spravedlnost",
+          "stavby-a-bydleni",
           "doprava",
-          "stavby-a-bydleni"
+          "soudy-a-spravedlnost"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "spravedlnost",
+          "mistni-rozvoj",
           "doprava",
-          "mistni-rozvoj"
+          "spravedlnost"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "ustavne-pravni",
+          "verejna-sprava",
           "hospodarsky",
-          "verejna-sprava"
+          "ustavne-pravni"
         ],
         "vyboryOrientacni": true
       },
@@ -51485,22 +53120,22 @@
         "obory": [
           "soudy-a-spravedlnost",
           "urady-a-obce",
-          "dane-finance-sporeni",
-          "skoly-veda-sport"
+          "skoly-veda-sport",
+          "dane-finance-sporeni"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
           "spravedlnost",
           "vnitro",
-          "finance",
-          "skolstvi"
+          "skolstvi",
+          "finance"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
           "ustavne-pravni",
           "verejna-sprava",
-          "rozpoctovy",
-          "vzdelavani"
+          "vzdelavani",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -51551,8 +53186,8 @@
       "137/2004 Sb.": {
         "obory": [
           "zdravi-a-leky",
-          "zemedelstvi-a-lesy",
-          "priroda-voda-ovzdusi"
+          "priroda-voda-ovzdusi",
+          "zemedelstvi-a-lesy"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
@@ -51561,8 +53196,8 @@
         "ministerstvaOrientacni": false,
         "vybory": [
           "zdravotnictvi",
-          "zemedelsky",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zemedelsky"
         ],
         "vyboryOrientacni": true
       },
@@ -51593,6 +53228,23 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "socialni-politika",
+          "ustavne-pravni"
+        ],
+        "vyboryOrientacni": true
+      },
+      "141/1961 Sb.": {
+        "obory": [
+          "telefony-a-internet",
+          "soudy-a-spravedlnost"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod",
+          "spravedlnost"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky",
           "ustavne-pravni"
         ],
         "vyboryOrientacni": true
@@ -51730,8 +53382,8 @@
         "obory": [
           "mezinarodni-smlouvy",
           "zdravi-a-leky",
-          "doprava",
-          "policie-a-hasici"
+          "policie-a-hasici",
+          "doprava"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
@@ -51741,8 +53393,8 @@
         "vybory": [
           "zahranicni",
           "zdravotnictvi",
-          "hospodarsky",
-          "bezpecnost"
+          "bezpecnost",
+          "hospodarsky"
         ],
         "vyboryOrientacni": true
       },
@@ -52030,6 +53682,23 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "187/2006 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -52344,18 +54013,18 @@
       },
       "221/1999 Sb.": {
         "obory": [
-          "davky-duchody-prace",
-          "obrana"
+          "obrana",
+          "davky-duchody-prace"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "prace-a-socialni-veci",
-          "obrana"
+          "obrana",
+          "prace-a-socialni-veci"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "socialni-politika",
-          "obrana"
+          "obrana",
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -52450,6 +54119,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "235/2004 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
       "236/2015 Sb.": {
         "obory": [
           "zdravi-a-leky",
@@ -52485,18 +54168,18 @@
       },
       "240/2013 Sb.": {
         "obory": [
-          "dane-finance-sporeni",
-          "podnikani-a-spotrebitele"
+          "podnikani-a-spotrebitele",
+          "dane-finance-sporeni"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "finance",
-          "prumysl-a-obchod"
+          "prumysl-a-obchod",
+          "finance"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "rozpoctovy",
-          "hospodarsky"
+          "hospodarsky",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -52674,13 +54357,13 @@
       },
       "256/2004 Sb.": {
         "obory": [
-          "priroda-voda-ovzdusi",
-          "mezinarodni-smlouvy"
+          "mezinarodni-smlouvy",
+          "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zivotni-prostredi",
-          "zahranici"
+          "zahranici",
+          "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
@@ -52876,6 +54559,26 @@
         ],
         "vyboryOrientacni": true
       },
+      "274/2001 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "policie-a-hasici",
+          "priroda-voda-ovzdusi"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "vnitro",
+          "zivotni-prostredi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
+          "bezpecnost",
+          "zivotni-prostredi"
+        ],
+        "vyboryOrientacni": true
+      },
       "275/2012 Sb.": {
         "obory": [
           "urady-a-obce"
@@ -52929,6 +54632,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "280/2009 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -53026,18 +54743,18 @@
       },
       "290/2002 Sb.": {
         "obory": [
-          "zdravi-a-leky",
-          "skoly-veda-sport"
+          "skoly-veda-sport",
+          "zdravi-a-leky"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zdravotnictvi",
-          "skolstvi"
+          "skolstvi",
+          "zdravotnictvi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zdravotnictvi",
-          "vzdelavani"
+          "vzdelavani",
+          "zdravotnictvi"
         ],
         "vyboryOrientacni": true
       },
@@ -53328,6 +55045,23 @@
         ],
         "vyboryOrientacni": true
       },
+      "340/2015 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost",
+          "telefony-a-internet"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost",
+          "prumysl-a-obchod"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni",
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "341/2012 Sb.": {
         "obory": [
           "dane-finance-sporeni"
@@ -53578,6 +55312,29 @@
         ],
         "vyboryOrientacni": true
       },
+      "372/2011 Sb.": {
+        "obory": [
+          "skoly-veda-sport",
+          "zdravi-a-leky",
+          "policie-a-hasici",
+          "obrana"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "skolstvi",
+          "zdravotnictvi",
+          "vnitro",
+          "obrana"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "vzdelavani",
+          "zdravotnictvi",
+          "bezpecnost",
+          "obrana"
+        ],
+        "vyboryOrientacni": true
+      },
       "374/2015 Sb.": {
         "obory": [
           "podnikani-a-spotrebitele",
@@ -53785,6 +55542,32 @@
         "ministerstvaOrientacni": false,
         "vybory": [
           "zemedelsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "40/2009 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "policie-a-hasici",
+          "zemedelstvi-a-lesy",
+          "priroda-voda-ovzdusi",
+          "soudy-a-spravedlnost"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "vnitro",
+          "zemedelstvi",
+          "zivotni-prostredi",
+          "spravedlnost"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
+          "bezpecnost",
+          "zemedelsky",
+          "zivotni-prostredi",
+          "ustavne-pravni"
         ],
         "vyboryOrientacni": true
       },
@@ -54104,23 +55887,23 @@
       "435/2004 Sb.": {
         "obory": [
           "telefony-a-internet",
-          "priroda-voda-ovzdusi",
           "davky-duchody-prace",
-          "mezinarodni-smlouvy"
+          "mezinarodni-smlouvy",
+          "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
           "prumysl-a-obchod",
-          "zivotni-prostredi",
           "prace-a-socialni-veci",
-          "zahranici"
+          "zahranici",
+          "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
           "hospodarsky",
-          "zivotni-prostredi",
           "socialni-politika",
-          "zahranicni"
+          "zahranicni",
+          "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
       },
@@ -54380,14 +56163,14 @@
       },
       "49/1997 Sb.": {
         "obory": [
-          "stavby-a-bydleni",
           "skoly-veda-sport",
+          "stavby-a-bydleni",
           "doprava"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "mistni-rozvoj",
           "skolstvi",
+          "mistni-rozvoj",
           "doprava"
         ],
         "ministerstvaOrientacni": true,
@@ -54821,18 +56604,18 @@
       },
       "594/2004 Sb.": {
         "obory": [
-          "urady-a-obce",
-          "dane-finance-sporeni"
+          "dane-finance-sporeni",
+          "urady-a-obce"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "vnitro",
-          "finance"
+          "finance",
+          "vnitro"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "verejna-sprava",
-          "rozpoctovy"
+          "rozpoctovy",
+          "verejna-sprava"
         ],
         "vyboryOrientacni": true
       },
@@ -55205,18 +56988,18 @@
       },
       "78/2004 Sb.": {
         "obory": [
-          "zdravi-a-leky",
-          "priroda-voda-ovzdusi"
+          "priroda-voda-ovzdusi",
+          "zdravi-a-leky"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zdravotnictvi",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zdravotnictvi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zdravotnictvi",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zdravotnictvi"
         ],
         "vyboryOrientacni": true
       },
@@ -55366,6 +57149,26 @@
         ],
         "vyboryOrientacni": true
       },
+      "99/1963 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost",
+          "zdravi-a-leky",
+          "telefony-a-internet"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost",
+          "zdravotnictvi",
+          "prumysl-a-obchod"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni",
+          "zdravotnictvi",
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "99/1992 Sb.": {
         "obory": [
           "stavby-a-bydleni",
@@ -55438,7 +57241,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-23",
+    "datum": "2026-12-25",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
@@ -55462,6 +57265,8 @@
   "pouziti_stav": {
     "minulost": 74,
     "nejiste": 73,
-    "znovu_posoudit": []
+    "znovu_posoudit": [
+      "174/1991 Sb."
+    ]
   }
 }
