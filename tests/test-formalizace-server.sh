@@ -21,6 +21,7 @@ printf '#!/bin/bash\nexit 127\n' > "$TMP/home/.orbstack/bin/nohup"
 cat > "$TMP/formalizace.sh" <<EOF
 #!/bin/bash
 echo "\${1:-predpis} \${PREDPIS:-sam}" >> "$TMP/volani"
+echo "\$PRAVO_TMP" > "$TMP/pravo-tmp"
 echo "model \${FORMALIZACE_MODEL:-vychozi} \${REVIZE_MODEL:-vychozi}" >> "$TMP/volani"
 echo "kostra \${PRAVO_KOSTRA:-neni}" >> "$TMP/volani"
 promenna="DUVOD_\$PREDPIS"
@@ -29,9 +30,11 @@ EOF
 printf '#!/bin/bash\necho "fronta $*" >> "%s/volani"\n[ -n "$PRIDAT" ] && cp "$PRIDAT" "%s/predpisy.json"\nexit ${FRONTA_KOD:-0}\n' "$TMP" "$TMP" > "$TMP/fronta.sh"; chmod +x "$TMP/fronta.sh"
 chmod +x "$TMP/home/.orbstack/bin/"* "$TMP/formalizace.sh"
 
+printf '#!/bin/bash\n[ -z "$PROSTOR_CHYBA" ] || { echo "$PROSTOR_CHYBA" >&2; exit 1; }\necho /prostor/tmp\n' > "$TMP/prostor.sh"; chmod +x "$TMP/prostor.sh"
+
 spust() {
     echo "$1" > "$TMP/predpisy.json"; : > "$TMP/volani"
-    HOME="$TMP/home" FORMALIZACE_FRONTA="$TMP/fronta.sh" ZAKONY_SOUBOR=zakony.json FORMALIZACE_HLASENI="$TMP/hlaseni" FORMALIZACE_SKRIPT="$TMP/formalizace.sh" PREDPISY_SOUBOR="$TMP/predpisy.json" "${@:2}" \
+    HOME="$TMP/home" PROSTOR_SKRIPT="$TMP/prostor.sh" FORMALIZACE_FRONTA="$TMP/fronta.sh" ZAKONY_SOUBOR=zakony.json FORMALIZACE_HLASENI="$TMP/hlaseni" FORMALIZACE_SKRIPT="$TMP/formalizace.sh" PREDPISY_SOUBOR="$TMP/predpisy.json" "${@:2}" \
         server/formalizace-server.sh > "$TMP/vystup"
 }
 
@@ -114,6 +117,14 @@ echo "{\"vyjimky_opakovano\":$(date +%s)}" > "$TMP/home/.local/state/pravo-lean/
 mkdir -p "$TMP/c"; touch "$TMP/c/zverejnit.json"
 spust "$HOTOVE" env; sleep 1
 over "odložený a čerstvě zkoušený předpis nezdrží další" "vyjimky c" "$(grep '^vyjimky' "$TMP/volani" | paste -sd'|' -)"
+
+spust '[{"slozka":"b","formalizovat":true}]' env
+over "převod dostane dočasnou složku ve vlastním prostoru" "/prostor/tmp" "$(cat "$TMP/pravo-tmp")"
+rm -f "$TMP/hlaseni"
+spust '[{"slozka":"b","formalizovat":true}]' env PROSTOR_CHYBA="zbývá jen 1 GB"
+over "bez místa se nic nespustí" "" "$(grep -vE "^orbctl status" "$TMP/volani")"
+over "bez místa přijde hlášení s důvodem" "1" "$(grep -c 'zbývá jen 1 GB' "$TMP/hlaseni")"
+over "důvod je i ve výstupu" "bez_prostoru" "$(jq -r .duvod "$TMP/vystup")"
 
 echo "formalizace na serveru: $ok v pořádku, $chyb chyb"
 [ "$chyb" -eq 0 ]

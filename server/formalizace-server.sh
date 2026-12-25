@@ -62,6 +62,17 @@ if [ -n "$(cekajici)" ]; then
     if [ "$kvota" -eq 0 ] && [ -z "$cerstve" ]; then ohlas stani "už tři hodiny nic nepřibylo, i když fronta není prázdná a nečeká se na kvótu"; fi
 fi
 
+# Dočasné soubory modelu jdou do vlastního prostoru s pevnou velikostí mimo systémový disk. Bez něj, nebo když dochází
+# místo, se nic nového nespouští. Běžící převody čekají před dalším dotazem samy (src/Misto.cs).
+CHYBA="$STAVY/prostor.chyba"
+if ! PRAVO_TMP="$("${PROSTOR_SKRIPT:-$REPO/server/prostor.sh}" 2> "$CHYBA")"; then
+    duvod="$(tail -1 "$CHYBA")"
+    echo "[$(date '+%F %T')] převody čekají na místo: $duvod" >> "$LOG"
+    ohlas prostor "převody čekají, $duvod"
+    jq -nc '{notify: false, text: "", duvod: "bez_prostoru"}'; exit 0
+fi
+export PRAVO_TMP
+
 # Běží vždy jen jedna instance: kontrola nálezů velkého zákona trvá déle než rozestup spouštění.
 ZAMEK="$STAVY/formalizace-server.pid"
 if ! (set -o noclobber; echo $$ > "$ZAMEK") 2>/dev/null; then

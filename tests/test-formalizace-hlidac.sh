@@ -27,5 +27,9 @@ over "dvě nová hlášení v jedné zprávě" "Formalizace (B): selhání. Form
 v="$(HLASENI_SOUBOR="$TMP/neni.jsonl" HLIDAC_STAV="$TMP/stav2.json" BEZ_STAHOVANI=1 server/formalizace-hlidac.sh)"
 over "nedostupné hlášení nic nehlásí" "false" "$(jq -r .notify <<< "$v")"
 
+mkdir "$TMP/bin"; printf '#!/bin/bash\necho "$*" >> "%s/ssh"\n' "$TMP" > "$TMP/bin/ssh"; printf '#!/bin/bash\nexit 0\n' > "$TMP/bin/rsync"; chmod +x "$TMP/bin/"*
+PATH="$TMP/bin:$PATH" HOME="$TMP" HLASENI_SOUBOR="$TMP/hlaseni.jsonl" HLIDAC_STAV="$TMP/stav.json" server/formalizace-hlidac.sh > /dev/null 2>&1
+over "připojí na serveru pracovní prostor" "1" "$(grep -c 'formalizace-prace/server/prostor.sh' "$TMP/ssh")"
+
 echo "hlídač formalizace: $ok v pořádku, $chyb chyb"
 [ "$chyb" -eq 0 ]

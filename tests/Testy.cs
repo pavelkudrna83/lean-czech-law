@@ -1181,6 +1181,11 @@ public static class Testy
             Rovno(true, Llm.ClaudeArgumenty(Guid.Empty, pokracovani: true, "opus").Contains("--resume"), "oprava po bráně pokračuje ve stejném sezení");
             Rovno("""{"name":"k","prompt":"p","model":"opus"}""", Llm.TeloDotazu("k", "p", "opus", bezNastroju: false, cwd: null).ToJsonString(), "dotaz na ClaudePool s nástroji jako dřív");
             Rovno("""{"name":"k","prompt":"p","model":"opus","noTools":true,"cwd":"/x"}""", Llm.TeloDotazu("k", "p", "opus", bezNastroju: true, cwd: "/x").ToJsonString(), "dotaz na ClaudePool bez nástrojů a s vlastní pracovní složkou");
+            Rovno("""{"name":"k","prompt":"p","model":"opus","tempDir":"/t"}""", Llm.TeloDotazu("k", "p", "opus", bezNastroju: false, cwd: null, tmp: "/t").ToJsonString(), "dotaz na ClaudePool s vlastní dočasnou složkou");
+            Rovno<string?>(null, Misto.Posud(5L << 30, 20L << 30, 2, 10), "místa je dost");
+            Rovno("pracovní prostor není připojený", Misto.Posud(null, 20L << 30, 2, 10), "nepřipojený prostor převod zastaví");
+            Rovno("na systémovém disku zbývá 9 GB, práh 10 GB", Misto.Posud(5L << 30, 9L << 30, 2, 10), "plný systémový disk převod zastaví");
+            Rovno("v pracovním prostoru zbývá 1 GB, práh 2 GB", Misto.Posud(1L << 30, 20L << 30, 2, 10), "plný prostor převod zastaví");
             var ok = Llm.ZClaudeJson("""{"type":"result","is_error":false,"result":"{\"flowbiz\": \"x\"}","session_id":"s"}""");
             Rovno("200|{\"flowbiz\": \"x\"}", $"{ok.Status}|{ok.Text}", "odpověď Claude Code");
             Rovno(500, Llm.ZClaudeJson("""{"type":"result","is_error":true,"result":"limit"}""").Status, "chyba Claude Code");

@@ -30,6 +30,7 @@
 #:include Llm.cs
 #:include Rozhovor.cs
 #:include Brzda.cs
+#:include Misto.cs
 #:include Fronta.cs
 #:include Predpisy.cs
 #:include Delegovani.cs

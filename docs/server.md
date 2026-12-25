@@ -154,6 +154,17 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
   jeho naběhnutí pošle hned znovu a do počtu opakování se nepočítá.
 - Po posledním kusu skript pustí `zverejni` (kontrola nálezů druhým modelem do `zverejnit.json`), přijaté kusy
   a moduly zkopíruje do `kod/` a předpis obarví. Denní běh pak nálezy předá webu v `pravo-souhrn.json`.
+- Dočasné soubory modelu mají vlastní prostor s pevnou velikostí 20 GB (`server/prostor.sh`): diskový obraz
+  `/Volumes/photos/.pravo-prostor/pravo.sparsebundle` připojený do `/Users/server/pravo-lean/prostor`. Na systémovém
+  disku je jen kód a rozdělané kusy. Skript obraz při každém běhu připojí, uklidí složky starší než den a vrátí cestu,
+  kterou převod v `PRAVO_TMP` posílá ClaudePoolu jako `tempDir`. Když v prostoru zbývají méně než 2 GB, na systémovém
+  disku méně než 10 GB nebo obraz není připojený, nic nového se nespustí, běžící převody před dalším dotazem počkají
+  (`src/Misto.cs`) a přijde hlášení. Po restartu
+  serveru obraz připojí `server-ctl.sh` nebo nejpozději do hodiny laptopový hlídač, protože serverové n8n nemá
+  v macOS přístup k externím diskům. Jeden soubor od modelu smí mít nejvýš 2 GB (`MaxFileSizeMb` v ClaudePoolu).
+- Obraz rozlišuje velikost písmen. Systémový disk ne, a 25. 12. 2026 na něm model při opravě kusu 44b zákona 134/2016
+  skládal `T.lean` z `t.lean`, což byl tentýž soubor. Rostl sám do sebe na 38,7 GB, zaplnil disk a zastavil i OrbStack.
+  Pozor, `mktemp` v macOS ignoruje `TMPDIR`, proto ho ClaudePool u dotazů s `tempDir` nahrazuje vlastním.
 - Hlášení (hotový předpis, selhání nejvýš jednou za den) jdou do `/Users/server/pravo-lean/formalizace-hlaseni.jsonl`.
   Laptopové n8n flow `Pravo.Formalizace` každou hodinu spustí `server/formalizace-hlidac.sh`, který nová hlášení pošle
   iMessagem a stáhne výsledky (`formalizace/` a moduly `lean/Pravo/`) do pracovního stromu repa ke commitu.

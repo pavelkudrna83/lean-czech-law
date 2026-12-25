@@ -61,7 +61,7 @@ public static class Brzda
     }
 
     /// <summary>
-    /// Počká, dokud je kvóta nad prahem. Ptá se každých pět minut, protože okna mohou hlásit i jiné dotazy do ClaudePoolu.
+    /// Počká, dokud chybí místo na disku (<see cref="Misto"/>) nebo je kvóta nad prahem. Na kvótu se ptá každých pět minut, protože okna mohou hlásit i jiné dotazy do ClaudePoolu.
     /// Když má kvóta místo, ustoupí ještě přihlášené vývojové úloze (<see cref="Prednost"/>).
     /// Stav hlásí přes <paramref name="stav"/> při každé změně textu. Vrací, jestli se čekalo.
     /// </summary>
@@ -72,6 +72,19 @@ public static class Brzda
         string? posledni = null;
         while (true)
         {
+            if (Misto.Chybi() is { } chybi)
+            {
+                cekalo = true;
+                var duvod = $"čeká na místo na disku ({chybi})";
+                if (duvod != posledni)
+                {
+                    Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] brzda: {duvod}");
+                    stav?.Invoke(duvod);
+                    posledni = duvod;
+                }
+                Thread.Sleep(rozestup ?? TimeSpan.FromMinutes(1));
+                continue;
+            }
             var v = Posud(Limity(http, url), DateTimeOffset.Now, PrahDen, PrahNoc, PrahTyden);
             DateTimeOffset? ustupujeDo = null;
             if (Prednost.Vyvoj)

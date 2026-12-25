@@ -7,6 +7,8 @@
 # 2. Přečte hlášení, která serverová formalizace připsala do formalizace-hlaseni.jsonl, a ta, která ještě
 #    neodešla, spojí do jedné zprávy.
 #
+# 3. Připojí na serveru pracovní prostor převodu (server/prostor.sh), když po restartu chybí.
+#
 # Vypíše jeden JSON objekt {notify, text, duvod}. Nedostupný server se nehlásí, ten hlídá TrayApp.
 # Proměnné: SERVER, HLASENI_SOUBOR (místní soubor hlášení místo serveru, pro testy), HLIDAC_STAV, BEZ_STAHOVANI=1.
 set -uo pipefail
@@ -28,6 +30,9 @@ else
 fi
 
 if [ "${BEZ_STAHOVANI:-0}" != "1" ]; then
+    # Serverové n8n nemá v macOS přístup k externím diskům, takže pracovní prostor převodu po restartu serveru sám
+    # nepřipojí. Přes SSH to jde. Připojenému prostoru volání jen uklidí staré složky.
+    "${SSH[@]}" "$PRACE/server/prostor.sh" 2>&1 > /dev/null | sed "s/^/[$(date '+%F %T')] hlídač: /" >> "$LOG"
     moduly="$(jq -r '.[] | select(.formalizovat == true) | .modul' "$REPO/formalizace/predpisy.json" | sort -u)"
     if rsync -a --update -e "ssh -o BatchMode=yes -o ConnectTimeout=10" --exclude '*.pid' \
             "$SERVER:$PRACE/formalizace/" "$REPO/formalizace/" >/dev/null 2>&1; then
