@@ -1,6 +1,6 @@
 {
-  "vygenerovano": "2026-12-26T07:39:08",
-  "datum_stavu": "2026-12-26",
+  "vygenerovano": "2026-12-27T07:38:43",
+  "datum_stavu": "2026-12-27",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
@@ -56,7 +56,7 @@
   },
   "vylouceno": {
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22004,
-    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19349,
+    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19350,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
     "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16039,
     "citace z textu: cílový předpis nemá v datech osnovu": 9937,
@@ -3720,11 +3720,11 @@
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/0000-00-00",
+        "eli": "/eli/cz/sb/1991/174/1991-05-24",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -3834,26 +3834,26 @@
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "",
-        "text": "",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
-        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
-        "podle": "zmena"
+        "ustanoveni": "§ 2",
+        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
+        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
+        "podle": "text"
       }
     },
     {
       "id": "N132D3788",
       "kategorie": "odkaz_na_zruseny_predpis",
-      "stupen": "overeny",
+      "stupen": "pravdepodobny",
       "zdroj": {
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/0000-00-00",
+        "eli": "/eli/cz/sb/1991/174/1991-05-24",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -3879,10 +3879,6 @@
       "lean": {
         "veta": "Pravo.Gen.n132d3788",
         "tvrzeni": "Předpis 100/1988 Sb. je mezi zrušenými předpisy."
-      },
-      "overeni": {
-        "verdikt": "spravne",
-        "duvod": "Nařízení odkazuje na zákon o sociálním zabezpečení zrušený v roce 2012, celé nařízení je přežité."
       },
       "reseni": "nikdo",
       "faze": "nikdo",
@@ -3967,11 +3963,11 @@
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "",
-        "text": "",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
-        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
-        "podle": "zmena"
+        "ustanoveni": "§ 2",
+        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
+        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
+        "podle": "text"
       }
     },
     {
@@ -11697,11 +11693,11 @@
         "citace": "282/2006 Sb.",
         "nazev": "Vyhláška, kterou se stanoví vzor služebního průkazu",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2006/282/2006-06-09",
+        "eli": "/eli/cz/sb/2006/282/0000-00-00",
         "kotva": "par_1",
         "ustanoveni": "§ 1",
         "text": "Vzor služebního průkazu, kterým se prokazují zaměstnanci Ministerstva financí, pověření k výkonu činností podle zákona č. 69/2006 Sb., o provádění mezinárodních sankcí, a podle zákona č. 61/1996 Sb., o některých opatřeních proti legalizaci výnosů z trestné činnosti a o změně a doplnění souvisejících zákonů, je uveden v příloze této vyhlášky.",
-        "url": "https://e-sbirka.gov.cz/sb/2006/282/2006-06-09#par_1"
+        "url": "https://e-sbirka.gov.cz/sb/2006/282/0000-00-00#par_1"
       },
       "cil": {
         "citace": "61/1996 Sb.",
@@ -52231,12 +52227,12 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-26"
+    "datum_stavu": "2026-12-27"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
-      "zkontrolovano": 30,
-      "spravne": 20,
+      "zkontrolovano": 29,
+      "spravne": 19,
       "zamerne": 9,
       "chyba_dat": 0,
       "nejiste": 1
@@ -52281,7 +52277,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-26",
+    "datum_dat": "2026-12-27",
     "projednavanych_navrhu": 145,
     "menenych_predpisu": 109,
     "nalezu_s_navrhem": 92,
@@ -52595,6 +52591,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "100/1961 Sb.": {
+        "obory": [
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zahranicni"
+        ],
+        "vyboryOrientacni": true
+      },
       "100/2001 Sb.": {
         "obory": [
           "stavby-a-bydleni",
@@ -52658,6 +52668,20 @@
         "vybory": [
           "hospodarsky",
           "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
+      "104/2023 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi"
         ],
         "vyboryOrientacni": true
       },
@@ -52768,6 +52792,23 @@
         ],
         "vyboryOrientacni": true
       },
+      "108/2009 Sb.": {
+        "obory": [
+          "obrana",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "obrana",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "obrana",
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "108/2011 Sb.": {
         "obory": [
           "podnikani-a-spotrebitele"
@@ -52841,6 +52882,26 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "110/2007 Sb.": {
+        "obory": [
+          "skoly-veda-sport",
+          "zdravi-a-leky",
+          "telefony-a-internet"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "skolstvi",
+          "zdravotnictvi",
+          "prumysl-a-obchod"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "vzdelavani",
+          "zdravotnictvi",
+          "hospodarsky"
         ],
         "vyboryOrientacni": true
       },
@@ -52918,6 +52979,23 @@
           "zivotni-prostredi"
         ],
         "vyboryOrientacni": false
+      },
+      "114/1993 Sb.": {
+        "obory": [
+          "obrana",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "obrana",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "obrana",
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
       },
       "114/1995 Sb.": {
         "obory": [
@@ -53036,6 +53114,14 @@
         ],
         "vyboryOrientacni": true
       },
+      "12/1946 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
       "12/1997 Sb.": {
         "obory": [
           "doprava"
@@ -53108,6 +53194,14 @@
           "media-a-kultura",
           "rozpoctovy"
         ],
+        "vyboryOrientacni": true
+      },
+      "122/1985 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
         "vyboryOrientacni": true
       },
       "122/2016 Sb.": {
@@ -53212,6 +53306,26 @@
         "vybory": [],
         "vyboryOrientacni": true
       },
+      "127/1991 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost",
+          "urady-a-obce",
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost",
+          "vnitro",
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni",
+          "verejna-sprava",
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
       "127/2005 Sb.": {
         "obory": [
           "soudy-a-spravedlnost",
@@ -53241,6 +53355,20 @@
           "obrana",
           "zivotni-prostredi",
           "zahranicni"
+        ],
+        "vyboryOrientacni": true
+      },
+      "128/1991 Sb.": {
+        "obory": [
+          "priroda-voda-ovzdusi"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zivotni-prostredi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
       },
@@ -53286,6 +53414,14 @@
         "vybory": [
           "rozpoctovy"
         ],
+        "vyboryOrientacni": true
+      },
+      "13/1922 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
         "vyboryOrientacni": true
       },
       "13/1997 Sb.": {
@@ -53345,6 +53481,34 @@
         ],
         "vyboryOrientacni": true
       },
+      "131/1991 Sb.": {
+        "obory": [
+          "zemedelstvi-a-lesy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zemedelstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zemedelsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "131/2002 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni"
+        ],
+        "vyboryOrientacni": true
+      },
       "132/2006 Sb.": {
         "obory": [
           "kultura-a-media"
@@ -53384,6 +53548,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "135/1920 Sb.": {
+        "obory": [
+          "skoly-veda-sport"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "skolstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "vzdelavani"
         ],
         "vyboryOrientacni": true
       },
@@ -53442,6 +53620,23 @@
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "136/2021 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
           "socialni-politika"
         ],
         "vyboryOrientacni": true
@@ -53537,6 +53732,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "14/1993 Sb.": {
+        "obory": [
+          "podnikani-a-spotrebitele"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "14/2026 Sb.": {
         "obory": [
           "davky-duchody-prace",
@@ -53609,6 +53818,23 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "zemedelsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "148/1947 Sb.": {
+        "obory": [
+          "urady-a-obce",
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro",
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava",
+          "zahranicni"
         ],
         "vyboryOrientacni": true
       },
@@ -53727,7 +53953,23 @@
         ],
         "vyboryOrientacni": false
       },
+      "156/1925 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
       "156/1926 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "157/1994 Sb.": {
         "obory": [],
         "oboryOrientacni": false,
         "ministerstva": [],
@@ -53804,6 +54046,23 @@
           "ustavne-pravni"
         ],
         "vyboryOrientacni": false
+      },
+      "160/2021 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
       },
       "161/1993 Sb.": {
         "obory": [
@@ -53923,6 +54182,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "166/2004 Sb.": {
+        "obory": [
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "167/1946 Sb.": {
         "obory": [
           "davky-duchody-prace",
@@ -53938,6 +54211,14 @@
           "socialni-politika",
           "media-a-kultura"
         ],
+        "vyboryOrientacni": true
+      },
+      "168/1924 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
         "vyboryOrientacni": true
       },
       "168/1947 Sb.": {
@@ -53982,6 +54263,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "169/1982 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "169/1990 Sb.": {
         "obory": [
           "policie-a-hasici"
@@ -53993,6 +54288,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "bezpecnost"
+        ],
+        "vyboryOrientacni": true
+      },
+      "172/1947 Sb.": {
+        "obory": [
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zahranicni"
         ],
         "vyboryOrientacni": true
       },
@@ -54196,6 +54505,42 @@
         ],
         "vyboryOrientacni": true
       },
+      "183/1950 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
+      "184/1980 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "185/1980 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "186/2016 Sb.": {
         "obory": [
           "dane-finance-sporeni"
@@ -54274,6 +54619,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "190/1992 Sb.": {
+        "obory": [
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
       "190/2004 Sb.": {
         "obory": [
           "dane-finance-sporeni"
@@ -54333,6 +54692,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "191/2012 Sb.": {
+        "obory": [
+          "telefony-a-internet"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "191/2020 Sb.": {
         "obory": [
           "soudy-a-spravedlnost",
@@ -54367,6 +54740,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "193/1992 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": true
+      },
       "193/2019 Sb.": {
         "obory": [
           "soudy-a-spravedlnost"
@@ -54378,6 +54765,23 @@
         "ministerstvaOrientacni": false,
         "vybory": [
           "ustavne-pravni"
+        ],
+        "vyboryOrientacni": true
+      },
+      "194/1949 Sb.": {
+        "obory": [
+          "urady-a-obce",
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro",
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava",
+          "zahranicni"
         ],
         "vyboryOrientacni": true
       },
@@ -54484,6 +54888,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "20/1993 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
       "206/1947 Sb.": {
         "obory": [
           "mezinarodni-smlouvy"
@@ -54495,6 +54913,29 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "zahranicni"
+        ],
+        "vyboryOrientacni": true
+      },
+      "206/2005 Sb.": {
+        "obory": [
+          "podnikani-a-spotrebitele",
+          "skoly-veda-sport",
+          "kultura-a-media",
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod",
+          "skolstvi",
+          "kultura",
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky",
+          "vzdelavani",
+          "media-a-kultura",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -54526,6 +54967,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "210/2020 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": true
+      },
       "212/1946 Sb.": {
         "obory": [
           "davky-duchody-prace"
@@ -54537,6 +54992,34 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "212/2000 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "213/1919 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
         ],
         "vyboryOrientacni": true
       },
@@ -54553,6 +55036,68 @@
         "vybory": [
           "zemedelsky",
           "zdravotnictvi"
+        ],
+        "vyboryOrientacni": true
+      },
+      "213/2011 Sb.": {
+        "obory": [
+          "policie-a-hasici",
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro",
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "bezpecnost",
+          "zahranicni"
+        ],
+        "vyboryOrientacni": true
+      },
+      "214/1919 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
+      "214/2002 Sb.": {
+        "obory": [
+          "kultura-a-media",
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "kultura",
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "media-a-kultura",
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "214/2004 Sb.": {
+        "obory": [
+          "skoly-veda-sport"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "skolstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "vzdelavani"
         ],
         "vyboryOrientacni": true
       },
@@ -54670,6 +55215,37 @@
         ],
         "vyboryOrientacni": true
       },
+      "223/1994 Sb.": {
+        "obory": [
+          "podnikani-a-spotrebitele",
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod",
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky",
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "223/2016 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "228/2008 Sb.": {
         "obory": [
           "zdravi-a-leky",
@@ -54684,6 +55260,20 @@
         "vybory": [
           "zdravotnictvi",
           "zemedelsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "228/2020 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi"
         ],
         "vyboryOrientacni": true
       },
@@ -54912,6 +55502,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "245/2000 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "245/2004 Sb.": {
         "obory": [
           "zemedelstvi-a-lesy"
@@ -55000,6 +55604,37 @@
         ],
         "vyboryOrientacni": true
       },
+      "247/2020 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": true
+      },
+      "248/2020 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "249/2020 Sb.": {
         "obory": [
           "skoly-veda-sport",
@@ -55065,6 +55700,34 @@
         ],
         "vyboryOrientacni": true
       },
+      "251/1946 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": true
+      },
+      "255/2020 Sb.": {
+        "obory": [
+          "zdravi-a-leky"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi"
+        ],
+        "vyboryOrientacni": true
+      },
       "256/2004 Sb.": {
         "obory": [
           "priroda-voda-ovzdusi",
@@ -55113,6 +55776,29 @@
           "ustavne-pravni",
           "hospodarsky",
           "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "26/2022 Sb.": {
+        "obory": [
+          "skoly-veda-sport",
+          "zdravi-a-leky",
+          "policie-a-hasici",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "skolstvi",
+          "zdravotnictvi",
+          "vnitro",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "vzdelavani",
+          "zdravotnictvi",
+          "bezpecnost",
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -55177,6 +55863,20 @@
           "bezpecnost",
           "obrana",
           "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "261/2024 Sb.": {
+        "obory": [
+          "skoly-veda-sport"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "skolstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "vzdelavani"
         ],
         "vyboryOrientacni": true
       },
@@ -55252,6 +55952,20 @@
         "vybory": [
           "bezpecnost",
           "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "270/1991 Sb.": {
+        "obory": [
+          "zemedelstvi-a-lesy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zemedelstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zemedelsky"
         ],
         "vyboryOrientacni": true
       },
@@ -55389,6 +56103,23 @@
         ],
         "vyboryOrientacni": true
       },
+      "282/1991 Sb.": {
+        "obory": [
+          "priroda-voda-ovzdusi",
+          "zemedelstvi-a-lesy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zivotni-prostredi",
+          "zemedelstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zivotni-prostredi",
+          "zemedelsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "282/2006 Sb.": {
         "obory": [
           "dane-finance-sporeni"
@@ -55427,6 +56158,20 @@
         "oboryOrientacni": false,
         "ministerstva": [
           "mistni-rozvoj"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
+      "288/1990 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
@@ -55506,6 +56251,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "297/1991 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "297/2010 Sb.": {
         "obory": [
           "doprava"
@@ -55520,6 +56279,23 @@
         ],
         "vyboryOrientacni": true
       },
+      "298/1990 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost",
+          "kultura-a-media"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost",
+          "kultura"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni",
+          "media-a-kultura"
+        ],
+        "vyboryOrientacni": true
+      },
       "298/2022 Sb.": {
         "obory": [
           "soudy-a-spravedlnost"
@@ -55531,6 +56307,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "ustavne-pravni"
+        ],
+        "vyboryOrientacni": true
+      },
+      "3/1993 Sb.": {
+        "obory": [
+          "policie-a-hasici"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "bezpecnost"
         ],
         "vyboryOrientacni": true
       },
@@ -55559,6 +56349,37 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
+      "301/2020 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
+      "305/1999 Sb.": {
+        "obory": [
+          "policie-a-hasici"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "bezpecnost"
         ],
         "vyboryOrientacni": true
       },
@@ -55701,6 +56522,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "ustavne-pravni"
+        ],
+        "vyboryOrientacni": true
+      },
+      "318/1991 Sb.": {
+        "obory": [
+          "priroda-voda-ovzdusi"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zivotni-prostredi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
       },
@@ -56095,6 +56930,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "36/1993 Sb.": {
+        "obory": [
+          "telefony-a-internet"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "36/2019 Sb.": {
         "obory": [
           "urady-a-obce",
@@ -56358,6 +57207,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "38/1959 Sb.": {
+        "obory": [
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zahranicni"
+        ],
+        "vyboryOrientacni": true
+      },
       "380/2022 Sb.": {
         "obory": [
           "telefony-a-internet"
@@ -56369,6 +57232,20 @@
         "ministerstvaOrientacni": false,
         "vybory": [
           "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "381/2015 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -56552,6 +57429,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "404/2000 Sb.": {
+        "obory": [
+          "skoly-veda-sport"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "skolstvi"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "vzdelavani"
+        ],
+        "vyboryOrientacni": true
+      },
       "406/2000 Sb.": {
         "obory": [
           "priroda-voda-ovzdusi"
@@ -56612,6 +57503,23 @@
         ],
         "vyboryOrientacni": true
       },
+      "41/1953 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost",
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost",
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni",
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
       "415/2012 Sb.": {
         "obory": [
           "priroda-voda-ovzdusi"
@@ -56644,18 +57552,18 @@
       },
       "417/2004 Sb.": {
         "obory": [
-          "priroda-voda-ovzdusi",
-          "davky-duchody-prace"
+          "davky-duchody-prace",
+          "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zivotni-prostredi",
-          "prace-a-socialni-veci"
+          "prace-a-socialni-veci",
+          "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zivotni-prostredi",
-          "socialni-politika"
+          "socialni-politika",
+          "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
       },
@@ -56816,6 +57724,23 @@
         ],
         "vyboryOrientacni": false
       },
+      "428/1990 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost",
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost",
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni",
+          "verejna-sprava"
+        ],
+        "vyboryOrientacni": true
+      },
       "428/2001 Sb.": {
         "obory": [
           "zemedelstvi-a-lesy",
@@ -56883,22 +57808,22 @@
         "obory": [
           "priroda-voda-ovzdusi",
           "telefony-a-internet",
-          "davky-duchody-prace",
-          "mezinarodni-smlouvy"
+          "mezinarodni-smlouvy",
+          "davky-duchody-prace"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
           "zivotni-prostredi",
           "prumysl-a-obchod",
-          "prace-a-socialni-veci",
-          "zahranici"
+          "zahranici",
+          "prace-a-socialni-veci"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
           "zivotni-prostredi",
           "hospodarsky",
-          "socialni-politika",
-          "zahranicni"
+          "zahranicni",
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -57126,6 +58051,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "469/2020 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
+        ],
+        "vyboryOrientacni": true
+      },
       "471/1990 Sb.": {
         "obory": [
           "urady-a-obce"
@@ -57209,6 +58148,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "zdravotnictvi"
+        ],
+        "vyboryOrientacni": true
+      },
+      "48/2004 Sb.": {
+        "obory": [
+          "davky-duchody-prace"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prace-a-socialni-veci"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -57772,12 +58725,43 @@
         ],
         "vyboryOrientacni": true
       },
+      "569/2020 Sb.": {
+        "obory": [
+          "zdravi-a-leky",
+          "policie-a-hasici"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zdravotnictvi",
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zdravotnictvi",
+          "bezpecnost"
+        ],
+        "vyboryOrientacni": true
+      },
       "57/1946 Sb.": {
         "obory": [],
         "oboryOrientacni": false,
         "ministerstva": [],
         "ministerstvaOrientacni": true,
         "vybory": [],
+        "vyboryOrientacni": true
+      },
+      "57/1957 Sb.": {
+        "obory": [
+          "mezinarodni-smlouvy"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "zahranici"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "zahranicni"
+        ],
         "vyboryOrientacni": true
       },
       "57/2012 Sb.": {
@@ -57791,6 +58775,23 @@
         "ministerstvaOrientacni": false,
         "vybory": [
           "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "572/1991 Sb.": {
+        "obory": [
+          "podnikani-a-spotrebitele",
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "prumysl-a-obchod",
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky",
+          "verejna-sprava"
         ],
         "vyboryOrientacni": true
       },
@@ -57899,20 +58900,34 @@
         ],
         "vyboryOrientacni": true
       },
-      "594/2004 Sb.": {
+      "593/1990 Sb.": {
         "obory": [
-          "urady-a-obce",
           "dane-finance-sporeni"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "vnitro",
           "finance"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "verejna-sprava",
           "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
+      "594/2004 Sb.": {
+        "obory": [
+          "dane-finance-sporeni",
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "finance",
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "rozpoctovy",
+          "verejna-sprava"
         ],
         "vyboryOrientacni": true
       },
@@ -58146,6 +59161,20 @@
         ],
         "vyboryOrientacni": true
       },
+      "69/2010 Sb.": {
+        "obory": [
+          "doprava"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "doprava"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
       "69/2014 Sb.": {
         "obory": [
           "policie-a-hasici"
@@ -58172,6 +59201,14 @@
         "vybory": [
           "zahranicni"
         ],
+        "vyboryOrientacni": true
+      },
+      "71/1924 Sb.": {
+        "obory": [],
+        "oboryOrientacni": false,
+        "ministerstva": [],
+        "ministerstvaOrientacni": true,
+        "vybory": [],
         "vyboryOrientacni": true
       },
       "71/2018 Sb.": {
@@ -58250,6 +59287,20 @@
         "vybory": [
           "hospodarsky",
           "zemedelsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "74/1946 Sb.": {
+        "obory": [
+          "urady-a-obce"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "vnitro"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "verejna-sprava"
         ],
         "vyboryOrientacni": true
       },
@@ -58413,6 +59464,23 @@
         "vybory": [
           "zemedelsky",
           "zivotni-prostredi"
+        ],
+        "vyboryOrientacni": true
+      },
+      "81/1992 Sb.": {
+        "obory": [
+          "kultura-a-media",
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "kultura",
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "media-a-kultura",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -58623,6 +59691,23 @@
         ],
         "vyboryOrientacni": true
       },
+      "95/1991 Sb.": {
+        "obory": [
+          "kultura-a-media",
+          "dane-finance-sporeni"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "kultura",
+          "finance"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "media-a-kultura",
+          "rozpoctovy"
+        ],
+        "vyboryOrientacni": true
+      },
       "95/2004 Sb.": {
         "obory": [
           "zdravi-a-leky"
@@ -58648,6 +59733,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "96/1991 Sb.": {
+        "obory": [
+          "kultura-a-media"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "kultura"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "media-a-kultura"
         ],
         "vyboryOrientacni": true
       },
@@ -58693,6 +59792,20 @@
         "ministerstvaOrientacni": true,
         "vybory": [
           "hospodarsky"
+        ],
+        "vyboryOrientacni": true
+      },
+      "98/1937 Sb.": {
+        "obory": [
+          "soudy-a-spravedlnost"
+        ],
+        "oboryOrientacni": false,
+        "ministerstva": [
+          "spravedlnost"
+        ],
+        "ministerstvaOrientacni": true,
+        "vybory": [
+          "ustavne-pravni"
         ],
         "vyboryOrientacni": true
       },
@@ -58805,7 +59918,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-26",
+    "datum": "2026-12-27",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
@@ -58829,8 +59942,6 @@
   "pouziti_stav": {
     "minulost": 74,
     "nejiste": 73,
-    "znovu_posoudit": [
-      "174/1991 Sb."
-    ]
+    "znovu_posoudit": []
   }
 }
