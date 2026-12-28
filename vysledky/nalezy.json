@@ -1,6 +1,6 @@
 {
-  "vygenerovano": "2026-12-27T07:38:43",
-  "datum_stavu": "2026-12-27",
+  "vygenerovano": "2026-12-28T07:38:55",
+  "datum_stavu": "2026-12-28",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
@@ -11693,11 +11693,11 @@
         "citace": "282/2006 Sb.",
         "nazev": "Vyhláška, kterou se stanoví vzor služebního průkazu",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2006/282/0000-00-00",
+        "eli": "/eli/cz/sb/2006/282/2006-06-09",
         "kotva": "par_1",
         "ustanoveni": "§ 1",
         "text": "Vzor služebního průkazu, kterým se prokazují zaměstnanci Ministerstva financí, pověření k výkonu činností podle zákona č. 69/2006 Sb., o provádění mezinárodních sankcí, a podle zákona č. 61/1996 Sb., o některých opatřeních proti legalizaci výnosů z trestné činnosti a o změně a doplnění souvisejících zákonů, je uveden v příloze této vyhlášky.",
-        "url": "https://e-sbirka.gov.cz/sb/2006/282/0000-00-00#par_1"
+        "url": "https://e-sbirka.gov.cz/sb/2006/282/2006-06-09#par_1"
       },
       "cil": {
         "citace": "61/1996 Sb.",
@@ -52227,7 +52227,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-27"
+    "datum_stavu": "2026-12-28"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -52277,7 +52277,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-27",
+    "datum_dat": "2026-12-28",
     "projednavanych_navrhu": 145,
     "menenych_predpisu": 109,
     "nalezu_s_navrhem": 92,
@@ -53660,8 +53660,8 @@
       "137/2004 Sb.": {
         "obory": [
           "zdravi-a-leky",
-          "zemedelstvi-a-lesy",
-          "priroda-voda-ovzdusi"
+          "priroda-voda-ovzdusi",
+          "zemedelstvi-a-lesy"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
@@ -53670,8 +53670,8 @@
         "ministerstvaOrientacni": false,
         "vybory": [
           "zdravotnictvi",
-          "zemedelsky",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zemedelsky"
         ],
         "vyboryOrientacni": true
       },
@@ -54198,18 +54198,18 @@
       },
       "167/1946 Sb.": {
         "obory": [
-          "davky-duchody-prace",
-          "kultura-a-media"
+          "kultura-a-media",
+          "davky-duchody-prace"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "prace-a-socialni-veci",
-          "kultura"
+          "kultura",
+          "prace-a-socialni-veci"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "socialni-politika",
-          "media-a-kultura"
+          "media-a-kultura",
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -55730,13 +55730,13 @@
       },
       "256/2004 Sb.": {
         "obory": [
-          "priroda-voda-ovzdusi",
-          "mezinarodni-smlouvy"
+          "mezinarodni-smlouvy",
+          "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zivotni-prostredi",
-          "zahranici"
+          "zahranici",
+          "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
@@ -57552,18 +57552,18 @@
       },
       "417/2004 Sb.": {
         "obory": [
-          "davky-duchody-prace",
-          "priroda-voda-ovzdusi"
+          "priroda-voda-ovzdusi",
+          "davky-duchody-prace"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "prace-a-socialni-veci",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "prace-a-socialni-veci"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "socialni-politika",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "socialni-politika"
         ],
         "vyboryOrientacni": true
       },
@@ -58916,18 +58916,18 @@
       },
       "594/2004 Sb.": {
         "obory": [
-          "dane-finance-sporeni",
-          "urady-a-obce"
+          "urady-a-obce",
+          "dane-finance-sporeni"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "finance",
-          "vnitro"
+          "vnitro",
+          "finance"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "rozpoctovy",
-          "verejna-sprava"
+          "verejna-sprava",
+          "rozpoctovy"
         ],
         "vyboryOrientacni": true
       },
@@ -59436,18 +59436,18 @@
       },
       "78/2004 Sb.": {
         "obory": [
-          "zdravi-a-leky",
-          "priroda-voda-ovzdusi"
+          "priroda-voda-ovzdusi",
+          "zdravi-a-leky"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zdravotnictvi",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zdravotnictvi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zdravotnictvi",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zdravotnictvi"
         ],
         "vyboryOrientacni": true
       },
@@ -59918,7 +59918,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-27",
+    "datum": "2026-12-28",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
