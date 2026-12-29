@@ -5,12 +5,16 @@ namespace PravoLean;
 /// <summary>
 /// Brzda kvóty Claude pro práci přes ClaudePool. Před každým dotazem se podívá na GET /limits (okno pěti hodin a týdenní
 /// okno, jak je naposledy hlásilo CLI) a když je okno nad prahem, počká na jeho obnovení. Přes den (7 až 23 h) smí
-/// pětihodinové okno do 80 %, v noci do 95 %, týdenní vždy do 80 %. Když ClaudePool okna nehlásí nebo neodpovídá,
-/// nebrzdí. PRAVO_BRZDA=0 brzdu vypne. Prahy jdou přepsat proměnnými BRZDA_DEN, BRZDA_NOC a BRZDA_TYDEN (podíl 0 až 1).
+/// pětihodinové okno do 80 %, v noci do 95 %, týdenní vždy do 80 %. Limit, který ClaudePool nezná
+/// nebo neodpovídá, převod zastaví. Po restartu ho ClaudePool zná až po prvním dotazu, proto mu brzda jeden malý pošle.
+/// PRAVO_BRZDA=0 brzdu vypne. Prahy jdou přepsat proměnnými BRZDA_DEN, BRZDA_NOC a BRZDA_TYDEN (podíl 0 až 1).
 /// </summary>
 public static class Brzda
 {
-    public sealed record Verdikt(bool Cekat, DateTimeOffset Do, string Duvod);
+    public sealed record Verdikt(bool Cekat, DateTimeOffset Do, string Duvod, bool Neznamy = false);
+
+    /// <summary>Po jaké době se neznámý limit zkouší zjistit znovu.</summary>
+    static readonly TimeSpan ZnovuNeznamy = TimeSpan.FromMinutes(5);
 
     static double Prah(string promenna, double vychozi) =>
         double.TryParse(Environment.GetEnvironmentVariable(promenna), System.Globalization.CultureInfo.InvariantCulture, out var p) ? p : vychozi;
@@ -22,14 +26,21 @@ public static class Brzda
     /// <summary>Den je od 7 do 23 hodin místního času, tehdy kvótu potřebuje Pavel.</summary>
     public static bool JeDen(DateTimeOffset ted) => ted.Hour is >= 7 and < 23;
 
-    /// <summary>Rozhodne z odpovědi /limits, jestli čekat a do kdy. Okno, jehož obnovení už proběhlo, nebrzdí.</summary>
+    /// <summary>Rozhodne z odpovědi /limits, jestli čekat a do kdy. Okno, jehož obnovení už proběhlo, nebrzdí, chybějící údaje ano.</summary>
     public static Verdikt Posud(JsonNode? limity, DateTimeOffset ted, double prahDen, double prahNoc, double prahTyden)
     {
         var prah5h = JeDen(ted) ? prahDen : prahNoc;
+        var okna = limity?["fiveHour"] is JsonObject || limity?["sevenDay"] is JsonObject;
+        var souhrn = !okna && limity?["utilization"]?.GetValue<double>() > 0;
+        if (limity?["hasData"]?.GetValue<bool>() != true || !(okna || souhrn))
+            return new Verdikt(true, ted + ZnovuNeznamy, "ClaudePool nehlásí stav limitu Claude", Neznamy: true);
         Verdikt? nejdele = null;
         void Okno(string jmeno, double prah, string popis)
         {
-            if (limity?[jmeno] is not JsonObject o) return;
+            if (limity[jmeno] is JsonObject o) Udaj(o, prah, popis);
+        }
+        void Udaj(JsonNode o, double prah, string popis)
+        {
             var vyuziti = o["utilization"]?.GetValue<double>() ?? 0;
             var obnova = DateTimeOffset.FromUnixTimeSeconds(o["resetsAt"]?.GetValue<long>() ?? 0);
             if (vyuziti < prah || obnova <= ted) return;
@@ -38,11 +49,12 @@ public static class Brzda
         }
         Okno("fiveHour", prah5h, "okno 5 h");
         Okno("sevenDay", prahTyden, "týdenní okno");
+        if (souhrn) Udaj(limity, Math.Min(prah5h, prahTyden), "limit Claude");
         return nejdele ?? new Verdikt(false, ted, "");
     }
 
     /// <summary>Text stavu pro průběh a živou stránku.</summary>
-    public static string Text(Verdikt v) =>
+    public static string Text(Verdikt v) => v.Neznamy ? $"čeká, {v.Duvod}" :
         $"čeká na obnovení kvóty Claude do {v.Do.ToLocalTime():d. M. HH:mm} ({v.Duvod})";
 
     static JsonNode? Limity(HttpClient http, string url)
@@ -55,13 +67,28 @@ public static class Brzda
         }
         catch (Exception e)
         {
-            Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] brzda: /limits neodpovídá ({e.GetType().Name}), pokračuju bez brzdy");
+            Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] brzda: /limits neodpovídá ({e.GetType().Name}), čekám");
             return null;
         }
     }
 
+    /// <summary>Pošle nejmenší možný dotaz, protože limit se ClaudePool dozví jen z odpovědi Claude. Neúspěch nevadí, limit zůstane neznámý.</summary>
+    static void Zeptej(HttpClient http, string url)
+    {
+        var jmeno = $"pravo-brzda-{Environment.ProcessId}";
+        Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] brzda: ClaudePool limit nezná, ptám se malým dotazem");
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromMinutes(2));
+            var telo = Llm.TeloDotazu(jmeno, "Odpověz jen: ok", "haiku", bezNastroju: true, cwd: null, Misto.Tmp).ToJsonString();
+            using var odp = http.PostAsync(url + "/query", new StringContent(telo, System.Text.Encoding.UTF8, "application/json"), cts.Token).Result;
+        }
+        catch (AggregateException e) { Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] brzda: dotaz na limit selhal ({e.GetBaseException().GetType().Name})"); }
+        Llm.Konec(http, url, jmeno);
+    }
+
     /// <summary>
-    /// Počká, dokud chybí místo na disku (<see cref="Misto"/>) nebo je kvóta nad prahem. Na kvótu se ptá každých pět minut, protože okna mohou hlásit i jiné dotazy do ClaudePoolu.
+    /// Počká, dokud chybí místo na disku (<see cref="Misto"/>) nebo je kvóta nad prahem či neznámá. Na kvótu se ptá každých pět minut, protože okna mohou hlásit i jiné dotazy do ClaudePoolu.
     /// Když má kvóta místo, ustoupí ještě přihlášené vývojové úloze (<see cref="Prednost"/>).
     /// Stav hlásí přes <paramref name="stav"/> při každé změně textu. Vrací, jestli se čekalo.
     /// </summary>
@@ -85,7 +112,13 @@ public static class Brzda
                 Thread.Sleep(rozestup ?? TimeSpan.FromMinutes(1));
                 continue;
             }
-            var v = Posud(Limity(http, url), DateTimeOffset.Now, PrahDen, PrahNoc, PrahTyden);
+            var limity = Limity(http, url);
+            var v = Posud(limity, DateTimeOffset.Now, PrahDen, PrahNoc, PrahTyden);
+            if (v.Neznamy && limity is not null)
+            {
+                Zeptej(http, url);
+                v = Posud(Limity(http, url), DateTimeOffset.Now, PrahDen, PrahNoc, PrahTyden);
+            }
             DateTimeOffset? ustupujeDo = null;
             if (Prednost.Vyvoj)
             {
@@ -103,6 +136,7 @@ public static class Brzda
                 posledni = text;
             }
             if (ustupujeDo is not null) { Thread.Sleep(rozestup ?? TimeSpan.FromSeconds(30)); continue; }
+            if (v.Neznamy) { Thread.Sleep(rozestup ?? ZnovuNeznamy); continue; }
             var zbyva = v.Do - DateTimeOffset.Now + TimeSpan.FromMinutes(1);
             Thread.Sleep(zbyva < TimeSpan.FromMinutes(5) ? (zbyva > TimeSpan.Zero ? zbyva : TimeSpan.FromSeconds(30)) : TimeSpan.FromMinutes(5));
         }

@@ -1507,8 +1507,17 @@ public static class Testy
             Rovno(obnovaTyden, tyden.Do.ToUnixTimeSeconds(), "plný týden čeká do obnovení týdne, ne jen 5h okna");
             Rovno(true, Brzda.Posud(Limity(0.1, obnova5h, 0.85, obnovaTyden), noc, 0.8, 0.95, 0.8).Cekat, "týden nad 80 % brzdí i v noci");
             Rovno(false, Brzda.Posud(Limity(0.99, den.AddMinutes(-1).ToUnixTimeSeconds(), 0.15, obnovaTyden), den, 0.8, 0.95, 0.8).Cekat, "okno po obnovení už nebrzdí");
-            Rovno(false, Brzda.Posud(System.Text.Json.Nodes.JsonNode.Parse("""{"utilization":0,"resetsAt":0,"hasData":false}"""), den, 0.8, 0.95, 0.8).Cekat, "bez údajů o oknech se nebrzdí");
-            Rovno(false, Brzda.Posud(null, den, 0.8, 0.95, 0.8).Cekat, "nedostupný ClaudePool nebrzdí");
+            System.Text.Json.Nodes.JsonNode Json(string s) => System.Text.Json.Nodes.JsonNode.Parse(s)!;
+            var neznamy = Brzda.Posud(Json("""{"utilization":0,"resetsAt":0,"hasData":false,"fiveHour":null,"sevenDay":null}"""), den, 0.8, 0.95, 0.8);
+            Rovno((true, true), (neznamy.Cekat, neznamy.Neznamy), "ClaudePool, který limit nezná, převod zastaví");
+            Rovno(true, neznamy.Do > den, "neznámý limit se zkouší znovu později");
+            Rovno(true, Brzda.Posud(null, den, 0.8, 0.95, 0.8) is { Cekat: true, Neznamy: true }, "nedostupný ClaudePool převod zastaví");
+            Rovno(true, Brzda.Posud(Json("""{"utilization":0,"resetsAt":0,"hasData":true,"fiveHour":null,"sevenDay":null}"""), den, 0.8, 0.95, 0.8).Neznamy, "hlášení bez čísel je neznámý limit");
+            Rovno(false, Brzda.Posud(Limity(0, obnova5h, 0, obnovaTyden), den, 0.8, 0.95, 0.8).Cekat, "okna na nule jsou známý limit");
+            var souhrn = Brzda.Posud(Json($$$"""{"utilization":0.85,"resetsAt":{{{obnovaTyden}}},"hasData":true,"fiveHour":null,"sevenDay":null}"""), den, 0.8, 0.95, 0.8);
+            Rovno((true, false), (souhrn.Cekat, souhrn.Neznamy), "bez oken brzdí souhrnný údaj");
+            Rovno("čeká, ClaudePool nehlásí stav limitu Claude", Brzda.Text(neznamy), "text neznámého limitu, nezačíná jako čekání na kvótu, takže ho hlídání stání po třech hodinách nahlásí");
+            Rovno("Správní řád: čeká, ClaudePool nehlásí stav limitu Claude", Live.Prave(Brzda.Text(neznamy), "Správní řád"), "neznámý limit je vidět na živé stránce");
             System.Text.Json.Nodes.JsonNode JenTyden(double tyden) => System.Text.Json.Nodes.JsonNode.Parse(
                 $$$"""{"utilization":{{{tyden.ToString(System.Globalization.CultureInfo.InvariantCulture)}}},"resetsAt":{{{obnovaTyden}}},"hasData":true,"fiveHour":null,"sevenDay":{"utilization":{{{tyden.ToString(System.Globalization.CultureInfo.InvariantCulture)}}},"resetsAt":{{{obnovaTyden}}},"status":"allowed"}}""")!;
             Rovno(false, Brzda.Posud(JenTyden(0.94), den, 0.8, 0.8, 0.95).Cekat, "chybějící 5h okno převod pod týdenním stropem nezablokuje");
@@ -1518,6 +1527,32 @@ public static class Testy
             Rovno(true, Brzda.Text(v).StartsWith("čeká na obnovení kvóty Claude do "), "text stavu");
             Rovno("Správní řád: čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)",
                 Live.Prave("čeká na obnovení kvóty Claude do 18. 12. 13:20 (okno 5 h 90 %, práh 80 %)", "Správní řád"), "čekání na kvótu je vidět na živé stránce");
+        });
+
+        Bezpecne("Brzda bez údaje o limitu", () =>
+        {
+            using var http = new HttpClient();
+            using (var pool = new FalesnyPool { ZnamyPoDotazu = 1 })
+            {
+                Rovno(false, Brzda.Pockej(http, pool.Url, null, TimeSpan.FromMilliseconds(50)), "po restartu ClaudePoolu stačí jeden malý dotaz a převod pokračuje bez čekání");
+                Rovno(1, pool.Dotazu, "na limit se ptá jedním dotazem");
+                Rovno(false, Brzda.Pockej(http, pool.Url, null, TimeSpan.FromMilliseconds(50)), "známý limit pod prahem nebrzdí");
+                Rovno(1, pool.Dotazu, "se známým limitem se zkušební dotaz neposílá");
+            }
+            using (var pool = new FalesnyPool { ZnamyPoDotazu = 3 })
+            {
+                var hlaseni = new List<string>();
+                Rovno(true, Brzda.Pockej(http, pool.Url, hlaseni.Add, TimeSpan.FromMilliseconds(50)), "dokud se limit nedozví, převod čeká a pak se sám rozjede");
+                Rovno(3, pool.Dotazu, "limit se zkouší zjistit opakovaně");
+                Seznam(["čeká, ClaudePool nehlásí stav limitu Claude"], hlaseni, "čekání se hlásí jednou");
+            }
+            using (var pool = new FalesnyPool { ZnamyPoDotazu = 1, Zije = false })
+            {
+                var ozije = Task.Run(() => { Thread.Sleep(400); pool.Zije = true; });
+                Rovno(true, Brzda.Pockej(http, pool.Url, null, TimeSpan.FromMilliseconds(50)), "na nedostupný ClaudePool se čeká");
+                ozije.Wait();
+                Rovno(1, pool.Dotazu, "nedostupnému ClaudePoolu se zkušební dotaz neposílá");
+            }
         });
 
         Bezpecne("Přednost vývoje", () =>
@@ -1538,16 +1573,17 @@ public static class Testy
                 Rovno<DateTimeOffset?>(null, Prednost.Do(slozka, ted), "úloha, jejíž proces už neběží, přednost nemá");
 
                 using var http = new HttpClient();
-                const string nikde = "http://127.0.0.1:9";
+                using var pool = new FalesnyPool();
+                var adresa = pool.Url;
                 Prednost.Prihlas(slozka);
                 var hlaseni = new List<string>();
                 var uvolni = Task.Run(() => { Thread.Sleep(700); Prednost.Odhlas(slozka); });
-                Rovno(true, Brzda.Pockej(http, nikde, hlaseni.Add, TimeSpan.FromMilliseconds(100)), "ostrý převod vývojové úloze ustoupí a po ní pokračuje");
+                Rovno(true, Brzda.Pockej(http, adresa, hlaseni.Add, TimeSpan.FromMilliseconds(100)), "ostrý převod vývojové úloze ustoupí a po ní pokračuje");
                 uvolni.Wait();
                 Rovno(true, hlaseni.Count == 1 && hlaseni[0].StartsWith("ustupuje vývojové úloze"), "ustoupení je vidět v průběhu a hlásí se jednou");
 
                 Environment.SetEnvironmentVariable("PRAVO_PREDNOST", "1");
-                Rovno(false, Brzda.Pockej(http, nikde, null, TimeSpan.FromMilliseconds(100)), "vývojová úloha sama sobě neustupuje");
+                Rovno(false, Brzda.Pockej(http, adresa, null, TimeSpan.FromMilliseconds(100)), "vývojová úloha sama sobě neustupuje");
                 Rovno(true, Prednost.Do(slozka, DateTimeOffset.Now) is not null, "vývojová úloha se při dotazu sama přihlásí");
             }
             finally
@@ -1620,4 +1656,49 @@ sealed class PoolSeSezenimi(string[] odpovedi, int[] zavritPred, int[] spadnout)
         var text = odpovedi[Math.Min(_odpoved++, odpovedi.Length - 1)];
         return Json(200, new System.Text.Json.Nodes.JsonObject { ["result"] = text, ["sessionId"] = $"s{_sezeni}" }.ToJsonString());
     }
+}
+
+/// <summary>Náhradní ClaudePool pro testy brzdy: limit zná až po zadaném počtu dotazů, stejně jako skutečný po restartu.</summary>
+sealed class FalesnyPool : IDisposable
+{
+    readonly System.Net.HttpListener _server = new();
+    int _dotazu;
+
+    public string Url { get; }
+    public int ZnamyPoDotazu { get; init; }
+    public volatile bool Zije = true;
+    public int Dotazu => _dotazu;
+
+    public FalesnyPool()
+    {
+        using (var volny = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0))
+        {
+            volny.Start();
+            Url = $"http://127.0.0.1:{((System.Net.IPEndPoint)volny.LocalEndpoint).Port}";
+        }
+        _server.Prefixes.Add(Url + "/");
+        _server.Start();
+        _ = Task.Run(Obsluhuj);
+    }
+
+    void Obsluhuj()
+    {
+        while (true)
+        {
+            System.Net.HttpListenerContext c;
+            try { c = _server.GetContext(); } catch (Exception e) when (e is System.Net.HttpListenerException or ObjectDisposedException or InvalidOperationException) { return; }
+            var cesta = c.Request.Url!.AbsolutePath;
+            if (cesta == "/query") Interlocked.Increment(ref _dotazu);
+            var obnova = DateTimeOffset.Now.AddDays(1).ToUnixTimeSeconds();
+            var telo = cesta == "/query" ? """{"result":"ok","sessionId":"x"}"""
+                : cesta != "/limits" ? "{}"
+                : _dotazu < ZnamyPoDotazu ? """{"utilization":0,"resetsAt":0,"hasData":false,"fiveHour":null,"sevenDay":null}"""
+                : $$$"""{"utilization":0.1,"resetsAt":{{{obnova}}},"hasData":true,"fiveHour":null,"sevenDay":{"utilization":0.1,"resetsAt":{{{obnova}}},"status":"allowed"}}""";
+            c.Response.StatusCode = Zije ? 200 : 503;
+            using var w = new StreamWriter(c.Response.OutputStream);
+            w.Write(telo);
+        }
+    }
+
+    public void Dispose() => _server.Close();
 }

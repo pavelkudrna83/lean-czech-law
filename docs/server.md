@@ -134,6 +134,9 @@ ClaudePool, který jede na stejném účtu, takže limit je s laptopem společn�
 - Server nesmí stát, dokud fronta není prázdná. Ve frontě je vždy o jeden zákon víc, než kolik jich smí běžet, po
   dokončení se další spustí hned a předpis čekající na opakování místo nezabírá. Jediná záměrná pauza je brzda kvóty
   (`src/Brzda.cs`). Když tři hodiny nepřibude žádný kus a na kvótu se nečeká, přijde hlášení na telefon.
+- Stav limitu Claude zná ClaudePool až z první odpovědi po svém startu (`GET /limits`, `hasData`). Když ho nezná, brzda pošle
+  jeden malý dotaz na model haiku a nové kusy pustí, až limit zjistí. Do té doby zkouší dotaz každých pět minut a v průběhu je
+  „čeká, ClaudePool nehlásí stav limitu Claude“. Na rozdíl od čekání na kvótu to po třech hodinách ohlásí hlídání stání.
 - Vývojové úlohy mají přednost. Příkaz spuštěný na serveru s `PRAVO_PREDNOST=1` se přihlásí v
   `~/.local/state/pravo-lean/prednost/` a ostré převody před dalším dotazem počkají, dokud běží, nejdéle dvě hodiny
   (`Prednost` v `src/Brzda.cs`). Rozdělaný dotaz se dokončí. Kvóta je pro server i laptop společná, proto ostré
