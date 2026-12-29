@@ -1,6 +1,6 @@
 {
-  "vygenerovano": "2026-12-28T07:38:55",
-  "datum_stavu": "2026-12-28",
+  "vygenerovano": "2026-12-29T07:39:17",
+  "datum_stavu": "2026-12-29",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
@@ -56,7 +56,7 @@
   },
   "vylouceno": {
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22004,
-    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19350,
+    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19349,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19136,
     "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16039,
     "citace z textu: cílový předpis nemá v datech osnovu": 9937,
@@ -3720,11 +3720,11 @@
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/1991-05-24",
+        "eli": "/eli/cz/sb/1991/174/0000-00-00",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -3834,26 +3834,26 @@
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "§ 2",
-        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
-        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
-        "podle": "text"
+        "ustanoveni": "",
+        "text": "",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
+        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "zmena"
       }
     },
     {
       "id": "N132D3788",
       "kategorie": "odkaz_na_zruseny_predpis",
-      "stupen": "pravdepodobny",
+      "stupen": "overeny",
       "zdroj": {
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/1991-05-24",
+        "eli": "/eli/cz/sb/1991/174/0000-00-00",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -3879,6 +3879,10 @@
       "lean": {
         "veta": "Pravo.Gen.n132d3788",
         "tvrzeni": "Předpis 100/1988 Sb. je mezi zrušenými předpisy."
+      },
+      "overeni": {
+        "verdikt": "spravne",
+        "duvod": "Nařízení odkazuje na zákon o sociálním zabezpečení zrušený v roce 2012, celé nařízení je přežité."
       },
       "reseni": "nikdo",
       "faze": "nikdo",
@@ -3963,11 +3967,11 @@
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "§ 2",
-        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
-        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
-        "podle": "text"
+        "ustanoveni": "",
+        "text": "",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
+        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
+        "podle": "zmena"
       }
     },
     {
@@ -33318,21 +33322,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Cvičný poplach „OPUŠTĚNÍ LODĚ“ podle § 4 odst. 1 písm. a) zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_5"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1-pism_a",
         "ustanoveni": "§ 4 odst. 1 písm. a)",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1-pism_a"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1-pism_a"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -33357,21 +33361,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_6",
         "ustanoveni": "§ 6",
         "text": "Cvičný poplach „MUŽ PŘES PALUBU“ podle § 4 odst. 1 zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_6"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_6"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -33396,21 +33400,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_9-odst_2",
         "ustanoveni": "§ 9 odst. 2",
         "text": "(2) Dojde-li během postoje lodě v přístavu k výměně více než 25 % členů posádky lodě, zajistí velitel lodě do 24 hodin po vyplutí lodě z přístavu vyhlášení cvičných poplachů podle § 4 odst. 1.",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_9-odst_2"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_9-odst_2"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -33435,21 +33439,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_10",
         "ustanoveni": "§ 10",
         "text": "Před vyhlášením cvičného poplachu podle § 4 odst. 1 během postoje lodě v přístavu nebo na rejdě zajistí velitel lodě vyvěšení signálních vlajek U a Y podle Mezinárodního signálního kódu a oznámí záměr vyhlásit cvičný poplach radiotelefonem kapitánovi přístavu a v okolí se nacházejícím lodím. K vyhlášení cvičného poplachu během postoje lodě v přístavu nebo na rejdě se použije pouze elektrické zvonk …",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_10"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_10"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/0000-00-00",
+        "eli": "/eli/cz/sb/2000/378/2000-10-30",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -52227,12 +52231,12 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-28"
+    "datum_stavu": "2026-12-29"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
-      "zkontrolovano": 29,
-      "spravne": 19,
+      "zkontrolovano": 30,
+      "spravne": 20,
       "zamerne": 9,
       "chyba_dat": 0,
       "nejiste": 1
@@ -52277,7 +52281,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-28",
+    "datum_dat": "2026-12-29",
     "projednavanych_navrhu": 145,
     "menenych_predpisu": 109,
     "nalezu_s_navrhem": 92,
@@ -53567,18 +53571,18 @@
       },
       "136/1949 Sb.": {
         "obory": [
-          "podnikani-a-spotrebitele",
-          "soudy-a-spravedlnost"
+          "soudy-a-spravedlnost",
+          "podnikani-a-spotrebitele"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "prumysl-a-obchod",
-          "spravedlnost"
+          "spravedlnost",
+          "prumysl-a-obchod"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "hospodarsky",
-          "ustavne-pravni"
+          "ustavne-pravni",
+          "hospodarsky"
         ],
         "vyboryOrientacni": true
       },
@@ -54770,18 +54774,18 @@
       },
       "194/1949 Sb.": {
         "obory": [
-          "urady-a-obce",
-          "mezinarodni-smlouvy"
+          "mezinarodni-smlouvy",
+          "urady-a-obce"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "vnitro",
-          "zahranici"
+          "zahranici",
+          "vnitro"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "verejna-sprava",
-          "zahranicni"
+          "zahranicni",
+          "verejna-sprava"
         ],
         "vyboryOrientacni": true
       },
@@ -55730,13 +55734,13 @@
       },
       "256/2004 Sb.": {
         "obory": [
-          "mezinarodni-smlouvy",
-          "priroda-voda-ovzdusi"
+          "priroda-voda-ovzdusi",
+          "mezinarodni-smlouvy"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zahranici",
-          "zivotni-prostredi"
+          "zivotni-prostredi",
+          "zahranici"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
@@ -57806,24 +57810,24 @@
       },
       "435/2004 Sb.": {
         "obory": [
-          "priroda-voda-ovzdusi",
           "telefony-a-internet",
-          "mezinarodni-smlouvy",
-          "davky-duchody-prace"
+          "davky-duchody-prace",
+          "priroda-voda-ovzdusi",
+          "mezinarodni-smlouvy"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zivotni-prostredi",
           "prumysl-a-obchod",
-          "zahranici",
-          "prace-a-socialni-veci"
+          "prace-a-socialni-veci",
+          "zivotni-prostredi",
+          "zahranici"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zivotni-prostredi",
           "hospodarsky",
-          "zahranicni",
-          "socialni-politika"
+          "socialni-politika",
+          "zivotni-prostredi",
+          "zahranicni"
         ],
         "vyboryOrientacni": true
       },
@@ -59436,18 +59440,18 @@
       },
       "78/2004 Sb.": {
         "obory": [
-          "priroda-voda-ovzdusi",
-          "zdravi-a-leky"
+          "zdravi-a-leky",
+          "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zivotni-prostredi",
-          "zdravotnictvi"
+          "zdravotnictvi",
+          "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zivotni-prostredi",
-          "zdravotnictvi"
+          "zdravotnictvi",
+          "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
       },
@@ -59918,7 +59922,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-28",
+    "datum": "2026-12-29",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
@@ -59942,6 +59946,8 @@
   "pouziti_stav": {
     "minulost": 74,
     "nejiste": 73,
-    "znovu_posoudit": []
+    "znovu_posoudit": [
+      "174/1991 Sb."
+    ]
   }
 }
