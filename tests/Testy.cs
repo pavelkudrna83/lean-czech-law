@@ -1675,6 +1675,63 @@ public static class Testy
             Rovno("Do logiky přibyly 2 předpisy: Celní zákon (8/2001 Sb.) a zákon o sedmém (7/2001 Sb.).", Popis(Davky.Sloz([], "2026-12-20", R(0, 0), dva), "2026-12-20"), "dva předpisy výčtem");
         });
 
+        Bezpecne("Skupiny nálezů", () =>
+        {
+            var den = new DateOnly(2026, 12, 30);
+            System.Text.Json.Nodes.JsonNode N(string j) => System.Text.Json.Nodes.JsonNode.Parse(j)!;
+            string Sk(string j, string reseni = "nikdo", params string[] dalsi)
+            {
+                var n = N(j);
+                return Skupiny.Urci(n, reseni, den, Skupiny.ZamernaMista(dalsi.Select(N).Append(n)));
+            }
+            const string Odkaz = """{"kategorie":"odkaz_na_zruseny_predpis","zdroj":{"citace":"219/2000 Sb.","kotva":"par_60a-odst_5","druh":"ZAKON"},"cil":{"citace":"72/1994 Sb.","kotva":"par_8-odst_2"},"zruseno":{"kdy":"2014-01-01"},"rozbor":{"verdikt":"skutecna_chyba"}}""";
+            const string Zamer = """{"kategorie":"odkaz_na_zruseny_predpis","zdroj":{"citace":"219/2000 Sb.","kotva":"par_60a-odst_5","druh":"ZAKON"},"cil":{"citace":"72/1994 Sb."},"zruseno":{"kdy":"2014-01-01"},"rozbor":{"verdikt":"zamerny_odkaz"}}""";
+            Rovno(Skupiny.Dnes, Sk(Odkaz), "odkaz na zrušený předpis je dnešní chyba");
+            Rovno(Skupiny.Zamerne, Sk(Zamer), "záměrný odkaz do zrušeného zákona zůstává v nálezech ve své skupině");
+            Rovno(Skupiny.Zamerne, Sk(Odkaz, "trva", Zamer), "celé místo jde do jedné skupiny, i když se posudky jeho odkazů liší");
+            Rovno(Skupiny.Dnes, Sk(Odkaz, "nikdo", Zamer.Replace("par_60a-odst_5", "par_58a-odst_1")), "posudek jiného ustanovení se nepřenáší");
+            Rovno(Skupiny.Dnes, Sk(Odkaz, "nikdo", Zamer.Replace("72/1994", "73/1994")), "posudek odkazu na jiný předpis se nepřenáší");
+            Rovno(Skupiny.Zamerne, Sk(Odkaz.Replace("\"rozbor\"", "\"overeni\":{\"verdikt\":\"zamerne\"},\"rozbor\"")), "záměr podle ručního ověření");
+            Rovno(Skupiny.Opraveno, Sk(Zamer, "opraveno"), "opravený nález je opravený bez ohledu na záměr");
+            const string PrilohaA = """{"kategorie":"odkaz_na_zruseny_predpis","zdroj":{"citace":"245/2016 Sb.","kotva":null,"text":"metoda A","druh":"VYHLASKA"},"cil":{"citace":"84/2001 Sb."},"zruseno":{"kdy":"2023-07-01"}}""";
+            Rovno(Skupiny.Dnes, Sk(PrilohaA, "nikdo", PrilohaA.Replace("metoda A", "metoda B").Replace("\"zruseno\"", "\"rozbor\":{\"verdikt\":\"zamerny_odkaz\"},\"zruseno\"")), "místa v příloze bez kotvy rozlišuje text");
+
+            const string Brzy = """{"kategorie":"rozbije_se_brzy","zdroj":{"citace":"1/2020 Sb.","kotva":"par_1","druh":"ZAKON"},"cil":{"citace":"151/2025 Sb."},"zruseno":{"kdy":"2027-01-01"},"rozbor":{"verdikt":"skutecna_chyba"}}""";
+            Rovno(Skupiny.Brzy, Sk(Brzy, "trva"), "budoucí zrušení není dnešní chyba");
+            Rovno(Skupiny.Dnes, Sk(Brzy.Replace("2027-01-01", "2026-12-30")), "v den zrušení už je to dnešní chyba");
+            Rovno(Skupiny.Brzy, Sk(Brzy.Replace("rozbije_se_brzy", "zmocneni_ze_zruseneho_predpisu")), "zmocnění z předpisu, který se teprve zruší, je budoucí");
+            Rovno(Skupiny.Vyrazeno, Sk(Brzy.Replace("skutecna_chyba", "zamerny_odkaz")), "u budoucího zrušení záměr znamená, že chyba nevznikne");
+            Rovno(Skupiny.Vyrazeno, Sk(Brzy.Replace("skutecna_chyba", "prechodny_stav")), "přechodný stav se nepočítá");
+            Rovno(Skupiny.Opraveno, Sk(Brzy, "opraveno"), "budoucí chyba, kterou už novela opravila");
+
+            const string Preklep = """{"kategorie":"zdvojene_slovo","zdroj":{"citace":"191/1995 Sb.","kotva":null,"druh":"SDELENI"},"cil":null,"zruseno":null,"rozbor":{"verdikt":"skutecna_chyba"}}""";
+            Rovno(Skupiny.MimoNovelu, Sk(Preklep), "překlep ve sdělení o mezinárodní smlouvě novela neopraví");
+            Rovno(Skupiny.MimoNovelu, Sk(Preklep.Replace("SDELENI", "OZNAMENI").Replace("skutecna_chyba", "zamerny_odkaz")), "překlep není odkaz, verdikt záměrný odkaz u něj neplatí");
+            Rovno(Skupiny.Dnes, Sk(Preklep.Replace("SDELENI", "VYHLASKA")), "překlep ve vyhlášce opraví novela");
+        });
+
+        Bezpecne("KotvaPodleCitace", () =>
+        {
+            string K(string kotva, string citace, string text = "") => Pravidla.KotvaPodleCitace(kotva, citace, text);
+            Rovno("par_11-odst_8", K("par_11-odst_6", "8", "§ 11 odst. 1, 2, 4, 5, 7 a 8, § 12"), "samotné číslo z výčtu opraví poslední úroveň");
+            Rovno("par_7-odst_2", K("par_7-odst_3", "§ 7 odst. 2"), "jiný odstavec než v textu");
+            Rovno("par_176-pism_a", K("par_174-pism_a", "§ 176 písm. a)", "podle § 176 písm. a) a b) zákona"), "jiný paragraf než v textu");
+            Rovno("par_176-pism_b", K("par_174-pism_b", "b)", "podle § 176 písm. a) a b) zákona č. 100/1988 Sb."), "písmeno z výčtu: paragraf v textu není, jediný uvedený je jiný");
+            Rovno("par_5-odst_1-pism_c", K("par_5-odst_1-pism_c", "§ 5 odst. 1 písm. a) až f)"), "rozsah se neopravuje");
+            Rovno("par_8", K("par_8", "§ 7 a 8"), "číslo z výčtu v citaci je");
+            Rovno("cast_3", K("cast_3", "části třetí", "§ 5 a podle části třetí"), "číslo slovem se neopravuje");
+            Rovno("par_13", K("par_13", "13", "§ 12, 13, 39"), "shodné číslo zůstává");
+            Rovno("par_174-pism_b", K("par_174-pism_b", "b)", "podle § 176 písm. a) a b) a § 180 zákona"), "víc paragrafů v textu, nejde rozhodnout");
+        });
+
+        Bezpecne("DalsiZakladyZmocneni", () =>
+        {
+            const string Veta = "Česká národní banka stanoví podle § 110 odst. 1 zákona č. 426/2011 Sb., o důchodovém spoření, podle § 170 odst. 1 zákona č. 427/2011 Sb., o doplňkovém penzijním spoření, a podle § 41 odst. 4 zákona č. 6/1993 Sb., o České národní bance, ve znění zákona č. 57/2006 Sb.:";
+            Seznam(["427/2011 Sb.", "6/1993 Sb."], Pravidla.DalsiZakladyZmocneni(Veta, "426/2011 Sb.", c => c != "426/2011 Sb."), "platné zákony ve zmocňovací větě bez novel");
+            Seznam([], Pravidla.DalsiZakladyZmocneni("Vláda nařizuje podle § 134a odst. 2 zákona č. 65/1965 Sb., zákoník práce, ve znění zákona č. 155/2000 Sb.:", "65/1965 Sb.", c => c != "65/1965 Sb."), "novela za ve znění není další základ");
+            Seznam([], Pravidla.DalsiZakladyZmocneni(Veta, "426/2011 Sb.", _ => false), "zrušené zákony se nepočítají");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

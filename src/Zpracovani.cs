@@ -315,11 +315,13 @@ public static class Zpracovani
             return sb.ToString();
         }
 
+        var aktPodleCitace = akty.Values.Where(a => a.Iri.Contains("/sb/")).GroupBy(a => a.Citace).ToDictionary(g => g.Key, g => g.First());
         foreach (var o in odkazy)
         {
             if (!akty.TryGetValue(o.CilAkt, out var cil)) { Vyluc("cíl není v metadatech"); continue; }
             var zdrojAkt = akty[o.ZdrojAkt];
             var (text, typ) = fragmentZdroje.TryGetValue(o.ZdrojIri, out var fz) && texty.TryGetValue(fz, out var t) ? t : ("", "");
+            var dalsiZaklady = new List<string>();
             string? kategorie = null; string popis = ""; double? roky = null;
             // Vyřazení odkazu s ukázkou pro web (trychtýř na stránce kontroly).
             void V(string proc)
@@ -350,6 +352,7 @@ public static class Zpracovani
                 if (Pravidla.UvodniVeta(text))
                 {
                     kategorie = "zmocneni_ze_zruseneho_predpisu";
+                    dalsiZaklady = Pravidla.DalsiZakladyZmocneni(text, cil.Citace, c => aktPodleCitace.TryGetValue(c, out var dz) && VUcinnosti(dz));
                     popis = $"Předpis je vydaný podle předpisu {cil.Citace}, který byl zrušen k {cil.Zruseni:d. M. yyyy}, a sám zrušený není.";
                 }
                 else
@@ -368,6 +371,7 @@ public static class Zpracovani
                 if (Pravidla.UvodniVeta(text))
                 {
                     kategorie = "zmocneni_ze_zruseneho_predpisu";
+                    dalsiZaklady = Pravidla.DalsiZakladyZmocneni(text, cil.Citace, c => aktPodleCitace.TryGetValue(c, out var dz) && VUcinnosti(dz));
                     popis = $"Předpis je vydaný podle předpisu {cil.Citace}, jehož zrušení je naplánované k {planovane:d. M. yyyy}, a sám zrušení naplánované nemá.";
                 }
                 else
@@ -402,15 +406,18 @@ public static class Zpracovani
             }
 
             var zdrojKotva = Pravidla.Kotva(o.ZdrojIri);
+            // Zrušený cíl se posuzuje jako celek, kotva slouží popisu. Číslo ustanovení se proto srovná s textem.
+            var cilKotva = o.Kotva is { } ok && kategorie != "odkaz_na_zruseny_paragraf" ? Pravidla.KotvaPodleCitace(ok, o.CitaceCil, text) : o.Kotva;
             nalezy.Add(new JsonObject
             {
                 ["kategorie"] = kategorie,
                 ["stupen"] = "pravdepodobny",
                 ["zdroj"] = Misto(zdrojAkt, eliZneni.GetValueOrDefault(o.ZdrojDoc), zdrojKotva, Uryvek(text, o.CitaceCil)),
-                ["cil"] = Misto(cil, aktualni.TryGetValue(cil.Iri, out var cd) ? eliZneni.GetValueOrDefault(cd) : null, o.Kotva, null),
+                ["cil"] = Misto(cil, aktualni.TryGetValue(cil.Iri, out var cd) ? eliZneni.GetValueOrDefault(cd) : null, cilKotva, null),
                 ["zruseno"] = cil.Zruseni is { } zd ? new JsonObject { ["kdy"] = zd.ToString("yyyy-MM-dd"), ["cim"] = cil.ZruseniTextem } : null,
                 ["roky_rozbito"] = roky,
                 ["popis"] = popis,
+                ["zmocneni_i_podle"] = dalsiZaklady.Count > 0 ? new JsonArray(dalsiZaklady.Select(c => (JsonNode)new JsonObject { ["citace"] = c, ["nazev"] = aktPodleCitace[c].Nazev }).ToArray()) : null,
                 ["_cil_iri"] = kategorie == "odkaz_na_zruseny_paragraf" ? cil.Iri : null,
                 ["typ_odkazu"] = o.Typ,
                 ["citace_v_textu"] = o.CitaceCil,
@@ -418,7 +425,6 @@ public static class Zpracovani
             });
         }
         // Citace ustanovení přečtené z textu: existuje cílové ustanovení v účinném znění?
-        var podleCitace = akty.Values.Where(a => a.Iri.Contains("/sb/")).GroupBy(a => a.Citace).ToDictionary(g => g.Key, g => g.First());
         var videne = new HashSet<(long, string?, long, string)>();
         long citaciOvereno = 0;
         foreach (var (fragment, doc, zdrojKotva, c) in citaceVTextu)
@@ -429,7 +435,7 @@ public static class Zpracovani
             else if (c.Predpis is null) { cilAkt = zdrojAkt; cilDoc = doc; kotva = c.Kotva; }
             else
             {
-                if (!podleCitace.TryGetValue(c.Predpis, out var ca)) { Vyluc("citace z textu: číslo předpisu není v metadatech"); continue; }
+                if (!aktPodleCitace.TryGetValue(c.Predpis, out var ca)) { Vyluc("citace z textu: číslo předpisu není v metadatech"); continue; }
                 if (Zrusen(ca) || !aktualni.TryGetValue(ca.Iri, out var cd)) { Vyluc("citace z textu: cílový předpis je zrušený nebo bez účinného znění (řeší jiné kategorie)"); continue; }
                 cilAkt = ca; cilDoc = cd; kotva = c.Kotva;
             }
@@ -569,7 +575,7 @@ public static class Zpracovani
         {
             var potrebne = new Dictionary<long, string>();
             foreach (var n in nalezy.Where(n => S(n, "kategorie") == "odkaz_na_neexistujici_ustanoveni"))
-                if (S(n["cil"], "citace") is { } cc && podleCitace.TryGetValue(cc, out var ca) && aktualni.TryGetValue(ca.Iri, out var cd)) potrebne[cd] = cc;
+                if (S(n["cil"], "citace") is { } cc && aktPodleCitace.TryGetValue(cc, out var ca) && aktualni.TryGetValue(ca.Iri, out var cd)) potrebne[cd] = cc;
             var kotvyDoc = potrebne.Keys.ToDictionary(d => d, _ => new List<string>());
             foreach (var (d, k) in osnova) if (kotvyDoc.TryGetValue(d, out var l)) l.Add(kotvyTabulka[k]!);
             var predpisy = new JsonObject();

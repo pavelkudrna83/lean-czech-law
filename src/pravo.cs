@@ -5,6 +5,7 @@
 #:property PublishAot=false
 #:property RollForward=Major
 #:include Pravidla.cs
+#:include Skupiny.cs
 #:include Citace.cs
 #:include Puvod.cs
 #:include Lean.cs

@@ -117,6 +117,22 @@ Příklady s přestupným rokem, koncem měsíce a svátky jsou v `lean/Pravo/Ca
 
 Seznam výjimek a nepokrytých odstavců předpisu vypíše `pravo.cs -- vyjimky <text.tsv> <složka>`.
 
+## Skupiny nálezů
+
+Hlavní číslo jsou jen chyby, které ve Sbírce trvají dnes a jdou opravit novelou. Ostatní nálezy mají vlastní seznam a vlastní počet (`src/Skupiny.cs`):
+
+| Skupina | Co v ní je |
+|---|---|
+| `zamerne` | Platný předpis posílá čtenáře do zrušeného předpisu a podle posudku to dělá schválně. Nejasnost to je i tak, protože občan z platného textu nepozná, čím se má řídit. |
+| `brzy` | Odkazovaný předpis dnes platí, ale jeho zrušení je už schválené. Chybou se odkaz stane až dnem zrušení. |
+| `mimo_novelu` | Překlepy ve sděleních o mezinárodních smlouvách a v oznámeních úřadů. Nenovelizují se, opravit je může jen sdělení o opravě chyby. |
+
+Jedna věta obvykle dá víc odkazů, na celý předpis i na jeho paragraf. Když posudek označí za záměrný aspoň jeden z nich, patří do skupiny `zamerne` celé místo (stejné ustanovení a stejný odkazovaný předpis). Verdikt „záměrný odkaz“ se nepoužije u překlepů, protože překlep odkazem není. U odkazu, který se teprve rozbije, znamená, že chyba nevznikne, a nález se vyřadí stejně jako u verdiktu „přechodný stav“.
+
+Prováděcí předpis, který se v úvodní větě opírá i o platný zákon, není bez zákona. Nález zůstává, ale popis jmenuje platný zákon a mluví jen o části předpisu (`zmocneni_i_podle`). Novely za „ve znění“ se za další zákon nepočítají.
+
+Propojení v datech e-Sbírky někdy míří na jiný paragraf nebo odstavec, než jaký stojí v textu. U zrušených předpisů se proto číslo srovná s textem, rozsahy a čísla psaná slovem se nechávají.
+
 ## Je oprava na cestě
 
 Ke každému nálezu se zjišťuje:
@@ -173,7 +189,7 @@ Odkaz na zrušený předpis je chyba tam, kde se podle textu postupuje dnes. Př
 | `minulost` | lhůta pro žádosti podle textu skončila, nebo název předpisu končí „pro rok RRRR“ a ten rok uplynul | nepočítá se mezi chyby, web ho ukazuje zvlášť i s dokladem |
 | `nejiste` | předpis se týká dávné doby, ale konečné datum v textu není, nebo je rok jen částí složeného názvu | zůstává mezi chybami se štítkem |
 
-Posouzené předpisy jsou v `pouziti/predpisy.json`. U každého je ustanovení, doslovný text a datum znění, ke kterému posouzení platí. Když předpis dostane nové znění, posouzení přestane platit, nález se vrátí mezi chyby jako nejistý a denní běh na to upozorní. U dalších ověřených znění se datum doplní do `dalsiZneni`. Jazykový model při rozboru hlásí podezření na použití jen pro minulost, ale kvůli němu se nález z chyb nevyřadí, jen se označí jako nejistý. Něco jiného je verdikt modelu „záměrný odkaz“ nebo „přechodný stav“: takový nález se mezi chyby nepočítá a web to u počtů uvádí. Překlepy, zdvojená čísla a neexistující data se netřídí, protože jsou chybou v textu vždycky.
+Posouzené předpisy jsou v `pouziti/predpisy.json`. U každého je ustanovení, doslovný text a datum znění, ke kterému posouzení platí. Když předpis dostane nové znění, posouzení přestane platit, nález se vrátí mezi chyby jako nejistý a denní běh na to upozorní. U dalších ověřených znění se datum doplní do `dalsiZneni`. Jazykový model při rozboru hlásí podezření na použití jen pro minulost, ale kvůli němu se nález z chyb nevyřadí, jen se označí jako nejistý. Verdikt „záměrný odkaz“ nález z hlavního čísla přesune do vlastní skupiny a „přechodný stav“ ho vyřadí (viz Skupiny nálezů). Překlepy, zdvojená čísla a neexistující data se netřídí, protože jsou chybou v textu vždycky.
 
 Skupinu „jen pro minulost“ dál zpřesňují tři kontroly (od 23. 12. 2026). Krok `pouziti-fakta` je spočítá z e-Sbírky při každém denním běhu, verdikt o závazcích je uložený v `pouziti/zavazky.json`.
 

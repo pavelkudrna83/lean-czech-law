@@ -36,7 +36,7 @@ for r in nikdo trva tisk opraveno; do
   h=$(grep -o "href=\"#$r\"><b>[0-9  ]*</b>" "$tmp/b.html" | grep -o '<b>[0-9  ]*' | grep -o '[0-9][0-9  ]*' | tr -d ' ' | tr -d ' ')
   [ "$j" = "$h" ] && ok "stav $r: $j" || bad "stav $r JSON=$j HTML=$h"
 done
-nalezu=$(jq '[.oddily[].typy[].predpisy[].nalezy[]]|length' "$tmp/s.json")
+nalezu=$(jq '[(.oddily,.skupiny)[].typy[].predpisy[].nalezy[]]|length' "$tmp/s.json")
 karet=$(grep -o 'Ustanovení v e-Sbírce' "$tmp/b.html" | wc -l | tr -d ' ')
 [ "$nalezu" = "$karet" ] && ok "počet nálezů sedí s kartami v HTML" || bad "nálezů $nalezu, karet v HTML $karet"
 jq -e '.statistiky.typy and .statistiky.druhy and .statistiky.spolehlivost and (.trychtyr|length>0)' "$tmp/s.json" >/dev/null && ok "statistiky a trychtýř jsou přítomné" || bad "chybí statistiky"
@@ -179,7 +179,17 @@ dotnet run src/souhrn.cs -- "$tmp/stare.json" "$tmp/stare.html" "$tmp/stare-s.js
 jq -e '(.minulost|length)==1 and (.minulost[0]|.citace=="79/2007 Sb." and .pocet==2 and .cile==["242/2004 Sb."] and (.doklad.text|length)>0 and (.doklad.url|endswith("#par_3-odst_6")) and .zruseni=="po-uprave" and .odkazujici==["75/2015 Sb."])' "$tmp/s.json" >/dev/null && ok "předpis jen pro minulost má svou skupinu s dokladem a skupinou zrušení" || bad "skupina minulost"
 jq -e '[.oddily[].typy[].predpisy[].citace]|index("79/2007 Sb.") == null' "$tmp/s.json" >/dev/null && ok "předpis jen pro minulost není v chybách" || bad "předpis jen pro minulost je v chybách"
 jq -e '.nejistePouziti == 1 and ([.oddily[].typy[].predpisy[].nalezy[]|select(.pouziti)]|length) == 1' "$tmp/s.json" >/dev/null && ok "nejistý nález zůstává v chybách a je označený" || bad "nejistý nález"
-[ "$(jq '.nalezuVse' "$tmp/s.json")" = "$(jq '.problemuVcetneOpravenych + .zamernych + ([.minulost[].pocet]|add)' "$tmp/s.json")" ] && ok "všechny nálezy = chyby + záměrné + minulost" || bad "součet skupin nesedí"
+[ "$(jq '.nalezuVse' "$tmp/s.json")" = "$(jq '.problemuVcetneOpravenych + .zamernych + ([.skupiny[].pocet]|add) + ([.minulost[].pocet]|add)' "$tmp/s.json")" ] && ok "všechny nálezy = chyby + skupiny + vyřazené + minulost" || bad "součet skupin nesedí"
+
+# Skupiny vedle hlavního čísla: budoucí chyby, záměrné odkazy do zrušeného práva a překlepy, které novela neopraví.
+jq -e '[.skupiny[].klic] == ["zamerne","brzy","mimo_novelu"] and all(.skupiny[]; .pocet > 0 and .pocet == ([.typy[].predpisy[].nalezy[]]|length))' "$tmp/s.json" >/dev/null && ok "skupiny mají svůj strom nálezů a počty sedí" || bad "skupiny chybí nebo jejich počty nesedí"
+jq -e '([.skupiny[]|select(.klic=="brzy")|.typy[].predpisy[].nalezy[].id]|index("N0006") != null) and ([.oddily[].typy[].predpisy[].nalezy[].id]|index("N0006") == null)' "$tmp/s.json" >/dev/null && ok "budoucí chyba není mezi dnešními" || bad "budoucí chyba je mezi dnešními"
+jq -e '[.skupiny[]|select(.klic=="zamerne")|.typy[].predpisy[].nalezy[]|(.proc|length > 0) and ([.co[].text]|add|test("odkaz záměrný"))]|length == 2 and all' "$tmp/s.json" >/dev/null && ok "záměrný odkaz říká, že je záměrný a proč vadí" || bad "popis záměrného odkazu"
+jq -e '[.oddily[].typy[].predpisy[].nalezy[].id] as $a | [.skupiny[].typy[].predpisy[].nalezy[].id] as $b | ($a - $b) == $a and (($a+$b)|unique|length) == (($a+$b)|length)' "$tmp/s.json" >/dev/null && ok "nález je jen v jednom seznamu" || bad "nález je ve dvou seznamech"
+jq -e '[.. | objects | select(.id?=="N0103")][0] | .zmocneniIPodle[0].citace == "427/2011 Sb." and ([.co[].text]|add|test("Opírá se ale i o platný předpis: 427/2011 Sb."))' "$tmp/s.json" >/dev/null && ok "zmocnění podle platného i zrušeného zákona to říká" || bad "popis smíšeného zmocnění"
+grep -q 'Prováděcí předpis zčásti bez zákona' "$tmp/b.html" && ok "smíšené zmocnění má v HTML vlastní název" || bad "smíšené zmocnění v HTML"
+jq -e '.problemu == ([.statistiky.typy[].trvajicich]|add)' "$tmp/s.json" >/dev/null && ok "součet tabulky typů = hlavní číslo" || bad "součet tabulky typů se liší od hlavního čísla"
+grep -q "<tr class=\"celkem\">.*<td class=\"c\">$problemu</td><td class=\"c\">[0-9]*</td></tr></table>" "$tmp/b.html" && ok "řádek Celkem v HTML = hlavní číslo" || bad "řádek Celkem v HTML se liší od hlavního čísla"
 
 # Kontrakt generátor -> web: web testuje načtení JSON vyrobeného z této fixture. Kopie ve webu musí odpovídat výstupu generátoru.
 # Cestu lze změnit proměnnou WEB_FIXTURE, UPDATE_GOLDEN=1 kopii přepíše.

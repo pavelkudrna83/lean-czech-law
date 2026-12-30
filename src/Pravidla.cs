@@ -177,6 +177,47 @@ public static partial class Pravidla
     /// <summary>Jestli se v předpisu hledají překlepy a nemožná data. Oprava chyby (OZNREDAK) chybný text cituje schválně.</summary>
     public static bool TextoveKontroly(string druh) => druh != "OZNREDAK";
 
+    [GeneratedRegex(@"§\s*(\d+[a-z]*)")]
+    private static partial Regex CisloParagrafuRe();
+    [GeneratedRegex(@"odst\.\s*(\d+[a-z]*)")]
+    private static partial Regex CisloOdstavceRe();
+    [GeneratedRegex(@"písm\.\s*([a-z]+)\)")]
+    private static partial Regex PismenoCitaceRe();
+
+    /// <summary>Kotva cíle srovnaná s číslem, které v textu opravdu stojí. Propojení v datech e-Sbírky někdy míří na jiný paragraf nebo odstavec.
+    /// Rozsahy („až") a čísla slovem se nechávají, jak jsou.</summary>
+    /// <param name="citace">Část textu, kterou odkaz pokrývá, u výčtu i jen samotné číslo.</param>
+    /// <param name="text">Celý text ustanovení, ze kterého odkaz vede.</param>
+    public static string KotvaPodleCitace(string kotva, string citace, string text)
+    {
+        if (Regex.IsMatch(citace, @"\baž\b|[–-]")) return kotva;
+        var uzly = kotva.Split('-');
+        void Srovnej(string druh, Regex re)
+        {
+            var i = Array.FindLastIndex(uzly, u => u.StartsWith(druh));
+            if (i < 0) return;
+            var ma = uzly[i][druh.Length..];
+            var cisla = re.Matches(citace).Select(m => m.Groups[1].Value).Distinct().ToList();
+            if (cisla.Count == 1 && !Regex.IsMatch(citace, $@"(?<![\p{{L}}\d]){Regex.Escape(ma)}(?![\p{{L}}\d])")) uzly[i] = druh + cisla[0];
+        }
+        Srovnej("par_", CisloParagrafuRe());
+        Srovnej("odst_", CisloOdstavceRe());
+        Srovnej("pism_", PismenoCitaceRe());
+        if (Regex.IsMatch(citace, @"^\d+[a-z]*$") && uzly[^1].Split('_') is ["par" or "odst", var posledni] && posledni != citace)
+            uzly[^1] = uzly[^1].Split('_')[0] + "_" + citace;
+        // Citace bez paragrafu („b)" z výčtu): paragraf kotvy v textu není a text uvádí jen jeden jiný.
+        if (!citace.Contains('§') && uzly.Length > 1 && uzly[0].StartsWith("par_"))
+        {
+            var vTextu = CisloParagrafuRe().Matches(text).Select(m => m.Groups[1].Value).Distinct().ToList();
+            if (vTextu.Count == 1 && vTextu[0] != uzly[0]["par_".Length..]) uzly[0] = "par_" + vTextu[0];
+        }
+        return string.Join("-", uzly);
+    }
+
+    /// <summary>Platné předpisy, o které se zmocňovací věta opírá vedle zrušeného. Novely za „ve znění" se nepočítají.</summary>
+    public static List<string> DalsiZakladyZmocneni(string text, string zruseny, Func<string, bool> plati) =>
+        CitovanePredpisy(text).Where(c => c != zruseny && !VeZneniRetezce(text, c.Split(' ')[0]) && plati(c)).ToList();
+
     /// <summary>Najde v textu data, která neexistují („31. dubna", „30. února", „29. února 2023").
     /// Den nad 31 se nehlásí: vzniká z tabulky převedené do textu bez mezer („Praha 8" a „9. prosince" dá „89. prosince").</summary>
     public static List<string> NemoznaData(string text)

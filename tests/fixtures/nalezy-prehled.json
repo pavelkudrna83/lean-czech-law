@@ -307,7 +307,7 @@
       "zdroj": {
         "citace": "110/2010 Sb.",
         "nazev": "Zákon o smyšleném rejstříku",
-        "druh": "ZAKON",
+        "druh": "SDELENI",
         "eli": "/eli/cz/sb/2015/10",
         "kotva": "par_10",
         "ustanoveni": "§ 10 odst. 2",
@@ -1116,7 +1116,13 @@
         "popis": "Dopad nelze určit.",
         "prechodny_stav": false
       },
-      "faze": "po"
+      "faze": "po",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ]
     },
     {
       "id": "N0104",
