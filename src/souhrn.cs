@@ -8,6 +8,7 @@
 #:include Citace.cs
 #:include Puvod.cs
 #:include Skupiny.cs
+#:include DnesniZneni.cs
 // Manažerský souhrn kontroly: čísla, statistiky a nálezy rozdělené podle stavu řešení.
 // Každý nález je rozbalovací karta s popisem problému, dopadem, návrhem řešení a stavem v legislativním procesu.
 //   dotnet run src/souhrn.cs -- vystup/nalezy.json vystup/souhrn.html
@@ -33,9 +34,10 @@ string S(JsonNode? n) => n?.GetValue<string>() ?? "";
 string Dt(string? iso) => DateOnly.TryParse(iso, out var x) ? x.ToString("d. M. yyyy", cz) : "";
 string Proc(long a, long z) => z == 0 ? "–" : (100.0 * a / z).ToString("0", cz) + " %";
 
+// Nález, jehož citace nebo odkaz podle programu nesedí s dnešní e-Sbírkou (pravo.cs citace), se nezveřejní ani nepočítá.
 // Odkaz na neexistující ustanovení se počítá, ale nezveřejňuje: v kontrolním vzorku byla skutečnou chybou jen 6 z 30 (docs/metoda.md).
 string[] nezverejnovane = ["odkaz_na_neexistujici_ustanoveni"];
-var vsechny = d["nalezy"]!.AsArray().Select(n => n!).Where(n => !nezverejnovane.Contains(S(n["kategorie"]))).ToList();
+var vsechny = d["nalezy"]!.AsArray().Select(n => n!).Where(n => !nezverejnovane.Contains(S(n["kategorie"])) && n["citace_chyby"] is not JsonArray { Count: > 0 }).ToList();
 string Kat(JsonNode n) => S(n["kategorie"]);
 string Verdikt(JsonNode n) => S(n["overeni"]?["verdikt"]);
 // Předpis, který se podle svého textu nedá použít na nový případ (pravo.cs pouziti), se ukazuje zvlášť a jeho odkazy se nepočítají.
@@ -660,7 +662,7 @@ JsonObject SouhrnJson()
     var kdoOpravi = new JsonObject();
     foreach (var dr in zverejnene.Select(n => S(n["zdroj"]?["druh"])).Distinct()) kdoOpravi[dr] = Kdo(dr);
 
-    var formalizace = FormalizaceProWeb(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace");
+    var formalizace = FormalizaceProWeb(Environment.GetEnvironmentVariable("PRAVO_FORMALIZACE") ?? "formalizace", S(d["datum_stavu"]));
 
     // Zařazení předpisů (příkaz pravo.cs zarazeni). Posílají se jen předpisy, které mají zveřejněný nález nebo jsou převedené do logiky.
     var zarazeni = d["zarazeni"]?.DeepClone().AsObject();
@@ -718,13 +720,16 @@ JsonObject SouhrnJson()
 }
 
 /// <summary>Potvrzené nálezy formalizace (formalizace/&lt;předpis&gt;/zverejnit.json, příkaz pravo.cs zverejni) pro web.</summary>
-static JsonArray FormalizaceProWeb(string slozka)
+static JsonArray FormalizaceProWeb(string slozka, string den)
 {
     var vysledek = new JsonArray();
+    var vynechano = 0;
     if (!Directory.Exists(slozka)) return vysledek;
     foreach (var soubor in Directory.GetDirectories(slozka).Order(StringComparer.Ordinal).Select(d => Path.Combine(d, "zverejnit.json")).Where(File.Exists))
     {
         var z = JsonNode.Parse(File.ReadAllText(soubor))!;
+        // Převod z jiného než dnes účinného znění na web nesmí.
+        if (!DnesniZneni.Plati(slozka, Path.GetDirectoryName(soubor)!, z["predpis"]?.GetValue<string>() ?? "", z["text_otisk"]?.GetValue<string>(), den)) { vynechano++; continue; }
         // Stejný nález popsaný ve dvou kusech zákona má stejné id, na web jde jednou a jednou se i počítá.
         var vsechny = z["nalezy"] as JsonArray ?? [];
         var nalezy = new JsonArray([.. vsechny.DistinctBy(n => n!["id"]?.GetValue<string>()).Select(n => n!.DeepClone())]);
@@ -739,6 +744,7 @@ static JsonArray FormalizaceProWeb(string slozka)
             ["nalezy"] = nalezy,
         });
     }
+    if (vynechano > 0) Console.WriteLine($"Zákony v logice: vynecháno převodů, které nejsou z dnes účinného znění: {vynechano}");
     return vysledek;
 }
 

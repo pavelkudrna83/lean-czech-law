@@ -932,7 +932,7 @@ public static class Testy
             Rovno("Failing: úřad zkrátí lhůtu.", vety.GetValueOrDefault("failing_x"), "popis věty z doc komentáře");
             Rovno(2, Formalizace.PocetVet(lean), "počet scénářů");
 
-            var nalez = new System.Text.Json.Nodes.JsonObject { ["typ"] = "svinarna", ["nazev"] = "Pozdní oprava", ["popis"] = "P", ["ustanoveni"] = new System.Text.Json.Nodes.JsonArray("par_83-odst_2"), ["scenar"] = "failing_x", ["scenar_popis"] = "Failing: úřad zkrátí lhůtu." };
+            var nalez = new System.Text.Json.Nodes.JsonObject { ["typ"] = "svinarna", ["nazev"] = "Pozdní oprava", ["popis"] = "P", ["ustanoveni"] = new System.Text.Json.Nodes.JsonArray("par_83-odst_2"), ["citace"] = System.Text.Json.Nodes.JsonNode.Parse("""[{"kotva":"par_83-odst_2","text":"Odvolání lze podat do 90 dnů"}]"""), ["scenar"] = "failing_x", ["scenar_popis"] = "Failing: úřad zkrátí lhůtu." };
             var zamitnuty = new System.Text.Json.Nodes.JsonObject { ["typ"] = "lemplovina", ["nazev"] = "Slabé", ["popis"] = "Q", ["ustanoveni"] = new System.Text.Json.Nodes.JsonArray("par_1"), ["scenar"] = null };
             var kus = System.Text.Json.Nodes.JsonNode.Parse("""{"kus": "01", "modul": "Pravo.Spravni.Kus01", "paragrafy": ["par_83", "par_1"], "pravidel": 3, "scenaru": 4}""")!;
             kus["nalezy"] = new System.Text.Json.Nodes.JsonArray(nalez, zamitnuty);
@@ -944,7 +944,8 @@ public static class Testy
                 [idA] = new() { ["verdikt"] = "potvrzeno", ["duvod"] = "D", ["omezeni"] = "Neplatí pro žadatele." },
                 [idB] = new() { ["verdikt"] = "zamitnuto", ["duvod"] = "slabé" },
             };
-            var z = Formalizace.Zverejnit([kus], verdikty, "500/2004 Sb.", "správní řád", "2026-12-15");
+            var z = Formalizace.Zverejnit([kus], verdikty, "500/2004 Sb.", "správní řád", "2026-12-15", ["par_83-odst_2\tOdvolání lze podat do 90 dnů ode dne oznámení."]);
+            Rovno(0, Formalizace.Zverejnit([kus], verdikty, "500/2004 Sb.", "správní řád", "2026-12-15", ["par_83-odst_2\tJiný text ustanovení."])["nalezy"]!.AsArray().Count, "potvrzený nález s citací, která v textu není, na web nejde");
             Rovno(1, z["nalezy"]!.AsArray().Count, "zveřejní se jen potvrzené");
             Rovno("P Neplatí pro žadatele.", z["nalezy"]![0]!["popis"]!.ToString(), "popis říká i pro koho nález neplatí");
             Rovno(2, z["kontrola"]!["celkem"]!.GetValue<int>(), "kolik nálezů prošlo kontrolou");
@@ -955,6 +956,102 @@ public static class Testy
             Rovno("§ 83 odst. 2", u["text"]!.GetValue<string>(), "ustanovení čitelně");
             Rovno("https://e-sbirka.gov.cz/sb/2004/500#par_83-odst_2", u["url"]!.GetValue<string>(), "odkaz na e-Sbírku");
             Rovno("Pravo.Spravni.Kus01.failing_x", z["nalezy"]![0]!["lean"]!["veta"]!.GetValue<string>(), "plné jméno věty");
+        });
+
+        Bezpecne("Text.Spust bere dnešní znění", () =>
+        {
+            // e-Sbírka vede u předpisu i původní vyhlášený text (0000-00-00) bez konce účinnosti. Na pořadí záznamů v souboru nezáleží.
+            var koren = Directory.CreateTempSubdirectory("zneni").FullName;
+            void Gz(string jmeno, params string[] polozky)
+            {
+                using var gz = new System.IO.Compression.GZipStream(File.Create(Path.Combine(koren, jmeno)), System.IO.Compression.CompressionMode.Compress);
+                gz.Write(System.Text.Encoding.UTF8.GetBytes("{\n\n\"položky\":[\n" + string.Join(",\n", polozky) + "\n]\n}\n"));
+            }
+            string Z(string verze, int dok, string od, string? doKdy, string stav = "PUBLIKOV") =>
+                $"{{\n  \"iri\" : \"esel-esb:eli/cz/sb/2006/1/{verze}\",\n  \"akt-citace\" : \"1/2006 Sb.\",\n  \"znění-dokument-id\" : {dok},\n  \"znění-datum-účinnosti-od\" : \"{od}\",\n  \"znění-datum-účinnosti-do\" : {(doKdy is null ? "null" : $"\"{doKdy}\"")},\n  \"znění-nikdy-nebyl-účinný\" : false,\n  \"cis-esb-stav-vyhlášení-aktu-položka\" : \"{stav}\"\n}}";
+            string F(int dok, int frag) => $"{{\n  \"iri\" : \"esel-esb:eli/cz/sb/2006/1/x{dok}/dokument/norma/par_1\",\n  \"znění-fragment-hierarchie-hex\" : \"58\",\n  \"znění-dokument-id\" : {dok},\n  \"právní-akt-fragment\" : {{\n    \"fragment-id\" : {frag}\n  }}\n}}";
+            string T(int frag, string text) => $"{{\n  \"fragment-id\" : {frag},\n  \"fragment-text\" : \"{text}\"\n}}";
+            try
+            {
+                var (puvodni, stare, dnesni, budouci) = (Z("0000-00-00", 1, "2006-05-09", null), Z("2006-05-09", 2, "2006-05-09", "2025-12-31"), Z("2026-01-01", 3, "2026-01-01", "2026-12-31"), Z("2027-01-01", 4, "2027-01-01", null));
+                Gz("003PravniAktZneniFragment.json.gz", F(1, 11), F(2, 11), F(3, 13), F(4, 14));
+                Gz("004PravniAktFragment.json.gz", T(11, "původní text"), T(13, "dnešní text"), T(14, "budoucí text"));
+                var text = Path.Combine(koren, "1-2006", "text.tsv");
+                foreach (var poradi in new[] { new[] { puvodni, stare, dnesni, budouci }, [budouci, dnesni, stare, puvodni] })
+                {
+                    Gz("001PravniAktZneni.json.gz", poradi);
+                    Rovno(0, Text.Spust(koren, "1/2006 Sb.", new(2026, 12, 26), text), "text se vypsal");
+                    Rovno("par_1\tdnešní text", File.ReadAllText(text).Trim(), "text je z dnešního znění, ne z původního vyhlášeného");
+                    Rovno(3L, DnesniZneni.DokumentTextu(Path.GetDirectoryName(text)!), "u textu je zapsané, ze kterého znění je");
+                }
+                var prevod = DnesniZneni.Otisk(text);
+                File.WriteAllText(Path.Combine(koren, "1-2006", "zverejnit.json"), "{\"predpis\":\"1/2006 Sb.\"}");
+                Rovno(0, Text.Platnost(koren, koren, new(2026, 12, 26)), "platnost se zapsala");
+                Rovno(true, DnesniZneni.Plati(koren, Path.Combine(koren, "1-2006"), "1/2006 Sb.", prevod, "2026-12-26"), "převod z dnešního znění smí na web");
+                Rovno(false, DnesniZneni.Plati(koren, Path.Combine(koren, "1-2006"), "1/2006 Sb.", "JINY", "2026-12-26"), "starý převod vedle nového textu na web nesmí");
+                Rovno(false, DnesniZneni.Plati(koren, Path.Combine(koren, "1-2006"), "1/2006 Sb.", prevod, "2026-12-27"), "zastaralé ověření platnosti nestačí");
+                Text.Platnost(koren, koren, new(2027, 1, 1));
+                Rovno(false, DnesniZneni.Plati(koren, Path.Combine(koren, "1-2006"), "1/2006 Sb.", prevod, "2027-01-01"), "po změně zákona převod na web nesmí");
+                Text.Platnost(koren, koren, new(2026, 12, 26));
+                File.AppendAllText(text, "par_2\tcizí text\n");
+                Rovno(false, DnesniZneni.Plati(koren, Path.Combine(koren, "1-2006"), "1/2006 Sb.", prevod, "2026-12-26"), "text změněný po vypsání na web nesmí");
+                File.Delete(Path.Combine(koren, "1-2006", "zneni.json"));
+                Rovno(false, DnesniZneni.Plati(koren, Path.Combine(koren, "1-2006"), "1/2006 Sb.", prevod, "2026-12-26"), "převod bez zapsaného znění na web nesmí");
+            }
+            finally { Directory.Delete(koren, true); }
+        });
+
+        Bezpecne("Kontrola nálezu a platnost textu", () =>
+        {
+            string? V(string json) => Formalizace.PrvniVerdikt(System.Text.Json.Nodes.JsonNode.Parse(json)!.AsObject(), "m") is { } z ? $"{z["verdikt"]}" : null;
+            Rovno("potvrzeno", V("""{"verdikt":"potvrzeno","platnost":"bez_pochybnosti","duvod":"D"}"""), "potvrzený nález bez pochybností");
+            Rovno("pochybnost", V("""{"verdikt":"potvrzeno","platnost":"pochybnost","duvod":"Pozor, větu zrušil Ústavní soud."}"""), "pochybnost o platnosti přebije potvrzení");
+            Rovno("zamitnuto", V("""{"verdikt":"zamitnuto","platnost":"pochybnost","duvod":"D"}"""), "zamítnutý zůstává zamítnutý");
+            Rovno(null, V("""{"verdikt":"potvrzeno","duvod":"D"}"""), "bez odpovědi na platnost se nález posoudí znovu");
+            var pochybny = new System.Text.Json.Nodes.JsonObject { ["verdikt"] = "pochybnost", ["duvod"] = "D" };
+            Rovno(true, Formalizace.VerdiktPlati(pochybny, [new Vyjimky.Misto("par_1", "k", "výjimka", "v")]), "pochybný nález se na výjimky nekontroluje");
+            Rovno(true, Formalizace.PromptKontroly(new("1-2006", "1/2006 Sb.", "Zákon", "Zakon1_2006", new HashSet<string>()), [], new Dictionary<string, string>()).Contains("\"platnost\""), "zadání se na platnost ptá");
+        });
+
+        Bezpecne("Převod a verdikt patří ke konkrétnímu textu", () =>
+        {
+            System.Text.Json.Nodes.JsonObject J(string s) => System.Text.Json.Nodes.JsonNode.Parse(s)!.AsObject();
+            Rovno("A", Formalizace.TextKusu([J("""{"text_otisk":"A"}"""), J("""{"text_otisk":"A"}""")]), "všechny kusy z téhož textu");
+            Rovno(null, Formalizace.TextKusu([J("""{"text_otisk":"A"}"""), J("""{"text_otisk":"B"}""")]), "kusy z různých textů");
+            Rovno(null, Formalizace.TextKusu([J("""{"text_otisk":"A"}"""), J("{}")]), "kus bez zapsaného textu");
+            Rovno(true, Formalizace.VerdiktKTextu(J("""{"verdikt":"potvrzeno","platnost":"bez_pochybnosti","text_otisk":"A"}"""), "A"), "verdikt k dnešnímu textu platí");
+            Rovno(false, Formalizace.VerdiktKTextu(J("""{"verdikt":"potvrzeno","platnost":"bez_pochybnosti","text_otisk":"A"}"""), "B"), "po změně textu se potvrzený nález posoudí znovu");
+            Rovno(false, Formalizace.VerdiktKTextu(J("""{"verdikt":"potvrzeno","duvod":"D"}"""), "A"), "staré potvrzení bez otázky na platnost neplatí");
+            Rovno(true, Formalizace.VerdiktKTextu(J("""{"verdikt":"zamitnuto","duvod":"D"}"""), "A"), "zamítnutý nález se znovu neposuzuje");
+        });
+
+        Bezpecne("Citat: citace se ověřuje programem", () =>
+        {
+            const string z = "/sb/2012/89/2026-01-01";
+            var url = "https://e-sbirka.gov.cz" + z + "#par_29-odst_1";
+            List<Citat.Uzel> uzly = [new("par_29-odst_1", "(1) Má se za to, že dnem změny pohlaví je den\u00a0uvedený v potvrzení podle zákona č. 100/1988 Sb."), new("par_30", "Plně svéprávným se člověk stává zletilostí.")];
+            Rovno(0, Citat.Chyby(url, "… Má se za to, že dnem změny  pohlaví je den uvedený …", z, uzly).Count, "doslovná citace sedí, mezery a výpustky na okraji nevadí");
+            Rovno(1, Citat.Chyby(url, "Změna pohlaví člověka nastává chirurgickým zákrokem", z, uzly).Count, "zrušená věta v dnešním textu není");
+            Rovno(1, Citat.Chyby(url, "Plně svéprávným se člověk stává zletilostí.", z, uzly).Count, "text z jiného paragrafu neprojde");
+            Rovno(1, Citat.Chyby(url, "Má se za to, že dnem změny pohlaví … podle zákona", z, uzly).Count, "vynechaný kus uprostřed neprojde");
+            Rovno(1, Citat.Chyby(url, "je den", z, uzly).Count, "krátká citace nestačí");
+            Rovno(1, Citat.Chyby(url.Replace("2026-01-01", "0000-00-00"), "Má se za to, že dnem změny pohlaví", z, uzly).Count, "odkaz na jiné než dnešní znění neprojde");
+            Rovno(1, Citat.Chyby(url.Replace("par_29-odst_1", "par_999"), "Má se za to, že dnem změny pohlaví", z, uzly).Count, "neexistující ustanovení neprojde");
+            Rovno(1, Citat.Chyby("https://e-sbirka.gov.cz/sb/2012/89#par_29", "Má se za to, že dnem změny pohlaví", z, uzly).Count, "odkaz bez data znění neprojde");
+            Rovno(0, Citat.Chyby(url, "", z, uzly).Count, "bez textu stačí existující ustanovení");
+            Rovno("True False", $"{Citat.UvadiPredpis(uzly[0].Text, "100/1988 Sb.")} {Citat.UvadiPredpis("č. 2100/1988 Sb.", "100/1988 Sb.")}", "číslo citovaného předpisu v textu");
+
+            var kotvy = Citat.Kotvy([("/sb/1/dokument", "/sb/1"), ("/sb/1/dokument/prefix/frag_1", null), ("/sb/1/dokument/norma/par_5", "/sb/1#par_5"), ("/sb/1/dokument/norma/par_5/frag_2", null)]);
+            Rovno("par_5", kotvy["/sb/1/dokument/norma/par_5/frag_2"], "volný odstavec patří k nadřazenému paragrafu");
+            Rovno(null, kotvy["/sb/1/dokument/prefix/frag_1"], "úvodní věta patří k celému předpisu");
+            Rovno(true, Citat.Odkaz("https://e-sbirka.gov.cz/sb/1971/n152/0000-00-00") is not null, "registrovaná vyhláška má číslo s n");
+
+            string[] radky = ["par_29-odst_1\tMá se za to, že dnem změny pohlaví je den uvedený v potvrzení.", "par_30\tPlně svéprávným se člověk stává zletilostí."];
+            int N(string json) => Citat.ChybyNalezu(System.Text.Json.Nodes.JsonNode.Parse(json)!, radky).Count;
+            Rovno(0, N("""{"ustanoveni":["par_30"],"citace":[{"kotva":"par_30","text":"se člověk stává zletilostí"}]}"""), "nález z převodu s doslovnou citací");
+            Rovno(1, N("""{"ustanoveni":["par_30"],"citace":[{"kotva":"par_30","text":"člověk se stává svéprávným v patnácti"}]}"""), "vymyšlená citace");
+            Rovno(1, N("""{"ustanoveni":["par_29-odst_1","par_30"],"citace":[{"kotva":"par_30","text":"se člověk stává zletilostí"}]}"""), "každé ustanovení potřebuje citaci");
+            Rovno(1, N("""{"ustanoveni":["par_30"]}"""), "nález bez citace neprojde");
         });
 
         Bezpecne("Prubeh.Paragrafy", () =>

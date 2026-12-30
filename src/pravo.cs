@@ -18,6 +18,8 @@
 #:include Doklady.cs
 #:include Rozbor.cs
 #:include Text.cs
+#:include DnesniZneni.cs
+#:include Citat.cs
 #:include Flowbiz.cs
 #:include Vyjimky.cs
 #:include Formalizace.cs
@@ -53,6 +55,8 @@
 //   dotnet run src/pravo.cs -- zakony <data> <zakony.json>
 //   dotnet run src/pravo.cs -- zarazeni <data> <prevodnik.json> <nalezy.json>…   obor, ministerstvo a výbor předpisů s nálezem
 //   dotnet run src/pravo.cs -- pouziti <predpisy.json> <YYYY-MM-DD> <nalezy.json>…   dá se předpis použít na nový případ?
+//   dotnet run src/pravo.cs -- citace <data> <den> <nalezy.json>   ověří doslovnou citaci a přímý odkaz každého nálezu
+//   dotnet run src/pravo.cs -- platnost <data> <složka formalizace> <den>   které znění převedených předpisů je dnes účinné
 //   dotnet run src/pravo.cs -- fronta <data> <zakony.json> <složka formalizace> <kolik>   doplní zákony k převodu
 //   dotnet run src/pravo.cs -- obarvi <složka předpisu> [--znovu]   značky slovníku do FlowBizSpec přes ClaudePool
 //   dotnet run src/pravo.cs -- index [známé dvojice.tsv]          kandidáti na konflikt z obarvení
@@ -77,6 +81,8 @@ return prikaz switch
     "rozbor" => Rozbor.Spust(args[1..]),
     "dosie" => Dosie.Spust(args[1], args[2], args[3], args[4..]),
     "text" => Text.Spust(args[1], args[2], DateOnly.Parse(args[3]), args[4]),
+    "citace" => Citat.Spust(args[1], DateOnly.Parse(args[2]), args[3]),
+    "platnost" => Text.Platnost(args[1], args[2], DateOnly.Parse(args[3])),
     "fronta" => Fronta.Spust(args[1], args[2], args[3], int.Parse(args[4])),
     "prubeh" => Formalizace.JenPrubeh(args[1], args[2]),
     "zverejni" => Formalizace.Zverejni(args[1], args[2], args[3]),

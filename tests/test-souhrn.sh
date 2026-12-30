@@ -136,6 +136,7 @@ if dotnet run src/souhrn.cs -- "$fx" "$tmp/nenalezeno/s.html" >/dev/null 2>&1; t
 [ "$(jq -r '.formalizace[0].nalezy[0].typ' "$tmp/s.json")" = "svinarna" ] && ok "nález formalizace nese typ" || bad "typ nálezu formalizace"
 # Příběh jde na web bez pracovního označení.
 mkdir -p "$tmp/pribeh/x"
+cp tests/fixtures/formalizace/platnost.json "$tmp/pribeh/"; cp tests/fixtures/formalizace/500-2004/{text.tsv,zneni.json} "$tmp/pribeh/x/"
 jq '.nalezy[0].lean = {veta: "A.b", tvrzeni: "Failing (sviňárna): člověk přijde o práci."}' tests/fixtures/formalizace/500-2004/zverejnit.json > "$tmp/pribeh/x/zverejnit.json"
 PRAVO_FORMALIZACE="$tmp/pribeh" dotnet run src/souhrn.cs -- "$fx" "$tmp/p.html" "$tmp/p.json" >/dev/null
 [ "$(jq -r '.formalizace[0].nalezy[0].lean.tvrzeni' "$tmp/p.json")" = "Člověk přijde o práci." ] && ok "příběh bez pracovního označení" || bad "příběh má pracovní označení"
@@ -146,6 +147,21 @@ PRAVO_FORMALIZACE="$tmp/form" dotnet run src/souhrn.cs -- "$fx" "$tmp/d.html" "$
 [ "$(jq -c .formalizace "$tmp/d.json")" = "$(jq -c .formalizace "$tmp/s.json")" ] && ok "zdvojený nález se počítá jednou" || bad "zdvojený nález"
 [ "$(jq -r '.formalizace[0].zneniK' "$tmp/s.json")" = "2026-12-15" ] && ok "znění formalizace" || bad "znění formalizace"
 [ "$(jq -r '.pokryti.skupiny[1].vrstvy[0].nazev' "$tmp/s.json")" = "Nejvyšší správní soud" ] && ok "pokrytí vrstev v JSON" || bad "pokrytí vrstev v JSON chybí"
+
+# Převod z jiného než dnes účinného znění na web nesmí, ani když jeho znění není zapsané nebo platnost nikdo neověřil.
+bez_prevodu() { PRAVO_FORMALIZACE="$1" dotnet run src/souhrn.cs -- "$fx" "$tmp/n.html" "$tmp/n.json" >/dev/null; [ "$(jq '.formalizace | length' "$tmp/n.json")" = "0" ] && ok "$2" || bad "$2"; }
+cp -R tests/fixtures/formalizace "$tmp/stare"; echo '{"den":"2026-12-11","predpisy":{"500/2004 Sb.":4}}' > "$tmp/stare/platnost.json"
+bez_prevodu "$tmp/stare" "převod ze starého znění na web nejde"
+cp -R tests/fixtures/formalizace "$tmp/nezapsane"; rm "$tmp/nezapsane/500-2004/zneni.json"
+bez_prevodu "$tmp/nezapsane" "převod bez zapsaného znění na web nejde"
+cp -R tests/fixtures/formalizace "$tmp/neoverene"; rm "$tmp/neoverene/platnost.json"
+bez_prevodu "$tmp/neoverene" "převod bez ověřené platnosti na web nejde"
+
+# Nález, u kterého program našel chybu v citaci, na web nejde a nepočítá se.
+id=$(jq -r '[.oddily[]|select(.klic!="opraveno")|.typy[].predpisy[].nalezy[].id][0]' "$tmp/s.json")
+jq --arg i "$id" '(.nalezy[]|select(.id==$i)).citace_chyby = ["citovaný text v uvedeném ustanovení doslova není"]' "$fx" > "$tmp/cit.json"
+dotnet run src/souhrn.cs -- "$tmp/cit.json" "$tmp/c.html" "$tmp/c.json" >/dev/null
+[ "$(jq --arg i "$id" '[..|objects|select(.id?==$i)]|length' "$tmp/c.json")" = "0" ] && [ "$(jq .problemu "$tmp/c.json")" = "$((problemu - 1))" ] && ok "nález s chybnou citací na web nejde" || bad "nález s chybnou citací na web nejde"
 
 # Denní dávky změn jdou na web, jen když je souhrn dostane (PRAVO_DAVKY).
 [ "$(jq 'has("davky")' "$tmp/s.json")" = "false" ] && ok "bez dávek pole davky chybí" || bad "pole davky bez PRAVO_DAVKY"

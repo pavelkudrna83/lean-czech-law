@@ -125,16 +125,19 @@ public static partial class Formalizace
 
     static string UrlPredpisu(string citace) => citace.Split(' ')[0].Split('/') is [var c, var r] ? $"https://e-sbirka.gov.cz/sb/{r}/{c}" : "https://e-sbirka.gov.cz";
 
-    /// <summary>Data pro web: jen nálezy, které kontrola druhým modelem potvrdila, a čísla o formalizaci.</summary>
-    public static JsonObject Zverejnit(IReadOnlyList<JsonNode> kusy, IReadOnlyDictionary<string, JsonObject> verdikty, string citace, string nazev, string zneniK)
+    /// <summary>Data pro web: jen nálezy s doslovnou citací, které kontrola druhým modelem potvrdila, a čísla o formalizaci.</summary>
+    public static JsonObject Zverejnit(IReadOnlyList<JsonNode> kusy, IReadOnlyDictionary<string, JsonObject> verdikty, string citace, string nazev, string zneniK, IReadOnlyList<string> radky)
     {
         var url = UrlPredpisu(citace);
         var vsechny = kusy.SelectMany(k => (k["nalezy"] as JsonArray ?? []).Select(n => (Kus: k, N: n!))).ToList();
         var potvrzene = new JsonArray();
+        var bezCitace = 0;
         foreach (var (kus, n) in vsechny)
         {
             var id = IdNalezu(n);
             if (!verdikty.TryGetValue(id, out var v) || v["verdikt"]?.GetValue<string>() != "potvrzeno") continue;
+            // Citaci ověřuje program. Potvrzení modelem ji nenahrazuje.
+            if (Citat.ChybyNalezu(n, radky).Count > 0) { bezCitace++; continue; }
             var o = new JsonObject
             {
                 ["id"] = id,
@@ -143,6 +146,7 @@ public static partial class Formalizace
                 ["popis"] = n["popis"]?.GetValue<string>() + (v["omezeni"]?.GetValue<string>() is { Length: > 0 } om ? " " + om : ""),
                 ["ustanoveni"] = new JsonArray([.. (n["ustanoveni"] as JsonArray ?? []).Select(x => x?.ToString() ?? "").Select(k =>
                     (JsonNode)new JsonObject { ["kotva"] = k, ["text"] = Pravidla.Ustanoveni(k), ["url"] = url + "#" + k })]),
+                ["citace"] = n["citace"]?.DeepClone(),
                 ["overeni"] = v["duvod"]?.GetValue<string>(),
             };
             if (n["scenar"]?.GetValue<string>() is { Length: > 0 } s)
@@ -162,6 +166,7 @@ public static partial class Formalizace
             {
                 ["celkem"] = vsechny.Count(x => verdikty.ContainsKey(IdNalezu(x.N))),
                 ["potvrzeno"] = potvrzene.Count,
+                ["bez_citace"] = bezCitace,
             },
             ["nalezy"] = potvrzene,
         };
@@ -178,12 +183,34 @@ public static partial class Formalizace
         právní jistotě. Zamítni ji, jen když text nedokládá, že člověk přijde o právo, peníze nebo čas kvůli něčemu,
         co sám nezavinil nebo nemohl ovlivnit, nebo když scénář újmu přehání.
         Zamítni i nález, který zaměňuje lhůtu (rok ode dne) a kalendářní období (kalendářní rok, kalendářní měsíc).
+        Zvlášť odpověz na "platnost": napiš "pochybnost", když víš nebo tušíš, že citovaný text dnes neplatí nebo se nepoužívá, například
+        že ho zrušil Ústavní soud, změnila novela nebo ho soudy vykládají opačně než nález. Důvod napiš do "duvod". Jinak napiš
+        "bez_pochybnosti". Pochybný nález se nezveřejní, takže pochybnost nikdy neschovávej jen do důvodu.
 
         {{string.Join("\n\n", nalezy.Select(x => $"ID {x.Id}\ntyp: {x.N["typ"]}\nnázev: {x.N["nazev"]}\npopis: {x.N["popis"]}\nscénář: {x.N["scenar_popis"]}\ntext:\n" +
             string.Join("\n", (x.N["ustanoveni"] as JsonArray ?? []).Select(k => k?.ToString() ?? "").SelectMany(k => text.Where(t => t.Key == k || t.Key.StartsWith(Paragraf(k) + "-") || t.Key == Paragraf(k)).Select(t => t.Key + ": " + t.Value)).Distinct())))}}
 
-        Odpověz jen polem JSON: [{"id": "...", "verdikt": "potvrzeno|zamitnuto", "duvod": "jedna až dvě věty česky"}]
+        Odpověz jen polem JSON: [{"id": "...", "verdikt": "potvrzeno|zamitnuto", "platnost": "bez_pochybnosti|pochybnost", "duvod": "jedna až dvě věty česky"}]
         """;
+
+    /// <summary>
+    /// Záznam prvního kola. Potvrzený nález s pochybností o platnosti textu dostane verdikt „pochybnost“ a na web nejde. Odpověď, která
+    /// se k platnosti nevyjádří, vrátí null a nález se posoudí znovu.
+    /// </summary>
+    public static JsonObject? PrvniVerdikt(JsonObject v, string model)
+    {
+        if (v["verdikt"]?.ToString() is not ("potvrzeno" or "zamitnuto") || v["platnost"]?.ToString() is not ("bez_pochybnosti" or "pochybnost")) return null;
+        var verdikt = v["verdikt"]!.ToString() == "potvrzeno" && v["platnost"]!.ToString() == "pochybnost" ? "pochybnost" : v["verdikt"]!.ToString();
+        return new JsonObject { ["verdikt"] = verdikt, ["platnost"] = v["platnost"]!.ToString(), ["duvod"] = v["duvod"]?.ToString() ?? "", ["model"] = model };
+    }
+
+    /// <summary>Text, ze kterého jsou všechny kusy převodu. Null, když se liší nebo ho některý kus nemá zapsaný.</summary>
+    public static string? TextKusu(IReadOnlyList<JsonNode> kusy) =>
+        kusy.Select(k => k["text_otisk"]?.ToString()).Distinct().ToList() is [{ } jediny] ? jediny : null;
+
+    /// <summary>Platí uložený verdikt pro dnešní text? Potvrzení musí být k témuž textu a s odpovědí na platnost, zamítnutí platí vždy.</summary>
+    public static bool VerdiktKTextu(JsonObject zaznam, string otisk) =>
+        zaznam["verdikt"]?.ToString() == "zamitnuto" || (zaznam["platnost"] is not null && zaznam["text_otisk"]?.ToString() == otisk);
 
     /// <summary>Druhé kolo kontroly: potvrzené nálezy a věty zákona, které je mohou zužovat. Verdikt prvního kola se znovu nehodnotí.</summary>
     public static string PromptVyjimek(PredpisFormalizace predpis, IEnumerable<(string Id, JsonNode N)> nalezy, IReadOnlyDictionary<string, List<Vyjimky.Misto>> mista) => $$"""
@@ -297,9 +324,9 @@ public static partial class Formalizace
         return z;
     }
 
-    /// <summary>Platí uložený záznam i pro dnešní seznam míst? Zamítnutý nález a nález bez míst se na výjimky nekontroluje.</summary>
+    /// <summary>Platí uložený záznam i pro dnešní seznam míst? Zamítnutý nebo pochybný nález a nález bez míst se na výjimky nekontroluje.</summary>
     public static bool VerdiktPlati(JsonNode? zaznam, IReadOnlyList<Vyjimky.Misto> mista) =>
-        zaznam is JsonObject z && !CekaNaDruhe(z) && (mista.Count == 0 || z["verdikt"]?.ToString() == "zamitnuto" || z["mista_otisk"]?.ToString() == Vyjimky.Otisk(mista));
+        zaznam is JsonObject z && !CekaNaDruhe(z) && (mista.Count == 0 || z["verdikt"]?.ToString() != "potvrzeno" || z["mista_otisk"]?.ToString() == Vyjimky.Otisk(mista));
 
     /// <summary>Jsou přijaté všechny kusy předpisu: kusNN.json, nebo obě půlky kusNNa.json a kusNNb.json.</summary>
     public static bool VsechnyKusyPrijate(string slozka, int pocetKusu) => Enumerable.Range(1, pocetKusu).All(i =>
@@ -346,6 +373,8 @@ public static partial class Formalizace
         var cacheSoubor = Path.Combine(slozka, "kontrola.json");
         var cache = File.Exists(cacheSoubor) ? JsonNode.Parse(File.ReadAllText(cacheSoubor))!.AsObject() : [];
         foreach (var id in cache.Select(p => p.Key).ToList()) if (cache[id] is JsonObject stary) cache[id] = ObnovNamitku(stary).DeepClone();
+        var otisk = DnesniZneni.Otisk(textSoubor);
+        foreach (var id in cache.Where(p => p.Value is JsonObject z && !VerdiktKTextu(z, otisk)).Select(p => p.Key).ToList()) cache.Remove(id);
         var radky = File.ReadAllLines(textSoubor);
         var mistaPredpisu = Vyjimky.Mista(radky);
         var popis = Vyjimky.Popis(slozka);
@@ -384,8 +413,11 @@ public static partial class Formalizace
         }
 
         Davky("Nálezů ke kontrole", model, [.. vsechny.Where(x => cache[x.Id] is null)], d => PromptKontroly(predpis, d, text), (_, v) =>
-            v["verdikt"]?.GetValue<string>() is "potvrzeno" or "zamitnuto"
-                ? new JsonObject { ["verdikt"] = v["verdikt"]!.GetValue<string>(), ["duvod"] = v["duvod"]?.GetValue<string>() ?? "", ["model"] = model } : null);
+        {
+            var zaznam = PrvniVerdikt(v, model);
+            if (zaznam is not null) zaznam["text_otisk"] = otisk;
+            return zaznam;
+        });
         Davky("Potvrzených nálezů ke kontrole výjimek", model, [.. vsechny.Where(x => cache[x.Id] is not null && !CekaNaDruhe(cache[x.Id]) && !VerdiktPlati(cache[x.Id], mista[x.Id]))],
             d => PromptVyjimek(predpis, d, mista), (id, v) => SVyjimkami(cache[id]!.AsObject(), v, mista[id]));
         // Celý text paragrafů nálezu i míst, o která se opírá námitka.
@@ -399,7 +431,8 @@ public static partial class Formalizace
         var zverejnene = File.Exists(zverejnitSoubor) ? (JsonNode.Parse(File.ReadAllText(zverejnitSoubor))!["nalezy"] as JsonArray ?? []).Select(n => n!["id"]?.ToString()).ToHashSet() : [];
         var verdikty = cache.Where(p => p.Value is JsonObject && (!mista.TryGetValue(p.Key, out var m) || zverejnene.Contains(p.Key) || VerdiktPlati(p.Value, m))).ToDictionary(p => p.Key, p => (JsonObject)p.Value!);
         if (vsechny.Count(x => !VerdiktPlati(cache[x.Id], mista[x.Id])) is > 0 and var ceka) Console.WriteLine($"Na kontrolu výjimek dál čeká nálezů: {ceka}");
-        var z = Zverejnit(kusy, verdikty, predpis.Citace, predpis.Nazev, zneniK);
+        var z = Zverejnit(kusy, verdikty, predpis.Citace, predpis.Nazev, zneniK, radky);
+        z["text_otisk"] = TextKusu(kusy);
         File.WriteAllText(zverejnitSoubor, z.ToJsonString(Zapis));
         // Konec formalizace jen po přijetí všech kusů, jinak by fronta přerušený předpis přeskočila.
         if (VsechnyKusyPrijate(slozka, Kusy(File.ReadLines(textSoubor), 7000, NastaveniSlozky(slozka).RucneHotove).Count))
@@ -480,7 +513,8 @@ public static partial class Formalizace
 
         Odpověz jen jedním objektem JSON bez dalšího textu:
         {"flowbiz": "<celý popis>", "lean": "<celý soubor Lean>",
-         "nalezy": [{"typ": "lemplovina|svinarna|netahlovina", "ustanoveni": ["<kotva s podtržítky>"], "nazev": "<krátký název>",
+         "nalezy": [{"typ": "lemplovina|svinarna|netahlovina", "ustanoveni": ["<kotva s podtržítky>"],
+                     "citace": [{"kotva": "<každá kotva z ustanoveni>", "text": "<doslovně opsaná část věty, o kterou se nález opírá, bez vynechávek>"}], "nazev": "<krátký název>",
                      "popis": "<dvě až čtyři věty pro laika, bez právnického žargonu, co je špatně a koho to poškodí>",
                      "scenar": "<jméno theorem v Lean nebo null>"}],
          "odkazy_eu": ["<kotva>: <na jaký předpis EU nebo mezinárodní smlouvu text odkazuje>"]}
@@ -517,6 +551,7 @@ public static partial class Formalizace
         foreach (var n in v.Nalezy)
             foreach (var u in (n["ustanoveni"] as JsonArray ?? []).Select(x => x?.ToString() ?? ""))
                 if (!kotvy.Contains(u)) chyby.Add($"nález „{n["nazev"]}“: kotva {u} v kusu není");
+        foreach (var n in v.Nalezy) chyby.AddRange(Citat.ChybyNalezu(n, kus.Radky).Select(c => $"nález „{n["nazev"]}“: {c}"));
         if (chyby.Count > 0) return chyby;
         var soubor = Path.Combine(koren, "lean", modul.Replace('.', '/') + ".lean");
         Directory.CreateDirectory(Path.GetDirectoryName(soubor)!);
@@ -679,6 +714,7 @@ public static partial class Formalizace
         Directory.CreateDirectory(Path.Combine(slozka, "kusy"));
         Live.ZapisCasDoSouboru(slozka, "formalizace_od", prepsat: false);
         var predpis = NastaveniSlozky(slozka);
+        var otiskTextu = DnesniZneni.Otisk(text);
         var kusy = Kusy(File.ReadLines(text), 7000, predpis.RucneHotove);
         var lean = Path.Combine(koren, "lean", "Pravo", predpis.Modul);
         var vzory = Path.Combine(koren, "lean", "Pravo", "Spravni");
@@ -760,6 +796,7 @@ public static partial class Formalizace
             {
                 ["kus"] = cislo,
                 ["modul"] = modul,
+                ["text_otisk"] = otiskTextu,
                 ["paragrafy"] = new JsonArray([.. kus.Paragrafy.Select(p => (JsonNode)p)]),
                 ["pravidel"] = Flowbiz.LeanKroky(prijaty.Lean).Count,
                 ["scenaru"] = PocetVet(prijaty.Lean),

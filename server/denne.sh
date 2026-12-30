@@ -58,6 +58,9 @@ KROK="start"
 VAROVANI=""
 POSOUDIT=""
 ZAMEK="$ULOHA/.zamek"
+# Zákony v logice jsou od 30. 12. 2026 stažené z webu, část převodů vznikla ze starých znění zákonů. Složka má jen vrstvy.json.
+# Vrátit až po novém převodu a nové kontrole nálezů, s Pavlovým souhlasem: smazat komentář i export.
+export PRAVO_FORMALIZACE="${PRAVO_FORMALIZACE:-$ULOHA/formalizace-stazeno}"
 # Historie denních dávek pro stránku změn. Leží mimo kód (rsync v nasad.sh by ji smazal) a mimo behy/ (mažou se).
 DAVKY="${DAVKY:-$ULOHA/davky.json}"
 
@@ -256,8 +259,13 @@ krok_nepovinny pouziti-fakta pravo pouziti-fakta "$DATA" "$DEN" "$KOD/pouziti/pr
 krok pouziti pravo pouziti "$KOD/pouziti/predpisy.json" "$DEN" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json" --fakta "$PRACE/vystup-vse/pouziti-fakta.json"
 znovu="$(jq -r '.pouziti_stav.znovu_posoudit | join(", ")' "$PRACE/vystup-vse/nalezy.json")"
 [ -z "$znovu" ] || POSOUDIT="$znovu"
+# Základní kontrola před webem: citovaný text musí doslova stát v odkazovaném ustanovení dnešního znění. Když krok selže, běh skončí a web
+# nechá včerejší data.
+krok citace pravo citace "$DATA" "$DEN" "$PRACE/vystup-vse/nalezy.json"
 # Seznam platných zákonů s oblastmi práva podle věcného rejstříku e-Sbírky. Souhrn webu k němu doplní počty nálezů.
 krok zakony pravo zakony "$DATA" "$PRACE/vystup-vse/zakony.json"
+# Z kterého znění smí být převody do logiky na webu. Převod z jiného než dnes účinného znění souhrn vynechá, bez tohoto kroku vynechá všechny.
+krok_nepovinny platnost pravo platnost "$DATA" "$PRAVO_FORMALIZACE" "$DEN"
 # Velikost účinného znění každého zákona, podle ní web odhaduje, kolik času zabere převést zbytek do logiky.
 krok velikosti pravo velikosti "$DATA" "$PRACE/vystup-vse/zakony.json"
 for v in vystup vystup-sirsi vystup-vse; do
