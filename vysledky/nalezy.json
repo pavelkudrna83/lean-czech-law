@@ -1,5 +1,5 @@
 {
-  "vygenerovano": "2026-12-30T21:28:06",
+  "vygenerovano": "2026-12-30T21:55:01",
   "datum_stavu": "2026-12-30",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
@@ -1245,6 +1245,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Podle § 36 zákona 82/1998 Sb. se odpovědnost za škodu způsobenou rozhodnutími vydanými před jeho účinností řídí dosavadními předpisy. Zákon o soudní rehabilitaci z roku 1990 napravuje starší rozhodnutí, takže odkaz na zákon 58/1969 Sb. odpovídá právu, které se na ně má použít.",
+        "komu_vadi": "rehabilitované osoby a soudy, které rozhodují o jejich náhradě škody",
+        "modelovy_priklad": "Modelový příklad: Člověk zproštěný v rehabilitačním řízení žádá náhradu za dávné odsouzení a v platných zákonech zákon 58/1969 Sb. hledá marně. Prakticky to vadí málo, protože § 36 zákona 82/1998 Sb. pro takto starou škodu dosavadní předpisy zachovává.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nejde poznat, zda dnes ještě může nabýt právní moci nové rozhodnutí, od kterého by běžela tříletá lhůta."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -1344,6 +1355,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Odkaz na § 9 zákona 58/1969 Sb. se týká nároků ze starších rozhodnutí. Pro ně § 36 zákona 82/1998 Sb. zachovává dosavadní předpisy.",
+        "komu_vadi": "rehabilitované osoby, jejich zástupci a soudy při počítání lhůty",
+        "modelovy_priklad": "Modelový příklad: Advokát počítá klientovi tříletou lhůtu a potřebuje vědět, po jakou dobu neběžela kvůli předchozímu projednávání nároku. Musí sáhnout po zrušeném zákonu, což je nepohodlné, ale díky § 36 zákona 82/1998 Sb. je to pro starou škodu správný postup.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nejde poznat, zda dnes ještě může vzniknout nové rozhodnutí, které by tuto lhůtu spustilo."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -1442,6 +1464,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 58/1969 Sb. zrušil § 37 zákona 82/1998 Sb., ale § 36 téhož zákona ponechává pro škodu ze starších rozhodnutí dosavadní předpisy. Na takovou škodu odkaz v zákoně o soudní rehabilitaci míří.",
+        "komu_vadi": "rehabilitované osoby a soudy",
+        "modelovy_priklad": "Modelový příklad: Žadatel o náhradu si přečte, že zákon 58/1969 Sb. byl zrušen, a usoudí, že se podle něj už nepostupuje. Skutečná potíž by neměla vzniknout, protože pro staré rozhodnutí se podle § 36 zákona 82/1998 Sb. použije právě on.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nejde poznat, zda dnes ještě může vzniknout nový nárok s během této lhůty."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -3350,6 +3383,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon 101/2000 Sb. zrušil § 67 zákona 110/2019 Sb. s účinností od 24. 4. 2019. Přechodná ustanovení v § 66 řeší mimo jiné neskončená řízení, dřívější souhlasy, registr a funkční období, ale nezachovávají zrušený zákon pro dnešní činnost policie a vězeňské služby při ochraně svědků.",
+        "komu_vadi": "chránění svědci a další chráněné osoby, policie, vězeňská služba",
+        "modelovy_priklad": "Modelový příklad: Chráněný svědek chce vědět, jaká pravidla platí pro údaje, které o něm vede policie. Zákon ho pošle na zrušený předpis včetně výjimek z jeho paragrafů, takže není zřejmé, jaká práva může uplatnit a která jsou vyloučena.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -3753,6 +3797,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 256/1992 Sb. byl zrušen zákonem 101/2000 Sb. k 1. 6. 2000, tedy ještě před rokem sčítání 2001. Přechodné ustanovení § 42 jen říká, že provozování informačních systémů podle dosavadních předpisů se považuje za zpracování osobních údajů, a zrušený zákon nezachovává.",
+        "komu_vadi": "dnes už prakticky jen ten, kdo zpětně zkoumá ochranu údajů ze sčítání v roce 2001",
+        "modelovy_priklad": "Modelový příklad: Badatel zjišťuje, podle čeho byly chráněny údaje ze sčítání v roce 2001, a zákon ho odkáže na předpis, který tehdy už neplatil. Dnes to prakticky nevadí, protože sčítání, kterého se zákon týká, proběhlo v uzavřeném období.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "minulost",
+        "pouziti_duvod": "Zákon se podle svého názvu týká jen sčítání lidu, domů a bytů v roce 2001."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -5417,6 +5472,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon 183/2006 Sb. včetně § 96a zrušil k 1. 1. 2024 § 334 zákona 283/2021 Sb., a přesto se od souhlasu podle § 96a počítá doba trvání nezbytné stavby. Ukázaná přechodná ustanovení v § 316 se týkají Ústavu územního rozvoje, pořizování územně plánovací dokumentace a kvalifikačních požadavků, ne tohoto souhlasu.",
+        "komu_vadi": "stavebníci nezbytných staveb a stavební úřady",
+        "modelovy_priklad": "Modelový příklad: Obec chce po 1. 1. 2024 postavit dočasné ubytování pro uprchlíky jako nezbytnou stavbu. Stavební úřad neví, od jakého úkonu počítat nejvýše tříletou dobu trvání, protože souhlas podle § 96a patří do zrušeného zákona.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nejde poznat, zda lze nezbytnou stavbu podle tohoto zákona dnes ještě nově povolit."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -5545,6 +5611,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Celý zákon 183/2006 Sb. zrušil k 1. 1. 2024 § 334 zákona 283/2021 Sb. Ukázaná přechodná ustanovení v § 316 řeší Ústav územního rozvoje, územně plánovací dokumentaci a kvalifikaci úředníků, ne dobu trvání nezbytné stavby.",
+        "komu_vadi": "stavebníci, vlastníci sousedních pozemků a stavební úřady",
+        "modelovy_priklad": "Modelový příklad: Soused dočasné stavby chce zjistit, dokdy smí stát, a narazí na odkaz na zrušený stavební zákon. U souhlasu vydaného před zrušením lze datum dohledat, u pozdějšího postupu ale není jasné, čím se odkaz nahrazuje.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nejde poznat, zda se podle tohoto ustanovení dnes ještě mohou nezbytné stavby nově umisťovat."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -5813,6 +5890,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku 501/2006 Sb. zrušil k 1. 1. 2024 § 334 bod 36 zákona 283/2021 Sb., ale § 5 písm. a) dál vyjmenovává její ustanovení. Ukázaná přechodná ustanovení v § 312 a § 313 se týkají přechodu zaměstnanců a kvalifikačních požadavků, ne použití této vyhlášky.",
+        "komu_vadi": "stavebníci, projektanti a stavební úřady",
+        "modelovy_priklad": "Modelový příklad: Projektant připravuje nezbytnou stavbu a ověřuje, jak se na ni vztahují vyjmenovaná ustanovení vyhlášky 501/2006 Sb. Vyhláška už neplatí, takže z textu nepozná, zda se totéž týká i dnešních požadavků na využívání území.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "V úryvku chybí úvodní věta § 5 a nejde z něj poznat, zda se ustanovení na nové stavby ještě uplatní."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -5941,6 +6029,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 501/2006 Sb. zrušil celou § 334 bod 36 zákona č. 283/2021 Sb. s účinností od 1. 1. 2024, a odkaz na § 20 odst. 5 písm. a) tak míří na neplatné právo. Ukázaná přechodná ustanovení § 312 a § 313 téhož zákona se týkají přechodu zaměstnanců na nové úřady a kvalifikace úředníků, ne dalšího používání této vyhlášky.",
+        "komu_vadi": "stavebník, obec nebo kraj zajišťující stavby v souvislosti s konfliktem na Ukrajině, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Obec chce rychle připravit dočasné ubytování pro lidi z Ukrajiny a projektant narazí na odkaz na § 20 odst. 5 písm. a) zrušené vyhlášky. S úřadem se pak musí dohadovat, jaké požadavky na využití pozemku pro záměr platí, a příprava se zdrží.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek obsahuje jen výčet ustanovení, takže z něj nejde poznat, zda je použití zákona časově omezené."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -6209,6 +6308,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 21 vyhlášky č. 501/2006 Sb. míří na předpis, který od 1. 1. 2024 celý zrušil § 334 bod 36 zákona č. 283/2021 Sb. Ukázaná přechodná ustanovení § 312 a § 313 řeší přechod zaměstnanců a kvalifikaci úředníků, takže tento odkaz nezachraňují.",
+        "komu_vadi": "stavebník staveb souvisejících s pomocí lidem z Ukrajiny, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Nezisková organizace plánuje na zapůjčeném pozemku dočasné bydlení a projektant zjistí, že zákon se odvolává na § 21 vyhlášky, která už neplatí. Úřad a projektant si mohou důsledek vyložit různě a žadatel riskuje, že bude muset dokumentaci přepracovat.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku není vidět úvodní věta ustanovení ani případné časové omezení."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -6337,6 +6447,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 501/2006 Sb., na jejíž § 22 zákon odkazuje, je od 1. 1. 2024 zrušena podle § 334 bodu 36 zákona č. 283/2021 Sb. Přechodná ustanovení § 312 a § 313, která jsou v dokladech, se týkají zaměstnanců úřadů a kvalifikačních požadavků úředníků.",
+        "komu_vadi": "stavebník, obec, stavební úřad při povolování staveb podle zvláštních postupů",
+        "modelovy_priklad": "Modelový příklad: Firma staví pro kraj dočasné ubytovací buňky a ve zdůvodnění záměru se chce opřít o zvláštní postup, který zmiňuje § 22 staré vyhlášky. Úředník neví, jak s odkazem na zrušené ustanovení naložit, a vyžádá si další podklady.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek je jen částí výčtu a neukazuje, na jaké období se zvláštní postup vztahuje."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -6467,6 +6588,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 24 vyhlášky č. 501/2006 Sb. směřuje na předpis zrušený od 1. 1. 2024 ustanovením § 334 bodem 36 zákona č. 283/2021 Sb. Ukázaná přechodná ustanovení § 312 a § 313 upravují přechod zaměstnanců a kvalifikaci úředníků, nikoli tyto požadavky na využívání území.",
+        "komu_vadi": "stavebník dočasných staveb, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Město upravuje prázdný areál na nouzové bydlení a projektant si u zvláštního postupu všimne odkazu na § 24 neplatné vyhlášky. Není mu jasné, zda k tomuto požadavku ještě přihlížet, a musí to předem projednat s úřadem.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se ustanovení ještě vztahuje na nově zahajované záměry."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -6595,6 +6727,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon č. 197/2022 Sb. se dál odvolává na vyhlášku č. 501/2006 Sb. jako celek, přestože ji § 334 bod 36 zákona č. 283/2021 Sb. od 1. 1. 2024 zrušil. Přechodná ustanovení § 312 a § 313 uvedená v dokladech se týkají přechodu zaměstnanců a kvalifikace úředníků.",
+        "komu_vadi": "stavebník, obec, kraj, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Kraj připravuje dočasnou školní budovu pro děti z Ukrajiny a právník zjistí, že zvláštní zákon pracuje s vyhláškou, která už neexistuje. Kraj pak neví jistě, která pravidla pro umístění stavby má dodržet.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek neobsahuje úvodní větu ani údaj o době, po kterou se ustanovení má používat."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -6725,6 +6868,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 268/2009 Sb. zrušil celou § 334 bod 46 zákona č. 283/2021 Sb. s účinností od 1. 1. 2024, takže odkaz na její § 5 míří na neplatné právo. Ukázaná přechodná ustanovení § 312 a § 313 řeší přechod zaměstnanců na nové úřady a kvalifikaci úředníků, ne technické požadavky na stavby.",
+        "komu_vadi": "stavebník, projektant a stavební úřad u staveb podle zvláštních postupů",
+        "modelovy_priklad": "Modelový příklad: Projektant navrhuje přestavbu kanceláří na dočasné bydlení a najde ve zvláštním zákoně odkaz na § 5 zrušené vyhlášky. Neví, zda se úleva nebo požadavek s tím spojený dá přenést na dnešní pravidla, a investor čeká na vyjasnění.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek ukazuje jen výčet technických ustanovení, ne časový rozsah použití."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -6853,6 +7007,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 7 vyhlášky č. 268/2009 Sb. míří na předpis, který od 1. 1. 2024 zrušil § 334 bod 46 zákona č. 283/2021 Sb. Přechodná ustanovení § 312 a § 313 z dokladů se týkají zaměstnanců a kvalifikace úředníků, a další používání vyhlášky z nich neplyne.",
+        "komu_vadi": "stavebník, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Obec chce ve starší budově zřídit nouzové byty a projektant řeší, co znamená odkaz na § 7 neplatné vyhlášky. Úřad může chtít posouzení podle současných pravidel, se kterým obec nepočítala, a náklady i termín se zvýší.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nejde určit, zda se zvláštní postup dnes ještě dá na nový záměr použít."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -6983,6 +7148,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Ustanovení § 8 odst. 1 písm. f) vyhlášky č. 268/2009 Sb. už neplatí, protože celou vyhlášku od 1. 1. 2024 zrušil § 334 bod 46 zákona č. 283/2021 Sb. Ukázaná přechodná ustanovení § 312 a § 313 upravují jen přechod zaměstnanců a kvalifikační požadavky úředníků.",
+        "komu_vadi": "stavebník dočasného ubytování, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Firma upravuje halu na dočasnou ubytovnu a spoléhá na zvláštní postup, který uvádí § 8 odst. 1 písm. f) staré vyhlášky. Při projednání vznikne spor, jaký technický požadavek se na stavbu dnes vztahuje, a povolení se protáhne.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek neuvádí, pro jaké období nebo jaké případy se výčet použije."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -7111,6 +7287,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon č. 283/2021 Sb. v § 334 bodu 46 zrušil celou vyhlášku č. 268/2009 Sb. od 1. 1. 2024, takže odkaz na § 11 odst. 1 míří na neplatný předpis a doklady neuvádějí nástupce. Ukázaná přechodná ustanovení (§ 312 a § 313, jen část z celkových 54) se týkají přechodu zaměstnanců na nové stavební úřady a kvalifikace úředníků, ne tohoto odkazu.",
+        "komu_vadi": "stavebník, projektant a stavební úřad u staveb podle zákona č. 197/2022 Sb.",
+        "modelovy_priklad": "Modelový příklad: Obec chce podle zákona č. 197/2022 Sb. rychle upravit starší budovu na ubytování lidí prchajících před válkou. Projektant narazí na odkaz na § 11 odst. 1 zrušené vyhlášky a s úřadem se dohaduje, jaké požadavky má stavba vlastně splnit.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek ani název neukazují, zda je ustanovení omezené jen na uzavřené období."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -7374,6 +7561,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 11 odst. 4 vyhlášky č. 268/2009 Sb. míří na předpis, který § 334 bod 46 zákona č. 283/2021 Sb. celý zrušil od 1. 1. 2024. Z 54 přechodných ustanovení jsou vidět jen některá (§ 312 a § 313) a ta řeší přechod zaměstnanců a kvalifikaci úředníků, ne použití tohoto odkazu.",
+        "komu_vadi": "stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Firma připravuje pro kraj dočasné ubytování podle zákona č. 197/2022 Sb. a chce vědět, jak se jí dotýká § 11 odst. 4 uvedený v § 5. Ten patří do zrušené vyhlášky, takže firma a úřad mohou dojít k různým závěrům a příprava se zdrží.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, jestli se ustanovení vztahuje i na případ vzniklý dnes."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -7502,6 +7700,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 268/2009 Sb. včetně § 11 odst. 5 byla zrušena od 1. 1. 2024 podle § 334 bodu 46 zákona č. 283/2021 Sb. a doklady neuvádějí nástupce. Viditelná přechodná ustanovení (§ 312 a § 313) se týkají jen zaměstnanců a úředníků stavebních úřadů, přičemž z 54 ustanovení je v dokladech jen část.",
+        "komu_vadi": "stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Nezisková organizace upravuje dům na ubytování uprchlíků a její projektant podle § 5 písm. b) hledá § 11 odst. 5 vyhlášky. Zjistí, že vyhláška už neplatí, a není mu jasné, čím se má v projektu řídit.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek neuvádí, na jaké období se ustanovení vztahuje."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -7632,6 +7841,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 11 odst. 7 míří na vyhlášku č. 268/2009 Sb., kterou § 334 bod 46 zákona č. 283/2021 Sb. zrušil celou od 1. 1. 2024. Ukázaná přechodná ustanovení (§ 312 a § 313 z celkových 54) upravují přechod zaměstnanců a kvalifikaci úředníků, takže tento odkaz neřeší.",
+        "komu_vadi": "stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Město chce přestavět prázdnou ubytovnu pro rodiny z Ukrajiny a úředník posuzuje projekt podle zákona č. 197/2022 Sb. U odkazu na § 11 odst. 7 zrušené vyhlášky neví, jaký má mít dnes význam, a žádá projektanta o doplnění, které se může ukázat jako zbytečné.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z dostupného textu není zřejmé, zda lze ustanovení použít na nový případ."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -7760,6 +7980,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Celá vyhláška č. 268/2009 Sb., na jejíž § 11 odst. 8 se odkazuje, je od 1. 1. 2024 zrušena na základě § 334 bodu 46 zákona č. 283/2021 Sb. Z 54 přechodných ustanovení jsou v dokladech vidět jen některá (§ 312 a § 313) a týkají se zaměstnanců a úředníků stavebních úřadů.",
+        "komu_vadi": "stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Zaměstnavatel chce narychlo zřídit ubytování pro pracovníky, kteří utekli z Ukrajiny, a spoléhá na zvláštní postup podle zákona č. 197/2022 Sb. Odkaz na § 11 odst. 8 neplatné vyhlášky vyvolá spor o to, co musí stavba splnit, a zahájení prací se odloží.",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek ani název předpisu neříkají, zda je jeho použití časově uzavřené.",
+        "model": "sonnet",
+        "datum": "2026-12-30"
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -7890,6 +8121,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Paragraf 12 vyhlášky č. 268/2009 Sb. už neplatí, protože § 334 bod 46 zákona č. 283/2021 Sb. zrušil od 1. 1. 2024 celou vyhlášku a doklady neuvádějí nástupce. Ukázaná přechodná ustanovení (§ 312 a § 313, jen část z 54) řeší personální a kvalifikační otázky stavebních úřadů, ne tento odkaz.",
+        "komu_vadi": "stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Obec upravuje nevyužitou školní budovu na bydlení pro uprchlíky a projektant prochází seznam v § 5 písm. b). U § 12 zjistí, že odkazuje na zrušenou vyhlášku, a musí si s úřadem vyjasňovat, jaké požadavky na stavbu platí.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze určit, na jaké případy v čase ustanovení dopadá."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -8019,6 +8261,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 13 míří na vyhlášku č. 268/2009 Sb. zrušenou od 1. 1. 2024 v § 334 bodu 46 zákona č. 283/2021 Sb. Viditelná přechodná ustanovení (§ 312 a § 313 z celkových 54) se týkají přechodu zaměstnanců a kvalifikace úředníků, ne tohoto odkazu.",
+        "komu_vadi": "stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Stavební firma nabízí kraji úpravu kanceláří na nouzové ubytování podle zákona č. 197/2022 Sb. Při přípravě nabídky neví, jak naložit s odkazem na § 13 zrušené vyhlášky, a tak počítá s dražší variantou, kterou by jinak nemusela navrhovat.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek neobsahuje údaj o tom, zda se ustanovení ještě vztahuje na nové případy."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -8147,6 +8400,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 268/2009 Sb., a tedy i její § 39, zrušil § 334 bod 46 zákona č. 283/2021 Sb. od 1. 1. 2024 a nástupce v dokladech uveden není. Z 54 přechodných ustanovení je vidět jen část (§ 312 a § 313), která upravuje zaměstnance a úředníky stavebních úřadů.",
+        "komu_vadi": "stavebník, projektant a stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Spolek chce upravit starší objekt na ubytování lidí z Ukrajiny a řídí se § 5 zákona č. 197/2022 Sb. Odkaz na § 39 zrušené vyhlášky si projektant a úředník vyloží každý jinak, takže spolek musí projekt přepracovávat.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku ani z názvu nevyplývá, zda jde jen o uzavřené období."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -8415,6 +8679,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 268/2009 Sb. byla celá zrušena k 1. 1. 2024 zákonem č. 283/2021 Sb. (§ 334 bod 46), ale § 5 písm. b) stále odkazuje na její § 43. Ukázaná přechodná ustanovení (§ 312 a § 313) se týkají přechodu zaměstnanců na nové stavební úřady a kvalifikace úředníků, ne tohoto odkazu.",
+        "komu_vadi": "stavebník nezbytné stavby, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Obec chce podle zvláštního postupu postavit dočasné ubytování a její projektant zjišťuje, které technické požadavky nemusí dodržet. Zákon ho pošle na § 43 zrušené vyhlášky, takže se se stavebním úřadem může přít o to, co pro stavbu vlastně platí.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -8544,6 +8819,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 44 vyhlášky č. 268/2009 Sb. míří na předpis, který zákon č. 283/2021 Sb. (§ 334 bod 46) zrušil celý k 1. 1. 2024. Ukázaná přechodná ustanovení (§ 312 a § 313) řeší zaměstnance a kvalifikaci úředníků, takže použití § 44 nezachovávají.",
+        "komu_vadi": "stavebník nezbytné stavby, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Firma připravuje nezbytnou stavbu a chce využít úlevu z technických požadavků. Úředník i projektant narazí na to, že § 44, o který se úleva opírá, už neplatí, a příprava se zdrží výkladovými spory.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -8672,6 +8958,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "§ 45 odst. 1 patří do vyhlášky č. 268/2009 Sb., kterou zákon č. 283/2021 Sb. (§ 334 bod 46) zrušil k 1. 1. 2024. Ukázaná přechodná ustanovení (§ 312 a § 313) se týkají zaměstnanců a kvalifikace úředníků, ne technických požadavků na tyto stavby.",
+        "komu_vadi": "stavebník nezbytné stavby, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Nezisková organizace upravuje budovu jako nezbytnou stavbu a spoléhá na to, že § 45 odst. 1 nemusí plnit. Protože odkaz vede do zrušené vyhlášky, není jasné, jakou úlevu skutečně má, a úřad může chtít projekt přepracovat.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -9344,6 +9641,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Odkaz na § 49 odst. 6 vyhlášky č. 268/2009 Sb. vede do předpisu zrušeného k 1. 1. 2024 zákonem č. 283/2021 Sb. (§ 334 bod 46). Ukázaná přechodná ustanovení (§ 312 a § 313) upravují přechod zaměstnanců a kvalifikaci úředníků, takže tento odkaz nekryjí.",
+        "komu_vadi": "stavebník nezbytné stavby, projektant, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Stavebník chystá nezbytnou stavbu a chce vědět, zda se na něj vztahuje úleva týkající se § 49 odst. 6. Dostane odkaz na neplatnou vyhlášku a různé úřady mu mohou odpovědět různě.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -9748,6 +10056,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "§ 6 odst. 1 umožňuje provést stavbu na základě souhlasu podle § 96a zákona č. 183/2006 Sb., který zákon č. 283/2021 Sb. (§ 334 bod 1) zrušil k 1. 1. 2024. Ukázaná přechodná ustanovení (§ 316) se týkají Ústavu územního rozvoje, dříve zahájeného územního plánování a kvalifikace, ne nových společných souhlasů.",
+        "komu_vadi": "stavebník nezbytné stavby, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Obec chce rychle postavit nezbytnou stavbu a podá žádost o společný souhlas. Úřad narazí na to, že § 96a už neplatí, a obec neví, jakým postupem může stavbu legálně provést.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -9876,6 +10195,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "§ 6 odst. 1 se opírá o zákon č. 183/2006 Sb., který byl celý zrušen k 1. 1. 2024 zákonem č. 283/2021 Sb. (§ 334 bod 1). Ukázaná přechodná ustanovení (§ 316) řeší Ústav územního rozvoje, rozpracované územní plánování a kvalifikaci, takže nové stavby podle starého zákona neumožňují.",
+        "komu_vadi": "stavebník nezbytné stavby, stavební úřad, sousedé stavby",
+        "modelovy_priklad": "Modelový příklad: Firma dostane zakázku na nezbytnou stavbu a chce postupovat podle § 6 odst. 1. Zjistí, že celý stavební zákon, na který ustanovení odkazuje, už neplatí, a hrozí spor o to, zda je vydaný souhlas v pořádku.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -10415,6 +10745,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "§ 7 odst. 2 písm. e) uvádí souhlas podle § 184a zákona č. 183/2006 Sb., který byl celý zrušen k 1. 1. 2024 zákonem č. 283/2021 Sb. (§ 334 bod 1). Ukázaná přechodná ustanovení (§ 316) se týkají Ústavu územního rozvoje, územního plánování a kvalifikace, ne tohoto souhlasu.",
+        "komu_vadi": "stavebník nezbytné stavby, vlastník pozemku, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Stavebník chce umístit nezbytnou stavbu na cizím pozemku a shání souhlas jeho vlastníka. Zákon ho odkazuje na neplatné ustanovení, takže není jisté, jaké náležitosti má souhlas mít, a úřad ho může zpochybnit.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -10835,6 +11176,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška určuje požadovanou kvalifikaci podle zákona č. 147/1996 Sb., který byl celý zrušen k 31. 5. 2004 zákonem č. 326/2004 Sb. (§ 90 bod 1). Ukázaná přechodná ustanovení (§ 40, § 72 a § 89) se týkají rostlinolékařské správy, registrace přípravků a registrovaných osob, ne požadované kvalifikace.",
+        "komu_vadi": "žadatel o uznání odborné kvalifikace v rostlinolékařské péči, Ministerstvo zemědělství",
+        "modelovy_priklad": "Modelový příklad: Odborník se vzděláním ze zahraničí chce v Česku vykonávat regulovanou činnost v rostlinolékařské péči. Vyhláška ho odkáže na zákon, který už neplatí, takže on i úřad musí složitě dovozovat, jaké znalosti má doložit.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -11223,6 +11575,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 207/2004 Sb. zrušila k 1. 1. 2013 v § 12 bod 1 vyhláška č. 419/2012 Sb. Její přechodné ustanovení v § 11 se týká jen velikosti klecí, nádob a stání pro pokusná zvířata do 31. prosince 2016, ne požadované kvalifikace.",
+        "komu_vadi": "Uchazeč o uznání odborné kvalifikace pro práci s pokusnými zvířaty a úřad, který o uznání rozhoduje.",
+        "modelovy_priklad": "Modelový příklad: Odbornice ze zahraničí žádá o uznání kvalifikace a chce vědět, z čeho se má připravit. Seznam ji odkáže na vyhlášku č. 207/2004 Sb., která už neplatí, takže není jasné, které znalosti má dnes doložit.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -11515,6 +11878,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 451/2000 Sb. zrušila k 16. 10. 2008 v § 32 bod 1 vyhláška č. 356/2008 Sb. Přechodné ustanovení v § 31 odst. 1 se týká jen uvádění dříve označených krmiv do oběhu do 31. prosince 2009, ne požadované kvalifikace.",
+        "komu_vadi": "Uchazeč o uznání kvalifikace v oboru krmiv a úřad, který o uznání rozhoduje.",
+        "modelovy_priklad": "Modelový příklad: Zájemce o regulovanou činnost v oboru krmiv si chce projít požadavky podle § 18 odst. 1 písm. b) vyhlášky č. 451/2000 Sb. Zjistí, že vyhláška neplatí, a s úřadem se musí dohadovat, co se po něm vlastně chce.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -11605,6 +11979,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 451/2000 Sb. zrušila k 16. 10. 2008 v § 32 bod 1 vyhláška č. 356/2008 Sb. Přechodné ustanovení v § 31 odst. 1 se týká jen uvádění dříve označených krmiv do oběhu do 31. prosince 2009, ne požadované kvalifikace.",
+        "komu_vadi": "Uchazeč o uznání kvalifikace v oboru krmiv a úřad, který o uznání rozhoduje.",
+        "modelovy_priklad": "Modelový příklad: Žadatelka o uznání kvalifikace má prokázat znalosti podle § 18 odst. 1 písm. c) vyhlášky č. 451/2000 Sb. Ustanovení už neplatí, takže ona i úřad mohou jeho dnešní obsah vykládat různě.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -12996,6 +13381,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "nejiste",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon č. 58/1969 Sb. zrušil k 15. 5. 1998 v § 37 zákon č. 82/1998 Sb., ale podle § 36 se škoda ze starších rozhodnutí a postupů dál řídí dosavadními předpisy. Z dat nelze určit, zda tím je kryto i přiměřené použití starého zákona při projednávání žádostí o rehabilitaci.",
+        "komu_vadi": "Žadatel o mimosoudní rehabilitaci a ústřední orgán, který jeho žádost projednává.",
+        "modelovy_priklad": "Modelový příklad: Potomek poškozené osoby řeší starou žádost o rehabilitaci a úřad má postupovat přiměřeně podle zákona č. 58/1969 Sb. Spor by mohl vzniknout o to, zda se použije starý zákon, nebo nový, v praxi ale půjde nejspíš o ojedinělý případ.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku nelze poznat, zda lze žádost podle tohoto zákona ještě dnes nově podat nebo projednávat."
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -14798,6 +15194,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 140/2021 Sb. zrušila k 1. 11. 2026 v § 13 vyhláška č. 183/2026 Sb. Její § 12 zachovává starou úpravu jen pro dříve zahájené audity a uznává dříve zpracované zprávy, takže u nových auditů odkaz na přílohu č. 1 míří na neplatné právo.",
+        "komu_vadi": "Energetický specialista a zadavatel energetického auditu.",
+        "modelovy_priklad": "Modelový příklad: Energetická specialistka zahájí audit po 1. 11. 2026 a má převzít údaje zpracované podle přílohy č. 1 vyhlášky č. 140/2021 Sb. Audit ale zpracovává podle nové vyhlášky, a neví proto jistě, které údaje má uvést.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -14896,6 +15303,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhlášku č. 140/2021 Sb. zrušila k 1. 11. 2026 v § 13 vyhláška č. 183/2026 Sb. Přechodná ustanovení v § 12 se týkají jen dříve zahájených auditů a dříve zpracovaných zpráv, takže u nových auditů odkaz na přílohu č. 3 míří na neplatné právo.",
+        "komu_vadi": "Energetický specialista a zadavatel energetického auditu.",
+        "modelovy_priklad": "Modelový příklad: Firma si po 1. 11. 2026 objedná nový energetický audit a specialista má použít údaje podle přílohy č. 3 vyhlášky č. 140/2021 Sb. Mezi ním a firmou může vzniknout spor, zda má postupovat podle zrušené přílohy, nebo podle nové vyhlášky.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -14993,6 +15411,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Celou vyhlášku č. 140/2021 Sb. zrušila k 1. 11. 2026 v § 13 vyhláška č. 183/2026 Sb. Podle § 12 se stará úprava použije jen na dokončení dříve zahájených auditů a starší zprávy se považují za zprávy podle nové vyhlášky, nové audity tím kryty nejsou.",
+        "komu_vadi": "Energetický specialista, zadavatel auditu a úřad, který práci specialisty kontroluje.",
+        "modelovy_priklad": "Modelový příklad: Energetický specialista po 1. 11. 2026 vychází z nové vyhlášky č. 183/2026 Sb., ale vyhláška č. 280/2023 Sb. ho dál odkazuje na vyhlášku č. 140/2021 Sb. Při kontrole jeho práce pak může být sporné, podle čeho měl údaje zpracovat.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -16072,6 +16501,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Vyhlášku č. 501/2006 Sb. zrušil k 1. 1. 2024 v § 334 bod 36 zákon č. 283/2021 Sb. Uvedená přechodná ustanovení v § 312 a § 313 se týkají zaměstnanců a kvalifikace úředníků, ne vymezení stavby pro bydlení v katastrální vyhlášce.",
+        "komu_vadi": "Vlastník stavby, projektant, geodet a katastrální úřad.",
+        "modelovy_priklad": "Modelový příklad: Vlastník řeší, zda se jeho stavba má v katastru vést jako bytový dům, a podle odkazu hledá definici ve vyhlášce č. 501/2006 Sb., která už neplatí. Potíž je spíše malá, protože katastrální vyhláška v úryvku sama popisuje, co se takovou stavbou rozumí.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -16332,6 +16772,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 501/2006 Sb. byla celá zrušena k 1. 1. 2024 (§ 334 bod 36 zákona č. 283/2021 Sb.), ale katastrální vyhláška na ni u rodinného domu stále odkazuje. Přechodná ustanovení uvedená v dokladech (§ 312 a § 313 odst. 4 zákona č. 283/2021 Sb.) se týkají přechodu zaměstnanců a kvalifikace úředníků, ne této definice.",
+        "komu_vadi": "vlastník nebo stavebník rodinného domu, katastrální úřad, geodet",
+        "modelovy_priklad": "Modelový příklad: Paní Nováková nechává zapsat nový dům se třemi byty a s úřadem řeší, zda jde o rodinný dům. Definici sice najde přímo v katastrální vyhlášce, ale její uvedený zdroj už neplatí, a tak vznikne spor, o co se výklad opírá.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -16865,6 +17316,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 268/2009 Sb. byla celá zrušena k 1. 1. 2024 (§ 334 bod 46 zákona č. 283/2021 Sb.), ale popis stavby pro obchod na ni stále odkazuje. Přechodná ustanovení uvedená v dokladech (§ 312 a § 313 odst. 4 zákona č. 283/2021 Sb.) řeší přechod zaměstnanců a kvalifikaci úředníků, ne vymezení staveb.",
+        "komu_vadi": "vlastník obchodní stavby, katastrální úřad, geodet",
+        "modelovy_priklad": "Modelový příklad: Firma staví halu, ve které chce prodávat i skladovat zboží, a potřebuje ji zapsat do katastru. Při sporu o to, zda jde o stavbu pro obchod, ji odkaz zavede k vyhlášce, která už neplatí.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -16991,6 +17453,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 501/2006 Sb. byla celá zrušena k 1. 1. 2024 (§ 334 bod 36 zákona č. 283/2021 Sb.), ale popis ubytovacího zařízení na ni stále odkazuje. Přechodná ustanovení uvedená v dokladech (§ 312 a § 313 odst. 4 zákona č. 283/2021 Sb.) se týkají zaměstnanců a kvalifikace úředníků, ne vymezení staveb.",
+        "komu_vadi": "provozovatel penzionu nebo ubytovny, katastrální úřad, geodet",
+        "modelovy_priklad": "Modelový příklad: Pan Dvořák přestavěl větší dům na penzion a chce změnit způsob jeho využití v katastru. Když s úřadem řeší hranici mezi rodinným domem a ubytovacím zařízením, uvedený zdroj definice už neplatí.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -17116,6 +17589,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Vyhláška č. 268/2009 Sb. byla celá zrušena k 1. 1. 2024 (§ 334 bod 46 zákona č. 283/2021 Sb.), ale popis stavby pro výrobu a skladování na ni stále odkazuje. Přechodná ustanovení uvedená v dokladech (§ 312 a § 313 odst. 4 zákona č. 283/2021 Sb.) řeší přechod zaměstnanců a kvalifikaci úředníků, ne vymezení staveb.",
+        "komu_vadi": "vlastník výrobní nebo skladové haly, zemědělec, katastrální úřad, geodet",
+        "modelovy_priklad": "Modelový příklad: Zemědělské družstvo zapisuje nový sklad a není jasné, zda jde o stavbu pro skladování, nebo o zemědělskou stavbu. Odkaz, který má pomoci hranici vyložit, vede k neplatné vyhlášce.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -17845,6 +18329,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon č. 200/1990 Sb. je zrušen k 1. 7. 2017, ale vyhláška podle něj stále popisuje ukládání blokových pokut. Přechodná ustanovení v § 112 zákona č. 250/2016 Sb. zachovávají staré zákony jen pro dřívější jednání, zahájená řízení a dříve zřízené komise, ne pro nové přestupky.",
+        "komu_vadi": "člověk pokutovaný za přestupek v ochraně přírody, ten, kdo pokuty ukládá",
+        "modelovy_priklad": "Modelový příklad: Turista dnes dostane pokutu za porušení pravidel v chráněném území a chce zjistit, podle čeho byla uložena. Vyhláška ho odkáže na zrušený přestupkový zákon, takže musí sám dohledávat, jaká pravidla pro pokutu platí.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -18112,6 +18607,17 @@
             "url_textu": "https://www.psp.cz/sqw/text/tiskt.sqw?o=10&ct=42&ct1=0"
           }
         ]
+      },
+      "rozbor": {
+        "verdikt": "zamerny_odkaz",
+        "zavaznost": "nizka",
+        "zduvodneni": "Úryvek výslovně uvádí vedle sebe rozhodnutí a souhlas podle zákona č. 183/2006 Sb. i povolení záměru podle zákona č. 283/2021 Sb., takže zjevně záměrně vylučuje potřebu povolení podle starého i nového práva. Přechodná ustanovení v § 316 zákona č. 283/2021 Sb. uvedená v dokladech se týkají územního plánování a kvalifikace úředníků, ne tohoto ustanovení.",
+        "komu_vadi": "stavebník dočasné stavby při obnově, stavební úřad",
+        "modelovy_priklad": "Modelový příklad: Obec po poškození infrastruktury staví dočasnou náhradní stavbu a čte, že nepotřebuje povolení podle starého ani nového stavebního zákona. Zmínka o zrušeném zákonu jí prakticky nevadí, protože výsledek je v obou případech stejný.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -22481,6 +22987,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon č. 101/2000 Sb. byl celý zrušen k 24. 4. 2019 (§ 67 bod 1 zákona č. 110/2019 Sb.), ale zákon o ochraně spotřebitele dál říká, že jeho ustanovení nejsou dotčena. Přechodná ustanovení v § 66 zákona č. 110/2019 Sb. se týkají jen dobíhajících funkčních období, údajů z registru, zahájených řízení a dříve udělených souhlasů.",
+        "komu_vadi": "spotřebitel, podnikatel rozesílající nabídky, dozorové úřady",
+        "modelovy_priklad": "Modelový příklad: Malý e-shop chce dnes oslovovat zákazníky nabídkami a podle zákona o ochraně spotřebitele hledá, jaká pravidla o osobních údajích musí dodržet. Odkaz ho zavede ke zrušenému zákonu a platná pravidla si musí najít jinde.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -51090,6 +51607,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "vysoka",
+        "zduvodneni": "Nařízení vlády č. 176/2008 Sb. se ruší k 20. 1. 2027 (čl. 4 bod 1 zákona č. 236/2024 Sb.), takže dnes ještě platí, ale od tohoto dne bude odkaz na jeho přílohu č. 1 mířit na zrušený předpis. Přechodná ustanovení v čl. 2 zákona č. 236/2024 Sb. se týkají jen strojních zařízení uvedených na trh před tímto dnem a dříve vydaných certifikátů.",
+        "komu_vadi": "výrobce a dodavatel výtahů, subjekt posuzující shodu, dozorový úřad",
+        "modelovy_priklad": "Modelový příklad: Výrobce bude v únoru 2027 posuzovat nový výtah a potřebuje splnit požadavky na ochranu zdraví, pro které nařízení odkazuje na přílohu zrušeného předpisu. Může se pak přít s posuzovatelem, které bezpečnostní požadavky má vlastně splnit.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -51286,6 +51814,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "stredni",
+        "zduvodneni": "Zákon 236/2024 Sb. v čl. 4 bodu 1 ruší nařízení 176/2008 Sb. k 20. 1. 2027. Přechodná ustanovení v čl. 2 bodech 1 a 2 se týkají jen dodávání strojních zařízení uvedených na trh před tímto dnem a platnosti dříve vydaných certifikátů, takže u nových výtahů bude odkaz na údaje na štítku klece mířit na zrušený předpis.",
+        "komu_vadi": "výrobce a montážní firma výtahů, subjekt posuzující shodu, dozorový úřad",
+        "modelovy_priklad": "Modelový příklad: Firma po 20. 1. 2027 uvádí na trh nový výtah a chce správně vyrobit štítek do klece. Nařízení 122/2016 Sb. ji pro minimální údaje pošle do zrušeného nařízení 176/2008 Sb. a firma se může s kontrolou přít o to, co na štítku musí být.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -56785,6 +57324,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 376/2015 Sb. v § 29 bodu 1 zrušil zákon 426/2011 Sb., o který se vyhláška zčásti opírá. Přechodná ustanovení v § 28 odst. 3 až 7 se týkají registru smluv, pojistných smluv o pojištění důchodu, povinností pojišťovny a správních řízení, ne činnosti depozitáře, a druhé zmocnění ze zákona 427/2011 Sb. vyhláška uvádí dál.",
+        "komu_vadi": "depozitář účastnického fondu, penzijní společnost, právníci při výkladu vyhlášky",
+        "modelovy_priklad": "Modelový příklad: Nový pracovník banky, která dělá depozitáře účastnického fondu, ověřuje, na základě čeho vyhláška platí, a narazí na zrušený zákon o důchodovém spoření. Praktická potíž je malá, jen musí dohledat, že část týkající se doplňkového penzijního spoření se opírá o zákon 427/2011 Sb.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -56909,6 +57459,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Vyhláška má provádět také § 39 odst. 3 zákona 426/2011 Sb., který byl celý zrušen zákonem 376/2015 Sb. v § 29 bodu 1. Přechodná ustanovení v § 28 odst. 3 až 7 toto zmocnění nezachovávají, týkají se registru smluv, pojistných smluv, povinností pojišťovny a správních řízení.",
+        "komu_vadi": "depozitář účastnického fondu, penzijní společnost, právníci při výkladu vyhlášky",
+        "modelovy_priklad": "Modelový příklad: Advokát penzijní společnosti zjišťuje, která pravidla vyhlášky se ještě použijí, a nemůže dohledat platný § 39 odst. 3 zákona o důchodovém spoření. Klientovi to škodu nezpůsobí, jen musí oddělit mrtvou část od té, která se týká účastnických fondů.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -57032,6 +57593,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Vyhláška má provádět také § 41 odst. 6 zákona 426/2011 Sb., který byl celý zrušen zákonem 376/2015 Sb. v § 29 bodu 1. Přechodná ustanovení v § 28 odst. 3 až 7 se týkají registru smluv, pojistných smluv, povinností pojišťovny a správních řízení, takže toto zmocnění nezachovávají.",
+        "komu_vadi": "depozitář účastnického fondu, penzijní společnost, právníci při výkladu vyhlášky",
+        "modelovy_priklad": "Modelový příklad: Kontrolor v bance porovnává vnitřní pravidla depozitáře s vyhláškou a chce si přečíst § 41 odst. 6 zákona o důchodovém spoření. Zjistí, že zákon je zrušený, ale jeho povinnosti u účastnických fondů to prakticky nemění.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -57430,6 +58002,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 376/2015 Sb. v § 29 bodu 1 zrušil zákon 426/2011 Sb., podle kterého je nařízení zčásti vydáno a jehož spoření má i v názvu. Přechodná ustanovení v § 28 odst. 3 až 7 se sdělení klíčových informací netýkají a druhé zmocnění ze zákona 427/2011 Sb. nařízení uvádí dál.",
+        "komu_vadi": "penzijní společnost, účastník doplňkového penzijního spoření, právníci při výkladu nařízení",
+        "modelovy_priklad": "Modelový příklad: Člověk, který si sjednává doplňkové penzijní spoření, najde nařízení o klíčových informacích a z názvu usoudí, že důchodové spoření stále existuje. Zmate ho to, ale na jeho smlouvě ani penězích se tím nic nemění.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -57824,9 +58407,28 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 372/2011 Sb. v § 128 bodu 1 zrušil zákon 20/1966 Sb., ze kterého vyhláška jako z jediného uvádí své zmocnění. Přechodná ustanovení, například § 111 odst. 5, § 121 odst. 1 a 6 nebo § 123 odst. 1, se týkají smluv fakultních nemocnic, registrací, řízení a znaleckých komisí, ne závaznosti lékopisu.",
+        "komu_vadi": "lékárny, výrobci léčiv, právníci při zjišťování, co je ještě závazné",
+        "modelovy_priklad": "Modelový příklad: Firma vyrábějící léčiva si dělá přehled závazných předpisů a narazí na tuto vyhlášku opřenou o zrušený zákon o péči o zdraví lidu. Musí si zvlášť ověřit, zda se jí ještě má řídit, což ji stojí čas, ale přímou škodu z dat doložit nelze.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úryvku je vidět jen zmocnění a z názvu závaznost doplňku lékopisu, ne to, zda se doplněk ještě na nové případy uplatní."
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
+      },
+      "pouziti": {
+        "skupina": "nejiste",
+        "ustanoveni": "",
+        "text": "",
+        "url": "https://e-sbirka.gov.cz/sb/1991/376/1991-12-01",
+        "vysvetleni": "Z úryvku je vidět jen zmocnění a z názvu závaznost doplňku lékopisu, ne to, zda se doplněk ještě na nové případy uplatní.",
+        "podle": "model"
       },
       "citace_chyby": [],
       "cil_v_textu": true
@@ -58084,6 +58686,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon 376/2015 Sb. v § 29 bodu 1 zrušil zákon 426/2011 Sb., o který se vyhláška zčásti opírá. Přechodná ustanovení v § 28 odst. 3 až 7 se netýkají předkládání informací penzijní společností, a vyhláška uvádí ještě zmocnění ze zákonů 427/2011 Sb. a 6/1993 Sb.",
+        "komu_vadi": "penzijní společnost, Česká národní banka, právníci při výkladu vyhlášky",
+        "modelovy_priklad": "Modelový příklad: Penzijní společnost nastavuje výkazy pro Českou národní banku a v úvodu vyhlášky najde i zrušený zákon o důchodovém spoření. Musí si ujasnit, které výkazy se jí ještě týkají, i když povinnosti z doplňkového penzijního spoření tím dotčené nejsou.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -58212,6 +58825,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Vyhláška má provádět také § 69 odst. 4 zákona 426/2011 Sb., který byl celý zrušen zákonem 376/2015 Sb. v § 29 bodu 1. Přechodná ustanovení v § 28 odst. 3 až 7 se týkají registru smluv, pojistných smluv, povinností pojišťovny a správních řízení, takže toto zmocnění nezachovávají.",
+        "komu_vadi": "penzijní společnost, Česká národní banka, právníci při výkladu vyhlášky",
+        "modelovy_priklad": "Modelový příklad: Pracovník penzijní společnosti hledá v § 69 odst. 4 zákona o důchodovém spoření, co přesně má výkaz obsahovat, a zjistí, že zákon už neplatí. Zdrží ho to, ale u výkazů k doplňkovému penzijnímu spoření se může opřít o zákon 427/2011 Sb.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -58330,6 +58954,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Nařízení se v úvodní větě opírá o § 176 písm. a) zákona č. 100/1988 Sb., který byl podle údajů nálezu zrušen k 1. 1. 2012, zatímco nařízení zrušeno není. Doložená dílčí zrušení v zákonech č. 1/1991 Sb., 482/1991 Sb., 582/1991 Sb., 450/1992 Sb. a 589/1992 Sb. se týkají jiných ustanovení.",
+        "komu_vadi": "právník nebo úředník, který zjišťuje, zda nařízení o důchodech horníků ještě platí",
+        "modelovy_priklad": "Modelový příklad: Bývalý horník najde nařízení ve Sbírce a ptá se, zda podle něj může žádat o starobní důchod. Úředník musí složitě ověřovat, co z nařízení po zrušení zákona ještě platí, ale samotná úvodní věta žádné právo ani povinnost nemění, takže praktický dopad je malý.",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Úryvek obsahuje jen úvodní větu se zmocněním a nelze z něj poznat, zda je mimořádný důchod omezen na uzavřené období.",
+        "model": "sonnet",
+        "datum": "2026-12-30"
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -58457,6 +59092,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Nařízení se v úvodní větě opírá také o § 176 písm. b) zákona č. 100/1988 Sb., který byl podle údajů nálezu zrušen k 1. 1. 2012, zatímco nařízení zrušeno není. Doložená dílčí zrušení v zákonech č. 1/1991 Sb., 482/1991 Sb., 582/1991 Sb., 450/1992 Sb. a 589/1992 Sb. se týkají jiných ustanovení.",
+        "komu_vadi": "právník nebo úředník, který posuzuje platnost nařízení o důchodech horníků",
+        "modelovy_priklad": "Modelový příklad: Advokátní kancelář prověřuje pro dědice bývalého horníka, podle jakých pravidel mu byl důchod přiznán. Narazí na zmocnění ze zrušeného zákona a musí dohledávat starší znění, na dříve přiznaný důchod to ale samo o sobě vliv nemá.",
+        "pouziti": "nejiste",
+        "pouziti_duvod": "Z úvodní věty nařízení se nedá poznat, zda lze mimořádný důchod ještě nově přiznat.",
+        "model": "sonnet",
+        "datum": "2026-12-30"
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -58987,6 +59633,17 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Zákon č. 426/2011 Sb. zrušil § 29 bod 1 zákona č. 376/2015 Sb., a to podle údajů nálezu k 1. 1. 2018, ale vyhláška se o jeho § 45 odst. 8 písm. a) dál opírá. Přechodná ustanovení v § 28 odst. 3 až 7 zákona č. 376/2015 Sb. se týkají registru smluv, dřívějších pojistných smluv o pojištění důchodu, povinností pojišťovny a zahájených správních řízení, ne statutu účastnického fondu.",
+        "komu_vadi": "penzijní společnost, která připravuje statut účastnického fondu, a její právníci",
+        "modelovy_priklad": "Modelový příklad: Nová zaměstnankyně penzijní společnosti připravuje statut účastnického fondu a podle úvodní věty vyhlášky hledá požadavky i v zákoně o důchodovém spoření. Zjistí, že je zrušený, a ztratí čas ověřováním, praktická potíž je ale malá, protože vyhláška se opírá také o zákon č. 427/2011 Sb.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
+      },
       "zdroj_overen": {
         "datum": "2026-12-30",
         "vady": []
@@ -59110,6 +59767,17 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba",
+        "zavaznost": "nizka",
+        "zduvodneni": "Vyhláška se v úvodní větě dál opírá o § 45 odst. 8 písm. b) zákona č. 426/2011 Sb., který byl zrušen zákonem č. 376/2015 Sb. (§ 29 bod 1), podle údajů nálezu k 1. 1. 2018. Přechodná ustanovení v § 28 odst. 3 až 7 zákona č. 376/2015 Sb. řeší registr smluv, dřívější pojistné smlouvy, povinnosti pojišťovny a zahájená řízení, statut účastnického fondu nezachovávají.",
+        "komu_vadi": "penzijní společnost a úředníci, kteří posuzují statut účastnického fondu",
+        "modelovy_priklad": "Modelový příklad: Právník penzijní společnosti kontroluje, z jakých zákonů vycházejí náležitosti statutu, a narazí na odkaz na zrušený zákon o důchodovém spoření. Musí ověřit, že na účastnický fond to nemá vliv, takže chyba spíš zdržuje, než aby někoho poškodila.",
+        "model": "sonnet",
+        "datum": "2026-12-30",
+        "pouziti": "novy_pripad",
+        "pouziti_duvod": ""
       },
       "zdroj_overen": {
         "datum": "2026-12-30",
@@ -64993,8 +65661,8 @@
     }
   },
   "rozbor_stav": {
-    "s_rozborem": 261,
-    "bez_rozboru": 92
+    "s_rozborem": 321,
+    "bez_rozboru": 32
   },
   "zdroj_stav": {
     "datum": "2026-12-30",
@@ -65003,7 +65671,7 @@
   },
   "pouziti_stav": {
     "minulost": 74,
-    "nejiste": 73,
+    "nejiste": 74,
     "znovu_posoudit": [
       "174/1991 Sb."
     ]
