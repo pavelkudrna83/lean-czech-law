@@ -40,6 +40,10 @@ Zpráva odchází, až když se laptop probudí. Klíč odeslané zprávy si hl�
 - kategorie, předpis a ustanovení zdroje, předpis a ustanovení cíle a citace v textu,
 - u textových nálezů a u nálezů v přílohách (zdroj bez kotvy) navíc úryvek textu.
 
+## Denní dávky pro stránku změn
+
+Po rozdílu vzorku `vystup-vse` (ten jde na web) složí příkaz `davky` dávku dne do `davky.json` v adresáři úlohy. Dávka nese počet nových a zmizelých nálezů, počet předpisů převedených ten den do logiky (podle `formalizace_do` v `formalizace/predpisy.json`, proto se převod doplní i zpětně) a krátký popis. Den beze změny se nezapíše, druhý běh téhož dne dávku přepíše. Generátor souhrnu je předá webu v `pravo-souhrn.json` (proměnná `PRAVO_DAVKY`) a stránka změn je zařadí mezi ruční položky, za den jedna položka. Krok je nepovinný, jeho selhání běh nezastaví.
+
 ## Na serveru
 
 | Cesta | Co tam je |

@@ -18,6 +18,7 @@
 #   posledni            odkaz na poslední úspěšný běh
 #   stav.json           stav posledního běhu, čte ho hlídač
 #   udalosti.jsonl      jeden řádek za každý běh
+#   davky.json          denní dávky změn pro stránku změn na webu (příkaz davky)
 # Log: $LOG (výchozí ~/Library/Logs/pravo-lean.log), ořezává se na posledních 20 000 řádků.
 #
 # Proměnné pro zkoušku jinde: ULOHA, DOTNET, LOG, PRAVO_WEB_DATA (adresáře dat webu, výchozí staging i produkce), BEZ_STAHOVANI=1 (použije data, která už leží v data/).
@@ -57,6 +58,8 @@ KROK="start"
 VAROVANI=""
 POSOUDIT=""
 ZAMEK="$ULOHA/.zamek"
+# Historie denních dávek pro stránku změn. Leží mimo kód (rsync v nasad.sh by ji smazal) a mimo behy/ (mažou se).
+DAVKY="${DAVKY:-$ULOHA/davky.json}"
 
 mkdir -p "$(dirname "$LOG")" "$DATA/psp" "$ULOHA/behy" "$ULOHA/rucni"
 
@@ -259,8 +262,10 @@ krok zakony pravo zakony "$DATA" "$PRACE/vystup-vse/zakony.json"
 krok velikosti pravo velikosti "$DATA" "$PRACE/vystup-vse/zakony.json"
 for v in vystup vystup-sirsi vystup-vse; do
     krok "rozdil-$v" pravo rozdil "${PREDCHOZI:-/neexistuje}/$v/nalezy.json" "$PRACE/$v/nalezy.json" "$PRACE/$v/rozdil.json"
+    # Dávka dne pro stránku změn na webu: nálezy ze vzorku, který jde na web, a převod do logiky z predpisy.json.
+    [ "$v" = vystup-vse ] && krok_nepovinny davky pravo davky "$DAVKY" "$PRACE/$v/rozdil.json" "$KOD/formalizace/predpisy.json" "$DEN"
     krok "prehled-$v" bash -c 'cd "$1" && "$2" run src/prehled.cs -- "$3/nalezy.json" "$3/prehled.html"' _ "$KOD" "$DOTNET" "$PRACE/$v"
-    krok "souhrn-$v" bash -c 'cd "$1" && "$2" run src/souhrn.cs -- "$3/nalezy.json" "$3/souhrn.html" "$3/pravo-souhrn.json"' _ "$KOD" "$DOTNET" "$PRACE/$v"
+    krok "souhrn-$v" env PRAVO_DAVKY="$DAVKY" bash -c 'cd "$1" && "$2" run src/souhrn.cs -- "$3/nalezy.json" "$3/souhrn.html" "$3/pravo-souhrn.json"' _ "$KOD" "$DOTNET" "$PRACE/$v"
 done
 krok web publikuj_web "$PRACE/vystup-vse/pravo-souhrn.json"
 uloz_vysledky "$PRACE/vystup-vse" >> "$LOG" 2>&1 || log "uložení výsledků do repa selhalo (běh pokračuje)"

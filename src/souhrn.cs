@@ -642,6 +642,9 @@ JsonObject SouhrnJson()
             trvajici.GroupBy(n => S(n["zdroj"]?["citace"])).ToDictionary(g => g.Key, g => g.Count())),
     };
     if (zarazeni is not null) souhrnJson["zarazeni"] = zarazeni;
+    // Denní dávky změn (příkaz pravo.cs davky) pro stránku změn na webu, nejnovější den první.
+    if (Environment.GetEnvironmentVariable("PRAVO_DAVKY") is { Length: > 0 } davky && File.Exists(davky))
+        souhrnJson["davky"] = JsonNode.Parse(File.ReadAllText(davky));
     return souhrnJson;
 }
 

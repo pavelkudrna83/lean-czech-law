@@ -1632,6 +1632,49 @@ public static class Testy
             Rovno(2, r.Vyber()["y"]?["v_predpisu"]?.GetValue<int>() ?? -1, "počet se počítá i z nevhodných odkazů");
         });
 
+        Bezpecne("Davky", () =>
+        {
+            System.Text.Json.Nodes.JsonObject P(string predpis, string nazev, string? konec) =>
+                new() { ["predpis"] = predpis, ["nazev"] = nazev, ["formalizace_do"] = konec };
+            var predpisy = new System.Text.Json.Nodes.JsonArray(
+                P("500/2004 Sb.", "Správní řád", "2026-12-15T16:10:20+01:00"),
+                P("108/2009 Sb.", "Zákon o jednorázové peněžní částce", "2026-12-16T09:00:00+01:00"),
+                P("1/2000 Sb.", "Vyhláška o něčem", "2026-12-16T18:00:00+01:00"),
+                P("2/2000 Sb.", "Nařízení vlády o něčem", "2026-12-16T19:00:00+01:00"),
+                P("3/2000 Sb.", "Zákon o třetím", "2026-12-16T20:00:00+01:00"),
+                P("4/2000 Sb.", "Rozpracovaný", null));
+            System.Text.Json.Nodes.JsonObject R(int nove, int zmizele, bool prvni = false) => new()
+            {
+                ["nove"] = new System.Text.Json.Nodes.JsonArray(Enumerable.Range(0, nove).Select(_ => (System.Text.Json.Nodes.JsonNode)new System.Text.Json.Nodes.JsonObject()).ToArray()),
+                ["zmizele"] = new System.Text.Json.Nodes.JsonArray(Enumerable.Range(0, zmizele).Select(_ => (System.Text.Json.Nodes.JsonNode)new System.Text.Json.Nodes.JsonObject()).ToArray()),
+                ["prvni_beh"] = prvni,
+            };
+            string? Popis(System.Text.Json.Nodes.JsonArray h, string den) => h.FirstOrDefault(d => d?["den"]?.GetValue<string>() == den)?["popis"]?.GetValue<string>();
+
+            var h = Davky.Sloz([], "2026-12-17", R(0, 0), predpisy);
+            Rovno("2026-12-16|2026-12-15", string.Join("|", h.Select(d => d!["den"]!.GetValue<string>())), "převod se doplní zpětně, nejnovější den nahoře, den beze změny se nezapíše");
+            Rovno("Do logiky přibyl Správní řád (500/2004 Sb.).", Popis(h, "2026-12-15"), "jeden předpis");
+            Rovno("Do logiky přibyly 4 předpisy, mezi nimi zákon o třetím (3/2000 Sb.) a vyhláška o něčem (1/2000 Sb.).", Popis(h, "2026-12-16"), "víc předpisů jmenují ty s nejkratším názvem, druh předpisu malým písmenem");
+            Rovno(4, h[0]!["prevedeno"]!.GetValue<int>(), "počet převedených za den");
+
+            h = Davky.Sloz(h, "2026-12-30", R(2, 1), predpisy);
+            Rovno("Kontrola našla 2 nové nálezy a 1 nález zmizel.", Popis(h, "2026-12-30"), "změna nálezů");
+            Rovno(3, h.Count, "nový den se přidá k historii");
+            h = Davky.Sloz(h, "2026-12-30", R(5, 0), predpisy);
+            Rovno("Kontrola našla 5 nových nálezů.", Popis(h, "2026-12-30"), "druhý běh téhož dne dávku přepíše");
+            Rovno(3, h.Count, "druhý běh téhož dne nepřidá další dávku");
+            h = Davky.Sloz(h, "2026-12-30", R(0, 0), predpisy);
+            Rovno(null, Popis(h, "2026-12-30"), "když druhý běh změnu nemá, dávka zmizí");
+            h = Davky.Sloz(h, "2026-12-31", R(0, 3, prvni: true), predpisy);
+            Rovno(null, Popis(h, "2026-12-31"), "první běh se nepočítá jako změna");
+            h = Davky.Sloz(new([new System.Text.Json.Nodes.JsonObject { ["den"] = "2026-12-15", ["nove"] = 1, ["zmizele"] = 0 }]), "2026-12-17", R(0, 0), predpisy);
+            Rovno("Kontrola našla 1 nový nález. Do logiky přibyl Správní řád (500/2004 Sb.).", Popis(h, "2026-12-15"), "uložené nálezy dne se spojí s převodem");
+            var tecka = new System.Text.Json.Nodes.JsonArray(P("41/1953 Sb.", "Zákon o peněžní reformě.", "2026-12-21T10:00:00+01:00"));
+            Rovno("Do logiky přibyl zákon o peněžní reformě (41/1953 Sb.).", Popis(Davky.Sloz([], "2026-12-21", R(0, 0), tecka), "2026-12-21"), "tečka na konci názvu se vynechá");
+            var dva = new System.Text.Json.Nodes.JsonArray(P("7/2001 Sb.", "Zákon o sedmém", "2026-12-20T10:00:00+01:00"), P("8/2001 Sb.", "Celní zákon", "2026-12-20T11:00:00+01:00"));
+            Rovno("Do logiky přibyly 2 předpisy: Celní zákon (8/2001 Sb.) a zákon o sedmém (7/2001 Sb.).", Popis(Davky.Sloz([], "2026-12-20", R(0, 0), dva), "2026-12-20"), "dva předpisy výčtem");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

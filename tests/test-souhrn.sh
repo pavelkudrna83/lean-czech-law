@@ -147,6 +147,12 @@ PRAVO_FORMALIZACE="$tmp/form" dotnet run src/souhrn.cs -- "$fx" "$tmp/d.html" "$
 [ "$(jq -r '.formalizace[0].zneniK' "$tmp/s.json")" = "2026-12-15" ] && ok "znění formalizace" || bad "znění formalizace"
 [ "$(jq -r '.pokryti.skupiny[1].vrstvy[0].nazev' "$tmp/s.json")" = "Nejvyšší správní soud" ] && ok "pokrytí vrstev v JSON" || bad "pokrytí vrstev v JSON chybí"
 
+# Denní dávky změn jdou na web, jen když je souhrn dostane (PRAVO_DAVKY).
+[ "$(jq 'has("davky")' "$tmp/s.json")" = "false" ] && ok "bez dávek pole davky chybí" || bad "pole davky bez PRAVO_DAVKY"
+echo '[{"den":"2026-12-30","nove":2,"zmizele":1,"prevedeno":0,"prevedene":[],"popis":"Kontrola našla 2 nové nálezy a 1 nález zmizel."}]' > "$tmp/davky.json"
+PRAVO_DAVKY="$tmp/davky.json" dotnet run src/souhrn.cs -- "$fx" "$tmp/dv.html" "$tmp/dv.json" >/dev/null
+[ "$(jq -r '.davky[0].popis' "$tmp/dv.json")" = "Kontrola našla 2 nové nálezy a 1 nález zmizel." ] && ok "dávky v JSON pro web" || bad "dávky v JSON pro web chybí"
+
 golden=tests/fixtures/souhrn-golden.html
 if [ "${UPDATE_GOLDEN:-}" = "1" ]; then cp "$tmp/b.html" "$golden"; echo "SNÍMEK přepsán: $golden"; fi
 if [ -f "$golden" ] && cmp -s "$tmp/b.html" "$golden"; then ok "HTML odpovídá snímku"; else bad "HTML se liší od snímku $golden (diff: diff $golden <vygenerované>)"; [ -f "$golden" ] && diff "$golden" "$tmp/b.html" | head -20; fi

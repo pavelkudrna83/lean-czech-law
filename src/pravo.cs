@@ -13,6 +13,7 @@
 #:include Overeni.cs
 #:include Snemovna.cs
 #:include Rozdil.cs
+#:include Davky.cs
 #:include Doklady.cs
 #:include Rozbor.cs
 #:include Text.cs
@@ -43,6 +44,7 @@
 //   dotnet run src/pravo.cs -- overeni <stary-beh.json> <overeni.json> <nalezy.json> [id ukázek starého běhu…]
 //   dotnet run src/pravo.cs -- snemovna <složka tisků psp.cz> <nalezy.json>
 //   dotnet run src/pravo.cs -- rozdil <předchozí nalezy.json> <nový nalezy.json> <rozdil.json>
+//   dotnet run src/pravo.cs -- davky <davky.json> <rozdil.json> <formalizace/predpisy.json> <den>   denní dávka změn pro stránku změn
 //   dotnet run src/pravo.cs -- doklady <data> <YYYY-MM-DD> <složka textů tisků> <nalezy.json>…
 //   dotnet run src/pravo.cs -- lean <nalezy.json> <osnovy.json> [složka lean]
 //   dotnet run src/pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
@@ -69,6 +71,7 @@ return prikaz switch
     "overeni" => Overeni.Spust(args[1], args[2], args[3], args[4..]),
     "snemovna" => Snemovna.Spust(args[1], args[2]),
     "rozdil" => Rozdil.Spust(args[1], args[2], args[3]),
+    "davky" => Davky.Spust(args[1], args[2], args[3], args[4]),
     "doklady" => Doklady.Spust(args[1], DateOnly.Parse(args[2]), args[3], args[4..]),
     "rozbor" => Rozbor.Spust(args[1..]),
     "dosie" => Dosie.Spust(args[1], args[2], args[3], args[4..]),
