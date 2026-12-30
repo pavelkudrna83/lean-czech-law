@@ -128,6 +128,19 @@ public static class Rozbor
 
     static readonly JsonSerializerOptions Zapis = new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
+    /// <summary>Uloží do cache jen posudky, které vznikly v tomto běhu. Ostatní převezme ze souboru, protože běh může na kvótu čekat
+    /// hodiny a jiný běh mezitím zapíše novější.</summary>
+    public static void Uloz(string soubor, JsonObject cache, IEnumerable<string> zmenene)
+    {
+        var moje = zmenene.ToHashSet();
+        if (File.Exists(soubor))
+            foreach (var (k, v) in JsonNode.Parse(File.ReadAllText(soubor))!.AsObject())
+                if (!moje.Contains(k)) cache[k] = v?.DeepClone();
+        var docasny = $"{soubor}.{Environment.ProcessId}.tmp";
+        File.WriteAllText(docasny, cache.ToJsonString(Zapis));
+        File.Move(docasny, soubor, overwrite: true);
+    }
+
     /// rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
     public static int Spust(string[] args)
     {
@@ -145,6 +158,7 @@ public static class Rozbor
         var chybi = nalezy.Where(n => KRozboru(n) && Chybi(n, cache)).DistinctBy(Otisk).Take(max).ToList();
         Console.WriteLine($"Nálezů: {nalezy.Count}, v cache: {nalezy.Count(n => cache[Otisk(n)] is not null)}, k rozboru: {(bezLlm ? 0 : chybi.Count)}");
 
+        var zmenene = new HashSet<string>();
         if (!bezLlm && chybi.Count > 0)
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
@@ -183,10 +197,12 @@ public static class Rozbor
                             var duvody = new JsonArray(vady.Select(v => (JsonNode)v).ToArray());
                             if (pokus < Pokusu) { n["vady_posudku"] = duvody; neprosly.Add(n); continue; }
                             cache[Otisk(n)] = new JsonObject { ["verdikt"] = "nejiste", ["zavaznost"] = "nizka", ["zamitnuto"] = duvody, ["model"] = model, ["datum"] = o["datum"]!.DeepClone(), ["klic"] = o["klic"]!.DeepClone() };
+                            zmenene.Add(Otisk(n));
                             hotovo++;
                             continue;
                         }
                         cache[Otisk(n)] = o;
+                        zmenene.Add(Otisk(n));
                         hotovo++;
                     }
                 }
@@ -196,7 +212,7 @@ public static class Rozbor
                     // Každá dávka začíná s čistým kontextem.
                     try { http.PostAsync(url + "/stop", new StringContent(new JsonObject { ["name"] = jmeno }.ToJsonString(), Encoding.UTF8, "application/json")).Wait(); } catch { }
                 }
-                File.WriteAllText(cacheSoubor, cache.ToJsonString(Zapis));
+                Uloz(cacheSoubor, cache, zmenene);
                 Console.WriteLine($"  rozebráno {hotovo}, čeká na opakování {neprosly.Count}");
             }
             chybi = neprosly;
@@ -207,8 +223,8 @@ public static class Rozbor
         // Klíč nálezu k posudkům, které ho ještě nemají, aby se starší posudek našel i po změně dokladů.
         if (!bezLlm)
         {
-            foreach (var n in nalezy) if (cache[Otisk(n)] is JsonObject o && o["klic"] is null) o["klic"] = OtiskKlice(n);
-            File.WriteAllText(cacheSoubor, cache.ToJsonString(Zapis));
+            foreach (var n in nalezy) if (cache[Otisk(n)] is JsonObject o && o["klic"] is null) { o["klic"] = OtiskKlice(n); zmenene.Add(Otisk(n)); }
+            Uloz(cacheSoubor, cache, zmenene);
         }
 
         foreach (var (soubor, doc) in dokumenty)

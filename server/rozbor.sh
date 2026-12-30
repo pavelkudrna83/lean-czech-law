@@ -34,6 +34,18 @@ selhani() {
     exit 0
 }
 
+# Běh může na obnovení kvóty čekat hodiny. Další hodinové spuštění mezitím nic nedělá. Zámek po spadlém běhu se pozná podle PID.
+ZAMEK="$STAV.zamek"
+if ! mkdir "$ZAMEK" 2>/dev/null; then
+    if kill -0 "$(cat "$ZAMEK/pid" 2>/dev/null || echo x)" 2>/dev/null; then vysledek false "" "uz_bezi"; exit 0; fi
+    log "odstraňuji zámek po spadlém běhu"
+    rm -rf "$ZAMEK"
+    mkdir "$ZAMEK" 2>/dev/null || { vysledek false "" "uz_bezi"; exit 0; }
+fi
+echo $$ > "$ZAMEK/pid"
+trap 'rm -rf "$ZAMEK"' EXIT
+trap "exit 143" TERM INT HUP
+
 soubory=()
 for v in vystup vystup-sirsi vystup-vse; do [ -f "$VYSTUP/$v/nalezy.json" ] && soubory+=("$VYSTUP/$v/nalezy.json"); done
 [ ${#soubory[@]} -gt 0 ] || { vysledek false "" "bez_vystupu"; exit 0; }

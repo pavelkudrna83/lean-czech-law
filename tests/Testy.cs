@@ -615,6 +615,19 @@ public static class Testy
             var bez = J("""{"doklady":{"zruseni":[],"nastupce":[]}}""");
             Rovno(0, V("Doklady neukazují žádné přechodné ustanovení.", p: bez), "popření, kterému doklady neodporují");
         });
+        Bezpecne("Rozbor.Uloz", () =>
+        {
+            var soubor = Path.GetTempFileName();
+            File.WriteAllText(soubor, """{"a":{"verdikt":"stary"},"b":{"verdikt":"stary"}}""");
+            var pamet = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(soubor))!.AsObject();
+            File.WriteAllText(soubor, """{"a":{"verdikt":"novy odjinud"},"b":{"verdikt":"stary"},"c":{"verdikt":"novy odjinud"}}""");
+            pamet["b"] = new System.Text.Json.Nodes.JsonObject { ["verdikt"] = "novy odsud" };
+            Rozbor.Uloz(soubor, pamet, ["b"]);
+            var disk = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(soubor))!;
+            Seznam(["novy odjinud", "novy odsud", "novy odjinud"], new[] { "a", "b", "c" }.Select(k => disk[k]!["verdikt"]!.GetValue<string>()), "uložení nepřepíše posudky, které mezitím zapsal jiný běh");
+            Rovno("novy odjinud", pamet["a"]!["verdikt"]!.GetValue<string>(), "běh převezme posudky zapsané jiným během");
+            File.Delete(soubor);
+        });
         Bezpecne("Rozbor.PlatnyPosudek", () =>
         {
             const string Nalez = """{"id":"N1","kategorie":"odkaz_na_zruseny_predpis","zdroj":{"citace":"280/2023 Sb.","kotva":"pril_1"},"cil":{"citace":"140/2021 Sb.","kotva":null},"citace_v_textu":"x","reseni":"nikdo","doklady":{}}""";
