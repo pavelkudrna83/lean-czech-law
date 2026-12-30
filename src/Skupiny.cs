@@ -15,8 +15,10 @@ public static class Skupiny
     public const string Zamerne = "zamerne";
     /// <summary>Překlep v dokumentu, který se nenovelizuje (sdělení, oznámení).</summary>
     public const string MimoNovelu = "mimo_novelu";
-    /// <summary>Podle posudku chyba nevzniká (přechodný stav), v seznamech není.</summary>
+    /// <summary>Data ze Sbírky dokládají, že chyba nevzniká, nebo nález nesouhlasí se zdrojem. V seznamech není.</summary>
     public const string Vyrazeno = "vyrazeno";
+    /// <summary>Nález ještě nemá posudek, který by prošel branou. V seznamech není, dokud cestou neprojde.</summary>
+    public const string Ceka = "ceka";
 
     static string S(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : "";
 
@@ -24,7 +26,12 @@ public static class Skupiny
 
     static bool TextovaChyba(JsonNode n) => S(n["kategorie"]) is "zdvojene_slovo" or "nemozne_datum";
 
-    static bool PosouzenoJakoZamer(JsonNode n) => S(n["overeni"]?["verdikt"]) == "zamerne" || S(n["rozbor"]?["verdikt"]) == "zamerny_odkaz";
+    // Ruční ověření má přednost před modelem.
+    static bool PosouzenoJakoZamer(JsonNode n) => S(n["overeni"]?["verdikt"]) is { Length: > 0 } v ? v == "zamerne" : S(n["rozbor"]?["verdikt"]) == "zamerny_odkaz";
+
+    /// <summary>Oprava začne platit nejpozději dnem, kdy se cíl zruší, takže odkaz na zrušený předpis nikdy nevznikne.</summary>
+    static bool OpravenoVcas(JsonNode n) =>
+        DateOnly.TryParse(S(n["dopad"]?["do"]), out var oprava) && DateOnly.TryParse(S(n["dopad"]?["od"]), out var zruseni) && oprava <= zruseni;
 
     /// <summary>Místo odkazu: ustanovení zdroje a předpis, na který míří. V příloze bez kotvy rozlišuje místa text.</summary>
     public static string Misto(JsonNode n)
@@ -41,13 +48,16 @@ public static class Skupiny
     /// <summary>Skupina nálezu ke dni kontroly.</summary>
     public static string Urci(JsonNode n, string reseni, DateOnly den, HashSet<string> zamernaMista)
     {
-        var prechodny = n["dopad"]?["prechodny_stav"]?.GetValue<bool>() == true || S(n["rozbor"]?["verdikt"]) == "prechodny_stav";
+        // Nález vyřadí jen doklad ze Sbírky: nesoulad se zdrojem, ustanovení, které starý předpis zachovává, nebo oprava účinná včas.
+        // Verdikt modelu nález nevyřadí nikdy, jen u odkazu na zrušený předpis rozliší chybu od záměru.
+        if (n["zdroj_overen"]?["vady"] is JsonArray { Count: > 0 }) return Vyrazeno;
         if (TextovaChyba(n))
             return reseni == "opraveno" ? Opraveno : Pravidla.MeniSeNovelami(S(n["zdroj"]?["druh"])) ? Dnes : MimoNovelu;
-        if (OdkazNaZrusene(n))
-            return prechodny ? Vyrazeno : reseni == "opraveno" ? Opraveno : zamernaMista.Contains(Misto(n)) ? Zamerne : Dnes;
-        if (prechodny || PosouzenoJakoZamer(n)) return Vyrazeno;
+        if (n["dopad"]?["prechodny_stav"]?.GetValue<bool>() == true || OpravenoVcas(n)) return Vyrazeno;
         if (reseni == "opraveno") return Opraveno;
+        if (OdkazNaZrusene(n) && zamernaMista.Contains(Misto(n))) return Zamerne;
+        if (n["zruseno"] is not null && n["rozbor"] is null && S(n["overeni"]?["verdikt"]).Length == 0) return Ceka;
+        if (OdkazNaZrusene(n)) return Dnes;
         return DateOnly.TryParse(S(n["zruseno"]?["kdy"]), out var kdy) && kdy > den ? Brzy : Dnes;
     }
 }

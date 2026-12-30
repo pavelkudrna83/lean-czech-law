@@ -584,6 +584,68 @@ public static class Testy
             Rovno("vysoka", r["N0001"]["zavaznost"]!.GetValue<string>(), "závažnost");
             Rovno(0, Rozbor.ParseOdpoved("nic").Count, "odpověď bez JSON");
         });
+        Bezpecne("Doklady.ZpusobPrechodu", () =>
+        {
+            Rovno("cituje_zruseny_predpis", Doklady.ZpusobPrechodu("(1) Bylo-li provádění energetického auditu zahájeno přede dnem nabytí účinnosti této vyhlášky, zpráva o provedeném energetickém auditu se dokončí podle vyhlášky č. 140/2021 Sb., ve znění účinném přede dnem nabytí účinnosti této vyhlášky.", "140/2021 Sb."), "§ 12 vyhlášky 183/2026");
+            Rovno("dosavadni_predpisy", Doklady.ZpusobPrechodu("(5) Řízení zahájená přede dnem nabytí účinnosti tohoto zákona se dokončí podle dosavadních právních předpisů.", "101/2000 Sb."), "dosavadní předpisy bez čísla");
+            Rovno<string?>(null, Doklady.ZpusobPrechodu("Zrušuje se zákon č. 58/1969 Sb., o odpovědnosti za škodu způsobenou rozhodnutím orgánu státu.", "58/1969 Sb."), "zrušovací věta přechod není");
+            Rovno<string?>(null, Doklady.ZpusobPrechodu("6. Vyhláška č. 140/2021 Sb., o energetickém auditu.", "140/2021 Sb."), "položka zrušovacího seznamu");
+            Rovno<string?>(null, Doklady.ZpusobPrechodu("(1) Řízení se dokončí podle vyhlášky č. 140/2021 Sb.", "141/2021 Sb."), "jiný předpis");
+        });
+        Bezpecne("Brana.Vady", () =>
+        {
+            System.Text.Json.Nodes.JsonNode J(string j) => System.Text.Json.Nodes.JsonNode.Parse(j)!;
+            var podklady = J("""{"zdroj":{"citace":"280/2023 Sb."},"cil":{"citace":"140/2021 Sb."},"zruseno":{"kdy":"2026-11-01"},"doklady":{"zruseni":[{"predpis":"183/2026 Sb.","ustanoveni":"§ 13"}],"nastupce":[],"prechodna_ustanoveni_cile":{"pocet":1,"ustanoveni":[{"predpis":"183/2026 Sb.","ustanoveni":"§ 12 odst. 1"}]}}}""");
+            int V(string zduvodneni, string verdikt = "skutecna_chyba", System.Text.Json.Nodes.JsonNode? p = null) =>
+                Brana.Vady(p ?? podklady, new System.Text.Json.Nodes.JsonObject { ["verdikt"] = verdikt, ["zduvodneni"] = zduvodneni }).Count;
+            Rovno(0, V("Vyhláška č. 140/2021 Sb. je zrušená od 1. 11. 2026. Přechodné ustanovení kryje jen dřív zahájené audity."), "posudek, který sedí s doklady");
+            Rovno(1, V("Doklady neukazují žádné přechodné ustanovení."), "popřený doklad");
+            Rovno(1, V("Přechodné ustanovení se nenašlo."), "popřený doklad v opačném slovosledu");
+            Rovno(0, V("Doklady neukazují nástupce."), "nástupce v dokladech opravdu není");
+            var sNastupcem = J("""{"doklady":{"nastupce":[{"predpis":"262/2006 Sb."}]}}""");
+            Rovno(0, V("Doklady neukazují žádné přechodné ustanovení, které by zmocnění zachovávalo, a nástupcem je nový zákoník práce.", p: sNastupcem), "zápor patří k jiné části věty");
+            Rovno(1, V("V dokladech není žádný nástupce.", p: sNastupcem), "popřený nástupce");
+            Rovno(1, V("Vyhlášku nahradila vyhláška č. 999/2025 Sb."), "předpis, který v podkladech není");
+            Rovno(1, V("Vyhláška je zrušená od 1. prosince 2026."), "datum, které v podkladech není");
+            Rovno(0, V("Vyhláška je zrušená od 1. listopadu 2026."), "datum slovem");
+            Rovno(1, V("Jde o přechodný stav.", "prechodny_stav"), "přechodný stav bez ustanovení, které předpis zachovává");
+            var sVytkou = podklady.DeepClone();
+            sVytkou["vady_predchoziho_posudku"] = new System.Text.Json.Nodes.JsonArray("předpis 999/2025 v podkladech není");
+            Rovno(1, V("Vyhlášku nahradila vyhláška č. 999/2025 Sb.", p: sVytkou), "výtka není podklad");
+            var bez = J("""{"doklady":{"zruseni":[],"nastupce":[]}}""");
+            Rovno(0, V("Doklady neukazují žádné přechodné ustanovení.", p: bez), "popření, kterému doklady neodporují");
+        });
+        Bezpecne("Rozbor.PlatnyPosudek", () =>
+        {
+            const string Nalez = """{"id":"N1","kategorie":"odkaz_na_zruseny_predpis","zdroj":{"citace":"280/2023 Sb.","kotva":"pril_1"},"cil":{"citace":"140/2021 Sb.","kotva":null},"citace_v_textu":"x","reseni":"nikdo","doklady":{}}""";
+            var n = System.Text.Json.Nodes.JsonNode.Parse(Nalez)!;
+            var klic = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Rozdil.Klic(n))))[..16];
+            System.Text.Json.Nodes.JsonObject Cache(string zduvodneni) => new() { ["starsi"] = new System.Text.Json.Nodes.JsonObject { ["verdikt"] = "skutecna_chyba", ["zduvodneni"] = zduvodneni, ["klic"] = klic, ["datum"] = "2026-12-01" } };
+            n["prechodna_ustanoveni_cile"] = new System.Text.Json.Nodes.JsonObject { ["pocet"] = 1 };
+            Rovno(true, Rozbor.PlatnyPosudek(n, Cache("Odkaz míří na zrušený předpis.")) is not null, "starší posudek platí, když novým dokladům neodporuje");
+            Rovno(true, Rozbor.PlatnyPosudek(n, Cache("Doklady neukazují žádné přechodné ustanovení.")) is null, "starší posudek neplatí, když doklad popírá");
+            Rovno(true, Rozbor.Chybi(n, Cache("Odkaz míří na zrušený předpis.")), "nový doklad vyžádá nový posudek");
+            var zamitnuty = new System.Text.Json.Nodes.JsonObject { [Rozbor.Otisk(n)] = new System.Text.Json.Nodes.JsonObject { ["verdikt"] = "nejiste", ["zamitnuto"] = new System.Text.Json.Nodes.JsonArray("vada") } };
+            Rovno(true, Rozbor.PlatnyPosudek(n, zamitnuty) is null, "zamítnutý posudek se nepoužije");
+            Rovno(false, Rozbor.Chybi(n, zamitnuty), "zamítnutý posudek se znovu neposílá, dokud se doklady nezmění");
+        });
+        Bezpecne("Zdroj.Vady", () =>
+        {
+            var den = new DateOnly(2026, 12, 30);
+            var n = System.Text.Json.Nodes.JsonNode.Parse("""{"kategorie":"odkaz_na_zruseny_predpis","zdroj":{"text":"… podle vyhlášky č. 140/2021  Sb. …"},"cil":{"citace":"140/2021 Sb.","kotva":null},"zruseno":{"kdy":"2026-11-01"}}""")!;
+            var sedi = new Zdroj.Data((new DateOnly(2023, 10, 1), null), null, new DateOnly(2026, 11, 1), ["Údaje zpracované podle vyhlášky č. 140/2021 Sb. a dalších"]);
+            Seznam([], Zdroj.Vady(n, sedi, den), "nález souhlasí se zdrojem");
+            Seznam(["znění předpisu v datech není"], Zdroj.Vady(n, sedi with { Zneni = null }, den), "znění chybí");
+            Seznam(["znění předpisu dnes neplatí"], Zdroj.Vady(n, sedi with { Zneni = (new DateOnly(2023, 10, 1), new DateOnly(2026, 12, 1)) }, den), "staré znění");
+            Seznam(["předpis s nálezem je zrušený"], Zdroj.Vady(n, sedi with { ZruseniZdroje = new DateOnly(2026, 1, 1) }, den), "zrušený zdroj");
+            Seznam(["citovaný text ve znění není", "číslo 140/2021 Sb. v textu předpisu není"], Zdroj.Vady(n, sedi with { Texty = ["podle vyhlášky č. 1140/2021 Sb."] }, den), "text ve zdroji není");
+            var nazvem = System.Text.Json.Nodes.JsonNode.Parse("""{"kategorie":"rozbije_se_brzy","citace_v_textu":"zákona upravujícího finanční kontrolu","zdroj":{"text":"podle zákona upravujícího finanční kontrolu"},"cil":{"citace":"320/2001 Sb.","kotva":null,"nazev":"Zákon o finanční kontrole ve veřejné správě"},"zruseno":{"kdy":"2026-11-01"}}""")!;
+            var textNazvem = sedi with { Texty = ["podle zákona upravujícího finanční kontrolu, a"] };
+            Seznam([], Zdroj.Vady(nazvem, textNazvem, den), "cíl citovaný názvem");
+            nazvem["cil"]!["nazev"] = "Zákon o odpadech";
+            Seznam(["číslo 320/2001 Sb. v textu předpisu není"], Zdroj.Vady(nazvem, textNazvem, den), "název patří jinému předpisu");
+            Seznam(["datum zrušení 140/2021 Sb. nesouhlasí s metadaty"], Zdroj.Vady(n, sedi with { ZruseniCile = new DateOnly(2027, 1, 1) }, den), "jiné datum zrušení");
+        });
         Bezpecne("Rozbor.Otisk", () =>
         {
             var a = System.Text.Json.Nodes.JsonNode.Parse("{\"kategorie\":\"k\",\"zdroj\":{\"citace\":\"1/2000 Sb.\",\"kotva\":\"par_1\",\"text\":\"t\"},\"cil\":{\"citace\":\"2/2000 Sb.\",\"kotva\":null},\"citace_v_textu\":\"x\",\"reseni\":\"nikdo\",\"id\":\"N0001\"}")!;
@@ -1788,17 +1850,25 @@ public static class Testy
             Rovno(Skupiny.Zamerne, Sk(Odkaz, "trva", Zamer), "celé místo jde do jedné skupiny, i když se posudky jeho odkazů liší");
             Rovno(Skupiny.Dnes, Sk(Odkaz, "nikdo", Zamer.Replace("par_60a-odst_5", "par_58a-odst_1")), "posudek jiného ustanovení se nepřenáší");
             Rovno(Skupiny.Dnes, Sk(Odkaz, "nikdo", Zamer.Replace("72/1994", "73/1994")), "posudek odkazu na jiný předpis se nepřenáší");
+            Rovno(Skupiny.Dnes, Sk(Odkaz.Replace("skutecna_chyba", "prechodny_stav")), "přechodný stav jen podle modelu nález neskryje");
+            Rovno(Skupiny.Vyrazeno, Sk(Odkaz.Replace("\"rozbor\"", "\"dopad\":{\"prechodny_stav\":true},\"rozbor\"")), "přechodný stav doložený ustanovením ze Sbírky nález vyřadí");
             Rovno(Skupiny.Zamerne, Sk(Odkaz.Replace("\"rozbor\"", "\"overeni\":{\"verdikt\":\"zamerne\"},\"rozbor\"")), "záměr podle ručního ověření");
             Rovno(Skupiny.Opraveno, Sk(Zamer, "opraveno"), "opravený nález je opravený bez ohledu na záměr");
-            const string PrilohaA = """{"kategorie":"odkaz_na_zruseny_predpis","zdroj":{"citace":"245/2016 Sb.","kotva":null,"text":"metoda A","druh":"VYHLASKA"},"cil":{"citace":"84/2001 Sb."},"zruseno":{"kdy":"2023-07-01"}}""";
-            Rovno(Skupiny.Dnes, Sk(PrilohaA, "nikdo", PrilohaA.Replace("metoda A", "metoda B").Replace("\"zruseno\"", "\"rozbor\":{\"verdikt\":\"zamerny_odkaz\"},\"zruseno\"")), "místa v příloze bez kotvy rozlišuje text");
+            const string PrilohaA = """{"kategorie":"odkaz_na_zruseny_predpis","zdroj":{"citace":"245/2016 Sb.","kotva":null,"text":"metoda A","druh":"VYHLASKA"},"cil":{"citace":"84/2001 Sb."},"zruseno":{"kdy":"2023-07-01"},"rozbor":{"verdikt":"skutecna_chyba"}}""";
+            Rovno(Skupiny.Dnes, Sk(PrilohaA, "nikdo", PrilohaA.Replace("metoda A", "metoda B").Replace("skutecna_chyba", "zamerny_odkaz")), "místa v příloze bez kotvy rozlišuje text");
 
             const string Brzy = """{"kategorie":"rozbije_se_brzy","zdroj":{"citace":"1/2020 Sb.","kotva":"par_1","druh":"ZAKON"},"cil":{"citace":"151/2025 Sb."},"zruseno":{"kdy":"2027-01-01"},"rozbor":{"verdikt":"skutecna_chyba"}}""";
             Rovno(Skupiny.Brzy, Sk(Brzy, "trva"), "budoucí zrušení není dnešní chyba");
             Rovno(Skupiny.Dnes, Sk(Brzy.Replace("2027-01-01", "2026-12-30")), "v den zrušení už je to dnešní chyba");
             Rovno(Skupiny.Brzy, Sk(Brzy.Replace("rozbije_se_brzy", "zmocneni_ze_zruseneho_predpisu")), "zmocnění z předpisu, který se teprve zruší, je budoucí");
-            Rovno(Skupiny.Vyrazeno, Sk(Brzy.Replace("skutecna_chyba", "zamerny_odkaz")), "u budoucího zrušení záměr znamená, že chyba nevznikne");
-            Rovno(Skupiny.Vyrazeno, Sk(Brzy.Replace("skutecna_chyba", "prechodny_stav")), "přechodný stav se nepočítá");
+            Rovno(Skupiny.Brzy, Sk(Brzy.Replace("skutecna_chyba", "zamerny_odkaz")), "verdikt záměr budoucí chybu neskryje");
+            Rovno(Skupiny.Brzy, Sk(Brzy.Replace("skutecna_chyba", "prechodny_stav")), "přechodný stav jen podle modelu budoucí chybu neskryje");
+            Rovno(Skupiny.Vyrazeno, Sk(Brzy.Replace("\"rozbor\"", "\"dopad\":{\"od\":\"2027-01-01\",\"do\":\"2027-01-01\"},\"rozbor\""), "opraveno"), "oprava účinná nejpozději dnem zrušení, chyba nikdy nenastane");
+            Rovno(Skupiny.Opraveno, Sk(Brzy.Replace("\"rozbor\"", "\"dopad\":{\"od\":\"2027-01-01\",\"do\":\"2027-09-01\"},\"rozbor\""), "opraveno"), "oprava účinná až po zrušení");
+            Rovno(Skupiny.Ceka, Sk(Odkaz.Replace(",\"rozbor\":{\"verdikt\":\"skutecna_chyba\"}", "")), "bez platného posudku nález čeká");
+            Rovno(Skupiny.Dnes, Sk(Odkaz.Replace("\"rozbor\":{\"verdikt\":\"skutecna_chyba\"}", "\"overeni\":{\"verdikt\":\"spravne\"}")), "ruční ověření posudek nahradí");
+            Rovno(Skupiny.Dnes, Sk(Zamer.Replace("\"rozbor\"", "\"overeni\":{\"verdikt\":\"spravne\"},\"rozbor\"")), "ruční ověření má přednost před modelem");
+            Rovno(Skupiny.Vyrazeno, Sk(Odkaz.Replace("\"rozbor\"", "\"zdroj_overen\":{\"vady\":[\"citovaný text ve znění není\"]},\"rozbor\"")), "nález, který nesouhlasí se zdrojem, se nezveřejní");
             Rovno(Skupiny.Opraveno, Sk(Brzy, "opraveno"), "budoucí chyba, kterou už novela opravila");
 
             const string Preklep = """{"kategorie":"zdvojene_slovo","zdroj":{"citace":"191/1995 Sb.","kotva":null,"druh":"SDELENI"},"cil":null,"zruseno":null,"rozbor":{"verdikt":"skutecna_chyba"}}""";

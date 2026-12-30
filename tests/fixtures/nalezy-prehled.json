@@ -64,7 +64,10 @@
       "roky_rozbito": 0.37,
       "popis": "Smyšlený popis nálezu 1.",
       "typ_odkazu": "predpis",
-      "citace_v_textu": "§ 4"
+      "citace_v_textu": "§ 4",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0002",
@@ -107,6 +110,9 @@
       "lean": {
         "veta": "Pravo.Gen.n0002",
         "tvrzeni": "§ 5 odst. 4 v osnově účinného znění předpisu 1/2000 Sb. není."
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
       }
     },
     {
@@ -208,7 +214,10 @@
       "roky_rozbito": null,
       "popis": "Smyšlený popis nálezu 6.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 9"
+      "citace_v_textu": "§ 9",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0007",
@@ -239,7 +248,10 @@
       "roky_rozbito": 2.59,
       "popis": "Smyšlený popis nálezu 7.",
       "typ_odkazu": "predpis",
-      "citace_v_textu": null
+      "citace_v_textu": null,
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0008",
@@ -270,7 +282,10 @@
       "roky_rozbito": 2.96,
       "popis": "Smyšlený popis nálezu 8.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 11"
+      "citace_v_textu": "§ 11",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0009",
@@ -371,7 +386,10 @@
       "roky_rozbito": null,
       "popis": "Smyšlený popis nálezu 12.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 15"
+      "citace_v_textu": "§ 15",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0013",
@@ -402,7 +420,10 @@
       "roky_rozbito": 4.81,
       "popis": "Smyšlený popis nálezu 13.",
       "typ_odkazu": "predpis",
-      "citace_v_textu": "§ 16"
+      "citace_v_textu": "§ 16",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0014",
@@ -433,7 +454,10 @@
       "roky_rozbito": 5.18,
       "popis": "Smyšlený popis nálezu 14.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": null
+      "citace_v_textu": null,
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0015",
@@ -534,7 +558,10 @@
       "roky_rozbito": null,
       "popis": "Smyšlený popis nálezu 18.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 21"
+      "citace_v_textu": "§ 21",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0019",
@@ -565,7 +592,10 @@
       "roky_rozbito": 7.03,
       "popis": "Smyšlený popis nálezu 19.",
       "typ_odkazu": "predpis",
-      "citace_v_textu": "§ 22"
+      "citace_v_textu": "§ 22",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0020",
@@ -596,7 +626,10 @@
       "roky_rozbito": 7.4,
       "popis": "Smyšlený popis nálezu 20.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 23"
+      "citace_v_textu": "§ 23",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0021",
@@ -697,7 +730,10 @@
       "roky_rozbito": null,
       "popis": "Smyšlený popis nálezu 24.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 27"
+      "citace_v_textu": "§ 27",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0025",
@@ -728,7 +764,10 @@
       "roky_rozbito": 9.25,
       "popis": "Smyšlený popis nálezu 25.",
       "typ_odkazu": "predpis",
-      "citace_v_textu": "§ 28"
+      "citace_v_textu": "§ 28",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0026",
@@ -759,7 +798,10 @@
       "roky_rozbito": 9.62,
       "popis": "Smyšlený popis nálezu 26.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 29"
+      "citace_v_textu": "§ 29",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0027",
@@ -860,7 +902,10 @@
       "roky_rozbito": null,
       "popis": "Smyšlený popis nálezu 30.",
       "typ_odkazu": "paragraf",
-      "citace_v_textu": "§ 33"
+      "citace_v_textu": "§ 33",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0101",
@@ -1162,6 +1207,9 @@
       },
       "doklady": {
         "zruseni_stav": "nedohledano"
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
       }
     },
     {
@@ -1199,6 +1247,9 @@
         "stav": "zrusi_se",
         "zneni_od": "2026-10-01",
         "eli": "/eli/o"
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
       }
     },
     {
@@ -1246,6 +1297,9 @@
         "url": "https://e-sbirka.gov.cz/sb/2001/106#par_1",
         "vysvetleni": "Zákon určuje úřady pro náhrady podle zákona o mimosoudních rehabilitacích. Z jeho textu nejde poznat, jestli ještě může přijít nová žádost.",
         "podle": "text"
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
       }
     },
     {
@@ -1318,6 +1372,9 @@
       "dopad": {
         "popis": "Přechod.",
         "prechodny_stav": true
+      },
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
       }
     },
     {
@@ -1385,7 +1442,10 @@
       "roky_rozbito": 1.0,
       "popis": "Smyšlený popis nálezu 110.",
       "typ_odkazu": "predpis",
-      "citace_v_textu": "§ 3"
+      "citace_v_textu": "§ 3",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "N0111",
@@ -1417,7 +1477,10 @@
       "roky_rozbito": 1.0,
       "popis": "Smyšlený popis nálezu 111.",
       "typ_odkazu": "predpis",
-      "citace_v_textu": "§ 3"
+      "citace_v_textu": "§ 3",
+      "rozbor": {
+        "verdikt": "skutecna_chyba"
+      }
     },
     {
       "id": "NC50BEC83",

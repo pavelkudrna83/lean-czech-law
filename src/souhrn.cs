@@ -50,6 +50,8 @@ var zamernaMista = Skupiny.ZamernaMista(vsechny);
 var skupinaNalezu = vsechny.Where(n => !JenMinulost(n)).ToDictionary(n => n, n => Skupiny.Urci(n, Reseni(n), den, zamernaMista));
 List<JsonNode> VeSkupine(params string[] klice) => skupinaNalezu.Where(x => klice.Contains(x.Value)).Select(x => x.Key).ToList();
 var vyrazene = VeSkupine(Skupiny.Vyrazeno);
+var cekaji = VeSkupine(Skupiny.Ceka);
+if (cekaji.Count > 0) Console.WriteLine($"Na posudek čeká {cekaji.Count} nálezů, v souhrnu nejsou: {string.Join(", ", cekaji.Select(n => S(n["id"])))}");
 var nalezy = VeSkupine(Skupiny.Dnes, Skupiny.Opraveno);
 var zvlast = VeSkupine(Skupiny.Brzy, Skupiny.Zamerne, Skupiny.MimoNovelu);
 var zverejnene = nalezy.Concat(zvlast).ToList();
@@ -233,7 +235,7 @@ foreach (var k in kategorie)
     };
     sb.Append($"<tr><td>{H(k.Nazev)}<br><span class=\"drobne\">{H(poznamka)}</span></td><td class=\"c\">{(z > 0 ? N(z) : "–")}</td><td class=\"c\">{(z > 0 ? $"{N(ok)} ({Proc(ok, z)})" : "–")}</td></tr>");
 }
-sb.Append($"</table><p class=\"drobne\">Ověřoval Claude podle úryvků textu, ne právník. U {N(vyrazene.Count)} nálezů doklady ze Sbírky nebo rozbor jazykového modelu ukázaly, že chyba nevzniká (přechodný stav), v seznamech nejsou. Dalších {N(minulost.Count)} je v předpisech, které se už nedají použít na nový případ.</p></div></div>");
+sb.Append($"</table><p class=\"drobne\">Ověřoval Claude podle úryvků textu, ne právník. U {N(vyrazene.Count)} nálezů data ze Sbírky dokládají, že chyba nevzniká, v seznamech nejsou. Dalších {N(minulost.Count)} je v předpisech, které se už nedají použít na nový případ.</p></div></div>");
 
 // Trychtýř vyřazených odkazů, zabalený
 long Sum(params string[] cast) => vyl.Where(v => cast.Any(c => v.Key.Contains(c))).Sum(v => v.Item2);

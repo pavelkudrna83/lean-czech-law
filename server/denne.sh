@@ -253,6 +253,10 @@ krok doklady pravo doklady "$DATA" "$DEN" "$DATA/psp/texty" "$PRACE/vystup/nalez
 if [ -f "$ULOHA/rucni/rozbor.json" ]; then
     krok rozbor-prenos pravo rozbor "$ULOHA/rucni/rozbor.json" --bez-llm "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
 fi
+# Poslední kontrola před zveřejněním: každý nález se porovná přímo s dumpy e-Sbírky. Nález, který nesedí, souhrn vyřadí a hlídač to ohlásí.
+krok zdroj pravo zdroj "$DATA" "$DEN" "$PRACE/vystup/nalezy.json" "$PRACE/vystup-sirsi/nalezy.json" "$PRACE/vystup-vse/nalezy.json"
+nesedi="$(jq -r .zdroj_stav.nesedi "$PRACE/vystup-vse/nalezy.json")"
+[ "$nesedi" = 0 ] || { log "se zdrojem nesouhlasí $nesedi nálezů"; VAROVANI="${VAROVANI:+$VAROVANI, }zdroj ($nesedi nálezů nesouhlasí s e-Sbírkou)"; }
 # Dá se předpis s nálezem použít na nový případ? Posouzení s doklady je v repu, potřebuje výsledek rozboru.
 # Kdo na předpisy jen pro minulost věcně odkazuje a jestli je stát novelizuje. Zpřesní skupinu minulost na tři skupiny zrušení.
 krok_nepovinny pouziti-fakta pravo pouziti-fakta "$DATA" "$DEN" "$KOD/pouziti/predpisy.json" "$PRACE/vystup-vse/pouziti-fakta.json" "$PRACE/vystup-vse/nalezy.json"

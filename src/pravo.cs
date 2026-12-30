@@ -6,6 +6,8 @@
 #:property RollForward=Major
 #:include Pravidla.cs
 #:include Skupiny.cs
+#:include Brana.cs
+#:include Zdroj.cs
 #:include Citace.cs
 #:include Puvod.cs
 #:include Lean.cs
@@ -50,6 +52,8 @@
 //   dotnet run src/pravo.cs -- davky <davky.json> <rozdil.json> <formalizace/predpisy.json> <den>   denní dávka změn pro stránku změn
 //   dotnet run src/pravo.cs -- doklady <data> <YYYY-MM-DD> <složka textů tisků> <nalezy.json>…
 //   dotnet run src/pravo.cs -- lean <nalezy.json> <osnovy.json> [složka lean]
+//   dotnet run src/pravo.cs -- zdroj <data> <YYYY-MM-DD> <nalezy.json>…
+//       Porovná hotové nálezy přímo s dumpy e-Sbírky, nález s vadou se nezveřejní.
 //   dotnet run src/pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…
 //   dotnet run src/pravo.cs -- text <data> "500/2004 Sb." <YYYY-MM-DD> <vystup.tsv>
 //   dotnet run src/pravo.cs -- zakony <data> <zakony.json>
@@ -79,6 +83,7 @@ return prikaz switch
     "davky" => Davky.Spust(args[1], args[2], args[3], args[4]),
     "doklady" => Doklady.Spust(args[1], DateOnly.Parse(args[2]), args[3], args[4..]),
     "rozbor" => Rozbor.Spust(args[1..]),
+    "zdroj" => Zdroj.Spust(args[1], DateOnly.Parse(args[2]), args[3..]),
     "dosie" => Dosie.Spust(args[1], args[2], args[3], args[4..]),
     "text" => Text.Spust(args[1], args[2], DateOnly.Parse(args[3]), args[4]),
     "citace" => Citat.Spust(args[1], DateOnly.Parse(args[2]), args[3]),

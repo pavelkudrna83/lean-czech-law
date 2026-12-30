@@ -123,15 +123,25 @@ Hlavní číslo jsou jen chyby, které ve Sbírce trvají dnes a jdou opravit no
 
 | Skupina | Co v ní je |
 |---|---|
-| `zamerne` | Platný předpis posílá čtenáře do zrušeného předpisu a podle posudku to dělá schválně. Nejasnost to je i tak, protože občan z platného textu nepozná, čím se má řídit. |
+| `zamerne` | Platný předpis posílá čtenáře do zrušeného předpisu a podle posudku to dělá schválně. Ruční ověření má přednost před posudkem modelu. Nejasnost to je i tak, protože občan z platného textu nepozná, čím se má řídit. |
 | `brzy` | Odkazovaný předpis dnes platí, ale jeho zrušení je už schválené. Chybou se odkaz stane až dnem zrušení. |
 | `mimo_novelu` | Překlepy ve sděleních o mezinárodních smlouvách a v oznámeních úřadů. Nenovelizují se, opravit je může jen sdělení o opravě chyby. |
 
-Jedna věta obvykle dá víc odkazů, na celý předpis i na jeho paragraf. Když posudek označí za záměrný aspoň jeden z nich, patří do skupiny `zamerne` celé místo (stejné ustanovení a stejný odkazovaný předpis). Verdikt „záměrný odkaz“ se nepoužije u překlepů, protože překlep odkazem není. U odkazu, který se teprve rozbije, znamená, že chyba nevznikne, a nález se vyřadí stejně jako u verdiktu „přechodný stav“.
+Jedna věta obvykle dá víc odkazů, na celý předpis i na jeho paragraf. Když posudek označí za záměrný aspoň jeden z nich, patří do skupiny `zamerne` celé místo (stejné ustanovení a stejný odkazovaný předpis). Verdikt „záměrný odkaz“ se nepoužije u překlepů, protože překlep odkazem není. Posudek modelu žádný nález nevyřadí. Vyřadí ho jen data ze Sbírky: ustanovení, které starý předpis výslovně zachovává, oprava účinná nejpozději dnem zrušení cíle, nebo nesoulad s dumpy e-Sbírky. Nález bez platného posudku čeká a do seznamů se nedostane.
 
 Prováděcí předpis, který se v úvodní větě opírá i o platný zákon, není bez zákona. Nález zůstává, ale popis jmenuje platný zákon a mluví jen o části předpisu (`zmocneni_i_podle`). Novely za „ve znění“ se za další zákon nepočítají.
 
 Propojení v datech e-Sbírky někdy míří na jiný paragraf nebo odstavec, než jaký stojí v textu. U zrušených předpisů se proto číslo srovná s textem, rozsahy a čísla psaná slovem se nechávají.
+
+## Cesta nálezu k ověření
+
+1. **Kontrola** najde kandidáta v dumpech e-Sbírky.
+2. **Doklady** (`src/Doklady.cs`) dohledají zrušovací ustanovení, nástupce a přechodná ustanovení. Hledají se zmínky o předpisu s nálezem i o zrušeném cíli a ustanovení o dosavadních předpisech.
+3. **Posudek** (`src/Rozbor.cs`) píše jazykový model jen z dokladů.
+4. **Brána** (`src/Brana.cs`) porovná posudek s doklady. Neprojde posudek, který popírá existující doklad, tvrdí nedoložený přechodný stav nebo uvádí předpis či datum mimo podklady. Model dostane výtky a zkusí to znovu, nejvýš třikrát.
+5. **Zdroj** (`src/Zdroj.cs`) porovná nález znovu přímo s dumpy: platnost znění, citovaný text, číslo cíle a datum zrušení.
+
+Když se doklady změní, jde nález k modelu znovu. Do té doby platí starší posudek, pokud novým dokladům neodporuje. Nově nalezené přechodné ustanovení o cíli vyžádá nový posudek, jen když ho ten dosavadní popírá.
 
 ## Je oprava na cestě
 

@@ -113,6 +113,7 @@ Krok `doklady` (`pravo.cs -- doklady <data> <datum> <složka textů tisků> <nal
 | `rozpor_metadat` | záznamy metadat cíle uvádějí dvě různá data zrušení |
 | `nastupce` | novější předpis se stejným názvem jako zrušený cíl, u prováděcích předpisů bez zákona i s podobným názvem jako předpis s nálezem |
 | `zminky_v_rusicim` | místa v předpisu, který cíl ruší, kde se zmiňuje předpis s nálezem |
+| `prechodna_ustanoveni_cile` (u nálezu, mimo `doklady`) | jak předpis, který cíl ruší, upravuje přechod ze starého práva: `pocet` a nejvýš pět `ustanoveni` se `zpusob` `cituje_zruseny_predpis` nebo `dosavadni_predpisy`. Nález nevyvrací, protože obvykle kryje jen dřív zahájené případy |
 | `prechodne_ustanoveni` | zmínka, která výslovně nechává předpis s nálezem použitelný („se postupuje podle“, „zůstává v platnosti“). Nález pak není chyba, ale přechodný stav (`dopad.prechodny_stav`) |
 | `tisky[].stav` | `nezminuje`, `zminuje_cil`, `zminuje_ustanoveni`, `zminuje_ustanoveni_i_cil`, `nestazeno` podle textu návrhu (DOCX z psp.cz) |
 | `prevod_odkazu` | převodní ustanovení kdekoli ve Sbírce, které říká, jak číst odkaz na zrušený cíl („odkazem na … se rozumí odkaz na …“, „kde se … mluví o …, rozumí se tím …“). Když existuje, nález není „nikdo neřeší“ |
@@ -125,4 +126,6 @@ Součty jsou v `doklady_stav.pocty`.
 Krok `rozbor` (`pravo.cs -- rozbor <cache.json> [--bez-llm] [--max N] <nalezy.json>…`) doplní pole `rozbor` z jazykového modelu přes ClaudePool:
 `verdikt` (`skutecna_chyba`, `zamerny_odkaz`, `prechodny_stav`, `nejiste`), `zavaznost` (`vysoka`, `stredni`, `nizka`), `zduvodneni`,
 `komu_vadi`, `modelovy_priklad` (vymyšlená situace, začíná „Modelový příklad:“), `model` a `datum`. Cache je klíčovaná otiskem nálezu
-(klíč nálezu, řešení, doklady a popis dopadu), takže se model ptá jen na nové a změněné nálezy. Součty jsou v `rozbor_stav`.
+(klíč nálezu, řešení, doklady a popis dopadu), takže se model ptá jen na nové a změněné nálezy. Součty jsou v `rozbor_stav`. Posudek musí projít branou (`src/Brana.cs`), zamítnutý má v cache pole `zamitnuto`.
+
+Krok `zdroj` (`pravo.cs -- zdroj <data> <datum> <nalezy.json>…`) doplní `zdroj_overen` (`datum`, `vady`) a součty do `zdroj_stav`. Nález s vadou se nezveřejní.

@@ -94,6 +94,22 @@ public static partial class Doklady
     /// podle nařízení vlády č. …“, „zůstává v platnosti“, „se považuje za prováděcí předpis“)?</summary>
     public static bool PrechodneZachovava(string? text) => text is not null && ZachovavaRe().IsMatch(text);
 
+    [GeneratedRegex(@"\b(?:přede\s+dnem|dosavadní\w*|zahájen\w*|dokonč\w*|použij\w*|nepoužij\w*|použil\w*|považuj\w*|řídí|postupuj\w*|zůstáv\w*|platí|ve\s+znění\s+účinném|zřízen\w*)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex PrechodRe();
+
+    [GeneratedRegex(@"\b(?:podle|řídí|použij\w*|platí|postupuj\w*)\b[^.;]{0,120}?\bdosavadní\w*\s+(?:právní\w*\s+)?(?:předpis|zákon|úprav|vyhláš|nařízení)", RegexOptions.IgnoreCase)]
+    private static partial Regex DosavadniRe();
+
+    /// <summary>Jak ustanovení rušícího předpisu upravuje přechod ze zrušeného předpisu: výslovně ho cituje („dokončí se podle vyhlášky
+    /// č. 140/2021 Sb.“), nebo mluví o dosavadních předpisech. Null, když přechod neupravuje (zrušovací věta, novelizační bod).</summary>
+    public static string? ZpusobPrechodu(string? text, string citaceCile)
+    {
+        if (text is null || ZrusujeVeVete(text) is not null || PolozkaSeznamu(text) is not null && !PrechodRe().IsMatch(text)) return null;
+        if (Regex.IsMatch(text, @"\b(?:slov[ao]|text|číslo|odkaz)\b[^„]{0,40}„.{0,400}(?:nahrazuj|zrušuj|vkládaj)", RegexOptions.Singleline)) return null;
+        if (ZminkaVTextu(text, citaceCile) is not null) return PrechodRe().IsMatch(text) ? "cituje_zruseny_predpis" : null;
+        return DosavadniRe().IsMatch(text) ? "dosavadni_predpisy" : null;
+    }
+
     static string D(DateOnly d) => $"{d.Day}. {d.Month}. {d.Year}";
 
     /// <summary>Lidský popis období, kdy odkaz míří na zrušený předpis, a jestli je vidět jeho konec.</summary>
@@ -247,11 +263,14 @@ public static partial class Doklady
         Console.WriteLine($"Aktů: {akty.Count:N0}");
 
         var zdroje = nalezy.Select(n => S(n["zdroj"], "citace")).OfType<string>().ToHashSet();
+        var cile = nalezy.Where(n => S(n["zruseno"], "kdy") is not null).Select(n => S(n["cil"], "citace")).OfType<string>().ToHashSet();
 
         // 2. Texty fragmentů: zrušovací seznamy a věty, zmínky o předpisech s nálezem.
         var zrusovaci = new List<Zrusovaci>();
         var zminky = new Dictionary<long, (string Citace, string Text)>();
         var prevody = new List<(long Fid, string Text)>();
+        // Ustanovení, která mohou upravovat přechod ze zrušeného cíle. Jestli leží v předpisu, který cíl ruší, ukáže až umístění.
+        var prechody = new Dictionary<long, string>();
         var vSeznamu = false;
         foreach (var p in Zpracovani.Polozky(Path.Combine(data, "004PravniAktFragment.json.gz"), "texty fragmentů"))
         {
@@ -272,6 +291,8 @@ public static partial class Doklady
                 zrusovaci.Add(new Zrusovaci(fid, veta.Item1, true, text));
             if ((text.Contains("odkaz", StringComparison.OrdinalIgnoreCase) || text.Contains("rozumí se tím", StringComparison.OrdinalIgnoreCase)) && PrevodniVeta(text))
                 prevody.Add((fid, text));
+            if (DosavadniRe().IsMatch(text) || PrechodRe().IsMatch(text) && CitaceRe().Matches(text).Any(m => cile.Contains(m.Groups["c"].Value + " Sb.")))
+                prechody.TryAdd(fid, text);
             if (text.Contains("Sb.", StringComparison.Ordinal))
                 foreach (Match m in CitaceRe().Matches(text))
                     if (zdroje.Contains(m.Groups["c"].Value + " Sb.")) { zminky.TryAdd(fid, (m.Groups["c"].Value + " Sb.", text)); break; }
@@ -279,7 +300,7 @@ public static partial class Doklady
         Console.WriteLine($"Položek zrušovacích ustanovení: {zrusovaci.Count:N0}, zmínek o předpisech s nálezem: {zminky.Count:N0}, převodních vět: {prevody.Count:N0}");
 
         // 3. Kde fragmenty leží: akt, nejstarší znění (původní text) a kotva.
-        var chtene = zrusovaci.Select(z => z.Fid).Concat(zminky.Keys).Concat(prevody.Select(x => x.Fid)).ToHashSet();
+        var chtene = zrusovaci.Select(z => z.Fid).Concat(zminky.Keys).Concat(prevody.Select(x => x.Fid)).Concat(prechody.Keys).ToHashSet();
         var mista = new Dictionary<long, Misto>();
         const string FidRadek = "    \"fragment-id\" : ";
         foreach (var p in Zpracovani.Polozky(Path.Combine(data, "003PravniAktZneniFragment.json.gz"), "umístění fragmentů",
@@ -302,6 +323,9 @@ public static partial class Doklady
         var zminkyPodleAktu = zminky.Where(kv => mista.ContainsKey(kv.Key))
             .Select(kv => (Misto: mista[kv.Key], kv.Value.Citace, kv.Value.Text))
             .GroupBy(x => (x.Misto.Akt, x.Citace)).ToDictionary(g => g.Key, g => g.ToList());
+
+        var prechodyPodleAktu = prechody.Where(kv => mista.ContainsKey(kv.Key)).Select(kv => (Misto: mista[kv.Key], Text: kv.Value))
+            .GroupBy(x => x.Misto.Akt).ToDictionary(g => g.Key, g => g.OrderBy(x => x.Misto.Kotva, StringComparer.Ordinal).ToList());
 
         // 4. Texty tisků ze Sněmovny (DOCX, uložené jako text, aby se stahovaly jen jednou).
         Directory.CreateDirectory(slozkaTisku);
@@ -404,6 +428,30 @@ public static partial class Doklady
                         ["url"] = prechodne.Misto.Url,
                     };
                     Pocitej("prechodne_ustanoveni_zachovava");
+                }
+
+                // Přechod ze zrušeného cíle v předpisu, který ho ruší. Nález sám nevyvrací (kryje jen dřívější případy), ale posudek
+                // o něm musí vědět. U novely, která ruší víc předpisů naráz, se počítají jen ustanovení, která cíl výslovně citují.
+                var prechod = rusiciAkty.SelectMany(r => (prechodyPodleAktu.GetValueOrDefault(r) ?? []).Where(x => x.Misto.Kotva is not null).Select(x => (x.Misto, x.Text, Zpusob: ZpusobPrechodu(x.Text, cil))))
+                    .Where(x => x.Zpusob is "cituje_zruseny_predpis" || x.Zpusob is not null && !Pravidla.JeNovela(akty.GetValueOrDefault(x.Misto.Akt)?.Nazev ?? ""))
+                    .OrderBy(x => x.Zpusob, StringComparer.Ordinal).ToList();
+                // Leží mimo doklady, aby posudek, který jim neodporuje, zůstal v platnosti a model se na něj znovu neptal.
+                n.AsObject().Remove("prechodna_ustanoveni_cile");
+                if (prechod.Count > 0)
+                {
+                    n["prechodna_ustanoveni_cile"] = new JsonObject
+                    {
+                        ["pocet"] = prechod.Count,
+                        ["ustanoveni"] = new JsonArray(prechod.Take(5).Select(x => (JsonNode)new JsonObject
+                        {
+                            ["predpis"] = akty.GetValueOrDefault(x.Misto.Akt)?.Citace,
+                            ["ustanoveni"] = Pravidla.Ustanoveni(x.Misto.Kotva),
+                            ["zpusob"] = x.Zpusob,
+                            ["text"] = x.Text.Length > 600 ? x.Text[..600] + " …" : x.Text,
+                            ["url"] = x.Misto.Url,
+                        }).ToArray()),
+                    };
+                    Pocitej("prechodna_ustanoveni_cile");
                 }
 
                 var reseni = S(n, "reseni") ?? "nikdo";

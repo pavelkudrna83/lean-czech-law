@@ -45,7 +45,35 @@ public static class Rozbor
         return vysledek;
     }
 
-    static JsonObject ProModel(JsonNode n) => new()
+    /// <summary>Klíč nálezu bez dokladů. Podle něj se dohledá starší posudek téhož nálezu, když se doklady změnily.</summary>
+    static string OtiskKlice(JsonNode n) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Rozdil.Klic(n))))[..16];
+
+    static bool Zamitnuty(JsonNode? o) => o?["zamitnuto"] is not null;
+
+    /// <summary>Posudek k nálezu, který prošel branou (src/Brana.cs), nebo null. Když k současným dokladům posudek ještě není, použije
+    /// se starší posudek téhož nálezu, pokud současným dokladům neodporuje.</summary>
+    public static JsonObject? PlatnyPosudek(JsonNode n, JsonObject cache)
+    {
+        if (cache[Otisk(n)] is JsonObject o) return !Zamitnuty(o) && Brana.Vady(ProModel(n), o).Count == 0 ? o : null;
+        var klic = OtiskKlice(n);
+        return cache.Select(kv => kv.Value).OfType<JsonObject>()
+            .Where(x => x["klic"]?.GetValue<string>() == klic && !Zamitnuty(x) && Brana.Vady(ProModel(n), x).Count == 0)
+            .OrderByDescending(x => x["datum"]?.GetValue<string>(), StringComparer.Ordinal).FirstOrDefault();
+    }
+
+    /// <summary>Potřebuje nález dotaz na model? Ano, když posudek k současným dokladům chybí nebo neprojde branou. Posudek zamítnutý
+    /// po všech pokusech se znovu neposílá, dokud se doklady nezmění.</summary>
+    public static bool Chybi(JsonNode n, JsonObject cache) =>
+        KRozboru(n) && (cache[Otisk(n)] is not JsonObject o || !Zamitnuty(o) && Brana.Vady(ProModel(n), o).Count > 0);
+
+    static JsonObject ProModel(JsonNode n)
+    {
+        var o = Podklady(n);
+        if (n["prechodna_ustanoveni_cile"] is { } p) ((o["doklady"] ??= new JsonObject()) as JsonObject)!["prechodna_ustanoveni_cile"] = p.DeepClone();
+        return o;
+    }
+
+    static JsonObject Podklady(JsonNode n) => new()
     {
         ["id"] = n["id"]?.DeepClone(),
         ["kategorie"] = n["kategorie"]?.DeepClone(),
@@ -59,6 +87,7 @@ public static class Rozbor
         ["popis"] = n["popis"]?.DeepClone(),
         ["reseni"] = n["reseni"]?.DeepClone(),
         ["dopad"] = n["dopad"]?["popis"]?.DeepClone(),
+        ["vady_predchoziho_posudku"] = n["vady_posudku"]?.DeepClone(),
         ["doklady"] = n["doklady"] is JsonObject d ? new JsonObject(d.Where(kv => kv.Key != "pripominkove_rizeni").Select(kv => KeyValuePair.Create(kv.Key, kv.Value?.DeepClone()))) : null,
     };
 
@@ -67,10 +96,16 @@ public static class Rozbor
         cíl odkazu, datum zrušení cíle a doklady ze Sbírky (kde přesně se cíl ruší, nástupce, přechodná ustanovení, texty
         sněmovních tisků). Nic nedohledávej a nic si nevymýšlej, opírej se jen o data níže.
 
+        "prechodna_ustanoveni_cile" jsou ustanovení předpisu, který cíl zrušil, o přechodu ze starého práva na nové. Obvykle kryjí
+        jen případy zahájené před zrušením. Pro nové případy pak odkaz dál míří na neplatné právo a je to "skutecna_chyba".
+        Když tam nějaké je, zmiň ho ve zdůvodnění a napiš, čeho se týká. Nikdy nepiš, že přechodné ustanovení nebo nástupce
+        chybí, když je v dokladech. Uváděj jen předpisy a data, které jsou v datech níže. Program to po tobě kontroluje.
+        Má-li nález "vady_predchoziho_posudku", předchozí odpověď kontrolou neprošla. Tyto vady odstraň.
+
         Ke každému nálezu vrať:
         - "verdikt": "skutecna_chyba" (odkaz nebo zmocnění opravdu míří na neplatné právo a mělo by se opravit),
           "zamerny_odkaz" (odkaz na staré právo je záměrný, například přechodné ustanovení nebo historický odkaz),
-          "prechodny_stav" (doklady ukazují, že zákon výslovně nechává starý předpis použitelný do vydání náhrady),
+          "prechodny_stav" (jen když doklady obsahují "prechodne_ustanoveni", které předpis s nálezem výslovně zachovává do vydání náhrady),
           "nejiste" (z dat se to rozhodnout nedá).
         - "zavaznost": "vysoka" (může ovlivnit práva, peníze nebo povinnosti lidí), "stredni" (komplikuje výklad úřadům a soudům),
           "nizka" (kosmetická chyba bez praktického dopadu).
@@ -107,7 +142,7 @@ public static class Rozbor
         var dokumenty = soubory.Select(f => (Soubor: f, Doc: JsonNode.Parse(File.ReadAllText(f))!)).ToList();
         var nalezy = dokumenty.SelectMany(d => d.Doc["nalezy"]!.AsArray()).Select(n => n!).ToList();
 
-        var chybi = nalezy.Where(n => KRozboru(n) && cache[Otisk(n)] is null).DistinctBy(Otisk).Take(max).ToList();
+        var chybi = nalezy.Where(n => KRozboru(n) && Chybi(n, cache)).DistinctBy(Otisk).Take(max).ToList();
         Console.WriteLine($"Nálezů: {nalezy.Count}, v cache: {nalezy.Count(n => cache[Otisk(n)] is not null)}, k rozboru: {(bezLlm ? 0 : chybi.Count)}");
 
         if (!bezLlm && chybi.Count > 0)
@@ -117,6 +152,10 @@ public static class Rozbor
             var model = Environment.GetEnvironmentVariable("ROZBOR_MODEL") ?? "sonnet";
             var jmeno = "pravo-lean-rozbor";
             var hotovo = 0;
+            const int Pokusu = 3;
+            for (var pokus = 1; pokus <= Pokusu && chybi.Count > 0; pokus++)
+            {
+            var neprosly = new List<JsonNode>();
             foreach (var davka in chybi.Chunk(Davka))
             {
                 var podleId = davka.ToDictionary(n => n["id"]!.GetValue<string>());
@@ -136,6 +175,17 @@ public static class Rozbor
                         o.Remove("id");
                         o["model"] = model;
                         o["datum"] = DateTime.Now.ToString("yyyy-MM-dd");
+                        o["klic"] = OtiskKlice(n);
+                        var vady = Brana.Vady(ProModel(n), o);
+                        if (vady.Count > 0)
+                        {
+                            Console.WriteLine($"  {id} neprošel branou (pokus {pokus}): {string.Join(", ", vady)}");
+                            var duvody = new JsonArray(vady.Select(v => (JsonNode)v).ToArray());
+                            if (pokus < Pokusu) { n["vady_posudku"] = duvody; neprosly.Add(n); continue; }
+                            cache[Otisk(n)] = new JsonObject { ["verdikt"] = "nejiste", ["zavaznost"] = "nizka", ["zamitnuto"] = duvody, ["model"] = model, ["datum"] = o["datum"]!.DeepClone(), ["klic"] = o["klic"]!.DeepClone() };
+                            hotovo++;
+                            continue;
+                        }
                         cache[Otisk(n)] = o;
                         hotovo++;
                     }
@@ -147,8 +197,18 @@ public static class Rozbor
                     try { http.PostAsync(url + "/stop", new StringContent(new JsonObject { ["name"] = jmeno }.ToJsonString(), Encoding.UTF8, "application/json")).Wait(); } catch { }
                 }
                 File.WriteAllText(cacheSoubor, cache.ToJsonString(Zapis));
-                Console.WriteLine($"  rozebráno {hotovo} / {chybi.Count}");
+                Console.WriteLine($"  rozebráno {hotovo}, čeká na opakování {neprosly.Count}");
             }
+            chybi = neprosly;
+            }
+            foreach (var n in nalezy) n.AsObject().Remove("vady_posudku");
+        }
+
+        // Klíč nálezu k posudkům, které ho ještě nemají, aby se starší posudek našel i po změně dokladů.
+        if (!bezLlm)
+        {
+            foreach (var n in nalezy) if (cache[Otisk(n)] is JsonObject o && o["klic"] is null) o["klic"] = OtiskKlice(n);
+            File.WriteAllText(cacheSoubor, cache.ToJsonString(Zapis));
         }
 
         foreach (var (soubor, doc) in dokumenty)
@@ -156,8 +216,8 @@ public static class Rozbor
             int s = 0, bez = 0;
             foreach (var n in doc["nalezy"]!.AsArray().Select(x => x!))
             {
-                if (cache[Otisk(n)] is JsonObject o) { n["rozbor"] = o.DeepClone(); s++; }
-                else { n.AsObject().Remove("rozbor"); bez++; }
+                if (PlatnyPosudek(n, cache) is { } o) { var r = (JsonObject)o.DeepClone(); r.Remove("klic"); n["rozbor"] = r; s++; }
+                else { n.AsObject().Remove("rozbor"); if (KRozboru(n)) bez++; }
             }
             doc["rozbor_stav"] = new JsonObject { ["s_rozborem"] = s, ["bez_rozboru"] = bez };
             File.WriteAllText(soubor, doc.ToJsonString(Zapis));
