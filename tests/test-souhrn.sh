@@ -55,6 +55,13 @@ jq -e '[.statistiky.typy[].typ]|index("nova_kategorie_z_budoucnosti") != null' "
 jq -e '[.statistiky.typy[].typ]|(index("odkaz_na_zruseny_paragraf") != null)' "$tmp/s.json" >/dev/null && ok "typ odkaz_na_zruseny_paragraf je ve statistikách" || bad "odkaz_na_zruseny_paragraf chybí"
 jq -e '[.statistiky.typy[].typ, .oddily[].typy[].typ]|index("odkaz_na_neexistujici_ustanoveni") == null' "$tmp/s.json" >/dev/null && ok "odkaz na neexistující ustanovení se nezveřejňuje" || bad "odkaz na neexistující ustanovení je v souhrnu pro web"
 
+# Trychtýř nese u důvodů vyřazení ukázkový odkaz, nejvýš dva na krok, seřazené podle počtu vyřazených s tím důvodem.
+jq -e '.trychtyr[]|select(.klic=="zamerne")|.priklady|length==2' "$tmp/s.json" >/dev/null && ok "záměrné odkazy mají dva příklady" || bad "záměrné odkazy nemají dva příklady"
+jq -e '.trychtyr[]|select(.klic=="zamerne")|.priklady[0]|.duvod=="zrusovaci_misto" and .predpis=="89/2012 Sb." and .ustanoveni=="§ 3080 bod 1" and .cil=="40/1964 Sb." and (.url|startswith("https://e-sbirka.gov.cz/")) and (.text|length>0) and .vPredpisu==112 and (.duvodText|length>0)' "$tmp/s.json" >/dev/null && ok "příklad zrušovacího místa má předpis, ustanovení, cíl, úryvek a adresu" || bad "příklad zrušovacího místa je neúplný"
+jq -e '.trychtyr[]|select(.klic=="zamerne")|.priklady[1].duvod=="zamerny_text"' "$tmp/s.json" >/dev/null && ok "druhý příklad je záměrný text" || bad "druhý příklad záměrných odkazů"
+jq -e '.trychtyr[]|select(.klic=="nazvem")|.priklady[0]|.duvod=="jen_nazvem" and .predpis=="40/2009 Sb."' "$tmp/s.json" >/dev/null && ok "odkazy jen názvem mají příklad" || bad "odkazy jen názvem bez příkladu"
+jq -e '[.trychtyr[]|select(.klic=="vporadku" or .klic=="nalez")|has("priklady")]|any|not' "$tmp/s.json" >/dev/null && ok "v pořádku a nálezy příklady nemají" || bad "příklady u kroků v pořádku nebo nález"
+
 # Texty nálezů pro web jsou strukturované úseky, ne HTML.
 jq -e '[.oddily[].typy[].predpisy[].nalezy[] | (.co,.stav) | type] | all(. == "array")' "$tmp/s.json" >/dev/null && ok "co a stav jsou pole úseků" || bad "co/stav nejsou pole"
 jq -e '[.. | objects | select(has("typ") and has("text") and (.typ=="odkaz")) | has("url")] | length > 0 and all' "$tmp/s.json" >/dev/null && ok "odkazy mají url" || bad "odkaz bez url nebo žádný odkaz"

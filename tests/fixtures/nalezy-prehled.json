@@ -1491,7 +1491,9 @@
       "pouziti": {
         "skupina": "minulost",
         "zruseni": "po-uprave",
-        "odkazujici": ["75/2015 Sb."],
+        "odkazujici": [
+          "75/2015 Sb."
+        ],
         "ustanoveni": "§ 3 odst. 6",
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
@@ -1577,7 +1579,9 @@
       "pouziti": {
         "skupina": "minulost",
         "zruseni": "po-uprave",
-        "odkazujici": ["75/2015 Sb."],
+        "odkazujici": [
+          "75/2015 Sb."
+        ],
         "ustanoveni": "§ 3 odst. 6",
         "text": "Žádost podle odstavců 1 a 2 nelze Fondu podat pro období počínající rokem 2012 a pro období následující, s výjimkou žádosti o zařazení do titulu zatravňování orné půdy",
         "url": "https://e-sbirka.gov.cz/sb/2007/79/2023-04-01#par_3-odst_6",
@@ -2366,6 +2370,100 @@
         ],
         "vyboryOrientacni": true
       }
+    }
+  },
+  "vylouceno_priklady": {
+    "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": {
+      "zdroj": {
+        "citace": "89/2012 Sb.",
+        "nazev": "Zákon občanský zákoník",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": "",
+        "ustanoveni": "§ 3080 bod 1",
+        "text": "1. Zákon č. 40/1964 Sb., občanský zákoník.",
+        "url": "https://e-sbirka.gov.cz/sb/2012/89/2026-01-01#par_3080-bod_1"
+      },
+      "cil": {
+        "citace": "40/1964 Sb.",
+        "nazev": "Občanský zákoník",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1964/40"
+      },
+      "v_predpisu": 112
+    },
+    "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": {
+      "zdroj": {
+        "citace": "586/1992 Sb.",
+        "nazev": "Zákon České národní rady o daních z příjmů",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": "",
+        "ustanoveni": "§ 40 odst. 2",
+        "text": "… podle zákona č. 389/1990 Sb., o dani z příjmů obyvatelstva …",
+        "url": "https://e-sbirka.gov.cz/sb/1992/586/2026-08-01#par_40-odst_2"
+      },
+      "cil": {
+        "citace": "389/1990 Sb.",
+        "nazev": "Zákon o dani z příjmů obyvatelstva",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1990/389"
+      },
+      "v_predpisu": 16
+    },
+    "plánované zrušení cíle, ale zdroj zanikne nejpozději s ním": {
+      "zdroj": {
+        "citace": "1/2000 Sb.",
+        "nazev": "Vyhláška",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": "",
+        "ustanoveni": "§ 1",
+        "text": "…",
+        "url": "https://e-sbirka.gov.cz/sb/2000/1"
+      },
+      "cil": {
+        "citace": "2/2000 Sb.",
+        "nazev": "Zákon",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2000/2"
+      },
+      "v_predpisu": 1
+    },
+    "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": {
+      "zdroj": {
+        "citace": "40/2009 Sb.",
+        "nazev": "Zákon trestní zákoník",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": "",
+        "ustanoveni": "§ 110",
+        "text": "… trestní zákon …",
+        "url": "https://e-sbirka.gov.cz/sb/2009/40/2026-01-01#par_110"
+      },
+      "cil": {
+        "citace": "140/1961 Sb.",
+        "nazev": "Trestní zákon",
+        "druh": "ZAKON",
+        "eli": "",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1961/140"
+      },
+      "v_predpisu": 31
     }
   }
 }

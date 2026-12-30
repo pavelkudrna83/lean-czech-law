@@ -1606,6 +1606,32 @@ public static class Testy
             Rovno("262-2006 Zakon262_2006", $"{z["slozka"]} {z["modul"]}", "složka a jméno modulu Lean");
         });
 
+        Bezpecne("PrikladyVyrazeni", () =>
+        {
+            var p = new PrikladyVyrazeni();
+            var volani = 0;
+            System.Text.Json.Nodes.JsonObject Pr(string t) { volani++; return new() { ["text"] = t }; }
+            for (var i = 0; i < 3; i++) p.Pridej("zrusovaci", "1/2000 Sb.", "VYHLASKA", () => Pr("vyhlaska"));
+            p.Pridej("zrusovaci", "89/2012 Sb.", "ZAKON", () => Pr("prvni"));
+            p.Pridej("zrusovaci", "89/2012 Sb.", "ZAKON", () => Pr("druhy"));
+            p.Pridej("nazvem", "5/2001 Sb.", "VYHLASKA", () => Pr("jediny"));
+            var v = p.Vyber();
+            Rovno("prvni", v["zrusovaci"]?["text"]?.GetValue<string>(), "zákon má přednost před vyhláškou s víc odkazy");
+            Rovno(2, v["zrusovaci"]?["v_predpisu"]?.GetValue<int>() ?? -1, "počet odkazů s důvodem ve vybraném předpisu");
+            Rovno("jediny", v["nazvem"]?["text"]?.GetValue<string>(), "bez zákona se vezme vyhláška");
+            Rovno(3, volani, "příklad se sestaví jen jednou za důvod a předpis");
+            var q = new PrikladyVyrazeni();
+            q.Pridej("x", "2/2000 Sb.", "ZAKON", () => Pr("maly"));
+            for (var i = 0; i < 4; i++) q.Pridej("x", "3/2000 Sb.", "ZAKONUST", () => Pr("velky"));
+            Rovno("velky", q.Vyber()["x"]?["text"]?.GetValue<string>(), "mezi zákony vyhraje ten s víc odkazy");
+            var r = new PrikladyVyrazeni();
+            for (var i = 0; i < 9; i++) r.Pridej("y", "117/1995 Sb.", "ZAKON", () => Pr("poznamka"), vhodny: false);
+            r.Pridej("y", "89/2012 Sb.", "ZAKON", () => Pr("nevhodny"), vhodny: false);
+            r.Pridej("y", "89/2012 Sb.", "ZAKON", () => Pr("vhodny"), vhodny: true);
+            Rovno("vhodny", r.Vyber()["y"]?["text"]?.GetValue<string>(), "vhodný příklad má přednost a nahradí nevhodný z téhož předpisu");
+            Rovno(2, r.Vyber()["y"]?["v_predpisu"]?.GetValue<int>() ?? -1, "počet se počítá i z nevhodných odkazů");
+        });
+
         Console.WriteLine($"Testy: {ok} prošlo, {chyb} selhalo");
         return chyb == 0 ? 0 : 1;
     }

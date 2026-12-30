@@ -218,6 +218,45 @@ var tr = new List<(string Klic, string Popis, long Pocet)>
     ("chybi", "Odkazy na ustanovení, která v datech chybí (chyby převodu do e-Sbírky)", Sum("v datech chybí")),
     ("nazvem", "Odkazy jen názvem a předpisy před rokem 1990", Sum("jen názvem", "před rokem 1990")),
 };
+// Ukázkové odkazy k důvodům vyřazení (Zpracovani.cs, vylouceno_priklady): u každého kroku nejvýš dva, z důvodů s nejvíc
+// vyřazenými odkazy. Klíč důvodu nese web v texty.json, duvodText je české znění pro důvody bez klíče.
+var castiKroku = new Dictionary<string, string[]>
+{
+    ["zamerne"] = ["záměrný", "novelizační", "plánované zrušení", "ve znění", "novela", "cíl byl zrušený", "nenovelizuje", "chráněného", "úvodní věta", "součástí názvu"],
+    ["chybi"] = ["v datech chybí"],
+    ["nazvem"] = ["jen názvem", "před rokem 1990"],
+};
+string KlicDuvodu(string duvod) => duvod switch
+{
+    _ when duvod.Contains("(typ fragmentu)") => "zrusovaci_misto",
+    _ when duvod.StartsWith("záměrný odkaz na dřívější právo", StringComparison.Ordinal) => "zamerny_text",
+    _ when duvod.Contains("jen názvem") => "jen_nazvem",
+    _ when duvod.Contains("před rokem 1990") => "pred_1990",
+    _ when duvod.Contains("v datech chybí") => "chybi_v_datech",
+    _ => "jiny",
+};
+JsonArray? PrikladyKroku(string klic)
+{
+    if (!castiKroku.TryGetValue(klic, out var casti) || d["vylouceno_priklady"] is not JsonObject vp) return null;
+    var vybrane = vp.Where(kv => casti.Any(c => kv.Key.Contains(c)) && kv.Value is JsonObject)
+        .OrderByDescending(kv => vyl.FirstOrDefault(v => v.Key == kv.Key).Item2)
+        .ThenByDescending(kv => L(kv.Value!["v_predpisu"]))
+        .ThenBy(kv => kv.Key, StringComparer.Ordinal)
+        .Take(2)
+        .Select(kv =>
+        {
+            var p = kv.Value!;
+            return (JsonNode)new JsonObject
+            {
+                ["duvod"] = KlicDuvodu(kv.Key), ["duvodText"] = kv.Key,
+                ["predpis"] = S(p["zdroj"]?["citace"]), ["nazev"] = S(p["zdroj"]?["nazev"]),
+                ["ustanoveni"] = S(p["zdroj"]?["ustanoveni"]), ["text"] = S(p["zdroj"]?["text"]), ["url"] = S(p["zdroj"]?["url"]),
+                ["cil"] = S(p["cil"]?["citace"]), ["cilNazev"] = S(p["cil"]?["nazev"]), ["cilUrl"] = S(p["cil"]?["url"]),
+                ["vPredpisu"] = L(p["v_predpisu"]),
+            };
+        }).ToArray();
+    return new JsonArray(vybrane);
+}
 var vporadku = odkazu - tr.Sum(t => t.Pocet) - vsechny.Count;
 tr.Insert(0, ("vporadku", "Odkazy na platné předpisy, v pořádku", vporadku));
 tr.Add(("nalez", "Zbylo jako nález", vsechny.Count));
@@ -587,7 +626,12 @@ JsonObject SouhrnJson()
         }).ToArray()),
         ["reseni"] = Rozpis(nalezy),
         ["statistiky"] = new JsonObject { ["typy"] = typyStat, ["druhy"] = druhyStat, ["spolehlivost"] = spolehlivost },
-        ["trychtyr"] = new JsonArray(tr.Select(t => (JsonNode)new JsonObject { ["klic"] = t.Klic, ["pocet"] = t.Pocet }).ToArray()),
+        ["trychtyr"] = new JsonArray(tr.Select(t =>
+        {
+            var krok = new JsonObject { ["klic"] = t.Klic, ["pocet"] = t.Pocet };
+            if (PrikladyKroku(t.Klic) is { Count: > 0 } pk) krok["priklady"] = pk;
+            return (JsonNode)krok;
+        }).ToArray()),
         ["nalezuVse"] = vsechny.Count,
         ["procVadi"] = vysvetleni,
         ["kdoOpravi"] = kdoOpravi,

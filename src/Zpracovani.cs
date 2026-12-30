@@ -264,6 +264,7 @@ public static class Zpracovani
         var nalezy = new List<JsonObject>();
         var vylouceno = new Dictionary<string, int>();
         void Vyluc(string proc) => vylouceno[proc] = vylouceno.GetValueOrDefault(proc) + 1;
+        var priklady = new PrikladyVyrazeni();
         var aktPodleDoc = docVzorku;
 
         // Stav nálezu v nejvzdálenějším vyhlášeném znění: opraveno, trvá, nebo žádná novela ve Sbírce.
@@ -320,22 +321,32 @@ public static class Zpracovani
             var zdrojAkt = akty[o.ZdrojAkt];
             var (text, typ) = fragmentZdroje.TryGetValue(o.ZdrojIri, out var fz) && texty.TryGetValue(fz, out var t) ? t : ("", "");
             string? kategorie = null; string popis = ""; double? roky = null;
+            // Vyřazení odkazu s ukázkou pro web (trychtýř na stránce kontroly).
+            void V(string proc)
+            {
+                Vyluc(proc);
+                priklady.Pridej(proc, zdrojAkt.Citace, zdrojAkt.Druh, () => new JsonObject
+                {
+                    ["zdroj"] = Misto(zdrojAkt, eliZneni.GetValueOrDefault(o.ZdrojDoc), Pravidla.Kotva(o.ZdrojIri), Uryvek(text, o.CitaceCil)),
+                    ["cil"] = Misto(cil, aktualni.TryGetValue(cil.Iri, out var cdp) ? eliZneni.GetValueOrDefault(cdp) : null, o.Kotva, null),
+                }, vhodny: Pravidla.Kotva(o.ZdrojIri) is not null && (proc.Contains("jen názvem") || Pravidla.CitujeCislo(text, cil.Citace)));
+            }
 
             if (Zrusen(cil))
             {
-                if (string.IsNullOrEmpty(text)) { Vyluc("bez textu zdroje"); continue; }
+                if (string.IsNullOrEmpty(text)) { V("bez textu zdroje"); continue; }
                 var (novelizacni, zamerny) = Kontext(o.ZdrojIri);
-                if (novelizacni) { Vyluc("novelizační, přechodné nebo zrušovací místo (typ fragmentu)"); continue; }
-                if (zamerny) { Vyluc("záměrný odkaz na dřívější právo (text nebo nadřazený bod)"); continue; }
-                if (Pravidla.JeNovela(cil.Nazev)) { Vyluc("cíl je novela, citace je historický výčet změn"); continue; }
-                if (!Pravidla.CitujeCislo(text, cil.Citace)) { Vyluc("odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis"); continue; }
-                if (RokPredpisu(zdrojAkt) is < 1990) { Vyluc("předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku"); continue; }
-                if (Pravidla.ZrusenUzPredUcinnosti(zdrojAkt.UcinnostOd, cil.Zruseni!.Value)) { Vyluc("cíl byl zrušený už při účinnosti zdroje, odkaz na staré právo je vědomý"); continue; }
-                if (Pravidla.VeZneniRetezce(text, cil.Citace.Split(' ')[0])) { Vyluc("citace v řetězu „ve znění zákona č. …“"); continue; }
-                if (Pravidla.VNazvuJinehoPredpisu(text, cil.Citace.Split(' ')[0])) { Vyluc("číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)"); continue; }
-                if (Pravidla.UstavniZakladPusobnosti(text, cil.Druh)) { Vyluc("úvodní věta cituje ústavní zákon jako tehdejší základ působnosti"); continue; }
+                if (novelizacni) { V("novelizační, přechodné nebo zrušovací místo (typ fragmentu)"); continue; }
+                if (zamerny) { V("záměrný odkaz na dřívější právo (text nebo nadřazený bod)"); continue; }
+                if (Pravidla.JeNovela(cil.Nazev)) { V("cíl je novela, citace je historický výčet změn"); continue; }
+                if (!Pravidla.CitujeCislo(text, cil.Citace)) { V("odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis"); continue; }
+                if (RokPredpisu(zdrojAkt) is < 1990) { V("předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku"); continue; }
+                if (Pravidla.ZrusenUzPredUcinnosti(zdrojAkt.UcinnostOd, cil.Zruseni!.Value)) { V("cíl byl zrušený už při účinnosti zdroje, odkaz na staré právo je vědomý"); continue; }
+                if (Pravidla.VeZneniRetezce(text, cil.Citace.Split(' ')[0])) { V("citace v řetězu „ve znění zákona č. …“"); continue; }
+                if (Pravidla.VNazvuJinehoPredpisu(text, cil.Citace.Split(' ')[0])) { V("číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)"); continue; }
+                if (Pravidla.UstavniZakladPusobnosti(text, cil.Druh)) { V("úvodní věta cituje ústavní zákon jako tehdejší základ působnosti"); continue; }
                 roky = Math.Round((den.DayNumber - cil.Zruseni!.Value.DayNumber) / 365.25, 1);
-                if (Pravidla.UvodniVeta(text) && Pravidla.DeklaratorniAkt(zdrojAkt.Nazev)) { Vyluc("prohlášení chráněného území nebo léčivého zdroje, předmět trvá podle přechodných ustanovení"); continue; }
+                if (Pravidla.UvodniVeta(text) && Pravidla.DeklaratorniAkt(zdrojAkt.Nazev)) { V("prohlášení chráněného území nebo léčivého zdroje, předmět trvá podle přechodných ustanovení"); continue; }
                 if (Pravidla.UvodniVeta(text))
                 {
                     kategorie = "zmocneni_ze_zruseneho_predpisu";
@@ -350,10 +361,10 @@ public static class Zpracovani
             else if (cil.Zruseni is { } planovane && planovane.DayNumber - den.DayNumber <= 730)
             {
                 var (nov, zam) = Kontext(o.ZdrojIri);
-                if (nov || zam) { Vyluc("plánované zrušení cíle, ale zdroj je novelizační nebo přechodné místo"); continue; }
-                if (Pravidla.VeZneniRetezce(text, cil.Citace.Split(' ')[0])) { Vyluc("citace v řetězu „ve znění zákona č. …“"); continue; }
-                if (Pravidla.ZanikneSCilem(zdrojAkt.Zruseni, planovane)) { Vyluc("plánované zrušení cíle, ale zdroj zanikne nejpozději s ním"); continue; }
-                if (Pravidla.VNazvuJinehoPredpisu(text, cil.Citace.Split(' ')[0])) { Vyluc("číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)"); continue; }
+                if (nov || zam) { V("plánované zrušení cíle, ale zdroj je novelizační nebo přechodné místo"); continue; }
+                if (Pravidla.VeZneniRetezce(text, cil.Citace.Split(' ')[0])) { V("citace v řetězu „ve znění zákona č. …“"); continue; }
+                if (Pravidla.ZanikneSCilem(zdrojAkt.Zruseni, planovane)) { V("plánované zrušení cíle, ale zdroj zanikne nejpozději s ním"); continue; }
+                if (Pravidla.VNazvuJinehoPredpisu(text, cil.Citace.Split(' ')[0])) { V("číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)"); continue; }
                 if (Pravidla.UvodniVeta(text))
                 {
                     kategorie = "zmocneni_ze_zruseneho_predpisu";
@@ -371,7 +382,7 @@ public static class Zpracovani
                 if (predpony.Any(k => zrusene.Contains((cilDoc, k))))
                 {
                     var (nov, zam) = Kontext(o.ZdrojIri);
-                    if (nov || zam) { Vyluc("záměrný odkaz na zrušené ustanovení"); continue; }
+                    if (nov || zam) { V("záměrný odkaz na zrušené ustanovení"); continue; }
                     kategorie = "odkaz_na_zruseny_paragraf";
                     popis = $"{Pravidla.Ustanoveni(o.Kotva)} předpisu {cil.Citace} je v účinném znění zrušeno.";
                 }
@@ -379,14 +390,14 @@ public static class Zpracovani
                 {
                     // Ruční ověření vzorku: 1 skutečná chyba z 30, zbytek přílohy, smlouvy bez kotev a chybné propojení.
                     // Kategorie se proto jen počítá a nezveřejňuje.
-                    Vyluc("odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)");
+                    V("odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)");
                     continue;
                 }
             }
             if (kategorie is null) continue;
             if (!Pravidla.MeniSeNovelami(zdrojAkt.Druh) && !MimoVzorekAleUstavni.Contains(zdrojAkt.Citace))
             {
-                Vyluc("předpis se nenovelizuje (nález, úplné znění, sdělení, oznámení, usnesení, rozhodnutí, opatření), odkaz odpovídá době vydání");
+                V("předpis se nenovelizuje (nález, úplné znění, sdělení, oznámení, usnesení, rozhodnutí, opatření), odkaz odpovídá době vydání");
                 continue;
             }
 
@@ -595,6 +606,7 @@ public static class Zpracovani
             },
             ["souhrn"] = souhrn,
             ["vylouceno"] = vylouc,
+            ["vylouceno_priklady"] = priklady.Vyber(),
             ["nalezy"] = new JsonArray(nalezy.ToArray<JsonNode>()),
         };
         var cesta = Path.Combine(vystup, "nalezy.json");

@@ -251,3 +251,36 @@ public static partial class Pravidla
 }
 
 public record Zneni(long DokumentId, DateOnly? Od, DateOnly? Do, bool NikdyNebylUcinny, string Stav);
+
+/// <summary>Ke každému důvodu, proč se odkaz nepočítá jako nález, drží jeden ukázkový odkaz pro web. Vybírá ho z předpisu,
+/// kde je odkazů s tím důvodem nejvíc, a přednost mají zákony, které čtenář zná (zrušovací výčet občanského zákoníku řekne víc
+/// než výčet v neznámé vyhlášce). Vhodný příklad (konkrétní ustanovení, v textu číslo cíle) má přednost před nevhodným,
+/// třeba poznámkou pod čarou. Příklad se sestaví jen u prvního odkazu předpisu, nevhodný se ještě vymění za první vhodný.</summary>
+public sealed class PrikladyVyrazeni
+{
+    sealed class Zaznam { public int Pocet; public required bool Zakon; public bool Vhodny; public required System.Text.Json.Nodes.JsonObject Priklad; }
+    readonly Dictionary<string, Dictionary<string, Zaznam>> data = new(StringComparer.Ordinal);
+
+    public void Pridej(string duvod, string predpis, string druh, Func<System.Text.Json.Nodes.JsonObject> priklad, bool vhodny = true)
+    {
+        if (!data.TryGetValue(duvod, out var podlePredpisu)) data[duvod] = podlePredpisu = new(StringComparer.Ordinal);
+        if (!podlePredpisu.TryGetValue(predpis, out var z))
+            podlePredpisu[predpis] = z = new Zaznam { Zakon = druh is "ZAKON" or "ZAKONUST", Vhodny = vhodny, Priklad = priklad() };
+        else if (vhodny && !z.Vhodny) { z.Vhodny = true; z.Priklad = priklad(); }
+        z.Pocet++;
+    }
+
+    /// <summary>Důvod → příklad doplněný o <c>v_predpisu</c>, kolik odkazů s tím důvodem vybraný předpis má.</summary>
+    public System.Text.Json.Nodes.JsonObject Vyber()
+    {
+        var vysledek = new System.Text.Json.Nodes.JsonObject();
+        foreach (var (duvod, podlePredpisu) in data.OrderBy(x => x.Key, StringComparer.Ordinal))
+        {
+            var (_, z) = podlePredpisu.OrderByDescending(x => x.Value.Vhodny).ThenByDescending(x => x.Value.Zakon).ThenByDescending(x => x.Value.Pocet).ThenBy(x => x.Key, StringComparer.Ordinal).First();
+            var priklad = (System.Text.Json.Nodes.JsonObject)z.Priklad.DeepClone();
+            priklad["v_predpisu"] = z.Pocet;
+            vysledek[duvod] = priklad;
+        }
+        return vysledek;
+    }
+}

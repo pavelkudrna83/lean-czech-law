@@ -55,6 +55,10 @@ Výstup kontrol a vstup pro Lean generátor i HTML přehled.
 }
 ```
 
+## Proč odkaz není nález
+
+`vylouceno` počítá vyřazené odkazy podle důvodu. `vylouceno_priklady` k důvodům z kontroly odkazů přidává jeden ukázkový odkaz (`zdroj` a `cil` ve stejném tvaru jako u nálezu a `v_predpisu`, kolik odkazů s tím důvodem má vybraný předpis). Příklad se bere z předpisu, kde je takových odkazů nejvíc. Přednost má konkrétní ustanovení, jehož text cituje číslo cíle (u odkazů jen názvem stačí ustanovení), a potom zákon před ostatními předpisy. Generátor souhrnu z nich dá ke každému kroku trychtýře na webu nejvýš dva příklady.
+
 ## Je oprava na cestě
 
 `oprava_ve_sbirce.stav` doplňuje kontrola podle Sbírky:
