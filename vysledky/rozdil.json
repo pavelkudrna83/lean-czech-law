@@ -1,8 +1,82 @@
 {
   "datum_stavu": "2026-12-30",
   "pocet": 748,
-  "predchozi_datum_stavu": "2026-12-29",
+  "predchozi_datum_stavu": "2026-12-30",
   "predchozi_pocet": 748,
-  "nove": [],
-  "zmizele": []
+  "nove": [
+    {
+      "klic": "odkaz_na_zruseny_predpis|197/2022 Sb.|par_5-pism_b|268/2009 Sb.|par_11-odst_8|8",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "197/2022 Sb.",
+      "ustanoveni": "§ 5 písm. b)",
+      "cil": "268/2009 Sb.",
+      "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_5-pism_b"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|539/2020 Sb.||185/2001 Sb.|par_7-odst_2|§ 7 odst. 2|8. Zákon č. 185/2001 Sb., o odpadech, ve znění pozdějších předpisů - § 7 odst. 2;",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "539/2020 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "185/2001 Sb.",
+      "popis": "Odkaz míří na předpis 185/2001 Sb., který byl zrušen k 1. 1. 2021.",
+      "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19"
+    },
+    {
+      "klic": "zmocneni_ze_zruseneho_predpisu|557/1990 Sb.||100/1988 Sb.|par_176-pism_a|§ 176 písm. a)|Vláda České a Slovenské Federativní Republiky nařizuje podle § 176 písm. a) a b) zákona č. 100/1988 Sb., o sociálním zabezpečení (dále jen „zákon“):",
+      "kategorie": "zmocneni_ze_zruseneho_predpisu",
+      "zdroj": "557/1990 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "100/1988 Sb.",
+      "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
+      "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01"
+    },
+    {
+      "klic": "zmocneni_ze_zruseneho_predpisu|557/1990 Sb.||100/1988 Sb.|par_176-pism_b|b)|Vláda České a Slovenské Federativní Republiky nařizuje podle § 176 písm. a) a b) zákona č. 100/1988 Sb., o sociálním zabezpečení (dále jen „zákon“):",
+      "kategorie": "zmocneni_ze_zruseneho_predpisu",
+      "zdroj": "557/1990 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "100/1988 Sb.",
+      "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
+      "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01"
+    }
+  ],
+  "zmizele": [
+    {
+      "klic": "odkaz_na_zruseny_predpis|197/2022 Sb.|par_5-pism_b|268/2009 Sb.|par_11-odst_6|8",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "197/2022 Sb.",
+      "ustanoveni": "§ 5 písm. b)",
+      "cil": "268/2009 Sb.",
+      "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "url": "https://e-sbirka.gov.cz/sb/2022/197/2022-07-01#par_5-pism_b"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|539/2020 Sb.||185/2001 Sb.|par_7-odst_3|§ 7 odst. 2|8. Zákon č. 185/2001 Sb., o odpadech, ve znění pozdějších předpisů - § 7 odst. 2;",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "539/2020 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "185/2001 Sb.",
+      "popis": "Odkaz míří na předpis 185/2001 Sb., který byl zrušen k 1. 1. 2021.",
+      "url": "https://e-sbirka.gov.cz/sb/2020/539/2020-12-19"
+    },
+    {
+      "klic": "zmocneni_ze_zruseneho_predpisu|557/1990 Sb.||100/1988 Sb.|par_174-pism_a|§ 176 písm. a)|Vláda České a Slovenské Federativní Republiky nařizuje podle § 176 písm. a) a b) zákona č. 100/1988 Sb., o sociálním zabezpečení (dále jen „zákon“):",
+      "kategorie": "zmocneni_ze_zruseneho_predpisu",
+      "zdroj": "557/1990 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "100/1988 Sb.",
+      "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
+      "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01"
+    },
+    {
+      "klic": "zmocneni_ze_zruseneho_predpisu|557/1990 Sb.||100/1988 Sb.|par_174-pism_b|b)|Vláda České a Slovenské Federativní Republiky nařizuje podle § 176 písm. a) a b) zákona č. 100/1988 Sb., o sociálním zabezpečení (dále jen „zákon“):",
+      "kategorie": "zmocneni_ze_zruseneho_predpisu",
+      "zdroj": "557/1990 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "100/1988 Sb.",
+      "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
+      "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01"
+    }
+  ]
 }

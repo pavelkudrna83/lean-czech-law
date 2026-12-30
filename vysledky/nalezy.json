@@ -1,5 +1,5 @@
 {
-  "vygenerovano": "2026-12-30T07:37:10",
+  "vygenerovano": "2026-12-30T18:44:40",
   "datum_stavu": "2026-12-30",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
@@ -80,6 +80,330 @@
     "úvodní věta cituje ústavní zákon jako tehdejší základ působnosti": 12,
     "duplicitní paragraf: dvojí znění téhož textu v datech": 2
   },
+  "vylouceno_priklady": {
+    "citace v řetězu „ve znění zákona č. …“": {
+      "zdroj": {
+        "citace": "357/2005 Sb.",
+        "nazev": "Zákon o ocenění účastníků národního boje za vznik a osvobození Československa a některých pozůstalých po nich, o zvláštním příspěvku k důchodu některým osobám, o jednorázové peněžní částce některým účastníkům národního boje za osvobození v letech 1939 až 1945 a o změně některých zákonů",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2005/357/2024-03-01",
+        "kotva": "par_12-odst_2",
+        "ustanoveni": "§ 12 odst. 2",
+        "text": "(2) Výše jednorázové peněžní částky pro vdovu nebo vdovce po účastníku národního boje za osvobození podle § 1 odst. 2 zákona č. 39/2000 Sb., ve znění zákona č. 261/2001 Sb., nebo vdovu, vdovce nebo děti po účastníku národního boje za osvobození podle § 1 odst. 2 zákona č. 261/2001 Sb., činí vždy polovinu jednorázové peněžní částky podle odstavce 1.",
+        "url": "https://e-sbirka.gov.cz/sb/2005/357/2024-03-01#par_12-odst_2"
+      },
+      "cil": {
+        "citace": "261/2001 Sb.",
+        "nazev": "Zákon o poskytnutí jednorázové peněžní částky účastníkům národního boje za osvobození, politickým vězňům a osobám z rasových nebo náboženských důvodů soustředěných do vojenských pracovních táborů a o změně zákona č. 39/2000 Sb., o poskytnutí jednorázové peněžní částky příslušníkům československých zahraničních armád a spojeneckých armád v letech 1939 až 1945",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2001/261/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2001/261/0000-00-00"
+      },
+      "v_predpisu": 4
+    },
+    "cíl byl zrušený už při účinnosti zdroje, odkaz na staré právo je vědomý": {
+      "zdroj": {
+        "citace": "527/1990 Sb.",
+        "nazev": "Zákon o vynálezech a zlepšovacích návrzích",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1990/527/2022-02-01",
+        "kotva": "par_78-odst_2",
+        "ustanoveni": "§ 78 odst. 2",
+        "text": "(2) U vynálezu vytvořeného za podmínek ustanovení § 28 písm. a) zákona č. 84/1972 Sb. má právo na patent zaměstnavatel, jestliže o patent požádá ve lhůtě tří měsíců od nabytí účinnosti tohoto zákona. Původce má vůči zaměstnavateli právo na odměnu podle ustanovení § 9 odst. 4 tohoto zákona. Nepožádá-li zaměstnavatel o patent ve stanovené lhůtě, platí, že právo na patent má původce vynálezu.",
+        "url": "https://e-sbirka.gov.cz/sb/1990/527/2022-02-01#par_78-odst_2"
+      },
+      "cil": {
+        "citace": "84/1972 Sb.",
+        "nazev": "Zákon o objevech, vynálezech, zlepšovacích návrzích a průmyslových vzorech",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1972/84/0000-00-00",
+        "kotva": "par_28-pism_a",
+        "ustanoveni": "§ 28 písm. a)",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1972/84/0000-00-00#par_28-pism_a"
+      },
+      "v_predpisu": 12
+    },
+    "cíl je novela, citace je historický výčet změn": {
+      "zdroj": {
+        "citace": "118/1948 Sb.",
+        "nazev": "Zákon o organisaci velkoobchodní činnosti a o znárodnění velkoobchodních podniků.",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1948/118/1990-11-01",
+        "kotva": "par_10-odst_5",
+        "ustanoveni": "§ 10 odst. 5",
+        "text": "… ění zákonů jej měnících a doplňujících, a mimořádné dávky podle zákona č. 185/1947 Sb., o mimořádné jednorázové dávce a mimořádné dávce z nadměrných přírůstků na majetku, ve znění zákona č. 180/1948 Sb. Způsob úhrady těchto osobních daní a dávek stanoví ministerstvo financí vyhláškou v příslušném úředním listě.",
+        "url": "https://e-sbirka.gov.cz/sb/1948/118/1990-11-01#par_10-odst_5"
+      },
+      "cil": {
+        "citace": "180/1948 Sb.",
+        "nazev": "Zákon, kterým se mění a doplňuje zákon ze dne 31. října 1947, č. 185 Sb., o mimořádné jednorázové dávce a mimořádné dávce z nadměrných přírůstků na majetku.",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1948/180/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1948/180/0000-00-00"
+      },
+      "v_predpisu": 1
+    },
+    "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": {
+      "zdroj": {
+        "citace": "592/1992 Sb.",
+        "nazev": "Zákon České národní rady o pojistném na veřejné zdravotní pojištění",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1992/592/2026-11-01",
+        "kotva": "par_29-bod_3",
+        "ustanoveni": "§ 29 bod 3",
+        "text": "„8a) § 54 odst. 2 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění pozdějších předpisů.“.",
+        "url": "https://e-sbirka.gov.cz/sb/1992/592/2026-11-01#par_29-bod_3"
+      },
+      "cil": {
+        "citace": "100/1988 Sb.",
+        "nazev": "Zákon o sociálním zabezpečení",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1988/100/0000-00-00",
+        "kotva": "par_54-odst_2",
+        "ustanoveni": "§ 54 odst. 2",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1988/100/0000-00-00#par_54-odst_2"
+      },
+      "v_predpisu": 34
+    },
+    "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": {
+      "zdroj": {
+        "citace": "40/2009 Sb.",
+        "nazev": "Zákon trestní zákoník",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2009/40/2026-01-01",
+        "kotva": "par_365-odst_2-pism_b",
+        "ustanoveni": "§ 365 odst. 2 písm. b)",
+        "text": "b) na takovou odměnu nebo odškodnění pořádá sbírku.",
+        "url": "https://e-sbirka.gov.cz/sb/2009/40/2026-01-01#par_365-odst_2-pism_b"
+      },
+      "cil": {
+        "citace": "440/2001 Sb.",
+        "nazev": "Vyhláška Ministerstva zdravotnictví o odškodnění bolesti a ztížení společenského uplatnění",
+        "druh": "VYHLASKA",
+        "eli": "/eli/cz/sb/2001/440/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2001/440/0000-00-00"
+      },
+      "v_predpisu": 31
+    },
+    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": {
+      "zdroj": {
+        "citace": "89/2012 Sb.",
+        "nazev": "Zákon občanský zákoník",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2012/89/2026-01-01",
+        "kotva": "par_3080-bod_31",
+        "ustanoveni": "§ 3080 bod 31",
+        "text": "31. Část první zákona č. 554/2004 Sb., kterým se mění zákon č. 40/1964 Sb., občanský zákoník, ve znění pozdějších předpisů, zákon č. 99/1963 Sb., občanský soudní řád, ve znění pozdějších předpisů, zákon č. 358/1992 Sb., o notářích a jejich činnosti (notářský řád), ve znění pozdějších předpisů, zákon č. 513/1991 Sb., obchodní zákoník, ve znění pozdějších předpisů, a zákon č. 337/1992 Sb., o správě  …",
+        "url": "https://e-sbirka.gov.cz/sb/2012/89/2026-01-01#par_3080-bod_31"
+      },
+      "cil": {
+        "citace": "554/2004 Sb.",
+        "nazev": "Zákon, kterým se mění zákon č. 40/1964 Sb., občanský zákoník, ve znění pozdějších předpisů, zákon č. 99/1963 Sb., občanský soudní řád, ve znění pozdějších předpisů, zákon č. 358/1992 Sb., o notářích a jejich činnosti (notářský řád), ve znění pozdějších předpisů, zákon č. 513/1991 Sb., obchodní zákoník, ve znění pozdějších předpisů, a zákon č. 337/1992 Sb., o správě daní a poplatků, ve znění pozdějších předpisů",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2004/554/2014-01-01",
+        "kotva": "cast_1",
+        "ustanoveni": "cast 1",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2004/554/2014-01-01#cast_1"
+      },
+      "v_predpisu": 161
+    },
+    "plánované zrušení cíle, ale zdroj je novelizační nebo přechodné místo": {
+      "zdroj": {
+        "citace": "263/2024 Sb.",
+        "nazev": "Zákon o veřejných kulturních institucích a o změně souvisejících zákonů (zákon o veřejných kulturních institucích)",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2024/263/2025-01-01",
+        "kotva": "par_51",
+        "ustanoveni": "§ 51",
+        "text": "… 000 Sb., o rozpočtových pravidlech a o změně některých souvisejících zákonů (rozpočtová pravidla), ve znění zákona č. 493/2000 Sb., zákona č. 141/2001 Sb., zákona č. 187/2001 Sb., zákona č. 320/2001 Sb., zákona č. 450/2001 Sb., zákona č. 202/2002 Sb., zákona č. 320/2002 Sb., zákona č. 479/2003 Sb., zákona č. 186/2004 Sb., zákona č. 257/2004 Sb., zákona č. 436/2004 Sb., zákona č. 482/2004 Sb., záko …",
+        "url": "https://e-sbirka.gov.cz/sb/2024/263/2025-01-01#par_51"
+      },
+      "cil": {
+        "citace": "320/2001 Sb.",
+        "nazev": "Zákon o finanční kontrole ve veřejné správě a o změně některých zákonů (zákon o finanční kontrole)",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2001/320/2025-01-01",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2001/320/2025-01-01"
+      },
+      "v_predpisu": 5
+    },
+    "plánované zrušení cíle, ale zdroj zanikne nejpozději s ním": {
+      "zdroj": {
+        "citace": "416/2004 Sb.",
+        "nazev": "Vyhláška, kterou se provádí zákon č. 320/2001 Sb., o finanční kontrole ve veřejné správě a o změně některých zákonů (zákon o finanční kontrole), ve znění zákona č. 309/2002 Sb., zákona č. 320/2002 Sb. a zákona č. 123/2003 Sb.",
+        "druh": "VYHLASKA",
+        "eli": "/eli/cz/sb/2004/416/2020-01-27",
+        "kotva": "par_32-odst_3",
+        "ustanoveni": "§ 32 odst. 3",
+        "text": "(3) Orgán veřejné správy, který nezřídil funkci útvaru interního auditu na základě výjimky stanovené v § 29 odst. 5 nebo 6 zákona a ve sledovaném kalendářním roce nevykonal veřejnosprávní kontrolu podle části druhé zákona, splní povinnost předkládat zprávu o výsledcích finančních kontrol zasláním informace o závažných zjištěních z vykonaných finančních kontrol podle § 22 odst. 5 zákona v elektroni …",
+        "url": "https://e-sbirka.gov.cz/sb/2004/416/2020-01-27#par_32-odst_3"
+      },
+      "cil": {
+        "citace": "320/2001 Sb.",
+        "nazev": "Zákon o finanční kontrole ve veřejné správě a o změně některých zákonů (zákon o finanční kontrole)",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/2001/320/2025-01-01",
+        "kotva": "par_29-odst_4",
+        "ustanoveni": "§ 29 odst. 4",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/2001/320/2025-01-01#par_29-odst_4"
+      },
+      "v_predpisu": 105
+    },
+    "prohlášení chráněného území nebo léčivého zdroje, předmět trvá podle přechodných ustanovení": {
+      "zdroj": {
+        "citace": "140/1993 Sb.",
+        "nazev": "Vyhláška ministerstva zdravotnictví, kterou se prohlašují další zdroje přirozeně se vyskytujících minerálních vod za přírodní léčivé zdroje a přírodní minerální vody stolní a mění se výnos ministerstva zdravotnictví České socialistické republiky č. 12/1979 Věstníku ministerstva zdravotnictví České socialistické republiky, kterým se prohlašují další přírodní zdroje minerálních vod za přírodní léčivé zdroje a přírodní minerální vody stolní",
+        "druh": "VYHLASKA",
+        "eli": "/eli/cz/sb/1993/140/1993-05-12",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": "Ministerstvo zdravotnictví stanoví podle § 47 a 49 zákona č. 20/1966 Sb., o péči o zdraví lidu:",
+        "url": "https://e-sbirka.gov.cz/sb/1993/140/1993-05-12"
+      },
+      "cil": {
+        "citace": "20/1966 Sb.",
+        "nazev": "Zákon o péči o zdraví lidu",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1966/20/0000-00-00",
+        "kotva": "par_47",
+        "ustanoveni": "§ 47",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1966/20/0000-00-00#par_47"
+      },
+      "v_predpisu": 3
+    },
+    "předpis se nenovelizuje (nález, úplné znění, sdělení, oznámení, usnesení, rozhodnutí, opatření), odkaz odpovídá době vydání": {
+      "zdroj": {
+        "citace": "418/2002 Sb.",
+        "nazev": "Úplné znění zákona č. 148/1998 Sb., o ochraně utajovaných skutečností a o změně některých zákonů, jak vyplývá z pozdějších změn",
+        "druh": "ZNENIUPL",
+        "eli": "/eli/cz/sb/2002/418/0000-00-00",
+        "kotva": "par_81s",
+        "ustanoveni": "§ 81s",
+        "text": "Na rozhodování podle části druhé zákona se nevztahuje zákon č. 71/1967 Sb., o správním řízení (správní řád), s výjimkou rozhodování o pokutách podle § 81p a 81r. Na rozhodování o pokutách se nevztahují ustanovení části čtvrté oddílů 2 a 3 a části páté zákona č. 71/1967 Sb.",
+        "url": "https://e-sbirka.gov.cz/sb/2002/418/0000-00-00#par_81s"
+      },
+      "cil": {
+        "citace": "71/1967 Sb.",
+        "nazev": "Zákon o správním řízení (správní řád)",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1967/71/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1967/71/0000-00-00"
+      },
+      "v_predpisu": 18
+    },
+    "předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku": {
+      "zdroj": {
+        "citace": "142/1947 Sb.",
+        "nazev": "Zákon o revisi první pozemkové reformy.",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1947/142/1948-04-14",
+        "kotva": "par_9-odst_1-bod_1",
+        "ustanoveni": "§ 9 odst. 1 bod 1",
+        "text": "1. Kde se v zákonu č. 16/1947 Sb. mluví o zkonfiskovaném zemědělském majetku, po případě o jeho konfiskaci podle dekretu presidenta republiky ze dne 21. června 1945, č. 12 Sb., o konfiskaci a urychleném rozdělení zemědělského majetku Němců, Maďarů, jakož i zrádců a nepřátel českého a slovenského národa, rozumí se tím v tomto zákonu majetek převzatý nebo vyvlastněný, po případě převzetí nebo vyvlas …",
+        "url": "https://e-sbirka.gov.cz/sb/1947/142/1948-04-14#par_9-odst_1-bod_1"
+      },
+      "cil": {
+        "citace": "16/1947 Sb.",
+        "nazev": "Zákon o umístění a jiném zaopatření zaměstnanců na zkonfiskovaném zemědělském majetku a jejich rodinných příslušníků.",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1947/16/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1947/16/0000-00-00"
+      },
+      "v_predpisu": 19
+    },
+    "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": {
+      "zdroj": {
+        "citace": "119/1990 Sb.",
+        "nazev": "Zákon o soudní rehabilitaci",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1990/119/1992-12-31",
+        "kotva": "par_2-odst_1-pism_b",
+        "ustanoveni": "§ 2 odst. 1 písm. b)",
+        "text": "b) podle zákona č. 231/1948 Sb., pro zločiny, přečiny nebo přestupky velezrady podle § 1 odst. 1, odst. 2, odst. 3 písm. b), c), d), e), sdružování proti státu podle § 2 odst. 1 a 3, pobuřování proti republice podle § 3 odst. 1 a 2, hanobení republiky podle § 4, vyzvědačství podle § 5, vyzvědačství proti spojenci podle § 6, nedbalého uchovávání státního tajemství podle § 7, ohrožení obrany republi …",
+        "url": "https://e-sbirka.gov.cz/sb/1990/119/1992-12-31#par_2-odst_1-pism_b"
+      },
+      "cil": {
+        "citace": "231/1948 Sb.",
+        "nazev": "Zákon na ochranu lidově demokratické republiky.",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1948/231/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1948/231/0000-00-00"
+      },
+      "v_predpisu": 132
+    },
+    "úvodní věta cituje ústavní zákon jako tehdejší základ působnosti": {
+      "zdroj": {
+        "citace": "174/1991 Sb.",
+        "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
+        "druh": "NARIZVLA",
+        "eli": "/eli/cz/sb/1991/174/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": "Vláda České a Slovenské Federativní Republiky nařizuje podle § 24 odst. 6 zákona č. 87/1991 Sb., o mimosoudních rehabilitacích (dále jen „zákon“), a podle čl. 79 ústavního zákona č. 143/1968 Sb., o československé federaci:",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00"
+      },
+      "cil": {
+        "citace": "143/1968 Sb.",
+        "nazev": "Ústavní zákon o československé federaci",
+        "druh": "ZAKONUST",
+        "eli": "/eli/cz/sb/1968/143/0000-00-00",
+        "kotva": "cl_79",
+        "ustanoveni": "čl. 79",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1968/143/0000-00-00#cl_79"
+      },
+      "v_predpisu": 2
+    },
+    "číslo je součástí názvu jiného předpisu („… a o změně zákona č. …“)": {
+      "zdroj": {
+        "citace": "232/2011 Sb.",
+        "nazev": "Nález Ústavního soudu ze dne 28. června 2011 sp. zn. Pl. ÚS 17/10 ve věci návrhu na zrušení § 3 odst. 9 zákona č. 201/1997 Sb., o platu a některých dalších náležitostech státních zástupců a o změně a doplnění zákona č. 143/1992 Sb., o platu a odměně za pracovní pohotovost v rozpočtových a v některých dalších organizacích a orgánech, ve znění pozdějších předpisů, ve znění zákona č. 418/2009 Sb.",
+        "druh": "NALEZ",
+        "eli": "/eli/cz/sb/2011/232/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": "… edná předseda senátu JUDr. Michal Holub, na zrušení ustanovení § 3 odst. 9 zákona č. 201/1997 Sb., o platu a některých dalších náležitostech státních zástupců a o změně a doplnění zákona č. 143/1992 Sb., o platu a odměně za pracovní pohotovost v rozpočtových a v některých dalších organizacích a orgánech, ve znění pozdějších předpisů, ve znění zákona č. 418/2009 Sb., za účasti Poslanecké sněmovny P …",
+        "url": "https://e-sbirka.gov.cz/sb/2011/232/0000-00-00"
+      },
+      "cil": {
+        "citace": "143/1992 Sb.",
+        "nazev": "Zákon o platu a odměně za pracovní pohotovost v rozpočtových a v některých dalších organizacích a orgánech",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1992/143/0000-00-00",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1992/143/0000-00-00"
+      },
+      "v_predpisu": 3
+    }
+  },
   "nalezy": [
     {
       "id": "N33E4CC33",
@@ -111,6 +435,7 @@
       },
       "roky_rozbito": 1.7,
       "popis": "Odkaz míří na předpis 102/2024 Sb., který byl zrušen k 1. 4. 2025.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 102/2024 Sb.",
       "oprava_ve_sbirce": {
@@ -210,6 +535,7 @@
       },
       "roky_rozbito": 1.7,
       "popis": "Odkaz míří na předpis 102/2024 Sb., který byl zrušen k 1. 4. 2025.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 102/2024 Sb.",
       "oprava_ve_sbirce": {
@@ -309,6 +635,7 @@
       },
       "roky_rozbito": 0.6,
       "popis": "Odkaz míří na předpis 65/2025 Sb., který byl zrušen k 31. 5. 2026.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 65/2025 Sb.",
       "oprava_ve_sbirce": {
@@ -390,6 +717,7 @@
       },
       "roky_rozbito": 6.7,
       "popis": "Odkaz míří na předpis 102/2019 Sb., který byl zrušen k 27. 4. 2020.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 102/2019 Sb.",
       "oprava_ve_sbirce": {
@@ -497,6 +825,7 @@
       },
       "roky_rozbito": 6.7,
       "popis": "Odkaz míří na předpis 102/2019 Sb., který byl zrušen k 27. 4. 2020.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 102/2019 Sb.",
       "oprava_ve_sbirce": {
@@ -604,6 +933,7 @@
       },
       "roky_rozbito": 2.7,
       "popis": "Odkaz míří na předpis 119/2023 Sb., který byl zrušen k 26. 4. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 119/2023 Sb.",
       "oprava_ve_sbirce": {
@@ -711,6 +1041,7 @@
       },
       "roky_rozbito": 2.7,
       "popis": "Odkaz míří na předpis 119/2023 Sb., který byl zrušen k 26. 4. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 119/2023 Sb.",
       "oprava_ve_sbirce": {
@@ -818,6 +1149,7 @@
       },
       "roky_rozbito": 28.6,
       "popis": "Odkaz míří na předpis 58/1969 Sb., který byl zrušen k 15. 5. 1998.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 58/1969 Sb.",
       "oprava_ve_sbirce": {
@@ -907,6 +1239,7 @@
       },
       "roky_rozbito": 28.6,
       "popis": "Odkaz míří na předpis 58/1969 Sb., který byl zrušen k 15. 5. 1998.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 9",
       "oprava_ve_sbirce": {
@@ -996,6 +1329,7 @@
       },
       "roky_rozbito": 28.6,
       "popis": "Odkaz míří na předpis 58/1969 Sb., který byl zrušen k 15. 5. 1998.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 58/1969 Sb.",
       "oprava_ve_sbirce": {
@@ -1085,6 +1419,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 100/1988 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 95 odst. 2",
       "oprava_ve_sbirce": {
@@ -1214,6 +1549,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 100/1988 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 100/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -1343,6 +1679,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 140/1961 Sb.",
       "oprava_ve_sbirce": {
@@ -1432,6 +1769,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 119",
       "oprava_ve_sbirce": {
@@ -1521,6 +1859,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 154 odst. 2",
       "oprava_ve_sbirce": {
@@ -1610,6 +1949,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 156 odst. 2",
       "oprava_ve_sbirce": {
@@ -1699,6 +2039,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 156a",
       "oprava_ve_sbirce": {
@@ -1788,6 +2129,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 198 písm. b)",
       "oprava_ve_sbirce": {
@@ -1877,6 +2219,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 199",
       "oprava_ve_sbirce": {
@@ -1970,6 +2313,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 269 odst. 1",
       "oprava_ve_sbirce": {
@@ -2059,6 +2403,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 270 odst. 1",
       "oprava_ve_sbirce": {
@@ -2148,6 +2493,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 280 odst. 1",
       "oprava_ve_sbirce": {
@@ -2237,6 +2583,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 283 odst. 1",
       "oprava_ve_sbirce": {
@@ -2326,6 +2673,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -2419,6 +2767,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 140/1961 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 288 odst. 1",
       "oprava_ve_sbirce": {
@@ -2508,6 +2857,7 @@
       },
       "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 101/2000 Sb.",
       "oprava_ve_sbirce": {
@@ -2594,6 +2944,7 @@
       },
       "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 16 až 19",
       "oprava_ve_sbirce": {
@@ -2675,6 +3026,7 @@
       },
       "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 27",
       "oprava_ve_sbirce": {
@@ -2756,6 +3108,7 @@
       },
       "roky_rozbito": 26.5,
       "popis": "Odkaz míří na předpis 110/1964 Sb., který byl zrušen k 1. 7. 2000.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 110/1964 Sb.",
       "oprava_ve_sbirce": {
@@ -2837,6 +3190,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 100/1988 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 100/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -3025,6 +3379,7 @@
       },
       "roky_rozbito": 26.6,
       "popis": "Odkaz míří na předpis 256/1992 Sb., který byl zrušen k 1. 6. 2000.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 256/1992 Sb.",
       "oprava_ve_sbirce": {
@@ -3137,6 +3492,7 @@
       },
       "roky_rozbito": 29.7,
       "popis": "Odkaz míří na předpis 550/1991 Sb., který byl zrušen k 1. 4. 1997.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona České národní rady č. 550/1991 Sb.",
       "oprava_ve_sbirce": {
@@ -3218,6 +3574,7 @@
       },
       "roky_rozbito": 34.5,
       "popis": "Odkaz míří na předpis 100/1970 Sb., který byl zrušen k 1. 7. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 108",
       "oprava_ve_sbirce": {
@@ -3347,6 +3704,7 @@
       },
       "roky_rozbito": 34.5,
       "popis": "Odkaz míří na předpis 100/1970 Sb., který byl zrušen k 1. 7. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 100/1970 Sb.",
       "oprava_ve_sbirce": {
@@ -3480,6 +3838,7 @@
       },
       "roky_rozbito": 34.5,
       "popis": "Odkaz míří na předpis 100/1970 Sb., který byl zrušen k 1. 7. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 109",
       "oprava_ve_sbirce": {
@@ -3609,6 +3968,7 @@
       },
       "roky_rozbito": 34.5,
       "popis": "Odkaz míří na předpis 100/1970 Sb., který byl zrušen k 1. 7. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 110 až 114",
       "oprava_ve_sbirce": {
@@ -3742,6 +4102,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 100/1988 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 10",
       "oprava_ve_sbirce": {
@@ -3871,6 +4232,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 100/1988 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 100/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -4004,6 +4366,7 @@
       },
       "roky_rozbito": 10.7,
       "popis": "Odkaz míří na předpis 17/2003 Sb., který byl zrušen k 20. 4. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 17/2003 Sb.",
       "oprava_ve_sbirce": {
@@ -4086,6 +4449,7 @@
       },
       "roky_rozbito": 13.3,
       "popis": "Odkaz míří na předpis 391/2004 Sb., který byl zrušen k 1. 9. 2013.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 391/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -4176,6 +4540,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 7 odst. 2",
       "oprava_ve_sbirce": {
@@ -4257,6 +4622,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "3",
       "oprava_ve_sbirce": {
@@ -4338,6 +4704,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "4",
       "oprava_ve_sbirce": {
@@ -4419,6 +4786,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 400/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -4504,6 +4872,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 96a",
       "oprava_ve_sbirce": {
@@ -4595,6 +4964,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 183/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -4686,6 +5056,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 20 odst. 1",
       "oprava_ve_sbirce": {
@@ -4777,6 +5148,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -4868,6 +5240,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 20 odst. 5 písm. a)",
       "oprava_ve_sbirce": {
@@ -4959,6 +5332,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 20 odst. 7",
       "oprava_ve_sbirce": {
@@ -5050,6 +5424,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 21",
       "oprava_ve_sbirce": {
@@ -5141,6 +5516,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "22",
       "oprava_ve_sbirce": {
@@ -5232,6 +5608,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "24",
       "oprava_ve_sbirce": {
@@ -5323,6 +5700,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 501/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -5414,6 +5792,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 5",
       "oprava_ve_sbirce": {
@@ -5505,6 +5884,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "7",
       "oprava_ve_sbirce": {
@@ -5596,6 +5976,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 8 odst. 1 písm. f)",
       "oprava_ve_sbirce": {
@@ -5687,6 +6068,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 11 odst. 1",
       "oprava_ve_sbirce": {
@@ -5778,6 +6160,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -5873,6 +6256,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "4",
       "oprava_ve_sbirce": {
@@ -5964,6 +6348,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "5",
       "oprava_ve_sbirce": {
@@ -6055,6 +6440,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "7",
       "oprava_ve_sbirce": {
@@ -6117,9 +6503,9 @@
       }
     },
     {
-      "id": "N982A8D45",
+      "id": "N59D93EC4",
       "kategorie": "odkaz_na_zruseny_predpis",
-      "stupen": "overeny",
+      "stupen": "pravdepodobny",
       "zdroj": {
         "citace": "197/2022 Sb.",
         "nazev": "Zákon o zvláštních postupech v oblasti územního plánování a stavebního řádu v souvislosti s ozbrojeným konfliktem na území Ukrajiny vyvolaným invazí vojsk Ruské federace",
@@ -6135,10 +6521,10 @@
         "nazev": "Vyhláška o technických požadavcích na stavby",
         "druh": "VYHLASKA",
         "eli": "/eli/cz/sb/2009/268/0000-00-00",
-        "kotva": "par_11-odst_6",
-        "ustanoveni": "§ 11 odst. 6",
+        "kotva": "par_11-odst_8",
+        "ustanoveni": "§ 11 odst. 8",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2009/268/0000-00-00#par_11-odst_6"
+        "url": "https://e-sbirka.gov.cz/sb/2009/268/0000-00-00#par_11-odst_8"
       },
       "zruseno": {
         "kdy": "2024-01-01",
@@ -6146,6 +6532,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "8",
       "oprava_ve_sbirce": {
@@ -6154,12 +6541,8 @@
         "eli": "/eli/cz/sb/2022/197/2027-01-01"
       },
       "lean": {
-        "veta": "Pravo.Gen.n982a8d45",
+        "veta": "Pravo.Gen.n59d93ec4",
         "tvrzeni": "Předpis 268/2009 Sb. je mezi zrušenými předpisy."
-      },
-      "overeni": {
-        "verdikt": "spravne",
-        "duvod": "Zákon odkazuje na vyhlášku o technických požadavcích na stavby zrušenou v roce 2024."
       },
       "reseni": "trva",
       "faze": "trva",
@@ -6192,15 +6575,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "nejiste",
-        "zavaznost": "nizka",
-        "zduvodneni": "Vyhláška 268/2009 Sb. je sice zrušena, ale úryvek § 5 písm. b) vyjmenovává z § 11 jen odstavce 1, 2, 4, 5, 7 a 8. Odstavec 6 v textu uveden není, takže není zřejmé, že na něj zákon vůbec odkazuje.",
-        "komu_vadi": "Prakticky nikdo, nález může být jen důsledek strojového rozpisu výčtu odstavců.",
-        "modelovy_priklad": "Modelový příklad: Stavebník si přečte seznam paragrafů v zákoně a odstavec 6 tam nenajde. Chyba mu proto nezpůsobí žádné potíže, protože se na něj zákon podle textu neodvolává.",
-        "model": "sonnet",
-        "datum": "2026-12-18"
       },
       "pouziti": {
         "skupina": "nejiste",
@@ -6241,6 +6615,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 12",
       "oprava_ve_sbirce": {
@@ -6332,6 +6707,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "13",
       "oprava_ve_sbirce": {
@@ -6423,6 +6799,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "39",
       "oprava_ve_sbirce": {
@@ -6514,6 +6891,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "40",
       "oprava_ve_sbirce": {
@@ -6605,6 +6983,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "43",
       "oprava_ve_sbirce": {
@@ -6696,6 +7075,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "44",
       "oprava_ve_sbirce": {
@@ -6787,6 +7167,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 45 odst. 1",
       "oprava_ve_sbirce": {
@@ -6878,6 +7259,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -6969,6 +7351,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "5",
       "oprava_ve_sbirce": {
@@ -7060,6 +7443,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 49 odst. 1 až 3",
       "oprava_ve_sbirce": {
@@ -7155,6 +7539,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "5",
       "oprava_ve_sbirce": {
@@ -7250,6 +7635,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "6",
       "oprava_ve_sbirce": {
@@ -7341,6 +7727,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "8",
       "oprava_ve_sbirce": {
@@ -7436,6 +7823,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 268/2009 Sb.",
       "oprava_ve_sbirce": {
@@ -7531,6 +7919,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 96a",
       "oprava_ve_sbirce": {
@@ -7622,6 +8011,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 183/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -7713,6 +8103,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 94j",
       "oprava_ve_sbirce": {
@@ -7804,6 +8195,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 183/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -7899,6 +8291,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 184a",
       "oprava_ve_sbirce": {
@@ -7990,6 +8383,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 183/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -8081,6 +8475,7 @@
       },
       "roky_rozbito": 18.2,
       "popis": "Odkaz míří na předpis 451/2000 Sb., který byl zrušen k 16. 10. 2008.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 18 odst. 1 písm. d)",
       "oprava_ve_sbirce": {
@@ -8166,6 +8561,7 @@
       },
       "roky_rozbito": 18.2,
       "popis": "Odkaz míří na předpis 451/2000 Sb., který byl zrušen k 16. 10. 2008.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 451/2000 Sb.",
       "oprava_ve_sbirce": {
@@ -8247,6 +8643,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 307/2000 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 307/2000 Sb.",
       "oprava_ve_sbirce": {
@@ -8338,6 +8735,7 @@
       },
       "roky_rozbito": 22.6,
       "popis": "Odkaz míří na předpis 147/1996 Sb., který byl zrušen k 31. 5. 2004.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 147/1996 Sb.",
       "oprava_ve_sbirce": {
@@ -8419,6 +8817,7 @@
       },
       "roky_rozbito": 18,
       "popis": "Odkaz míří na předpis 193/2004 Sb., který byl zrušen k 7. 1. 2009.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 193/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -8509,6 +8908,7 @@
       },
       "roky_rozbito": 20.4,
       "popis": "Odkaz míří na předpis 33/2001 Sb., který byl zrušen k 1. 8. 2006.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 33/2001 Sb.",
       "oprava_ve_sbirce": {
@@ -8590,6 +8990,7 @@
       },
       "roky_rozbito": 14,
       "popis": "Odkaz míří na předpis 207/2004 Sb., který byl zrušen k 1. 1. 2013.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č.207/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -8671,6 +9072,7 @@
       },
       "roky_rozbito": 14,
       "popis": "Odkaz míří na předpis 207/2004 Sb., který byl zrušen k 1. 1. 2013.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 207/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -8752,6 +9154,7 @@
       },
       "roky_rozbito": 7.3,
       "popis": "Odkaz míří na předpis 194/2004 Sb., který byl zrušen k 1. 9. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 194/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -8842,6 +9245,7 @@
       },
       "roky_rozbito": 18.2,
       "popis": "Odkaz míří na předpis 451/2000 Sb., který byl zrušen k 16. 10. 2008.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 18 odst. 1 písm, a)",
       "oprava_ve_sbirce": {
@@ -8927,6 +9331,7 @@
       },
       "roky_rozbito": 18.2,
       "popis": "Odkaz míří na předpis 451/2000 Sb., který byl zrušen k 16. 10. 2008.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 18 odst. 1 písm. b)",
       "oprava_ve_sbirce": {
@@ -9008,6 +9413,7 @@
       },
       "roky_rozbito": 18.2,
       "popis": "Odkaz míří na předpis 451/2000 Sb., který byl zrušen k 16. 10. 2008.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 18 odst. 1 písm, c)",
       "oprava_ve_sbirce": {
@@ -9089,6 +9495,7 @@
       },
       "roky_rozbito": 5.7,
       "popis": "Odkaz míří na předpis 170/2020 Sb., který byl zrušen k 30. 4. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 170/2020 Sb.",
       "oprava_ve_sbirce": {
@@ -9188,6 +9595,7 @@
       },
       "roky_rozbito": 5.7,
       "popis": "Odkaz míří na předpis 170/2020 Sb., který byl zrušen k 30. 4. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 170/2020 Sb.",
       "oprava_ve_sbirce": {
@@ -9287,6 +9695,7 @@
       },
       "roky_rozbito": 13,
       "popis": "Odkaz míří na předpis 72/1994 Sb., který byl zrušen k 1. 1. 2014.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 8 odst. 2",
       "oprava_ve_sbirce": {
@@ -9400,6 +9809,7 @@
       },
       "roky_rozbito": 13,
       "popis": "Odkaz míří na předpis 72/1994 Sb., který byl zrušen k 1. 1. 2014.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o vlastnictví bytů",
       "oprava_ve_sbirce": {
@@ -9513,6 +9923,7 @@
       },
       "roky_rozbito": 13,
       "popis": "Odkaz míří na předpis 72/1994 Sb., který byl zrušen k 1. 1. 2014.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 72/1994 Sb.",
       "oprava_ve_sbirce": {
@@ -9626,6 +10037,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 336/2004 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 336/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -9707,6 +10119,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 154/2004 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 154/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -9792,6 +10205,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 123/2000 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákonem č. 123/2000 Sb.",
       "oprava_ve_sbirce": {
@@ -9873,6 +10287,7 @@
       },
       "roky_rozbito": 28.5,
       "popis": "Odkaz míří na předpis 85/1976 Sb., který byl zrušen k 1. 7. 1998.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 6",
       "oprava_ve_sbirce": {
@@ -9976,6 +10391,7 @@
       },
       "roky_rozbito": 28.5,
       "popis": "Odkaz míří na předpis 85/1976 Sb., který byl zrušen k 1. 7. 1998.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 85/1976 Sb.",
       "oprava_ve_sbirce": {
@@ -10079,6 +10495,7 @@
       },
       "roky_rozbito": 28.6,
       "popis": "Odkaz míří na předpis 58/1969 Sb., který byl zrušen k 15. 5. 1998.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 58/1969 Sb.",
       "oprava_ve_sbirce": {
@@ -10168,6 +10585,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 7",
       "oprava_ve_sbirce": {
@@ -10249,6 +10667,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 400/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -10330,6 +10749,7 @@
       },
       "roky_rozbito": 3.5,
       "popis": "Odkaz míří na předpis 84/2001 Sb., který byl zrušen k 1. 7. 2023.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Vyhlášky 84/2001 Sb.",
       "oprava_ve_sbirce": {
@@ -10411,6 +10831,7 @@
       },
       "roky_rozbito": 11,
       "popis": "Odkaz míří na předpis 238/2000 Sb., který byl zrušen k 1. 1. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 25 odst. 2 písm. a)",
       "oprava_ve_sbirce": {
@@ -10501,6 +10922,7 @@
       },
       "roky_rozbito": 11,
       "popis": "Odkaz míří na předpis 238/2000 Sb., který byl zrušen k 1. 1. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 238/2000 Sb.",
       "oprava_ve_sbirce": {
@@ -10591,6 +11013,7 @@
       },
       "roky_rozbito": 2.9,
       "popis": "Odkaz míří na předpis 168/2016 Sb., který byl zrušen k 1. 2. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 18 odst. 2",
       "oprava_ve_sbirce": {
@@ -10681,6 +11104,7 @@
       },
       "roky_rozbito": 2.9,
       "popis": "Odkaz míří na předpis 168/2016 Sb., který byl zrušen k 1. 2. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 168/2016 Sb.",
       "oprava_ve_sbirce": {
@@ -10775,6 +11199,7 @@
       },
       "roky_rozbito": 2.9,
       "popis": "Odkaz míří na předpis 168/2016 Sb., který byl zrušen k 1. 2. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "přílohy č. 8",
       "oprava_ve_sbirce": {
@@ -10865,6 +11290,7 @@
       },
       "roky_rozbito": 2.9,
       "popis": "Odkaz míří na předpis 168/2016 Sb., který byl zrušen k 1. 2. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášce č. 168/2016 Sb., o uveřejňování formulářů pro účely zákona o zadávání veřejných zakázek a náležitostech profilu zadavatele",
       "oprava_ve_sbirce": {
@@ -10955,6 +11381,7 @@
       },
       "roky_rozbito": 2.9,
       "popis": "Odkaz míří na předpis 168/2016 Sb., který byl zrušen k 1. 2. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 17 a následujících",
       "oprava_ve_sbirce": {
@@ -11045,6 +11472,7 @@
       },
       "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 64/2008 Sb., který byl zrušen k 9. 4. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 64/2008 Sb.",
       "oprava_ve_sbirce": {
@@ -11126,6 +11554,7 @@
       },
       "roky_rozbito": 2.9,
       "popis": "Odkaz míří na předpis 168/2016 Sb., který byl zrušen k 1. 2. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "168/2016 Sb.",
       "oprava_ve_sbirce": {
@@ -11216,6 +11645,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 182/1991 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 182/1991 Sb.",
       "oprava_ve_sbirce": {
@@ -11346,6 +11776,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 182/1991 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 42",
       "oprava_ve_sbirce": {
@@ -11476,6 +11907,7 @@
       },
       "roky_rozbito": 0.2,
       "popis": "Odkaz míří na předpis 140/2021 Sb., který byl zrušen k 1. 11. 2026.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "příloh č. 1",
       "oprava_ve_sbirce": {
@@ -11557,6 +11989,7 @@
       },
       "roky_rozbito": 0.2,
       "popis": "Odkaz míří na předpis 140/2021 Sb., který byl zrušen k 1. 11. 2026.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "3 až 6",
       "oprava_ve_sbirce": {
@@ -11638,6 +12071,7 @@
       },
       "roky_rozbito": 0.2,
       "popis": "Odkaz míří na předpis 140/2021 Sb., který byl zrušen k 1. 11. 2026.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 140/2021 Sb.",
       "oprava_ve_sbirce": {
@@ -11719,6 +12153,7 @@
       },
       "roky_rozbito": 18.3,
       "popis": "Odkaz míří na předpis 61/1996 Sb., který byl zrušen k 1. 9. 2008.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 61/1996 Sb.",
       "oprava_ve_sbirce": {
@@ -11800,6 +12235,7 @@
       },
       "roky_rozbito": 29.3,
       "popis": "Odkaz míří na předpis 254/1992 Sb., který byl zrušen k 1. 9. 1997.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízením vlády České republiky č. 254/1992 Sb.",
       "oprava_ve_sbirce": {
@@ -11912,6 +12348,7 @@
       },
       "roky_rozbito": 8,
       "popis": "Odkaz míří na předpis 83/1996 Sb., který byl zrušen k 1. 1. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "přílohy č. 1",
       "oprava_ve_sbirce": {
@@ -12002,6 +12439,7 @@
       },
       "roky_rozbito": 8,
       "popis": "Odkaz míří na předpis 83/1996 Sb., který byl zrušen k 1. 1. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášce č. 83/1996 Sb.",
       "oprava_ve_sbirce": {
@@ -12092,6 +12530,7 @@
       },
       "roky_rozbito": 13,
       "popis": "Odkaz míří na předpis 83/1990 Sb., který byl zrušen k 1. 1. 2014.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 83/1990 Sb.",
       "oprava_ve_sbirce": {
@@ -12193,6 +12632,7 @@
       },
       "roky_rozbito": 10.2,
       "popis": "Odkaz míří na předpis 137/2006 Sb., který byl zrušen k 1. 10. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 157",
       "oprava_ve_sbirce": {
@@ -12274,6 +12714,7 @@
       },
       "roky_rozbito": 10.2,
       "popis": "Odkaz míří na předpis 137/2006 Sb., který byl zrušen k 1. 10. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 137/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -12355,6 +12796,7 @@
       },
       "roky_rozbito": 1,
       "popis": "Odkaz míří na předpis 119/2002 Sb., který byl zrušen k 1. 1. 2026.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 119/2002 Sb.",
       "oprava_ve_sbirce": {
@@ -12436,6 +12878,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 písm. a) bod 1",
       "oprava_ve_sbirce": {
@@ -12524,6 +12967,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 501/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -12612,6 +13056,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 písm. a) bod 2",
       "oprava_ve_sbirce": {
@@ -12700,6 +13145,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 písm. b)",
       "oprava_ve_sbirce": {
@@ -12789,6 +13235,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 3 písm. b)",
       "oprava_ve_sbirce": {
@@ -12877,6 +13324,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 268/2009 Sb.",
       "oprava_ve_sbirce": {
@@ -12965,6 +13413,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 3 písm. c)",
       "oprava_ve_sbirce": {
@@ -13053,6 +13502,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 501/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 písm. c)",
       "oprava_ve_sbirce": {
@@ -13141,6 +13591,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 3 písm. e)",
       "oprava_ve_sbirce": {
@@ -13229,6 +13680,7 @@
       },
       "roky_rozbito": 4.2,
       "popis": "Odkaz míří na předpis 380/2003 Sb., který byl zrušen k 1. 10. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhláškou č. 380/2003 Sb., o veterinárních požadavcích na obchodování se spermatem, vaječnými buňkami a embryi a o veterinárních podmínkách jejich dovozu ze třetích zemí",
       "oprava_ve_sbirce": {
@@ -13311,6 +13763,7 @@
       },
       "roky_rozbito": 4.2,
       "popis": "Odkaz míří na předpis 380/2003 Sb., který byl zrušen k 1. 10. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhláškou č. 380/2003 Sb.",
       "oprava_ve_sbirce": {
@@ -13392,6 +13845,7 @@
       },
       "roky_rozbito": 9,
       "popis": "Odkaz míří na předpis 426/2011 Sb., který byl zrušen k 1. 1. 2018.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 426/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -13473,6 +13927,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 162/2005 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhláškou č. 162/2005 Sb.",
       "oprava_ve_sbirce": {
@@ -13554,6 +14009,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 162/2005 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhláškou č. 162/2005 Sb.",
       "oprava_ve_sbirce": {
@@ -13635,6 +14091,7 @@
       },
       "roky_rozbito": 36,
       "popis": "Odkaz míří na předpis 231/1988 Sb., který byl zrušen k 1. 1. 1991.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "231/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -13730,6 +14187,7 @@
       },
       "roky_rozbito": 9.5,
       "popis": "Odkaz míří na předpis 200/1990 Sb., který byl zrušen k 1. 7. 2017.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "200/1990 Sb.",
       "oprava_ve_sbirce": {
@@ -13851,6 +14309,7 @@
       },
       "roky_rozbito": 16.4,
       "popis": "Odkaz míří na předpis 54/2002 Sb., který byl zrušen k 1. 8. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhláškou č. 54/2002 Sb.",
       "oprava_ve_sbirce": {
@@ -13932,6 +14391,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 183/2006 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 183/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -14062,6 +14522,7 @@
       },
       "roky_rozbito": 13.6,
       "popis": "Odkaz míří na předpis 437/2002 Sb., který byl zrušen k 7. 5. 2013.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Vyhláška č. 437/2002 Sb.",
       "oprava_ve_sbirce": {
@@ -14147,6 +14608,7 @@
       },
       "roky_rozbito": 26.7,
       "popis": "Odkaz míří na předpis 174/1950 Sb., který byl zrušen k 1. 5. 2000.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákon č. 174/1950 Sb.",
       "oprava_ve_sbirce": {
@@ -14275,6 +14737,7 @@
       },
       "roky_rozbito": 35.7,
       "popis": "Odkaz míří na předpis 364/1990 Sb., který byl zrušen k 1. 4. 1991.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákonné opatření předsednictva Federálního shromáždění č. 364/1990 Sb.",
       "oprava_ve_sbirce": {
@@ -14387,6 +14850,7 @@
       },
       "roky_rozbito": 26,
       "popis": "Odkaz míří na předpis 119/1988 Sb., který byl zrušen k 1. 1. 2001.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhláška federálního ministerstva financí č. 119/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -14488,6 +14952,7 @@
       },
       "roky_rozbito": 35.7,
       "popis": "Odkaz míří na předpis 364/1990 Sb., který byl zrušen k 1. 4. 1991.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákonného opatření č. 364/1990 Sb., o nakládání s majetkem svěřeným státnímu podniku",
       "oprava_ve_sbirce": {
@@ -14600,6 +15065,7 @@
       },
       "roky_rozbito": 8,
       "popis": "Odkaz míří na předpis 123/2012 Sb., který byl zrušen k 1. 1. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1",
       "oprava_ve_sbirce": {
@@ -14683,6 +15149,7 @@
       },
       "roky_rozbito": 8,
       "popis": "Odkaz míří na předpis 123/2012 Sb., který byl zrušen k 1. 1. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 123/2012 Sb.",
       "oprava_ve_sbirce": {
@@ -14766,6 +15233,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Odkaz míří na předpis 356/2003 Sb., který byl zrušen k 1. 1. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "356/2003 Sb.",
       "oprava_ve_sbirce": {
@@ -14851,6 +15319,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 7",
       "oprava_ve_sbirce": {
@@ -14932,6 +15401,7 @@
       },
       "roky_rozbito": 5.4,
       "popis": "Odkaz míří na předpis 400/2011 Sb., který byl zrušen k 2. 8. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 400/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -15013,6 +15483,7 @@
       },
       "roky_rozbito": 17,
       "popis": "Odkaz míří na předpis 26/2001 Sb., který byl zrušen k 1. 1. 2010.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky Ministerstva zdravotnictví č. 26/2001 Sb.",
       "oprava_ve_sbirce": {
@@ -15094,6 +15565,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 177/1990 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákonné opatření předsednictva Federálního shromáždění č. 177/1990 Sb.",
       "oprava_ve_sbirce": {
@@ -15175,6 +15647,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 177/1990 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákonné opatření předsednictva Federálního shromáždění č. 177/1990 Sb., o některých opatřeních týkajících se majetku politických stran, politických hnutí a společenských organizací",
       "oprava_ve_sbirce": {
@@ -15256,6 +15729,7 @@
       },
       "roky_rozbito": 34,
       "popis": "Odkaz míří na předpis 123/1965 Sb., který byl zrušen k 1. 1. 1993.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 123/1965 Sb.",
       "oprava_ve_sbirce": {
@@ -15347,6 +15821,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 174/1968 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Zákon č. 174/1968 Sb.",
       "oprava_ve_sbirce": {
@@ -15447,6 +15922,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 174/1968 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 6c odst. 4",
       "oprava_ve_sbirce": {
@@ -15547,6 +16023,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 50/1978 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Vyhláška č. 50/1978 Sb.",
       "oprava_ve_sbirce": {
@@ -15637,6 +16114,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 50/1978 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 5 odst. 2",
       "oprava_ve_sbirce": {
@@ -15727,6 +16205,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 50/1978 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 6 odst. 2",
       "oprava_ve_sbirce": {
@@ -15817,6 +16296,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 50/1978 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 7 odst. 2",
       "oprava_ve_sbirce": {
@@ -15907,6 +16387,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 50/1978 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 8 odst. 3",
       "oprava_ve_sbirce": {
@@ -15997,6 +16478,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 50/1978 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 10 odst. 2",
       "oprava_ve_sbirce": {
@@ -16091,6 +16573,7 @@
       },
       "roky_rozbito": 6,
       "popis": "Odkaz míří na předpis 185/2001 Sb., který byl zrušen k 1. 1. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Zákon č. 185/2001 Sb.",
       "oprava_ve_sbirce": {
@@ -16152,7 +16635,7 @@
       }
     },
     {
-      "id": "N09C88BEF",
+      "id": "N9E3CB6CF",
       "kategorie": "odkaz_na_zruseny_predpis",
       "stupen": "pravdepodobny",
       "zdroj": {
@@ -16170,10 +16653,10 @@
         "nazev": "Zákon o odpadech a o změně některých dalších zákonů",
         "druh": "ZAKON",
         "eli": "/eli/cz/sb/2001/185/0000-00-00",
-        "kotva": "par_7-odst_3",
-        "ustanoveni": "§ 7 odst. 3",
+        "kotva": "par_7-odst_2",
+        "ustanoveni": "§ 7 odst. 2",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2001/185/0000-00-00#par_7-odst_3"
+        "url": "https://e-sbirka.gov.cz/sb/2001/185/0000-00-00#par_7-odst_2"
       },
       "zruseno": {
         "kdy": "2021-01-01",
@@ -16181,13 +16664,14 @@
       },
       "roky_rozbito": 6,
       "popis": "Odkaz míří na předpis 185/2001 Sb., který byl zrušen k 1. 1. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 7 odst. 2",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
       "lean": {
-        "veta": "Pravo.Gen.n09c88bef",
+        "veta": "Pravo.Gen.n9e3cb6cf",
         "tvrzeni": "Předpis 185/2001 Sb. je mezi zrušenými předpisy."
       },
       "reseni": "nikdo",
@@ -16221,15 +16705,6 @@
           "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
-      },
-      "rozbor": {
-        "verdikt": "zamerny_odkaz",
-        "zavaznost": "nizka",
-        "zduvodneni": "Cílem je stejný zákon 185/2001 Sb. zrušený zákonem 541/2020 Sb. od 1. 1. 2021. Zdrojový text navíc uvádí § 7 odst. 2, takže nález na § 7 odst. 3 vypadá jako duplicita stejného odkazu.",
-        "komu_vadi": "Prakticky nikomu, jde o historický výčet a možná zdvojený nález strojové kontroly.",
-        "modelovy_priklad": "Modelový příklad: Úřednice porovnává starý odkaz na § 7 odst. 3 zrušeného zákona o odpadech s novou úpravou. Zjistí, že zdrojový text mluví o odstavci 2 a že jde o chybu kontroly, ne zákona, takže se nic opravovat nemusí.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
       },
       "pouziti": {
         "skupina": "minulost",
@@ -16271,6 +16746,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 21/1979 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Vyhláška č. 21/1979 Sb.",
       "oprava_ve_sbirce": {
@@ -16361,6 +16837,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 21/1979 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 5 odst. 2",
       "oprava_ve_sbirce": {
@@ -16455,6 +16932,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 75/2002 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Vyhláška č. 75/2002 Sb.",
       "oprava_ve_sbirce": {
@@ -16545,6 +17023,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 75/2002 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 8 odst. 5",
       "oprava_ve_sbirce": {
@@ -16635,6 +17114,7 @@
       },
       "roky_rozbito": 4.5,
       "popis": "Odkaz míří na předpis 75/2002 Sb., který byl zrušen k 1. 7. 2022.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 9 odst. 3 písm. f)",
       "oprava_ve_sbirce": {
@@ -16729,6 +17209,7 @@
       },
       "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "příloze č. 2",
       "oprava_ve_sbirce": {
@@ -16807,6 +17288,7 @@
       },
       "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády Československé socialistické republiky č. 117/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -16885,6 +17367,7 @@
       },
       "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 5 odst. 1 písm. a) až f)",
       "oprava_ve_sbirce": {
@@ -16963,6 +17446,7 @@
       },
       "roky_rozbito": 34.6,
       "popis": "Odkaz míří na předpis 117/1988 Sb., který byl zrušen k 1. 6. 1992.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády Československé socialistické republiky č. 117/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -17041,6 +17525,7 @@
       },
       "roky_rozbito": 10.7,
       "popis": "Odkaz míří na předpis 481/2000 Sb., který byl zrušen k 1. 4. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 481/2000 Sb.",
       "oprava_ve_sbirce": {
@@ -17254,6 +17739,7 @@
       },
       "roky_rozbito": 22.7,
       "popis": "Odkaz míří na předpis 137/1995 Sb., který byl zrušen k 1. 4. 2004.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "části třetí",
       "oprava_ve_sbirce": {
@@ -17335,6 +17821,7 @@
       },
       "roky_rozbito": 22.7,
       "popis": "Odkaz míří na předpis 137/1995 Sb., který byl zrušen k 1. 4. 2004.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 137/1995 Sb.",
       "oprava_ve_sbirce": {
@@ -17416,6 +17903,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 244/2004 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 244/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -17510,6 +17998,7 @@
       },
       "roky_rozbito": 14.7,
       "popis": "Odkaz míří na předpis 160/1992 Sb., který byl zrušen k 1. 4. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 160/1992 Sb.",
       "oprava_ve_sbirce": {
@@ -17595,6 +18084,7 @@
       },
       "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 101/2000 Sb., který byl zrušen k 24. 4. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 101/2000 Sb.",
       "oprava_ve_sbirce": {
@@ -17678,6 +18168,7 @@
       },
       "roky_rozbito": 14.7,
       "popis": "Odkaz míří na předpis 160/1992 Sb., který byl zrušen k 1. 4. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 160/1992 Sb.",
       "oprava_ve_sbirce": {
@@ -17837,6 +18328,7 @@
       },
       "roky_rozbito": 14.7,
       "popis": "Odkaz míří na předpis 20/1966 Sb., který byl zrušen k 1. 4. 2012.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 20/1966 Sb.",
       "oprava_ve_sbirce": {
@@ -17996,6 +18488,7 @@
       },
       "roky_rozbito": 11,
       "popis": "Odkaz míří na předpis 97/2008 Sb., který byl zrušen k 1. 1. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 1 odst. 1 písm. b)",
       "oprava_ve_sbirce": {
@@ -18077,6 +18570,7 @@
       },
       "roky_rozbito": 11,
       "popis": "Odkaz míří na předpis 97/2008 Sb., který byl zrušen k 1. 1. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 97/2008 Sb.",
       "oprava_ve_sbirce": {
@@ -18158,6 +18652,7 @@
       },
       "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 64/2018 Sb., který byl zrušen k 15. 4. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 64/2018 Sb.",
       "oprava_ve_sbirce": {
@@ -18273,6 +18768,7 @@
       },
       "roky_rozbito": 7.7,
       "popis": "Odkaz míří na předpis 64/2018 Sb., který byl zrušen k 15. 4. 2019.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 64/2018 Sb.",
       "oprava_ve_sbirce": {
@@ -18388,6 +18884,7 @@
       },
       "roky_rozbito": 11,
       "popis": "Odkaz míří na předpis 61/2003 Sb., který byl zrušen k 1. 1. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "příloze č. 6",
       "oprava_ve_sbirce": {
@@ -18513,6 +19010,7 @@
       },
       "roky_rozbito": 11,
       "popis": "Odkaz míří na předpis 61/2003 Sb., který byl zrušen k 1. 1. 2016.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 61/2003 Sb.",
       "oprava_ve_sbirce": {
@@ -18638,6 +19136,7 @@
       },
       "roky_rozbito": 24,
       "popis": "Odkaz míří na předpis 9/1993 Sb., který byl zrušen k 1. 1. 2003.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "Zákon č. 9/1993 Sb.",
       "oprava_ve_sbirce": {
@@ -18723,6 +19222,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 244/2004 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 13 odst. 1",
       "oprava_ve_sbirce": {
@@ -18813,6 +19313,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 244/2004 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 244/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -18903,6 +19404,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 244/2004 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 13 odst. 2",
       "oprava_ve_sbirce": {
@@ -18997,6 +19499,7 @@
       },
       "roky_rozbito": 11.7,
       "popis": "Odkaz míří na předpis 244/2004 Sb., který byl zrušen k 1. 4. 2015.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 244/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -19087,6 +19590,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. a)",
       "oprava_ve_sbirce": {
@@ -19185,6 +19689,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "e)",
       "oprava_ve_sbirce": {
@@ -19283,6 +19788,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -19382,6 +19888,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. a) až e)",
       "oprava_ve_sbirce": {
@@ -19484,6 +19991,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -19582,6 +20090,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. a)",
       "oprava_ve_sbirce": {
@@ -19680,6 +20189,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "b)",
       "oprava_ve_sbirce": {
@@ -19778,6 +20288,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "d)",
       "oprava_ve_sbirce": {
@@ -19876,6 +20387,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "e)",
       "oprava_ve_sbirce": {
@@ -19974,6 +20486,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "písm. c) bodů 1",
       "oprava_ve_sbirce": {
@@ -20072,6 +20585,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -20170,6 +20684,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "4",
       "oprava_ve_sbirce": {
@@ -20268,6 +20783,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "5",
       "oprava_ve_sbirce": {
@@ -20366,6 +20882,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -20464,6 +20981,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. b) až e)",
       "oprava_ve_sbirce": {
@@ -20562,6 +21080,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -20660,6 +21179,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. c) bodu 1",
       "oprava_ve_sbirce": {
@@ -20758,6 +21278,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -20856,6 +21377,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. c) bodu 2",
       "oprava_ve_sbirce": {
@@ -20954,6 +21476,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -21052,6 +21575,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -21150,6 +21674,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. b) až e)",
       "oprava_ve_sbirce": {
@@ -21248,6 +21773,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -21346,6 +21872,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. b)",
       "oprava_ve_sbirce": {
@@ -21444,6 +21971,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "c) bodů 1 až 5",
       "oprava_ve_sbirce": {
@@ -21542,6 +22070,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "písm. e)",
       "oprava_ve_sbirce": {
@@ -21640,6 +22169,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -21739,6 +22269,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. b)",
       "oprava_ve_sbirce": {
@@ -21837,6 +22368,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "c) bodů 1",
       "oprava_ve_sbirce": {
@@ -21935,6 +22467,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -22033,6 +22566,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "4",
       "oprava_ve_sbirce": {
@@ -22131,6 +22665,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "5",
       "oprava_ve_sbirce": {
@@ -22229,6 +22764,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "6",
       "oprava_ve_sbirce": {
@@ -22327,6 +22863,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "písm. e)",
       "oprava_ve_sbirce": {
@@ -22425,6 +22962,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -22523,6 +23061,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. c) bodu 6",
       "oprava_ve_sbirce": {
@@ -22621,6 +23160,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -22719,6 +23259,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 1 písm. c) bodu 6",
       "oprava_ve_sbirce": {
@@ -22817,6 +23358,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Odkaz míří na předpis 242/2004 Sb., který byl zrušen k 1. 1. 2024.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 242/2004 Sb.",
       "oprava_ve_sbirce": {
@@ -22915,6 +23457,7 @@
       },
       "roky_rozbito": 25,
       "popis": "Odkaz míří na předpis 32/1965 Sb., který byl zrušen k 1. 1. 2002.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 32/1965 Sb.",
       "oprava_ve_sbirce": {
@@ -23004,6 +23547,7 @@
       },
       "roky_rozbito": 6,
       "popis": "Odkaz míří na předpis 294/2005 Sb., který byl zrušen k 1. 1. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "příloze č. 5",
       "oprava_ve_sbirce": {
@@ -23089,6 +23633,7 @@
       },
       "roky_rozbito": 6,
       "popis": "Odkaz míří na předpis 294/2005 Sb., který byl zrušen k 1. 1. 2021.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 294/2005 Sb.",
       "oprava_ve_sbirce": {
@@ -23170,6 +23715,7 @@
       },
       "roky_rozbito": 3.7,
       "popis": "Odkaz míří na předpis 98/2022 Sb., který byl zrušen k 30. 4. 2023.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 98/2022 Sb.",
       "oprava_ve_sbirce": {
@@ -23260,6 +23806,7 @@
       },
       "roky_rozbito": 3.7,
       "popis": "Odkaz míří na předpis 98/2022 Sb., který byl zrušen k 30. 4. 2023.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 98/2022 Sb.",
       "oprava_ve_sbirce": {
@@ -43985,6 +44532,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -44117,6 +44665,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 4",
       "oprava_ve_sbirce": {
@@ -44249,6 +44798,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -44381,6 +44931,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -44513,6 +45064,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 176/2008 Sb. má zrušení naplánované k 20. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "nařízení vlády č. 176/2008 Sb.",
       "oprava_ve_sbirce": {
@@ -44595,6 +45147,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 176/2008 Sb. má zrušení naplánované k 20. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "příloze č. 1",
       "oprava_ve_sbirce": {
@@ -44672,6 +45225,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 176/2008 Sb. má zrušení naplánované k 20. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "bodě 1.1.2 přílohy č. 1",
       "oprava_ve_sbirce": {
@@ -44749,6 +45303,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 176/2008 Sb. má zrušení naplánované k 20. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "bodu 1.7.3 přílohy č. 1",
       "oprava_ve_sbirce": {
@@ -44826,6 +45381,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "6",
       "oprava_ve_sbirce": {
@@ -44905,6 +45461,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 37 odst. 3",
       "oprava_ve_sbirce": {
@@ -44984,6 +45541,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 38 odst. 1",
       "oprava_ve_sbirce": {
@@ -45063,6 +45621,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 47",
       "oprava_ve_sbirce": {
@@ -45142,6 +45701,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "bodu 1 přílohy č. 3",
       "oprava_ve_sbirce": {
@@ -45221,6 +45781,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášce č. 146/2024 Sb.",
       "oprava_ve_sbirce": {
@@ -45300,6 +45861,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 19 odst. 1",
       "oprava_ve_sbirce": {
@@ -45379,6 +45941,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -45458,6 +46021,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "4",
       "oprava_ve_sbirce": {
@@ -45537,6 +46101,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 20 odst. 1",
       "oprava_ve_sbirce": {
@@ -45616,6 +46181,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "6",
       "oprava_ve_sbirce": {
@@ -45695,6 +46261,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 38 odst. 1",
       "oprava_ve_sbirce": {
@@ -45774,6 +46341,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 47",
       "oprava_ve_sbirce": {
@@ -45853,6 +46421,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "bodu 1 přílohy č. 3",
       "oprava_ve_sbirce": {
@@ -45932,6 +46501,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášce č. 146/2024 Sb.",
       "oprava_ve_sbirce": {
@@ -46011,6 +46581,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 19 odst. 1",
       "oprava_ve_sbirce": {
@@ -46090,6 +46661,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 346/2017 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhláškou č. 346/2017 Sb.",
       "oprava_ve_sbirce": {
@@ -46182,6 +46754,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "2",
       "oprava_ve_sbirce": {
@@ -46261,6 +46834,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "4",
       "oprava_ve_sbirce": {
@@ -46340,6 +46914,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 20 odst. 1",
       "oprava_ve_sbirce": {
@@ -46419,6 +46994,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 146/2024 Sb.",
       "oprava_ve_sbirce": {
@@ -46500,6 +47076,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 6 odst. 2 písm. c)",
       "oprava_ve_sbirce": {
@@ -46598,6 +47175,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -46696,6 +47274,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 18 odst. 1",
       "oprava_ve_sbirce": {
@@ -46794,6 +47373,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -46892,6 +47472,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 6 odst. 2 písm. c)",
       "oprava_ve_sbirce": {
@@ -46990,6 +47571,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -47088,6 +47670,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -47186,6 +47769,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -47284,6 +47868,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -47394,6 +47979,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -47504,6 +48090,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 320/2001 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona upravujícího finanční kontrolu",
       "oprava_ve_sbirce": {
@@ -47605,6 +48192,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 15",
       "oprava_ve_sbirce": {
@@ -47689,6 +48277,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "vyhlášky č. 157/2024 Sb.",
       "oprava_ve_sbirce": {
@@ -47768,6 +48357,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 17 odst. 4 písm. b)",
       "oprava_ve_sbirce": {
@@ -47847,6 +48437,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "e)",
       "oprava_ve_sbirce": {
@@ -47926,6 +48517,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 20",
       "oprava_ve_sbirce": {
@@ -48005,6 +48597,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 32 odst. 2 písm. a)",
       "oprava_ve_sbirce": {
@@ -48084,6 +48677,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -48216,6 +48810,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 130/2002 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "upravujícího podporu výzkumu, experimentálního vývoje a inovací z veřejných prostředků",
       "oprava_ve_sbirce": {
@@ -48297,6 +48892,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -48407,6 +49003,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -48517,6 +49114,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -48615,6 +49213,7 @@
       },
       "roky_rozbito": null,
       "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "o jednotném environmentálním stanovisku",
       "oprava_ve_sbirce": {
@@ -48713,6 +49312,12 @@
       },
       "roky_rozbito": 3,
       "popis": "Předpis je vydaný podle předpisu 183/2006 Sb., který byl zrušen k 1. 1. 2024, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "13/1997 Sb.",
+          "nazev": "Zákon o pozemních komunikacích"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 194 písm. c)",
       "oprava_ve_sbirce": {
@@ -48805,6 +49410,12 @@
       },
       "roky_rozbito": 3,
       "popis": "Předpis je vydaný podle předpisu 183/2006 Sb., který byl zrušen k 1. 1. 2024, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "13/1997 Sb.",
+          "nazev": "Zákon o pozemních komunikacích"
+        }
+      ],
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 183/2006 Sb.",
       "oprava_ve_sbirce": {
@@ -48893,6 +49504,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Předpis je vydaný podle předpisu 499/1990 Sb., který byl zrušen k 1. 1. 2024, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 4",
       "oprava_ve_sbirce": {
@@ -48987,6 +49599,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Předpis je vydaný podle předpisu 499/1990 Sb., který byl zrušen k 1. 1. 2024, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 2 odst. 3",
       "oprava_ve_sbirce": {
@@ -49077,6 +49690,7 @@
       },
       "roky_rozbito": 3,
       "popis": "Předpis je vydaný podle předpisu 499/1990 Sb., který byl zrušen k 1. 1. 2024, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 499/1990 Sb.",
       "oprava_ve_sbirce": {
@@ -49167,6 +49781,7 @@
       },
       "roky_rozbito": 0.2,
       "popis": "Předpis je vydaný podle předpisu 234/2014 Sb., který byl zrušen k 1. 11. 2026, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 234/2014 Sb.",
       "oprava_ve_sbirce": {
@@ -49266,6 +49881,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 110 odst. 1",
       "oprava_ve_sbirce": {
@@ -49351,6 +49972,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 426/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -49432,6 +50059,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 39 odst. 3",
       "oprava_ve_sbirce": {
@@ -49513,6 +50146,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 41 odst. 6",
       "oprava_ve_sbirce": {
@@ -49594,6 +50233,7 @@
       },
       "roky_rozbito": 0.2,
       "popis": "Předpis je vydaný podle předpisu 234/2014 Sb., který byl zrušen k 1. 11. 2026, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 234/2014 Sb.",
       "oprava_ve_sbirce": {
@@ -49692,6 +50332,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 110 odst. 3",
       "oprava_ve_sbirce": {
@@ -49777,6 +50423,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 426/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -49858,6 +50510,7 @@
       },
       "roky_rozbito": 20,
       "popis": "Předpis je vydaný podle předpisu 65/1965 Sb., který byl zrušen k 1. 1. 2007, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 134a odst. 2",
       "oprava_ve_sbirce": {
@@ -49972,6 +50625,7 @@
       },
       "roky_rozbito": 14.7,
       "popis": "Předpis je vydaný podle předpisu 20/1966 Sb., který byl zrušen k 1. 4. 2012, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 70 odst. 1 písm. c)",
       "oprava_ve_sbirce": {
@@ -50057,6 +50711,7 @@
       },
       "roky_rozbito": 14.7,
       "popis": "Předpis je vydaný podle předpisu 20/1966 Sb., který byl zrušen k 1. 4. 2012, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 20/1966 Sb.",
       "oprava_ve_sbirce": {
@@ -50138,6 +50793,16 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        },
+        {
+          "citace": "6/1993 Sb.",
+          "nazev": "Zákon České národní rady o České národní bance"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 110 odst. 1",
       "oprava_ve_sbirce": {
@@ -50223,6 +50888,16 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        },
+        {
+          "citace": "6/1993 Sb.",
+          "nazev": "Zákon České národní rady o České národní bance"
+        }
+      ],
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 426/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -50304,6 +50979,16 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        },
+        {
+          "citace": "6/1993 Sb.",
+          "nazev": "Zákon České národní rady o České národní bance"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 69 odst. 4",
       "oprava_ve_sbirce": {
@@ -50356,140 +51041,7 @@
       }
     },
     {
-      "id": "NED7ADC9D",
-      "kategorie": "zmocneni_ze_zruseneho_predpisu",
-      "stupen": "overeny",
-      "zdroj": {
-        "citace": "557/1990 Sb.",
-        "nazev": "Nařízení vlády České a Slovenské Federativní Republiky o mimořádném poskytování starobního důchodu některým horníkům",
-        "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1990/557/1998-01-01",
-        "kotva": null,
-        "ustanoveni": "celý předpis",
-        "text": "Vláda České a Slovenské Federativní Republiky nařizuje podle § 176 písm. a) a b) zákona č. 100/1988 Sb., o sociálním zabezpečení (dále jen „zákon“):",
-        "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01"
-      },
-      "cil": {
-        "citace": "100/1988 Sb.",
-        "nazev": "Zákon o sociálním zabezpečení",
-        "druh": "ZAKON",
-        "eli": "/eli/cz/sb/1988/100/0000-00-00",
-        "kotva": "par_174-pism_a",
-        "ustanoveni": "§ 174 písm. a)",
-        "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/1988/100/0000-00-00#par_174-pism_a"
-      },
-      "zruseno": {
-        "kdy": "2012-01-01",
-        "cim": null
-      },
-      "roky_rozbito": 15,
-      "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
-      "typ_odkazu": "JINEUSTAN",
-      "citace_v_textu": "§ 176 písm. a)",
-      "oprava_ve_sbirce": {
-        "stav": "bez_novely"
-      },
-      "lean": {
-        "veta": "Pravo.Gen.ned7adc9d",
-        "tvrzeni": "Předpis 100/1988 Sb. je mezi zrušenými předpisy."
-      },
-      "overeni": {
-        "verdikt": "spravne",
-        "duvod": "Nařízení z roku 1990 k zákonu o sociálním zabezpečení zrušenému v roce 2012."
-      },
-      "reseni": "nikdo",
-      "faze": "nikdo",
-      "dopad": {
-        "od": "2012-01-01",
-        "do": null,
-        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2012. Opravu nikdo nevyhlásil ani nenavrhl, takže konec není v dohledu.",
-        "prechodny_stav": false,
-        "duvod": "Odkaz míří na zrušený předpis už 14 let. Ve Sbírce ani ve Sněmovně se oprava nechystá. Nesoulad tedy trvá a nikdo ho neřeší.",
-        "nikdo_neresi": true
-      },
-      "doklady": {
-        "zruseni": [
-          {
-            "predpis": "1/1991 Sb.",
-            "nazev": "Zákon o zaměstnanosti",
-            "ucinnost_predpisu": "1991-02-01",
-            "ustanoveni": "§ 32 bod 4",
-            "cely_predpis": false,
-            "casova_platnost": false,
-            "text": "4. § 80 až 85 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/1990 Sb.,",
-            "url": "https://e-sbirka.gov.cz/sb/1991/1/0000-00-00#par_32-bod_4"
-          },
-          {
-            "predpis": "482/1991 Sb.",
-            "nazev": "Zákon České národní rady o sociální potřebnosti",
-            "ucinnost_predpisu": "1991-11-29",
-            "ustanoveni": "§ 9 bod 2",
-            "cely_predpis": false,
-            "casova_platnost": false,
-            "text": "2. s působností pro Českou republiku § 92 odst. 5 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-            "url": "https://e-sbirka.gov.cz/sb/1991/482/0000-00-00#par_9-bod_2"
-          },
-          {
-            "predpis": "582/1991 Sb.",
-            "nazev": "Zákon České národní rady o organizaci a provádění sociálního zabezpečení",
-            "ucinnost_predpisu": "1992-01-01",
-            "ustanoveni": "§ 133 bod 9",
-            "cely_predpis": false,
-            "casova_platnost": false,
-            "text": "9. § 101 odst. 1 a 2, § 102 odst. 2, 5 a 6, § 103 odst. 2 věta druhá, § 107 odst. 2 věta první, § 108 odst. 3, § 109 odst. 2 věta první, § 111, 112, 113, 118, 119, 120, 121, § 122 odst. 2 písm. a) věta druhá a odst. 6, § 124, § 125 odst. 1 a 2, § 126, 137, § 142 odst. 2, 3, 4 písm. b) a c), odst. 5, § 143 odst. 2 a 3, § 144 odst. 1 a 3, § 145, § 145b odst. 3 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/1990 Sb., zákona č. 180/1990 Sb., zákona č. 306/1991 Sb., zákona č. 46/1991 Sb., zákona č. 246/1991 Sb. a zákona č. 306/1991 Sb., pokud upravují organizační uspořádání důchodového zabezpečení, nemocenského zabezpečení osob samostatně výdělečně činných, řízení ve věcech důchodového zabezpečení (nemocenského zabezpečení osob samostatně výdělečně činných) prováděného orgány sociálního zabezpečení České republiky, jakož i postup těchto orgánů a organizací při provádění důchodového zabezpečení (nemocenského zabezpečení osob samostatně výdělečně činných).",
-            "url": "https://e-sbirka.gov.cz/sb/1991/582/0000-00-00#par_133-bod_9"
-          },
-          {
-            "predpis": "450/1992 Sb.",
-            "nazev": "Úplné znění zákona o zaměstnanosti č. 1/1991 Sb. se změnami a doplňky provedenými zákonem č. 305/1991 Sb., zákonem č. 578/1991 Sb. a zákonem č. 231/1992 Sb.",
-            "ucinnost_predpisu": "1992-09-28",
-            "ustanoveni": "§ 32 bod 4",
-            "cely_predpis": false,
-            "casova_platnost": false,
-            "text": "4. § 80 až 85 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/ 1990 Sb.,",
-            "url": "https://e-sbirka.gov.cz/sb/1992/450/0000-00-00#par_32-bod_4"
-          },
-          {
-            "predpis": "589/1992 Sb.",
-            "nazev": "Zákon České národní rady o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti",
-            "ucinnost_predpisu": "1993-01-01",
-            "ustanoveni": "§ 32 bod 3",
-            "cely_predpis": false,
-            "casova_platnost": false,
-            "text": "3. § 11 písm. b) věta za středníkem a § 145b odst. 2 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/1990 Sb., zákona č. 578/1991 Sb. a zákona České národní rady č. 582/1991 Sb.",
-            "url": "https://e-sbirka.gov.cz/sb/1992/589/0000-00-00#par_32-bod_3"
-          }
-        ],
-        "zruseni_stav": "dolozeno",
-        "nastupce": [],
-        "zminky_v_rusicim": [],
-        "pripominkove_rizeni": {
-          "stav": "neovereno",
-          "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
-          "kde_hledat": "https://odok.gov.cz/portal/veklep/"
-        }
-      },
-      "rozbor": {
-        "verdikt": "nejiste",
-        "zavaznost": "stredni",
-        "zduvodneni": "Doklady ukazují jen dílčí zrušení z let 1991 až 1992, ne zrušení celého zákona o sociálním zabezpečení k 1. 1. 2012, a žádné přechodné ustanovení ani nástupce v nich není. Nařízení z roku 1990 mělo při vydání platný základ, ale z dat nelze poznat, zda ho dnes něco nahrazuje. Navíc se cílové ustanovení (§ 174) neshoduje s textem zmocnění (§ 176).",
-        "komu_vadi": "Bývalý horník žádající o starobní důchod, úřad sociálního zabezpečení a soud, který by posuzoval, zda nařízení ještě platí.",
-        "modelovy_priklad": "Modelový příklad: Bývalý horník se dovolává mimořádného starobního důchodu podle nařízení z roku 1990. Úředník namítne, že zákon, podle kterého bylo nařízení vydáno, už neexistuje, a neví, zda se nařízení vůbec použije. Člověk tak čeká na výklad, který by mu právní předpis měl dát jasně.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
-      },
-      "pouziti": {
-        "skupina": "nejiste",
-        "ustanoveni": "§ 1 odst. 1 a § 3",
-        "text": "byli zaměstnáni nejméně 25 roků a dosáhli věku 50 let do 31. prosince 2000",
-        "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01#par_1-odst_1",
-        "vysvetleni": "Podmínky důchodu šlo splnit nejpozději v 90. letech a v roce 2000. Nařízení ale neříká, do kdy se o něj musí požádat, takže z textu nejde poznat, jestli se ještě použije.",
-        "podle": "text"
-      }
-    },
-    {
-      "id": "N42589462",
+      "id": "NBEF6688D",
       "kategorie": "zmocneni_ze_zruseneho_predpisu",
       "stupen": "pravdepodobny",
       "zdroj": {
@@ -50507,10 +51059,10 @@
         "nazev": "Zákon o sociálním zabezpečení",
         "druh": "ZAKON",
         "eli": "/eli/cz/sb/1988/100/0000-00-00",
-        "kotva": "par_174-pism_b",
-        "ustanoveni": "§ 174 písm. b)",
+        "kotva": "par_176-pism_a",
+        "ustanoveni": "§ 176 písm. a)",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/1988/100/0000-00-00#par_174-pism_b"
+        "url": "https://e-sbirka.gov.cz/sb/1988/100/0000-00-00#par_176-pism_a"
       },
       "zruseno": {
         "kdy": "2012-01-01",
@@ -50518,13 +51070,14 @@
       },
       "roky_rozbito": 15,
       "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
-      "citace_v_textu": "b)",
+      "citace_v_textu": "§ 176 písm. a)",
       "oprava_ve_sbirce": {
         "stav": "bez_novely"
       },
       "lean": {
-        "veta": "Pravo.Gen.n42589462",
+        "veta": "Pravo.Gen.nbef6688d",
         "tvrzeni": "Předpis 100/1988 Sb. je mezi zrušenými předpisy."
       },
       "reseni": "nikdo",
@@ -50599,14 +51152,126 @@
           "kde_hledat": "https://odok.gov.cz/portal/veklep/"
         }
       },
-      "rozbor": {
-        "verdikt": "nejiste",
-        "zavaznost": "stredni",
-        "zduvodneni": "Platí totéž co u předchozího nálezu: doklady dokládají jen dílčí zrušení z let 1991 až 1992, nikoli zrušení k 1. 1. 2012, a přechodné ustanovení ani nástupce v nich není. Také se zde cílové ustanovení (§ 174 písm. b)) neshoduje se zmocněním v textu (§ 176).",
-        "komu_vadi": "Bývalý horník, úřad sociálního zabezpečení a soud, který posuzuje nárok z nařízení.",
-        "modelovy_priklad": "Modelový příklad: Pozůstalá po horníkovi chce doložit, že jí zemřelý měl nárok na mimořádný důchod podle nařízení. Úřad řeší, zda se nařízení vydané podle zrušeného zákona ještě smí použít. Protože to nikde není výslovně řečeno, věc se protahuje.",
-        "model": "sonnet",
-        "datum": "2026-12-13"
+      "pouziti": {
+        "skupina": "nejiste",
+        "ustanoveni": "§ 1 odst. 1 a § 3",
+        "text": "byli zaměstnáni nejméně 25 roků a dosáhli věku 50 let do 31. prosince 2000",
+        "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01#par_1-odst_1",
+        "vysvetleni": "Podmínky důchodu šlo splnit nejpozději v 90. letech a v roce 2000. Nařízení ale neříká, do kdy se o něj musí požádat, takže z textu nejde poznat, jestli se ještě použije.",
+        "podle": "text"
+      }
+    },
+    {
+      "id": "N27A485FD",
+      "kategorie": "zmocneni_ze_zruseneho_predpisu",
+      "stupen": "pravdepodobny",
+      "zdroj": {
+        "citace": "557/1990 Sb.",
+        "nazev": "Nařízení vlády České a Slovenské Federativní Republiky o mimořádném poskytování starobního důchodu některým horníkům",
+        "druh": "NARIZVLA",
+        "eli": "/eli/cz/sb/1990/557/1998-01-01",
+        "kotva": null,
+        "ustanoveni": "celý předpis",
+        "text": "Vláda České a Slovenské Federativní Republiky nařizuje podle § 176 písm. a) a b) zákona č. 100/1988 Sb., o sociálním zabezpečení (dále jen „zákon“):",
+        "url": "https://e-sbirka.gov.cz/sb/1990/557/1998-01-01"
+      },
+      "cil": {
+        "citace": "100/1988 Sb.",
+        "nazev": "Zákon o sociálním zabezpečení",
+        "druh": "ZAKON",
+        "eli": "/eli/cz/sb/1988/100/0000-00-00",
+        "kotva": "par_176-pism_b",
+        "ustanoveni": "§ 176 písm. b)",
+        "text": null,
+        "url": "https://e-sbirka.gov.cz/sb/1988/100/0000-00-00#par_176-pism_b"
+      },
+      "zruseno": {
+        "kdy": "2012-01-01",
+        "cim": null
+      },
+      "roky_rozbito": 15,
+      "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
+      "zmocneni_i_podle": null,
+      "typ_odkazu": "JINEUSTAN",
+      "citace_v_textu": "b)",
+      "oprava_ve_sbirce": {
+        "stav": "bez_novely"
+      },
+      "lean": {
+        "veta": "Pravo.Gen.n27a485fd",
+        "tvrzeni": "Předpis 100/1988 Sb. je mezi zrušenými předpisy."
+      },
+      "reseni": "nikdo",
+      "faze": "nikdo",
+      "dopad": {
+        "od": "2012-01-01",
+        "do": null,
+        "popis": "Odkaz míří na zrušený předpis od 1. 1. 2012. Opravu nikdo nevyhlásil ani nenavrhl, takže konec není v dohledu.",
+        "prechodny_stav": false,
+        "duvod": "Odkaz míří na zrušený předpis už 14 let. Ve Sbírce ani ve Sněmovně se oprava nechystá. Nesoulad tedy trvá a nikdo ho neřeší.",
+        "nikdo_neresi": true
+      },
+      "doklady": {
+        "zruseni": [
+          {
+            "predpis": "1/1991 Sb.",
+            "nazev": "Zákon o zaměstnanosti",
+            "ucinnost_predpisu": "1991-02-01",
+            "ustanoveni": "§ 32 bod 4",
+            "cely_predpis": false,
+            "casova_platnost": false,
+            "text": "4. § 80 až 85 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/1990 Sb.,",
+            "url": "https://e-sbirka.gov.cz/sb/1991/1/0000-00-00#par_32-bod_4"
+          },
+          {
+            "predpis": "482/1991 Sb.",
+            "nazev": "Zákon České národní rady o sociální potřebnosti",
+            "ucinnost_predpisu": "1991-11-29",
+            "ustanoveni": "§ 9 bod 2",
+            "cely_predpis": false,
+            "casova_platnost": false,
+            "text": "2. s působností pro Českou republiku § 92 odst. 5 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
+            "url": "https://e-sbirka.gov.cz/sb/1991/482/0000-00-00#par_9-bod_2"
+          },
+          {
+            "predpis": "582/1991 Sb.",
+            "nazev": "Zákon České národní rady o organizaci a provádění sociálního zabezpečení",
+            "ucinnost_predpisu": "1992-01-01",
+            "ustanoveni": "§ 133 bod 9",
+            "cely_predpis": false,
+            "casova_platnost": false,
+            "text": "9. § 101 odst. 1 a 2, § 102 odst. 2, 5 a 6, § 103 odst. 2 věta druhá, § 107 odst. 2 věta první, § 108 odst. 3, § 109 odst. 2 věta první, § 111, 112, 113, 118, 119, 120, 121, § 122 odst. 2 písm. a) věta druhá a odst. 6, § 124, § 125 odst. 1 a 2, § 126, 137, § 142 odst. 2, 3, 4 písm. b) a c), odst. 5, § 143 odst. 2 a 3, § 144 odst. 1 a 3, § 145, § 145b odst. 3 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/1990 Sb., zákona č. 180/1990 Sb., zákona č. 306/1991 Sb., zákona č. 46/1991 Sb., zákona č. 246/1991 Sb. a zákona č. 306/1991 Sb., pokud upravují organizační uspořádání důchodového zabezpečení, nemocenského zabezpečení osob samostatně výdělečně činných, řízení ve věcech důchodového zabezpečení (nemocenského zabezpečení osob samostatně výdělečně činných) prováděného orgány sociálního zabezpečení České republiky, jakož i postup těchto orgánů a organizací při provádění důchodového zabezpečení (nemocenského zabezpečení osob samostatně výdělečně činných).",
+            "url": "https://e-sbirka.gov.cz/sb/1991/582/0000-00-00#par_133-bod_9"
+          },
+          {
+            "predpis": "450/1992 Sb.",
+            "nazev": "Úplné znění zákona o zaměstnanosti č. 1/1991 Sb. se změnami a doplňky provedenými zákonem č. 305/1991 Sb., zákonem č. 578/1991 Sb. a zákonem č. 231/1992 Sb.",
+            "ucinnost_predpisu": "1992-09-28",
+            "ustanoveni": "§ 32 bod 4",
+            "cely_predpis": false,
+            "casova_platnost": false,
+            "text": "4. § 80 až 85 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/ 1990 Sb.,",
+            "url": "https://e-sbirka.gov.cz/sb/1992/450/0000-00-00#par_32-bod_4"
+          },
+          {
+            "predpis": "589/1992 Sb.",
+            "nazev": "Zákon České národní rady o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti",
+            "ucinnost_predpisu": "1993-01-01",
+            "ustanoveni": "§ 32 bod 3",
+            "cely_predpis": false,
+            "casova_platnost": false,
+            "text": "3. § 11 písm. b) věta za středníkem a § 145b odst. 2 zákona č. 100/1988 Sb., o sociálním zabezpečení, ve znění zákona č. 110/1990 Sb., zákona č. 578/1991 Sb. a zákona České národní rady č. 582/1991 Sb.",
+            "url": "https://e-sbirka.gov.cz/sb/1992/589/0000-00-00#par_32-bod_3"
+          }
+        ],
+        "zruseni_stav": "dolozeno",
+        "nastupce": [],
+        "zminky_v_rusicim": [],
+        "pripominkove_rizeni": {
+          "stav": "neovereno",
+          "duvod": "Portály ODok a e-Legislativa odmítají automatické dotazy a API e-Legislativy vyžaduje registraci.",
+          "kde_hledat": "https://odok.gov.cz/portal/veklep/"
+        }
       },
       "pouziti": {
         "skupina": "nejiste",
@@ -50647,6 +51312,7 @@
       },
       "roky_rozbito": 15,
       "popis": "Předpis je vydaný podle předpisu 100/1988 Sb., který byl zrušen k 1. 1. 2012, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 100/1988 Sb.",
       "oprava_ve_sbirce": {
@@ -50776,6 +51442,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 110 odst. 1",
       "oprava_ve_sbirce": {
@@ -50861,6 +51533,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 426/2011 Sb.",
       "oprava_ve_sbirce": {
@@ -50942,6 +51620,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 45 odst. 8 písm. a)",
       "oprava_ve_sbirce": {
@@ -51023,6 +51707,12 @@
       },
       "roky_rozbito": 9,
       "popis": "Předpis je vydaný podle předpisu 426/2011 Sb., který byl zrušen k 1. 1. 2018, a sám zrušený není.",
+      "zmocneni_i_podle": [
+        {
+          "citace": "427/2011 Sb.",
+          "nazev": "Zákon o doplňkovém penzijním spoření"
+        }
+      ],
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "b)",
       "oprava_ve_sbirce": {
@@ -51104,6 +51794,7 @@
       },
       "roky_rozbito": 14.7,
       "popis": "Předpis je vydaný podle předpisu 20/1966 Sb., který byl zrušen k 1. 4. 2012, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINEUSTAN",
       "citace_v_textu": "§ 70 odst. 1 písm. c)",
       "oprava_ve_sbirce": {
@@ -51198,6 +51889,7 @@
       },
       "roky_rozbito": 14.7,
       "popis": "Předpis je vydaný podle předpisu 20/1966 Sb., který byl zrušen k 1. 4. 2012, a sám zrušený není.",
+      "zmocneni_i_podle": null,
       "typ_odkazu": "JINYPRED",
       "citace_v_textu": "zákona č. 20/1966 Sb.",
       "oprava_ve_sbirce": {
@@ -52235,8 +52927,8 @@
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
-      "zkontrolovano": 30,
-      "spravne": 20,
+      "zkontrolovano": 29,
+      "spravne": 19,
       "zamerne": 9,
       "chyba_dat": 0,
       "nejiste": 1
@@ -52249,8 +52941,8 @@
       "nejiste": 0
     },
     "zmocneni_ze_zruseneho_predpisu": {
-      "zkontrolovano": 12,
-      "spravne": 7,
+      "zkontrolovano": 11,
+      "spravne": 6,
       "zamerne": 0,
       "chyba_dat": 0,
       "nejiste": 5
@@ -59940,8 +60632,8 @@
     }
   },
   "rozbor_stav": {
-    "s_rozborem": 353,
-    "bez_rozboru": 395
+    "s_rozborem": 349,
+    "bez_rozboru": 399
   },
   "pouziti_stav": {
     "minulost": 74,
