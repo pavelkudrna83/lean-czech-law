@@ -1,6 +1,6 @@
 {
-  "vygenerovano": "2026-12-29T07:39:17",
-  "datum_stavu": "2026-12-29",
+  "vygenerovano": "2026-12-30T07:37:10",
+  "datum_stavu": "2026-12-30",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
@@ -52231,7 +52231,7 @@
   "lean": {
     "vet": 668,
     "predpisu": 161,
-    "datum_stavu": "2026-12-29"
+    "datum_stavu": "2026-12-30"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
@@ -52281,9 +52281,9 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2026-12-29",
-    "projednavanych_navrhu": 145,
-    "menenych_predpisu": 109,
+    "datum_dat": "2026-12-30",
+    "projednavanych_navrhu": 146,
+    "menenych_predpisu": 110,
     "nalezu_s_navrhem": 92,
     "volebni_obdobi": 10,
     "reseni": {
@@ -59922,7 +59922,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2026-12-29",
+    "datum": "2026-12-30",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 742,
