@@ -113,7 +113,7 @@ var oddily = new (string Klic, string Nazev, string Popis, string Trida)[]
 // Skupiny vedle hlavního čísla.
 var skupiny = new (string Klic, string Nazev, string Popis)[]
 {
-    (Skupiny.Zamerne, "Záměrné odkazy do zrušeného práva", "Platný předpis posílá čtenáře do předpisu, který je zrušený, a podle posouzení to dělá schválně. Nejasnost to je i tak, protože občan z platného textu nepozná, čím se má řídit."),
+    (Skupiny.Zamerne, "Záměrné odkazy do zrušeného práva", "Platný předpis posílá čtenáře do předpisu, který je zrušený, a podle posouzení to dělá schválně. Nejasnost to je i tak. Občan má znát zákony, které platí dnes, a zrušené ho zajímat nemusí."),
     (Skupiny.Brzy, "Brzy se rozbije", "Odkaz dnes míří na platný předpis, ale jeho zrušení je už schválené. Ještě to není chyba a dá se opravit včas."),
     (Skupiny.MimoNovelu, "Překlepy, které novela neopraví", "Překlepy ve sděleních o mezinárodních smlouvách a v oznámeních úřadů. Tyto dokumenty se nenovelizují, opravit je může jen sdělení o opravě chyby."),
 };
@@ -309,7 +309,7 @@ JsonArray UsekyJson(IEnumerable<Usek> useky) => new(useky.Select(u => (JsonNode)
     if (Skupina(n) == Skupiny.Zamerne)
         return (
             Slozit("Ustanovení odkazuje na ", CilOdkaz(n), $", který je zrušený od {kdy}. Podle posouzení je odkaz záměrný."),
-            "Občan má z platného předpisu poznat, co platí. Tady ho platný předpis posílá do zrušeného, a je jedno, jestli omylem, nebo schválně.",
+            "Občan má znát zákony, které platí dnes, a zrušené ho zajímat nemusí. Tady ho ale platný předpis posílá do zrušeného, a je jedno, jestli omylem, nebo schválně.",
             "Napsat pravidlo přímo do platného předpisu, aby se starý předpis nemusel dohledávat.");
     var dalsi = (n["zmocneni_i_podle"] as JsonArray ?? []).Select(z => $"{S(z!["citace"])} {S(z["nazev"])}".Trim()).ToList();
     return Kat(n) switch

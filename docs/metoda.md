@@ -123,7 +123,7 @@ Hlavní číslo jsou jen chyby, které ve Sbírce trvají dnes a jdou opravit no
 
 | Skupina | Co v ní je |
 |---|---|
-| `zamerne` | Platný předpis posílá čtenáře do zrušeného předpisu a podle posudku to dělá schválně. Ruční ověření má přednost před posudkem modelu. Nejasnost to je i tak, protože občan z platného textu nepozná, čím se má řídit. |
+| `zamerne` | Platný předpis posílá čtenáře do zrušeného předpisu a podle posudku to dělá schválně. Ruční ověření má přednost před posudkem modelu. Nejasnost to je i tak. Občan má znát zákony, které platí dnes, a zrušené ho zajímat nemusí. |
 | `brzy` | Odkazovaný předpis dnes platí, ale jeho zrušení je už schválené. Chybou se odkaz stane až dnem zrušení. |
 | `mimo_novelu` | Překlepy ve sděleních o mezinárodních smlouvách a v oznámeních úřadů. Nenovelizují se, opravit je může jen sdělení o opravě chyby. |
 
