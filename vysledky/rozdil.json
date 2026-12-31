@@ -1,8 +1,18 @@
 {
-  "datum_stavu": "2026-12-30",
-  "pocet": 748,
+  "datum_stavu": "2026-12-31",
+  "pocet": 749,
   "predchozi_datum_stavu": "2026-12-30",
   "predchozi_pocet": 748,
-  "nove": [],
+  "nove": [
+    {
+      "klic": "zdvojene_slovo|65/1932 Sb.|cl_12|Bylo-li vydání povoleno, bude vyžadující stát povinen převzíti vyžadovanou osobu ve ve lhůtě šedesáti dnů ode dne, kdy jeho diplomatický zástupce ve státě dožádaném obdrží sdělení, že vydání může býti bezodkladně provedeno.",
+      "kategorie": "zdvojene_slovo",
+      "zdroj": "65/1932 Sb.",
+      "ustanoveni": "čl. 12",
+      "cil": null,
+      "popis": "Zdvojené slovo „ve ve“.",
+      "url": "https://e-sbirka.gov.cz/sb/1932/65/0000-00-00#cl_12"
+    }
+  ],
   "zmizele": []
 }
