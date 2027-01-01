@@ -1,18 +1,910 @@
 {
-  "datum_stavu": "2026-12-31",
-  "pocet": 749,
-  "predchozi_datum_stavu": "2026-12-30",
-  "predchozi_pocet": 748,
+  "datum_stavu": "2027-01-01",
+  "pocet": 729,
+  "predchozi_datum_stavu": "2026-12-31",
+  "predchozi_pocet": 749,
   "nove": [
     {
-      "klic": "zdvojene_slovo|65/1932 Sb.|cl_12|Bylo-li vydání povoleno, bude vyžadující stát povinen převzíti vyžadovanou osobu ve ve lhůtě šedesáti dnů ode dne, kdy jeho diplomatický zástupce ve státě dožádaném obdrží sdělení, že vydání může býti bezodkladně provedeno.",
-      "kategorie": "zdvojene_slovo",
-      "zdroj": "65/1932 Sb.",
-      "ustanoveni": "čl. 12",
-      "cil": null,
-      "popis": "Zdvojené slovo „ve ve“.",
-      "url": "https://e-sbirka.gov.cz/sb/1932/65/0000-00-00#cl_12"
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_20-odst_6|6",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_37-odst_3|§ 37 odst. 3",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_38-odst_1|§ 38 odst. 1",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_47|§ 47",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|pril_3-bod_1|bodu 1 přílohy č. 3",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.||vyhlášce č. 146/2024 Sb.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_19-odst_1|§ 19 odst. 1",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_19-odst_2|2",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_19-odst_4|4",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_20-odst_1|§ 20 odst. 1",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_20-odst_6|6",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_38-odst_1|§ 38 odst. 1",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_47|§ 47",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|pril_3-bod_1|bodu 1 přílohy č. 3",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.||vyhlášce č. 146/2024 Sb.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_19-odst_1|§ 19 odst. 1",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_19-odst_2|2",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_19-odst_4|4",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_20-odst_1|§ 20 odst. 1",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2027-01-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|197/2022 Sb.|par_5-pism_b|268/2009 Sb.|par_49-odst_2|§ 49 odst. 1 až 3",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "197/2022 Sb.",
+      "ustanoveni": "§ 5 písm. b)",
+      "cil": "268/2009 Sb.",
+      "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "url": "https://e-sbirka.gov.cz/sb/2022/197/2027-01-01#par_5-pism_b"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|197/2022 Sb.|par_5-pism_b|268/2009 Sb.|par_49-odst_3|§ 49 odst. 1 až 3",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "197/2022 Sb.",
+      "ustanoveni": "§ 5 písm. b)",
+      "cil": "268/2009 Sb.",
+      "popis": "Odkaz míří na předpis 268/2009 Sb., který byl zrušen k 1. 1. 2024.",
+      "url": "https://e-sbirka.gov.cz/sb/2022/197/2027-01-01#par_5-pism_b"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|238/2011 Sb.||146/2024 Sb.||vyhlášky č. 146/2024 Sb.|… orem dezinfikovaná pitná voda a přepadem odtékat nadbytečná voda v minimálním množství 1 litr/min na jednoho koupajícího se tak, aby bylo zajištěno dostatečné směšování vody podle vyhlášky č. 146/2024 Sb., o požadavcích na výstavbu.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "238/2011 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "146/2024 Sb.",
+      "popis": "Odkaz míří na předpis 146/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2011/238/2024-09-11"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|415/2012 Sb.||157/2024 Sb.|par_15|§ 15|1. Plochy bydlení podle § 15 vyhlášky č. 157/2024 Sb., o územně analytických podkladech, územně plánovací dokumentaci a jednotném standardu.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Odkaz míří na předpis 157/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2027-01-01"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|415/2012 Sb.||157/2024 Sb.||vyhlášky č. 157/2024 Sb.|1. Plochy bydlení podle § 15 vyhlášky č. 157/2024 Sb., o územně analytických podkladech, územně plánovací dokumentaci a jednotném standardu.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Odkaz míří na předpis 157/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2027-01-01"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|415/2012 Sb.||157/2024 Sb.|par_17-odst_4-pism_b|§ 17 odst. 4 písm. b)|2. Plochy občanského vybavení veřejného a lázeňského podle § 17 odst. 4 písm. b) a e) vyhlášky č. 157/2024 Sb.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Odkaz míří na předpis 157/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2027-01-01"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|415/2012 Sb.||157/2024 Sb.|par_17-odst_4-pism_e|e)|2. Plochy občanského vybavení veřejného a lázeňského podle § 17 odst. 4 písm. b) a e) vyhlášky č. 157/2024 Sb.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Odkaz míří na předpis 157/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2027-01-01"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|415/2012 Sb.||157/2024 Sb.|par_20|§ 20|3. Plochy smíšené obytné podle § 20 vyhlášky č. 157/2024 Sb.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Odkaz míří na předpis 157/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2027-01-01"
+    },
+    {
+      "klic": "odkaz_na_zruseny_predpis|415/2012 Sb.||157/2024 Sb.|par_32-odst_2-pism_a|§ 32 odst. 2 písm. a)|4. Plochy městské obytné podle § 32 odst. 2 písm. a) vyhlášky č. 157/2024 Sb.",
+      "kategorie": "odkaz_na_zruseny_predpis",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Odkaz míří na předpis 157/2024 Sb., který byl zrušen k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2027-01-01"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|283/2021 Sb.|par_193-odst_2|283/2021 Sb.|par_91-odst_1|§ 91 odst. 1, nenarušuje veřejné zájmy.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "283/2021 Sb.",
+      "ustanoveni": "§ 193 odst. 2",
+      "cil": "283/2021 Sb.",
+      "popis": "§ 91 odst. 1 tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2021/283/2027-01-01#par_193-odst_2"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_55-odst_2|328/2025 Sb.|par_14-odst_4|§ 14 odst. 4 a 5 rozpočtových pravidel. Poskytovatel není op",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 55 odst. 2",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 14 tohoto předpisu existuje, ale § 14 odst. 4 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_55-odst_2"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_55-odst_2|328/2025 Sb.|par_14-odst_5|§ 14 odst. 4 a 5 rozpočtových pravidel. Poskytovatel není op",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 55 odst. 2",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 14 tohoto předpisu existuje, ale § 14 odst. 5 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_55-odst_2"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_55-odst_4|328/2025 Sb.|par_14j|§ 14j až 14l rozpočtových pravidel se nepoužijí.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 55 odst. 4",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 14j tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_55-odst_4"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_55-odst_4|328/2025 Sb.|par_14l|§ 14j až 14l rozpočtových pravidel se nepoužijí.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 55 odst. 4",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 14l tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_55-odst_4"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_55-odst_5|328/2025 Sb.|par_15-odst_5|§ 15 odst. 5 rozpočtových pravidel se v takovém případě nepo",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 55 odst. 5",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 15 tohoto předpisu existuje, ale § 15 odst. 5 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_55-odst_5"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_64-odst_2-pism_i|328/2025 Sb.|par_14-odst_6|§ 14 odst. 6 rozpočtových pravidel, a to i v případě podpor,",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 64 odst. 2 písm. i)",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 14 tohoto předpisu existuje, ale § 14 odst. 6 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_64-odst_2-pism_i"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_70-odst_1|328/2025 Sb.|par_14k|§ 14k rozpočtových pravidel.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 70 odst. 1",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 14k tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_70-odst_1"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|328/2025 Sb.|par_94-odst_1|328/2025 Sb.|par_14f|§ 14f rozpočtových pravidel.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "328/2025 Sb.",
+      "ustanoveni": "§ 94 odst. 1",
+      "cil": "328/2025 Sb.",
+      "popis": "§ 14f tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/328/2027-01-01#par_94-odst_1"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|330/2025 Sb.|par_5-pism_c|330/2025 Sb.|par_14-odst_7|§ 14 odst. 7 tohoto zákona, po dobu trvání jejich příslušnos",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "330/2025 Sb.",
+      "ustanoveni": "§ 5 písm. c)",
+      "cil": "330/2025 Sb.",
+      "popis": "§ 14 tohoto předpisu existuje, ale § 14 odst. 7 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/330/2027-01-01#par_5-pism_c"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|458/2000 Sb.|par_91a-odst_2-pism_m|458/2000 Sb.|par_49a-odst_4|§ 49a odst. 1 nebo 4, nebo",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "458/2000 Sb.",
+      "ustanoveni": "§ 91a odst. 2 písm. m)",
+      "cil": "458/2000 Sb.",
+      "popis": "§ 49a tohoto předpisu existuje, ale § 49a odst. 4 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2000/458/2027-01-01#par_91a-odst_2-pism_m"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|634/1992 Sb.|par_24-odst_11-pism_g|634/1992 Sb.|par_1854-odst_2|§ 1854 odst. 2 nebo písemně neupozorní na jejich změny,",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "634/1992 Sb.",
+      "ustanoveni": "§ 24 odst. 11 písm. g)",
+      "cil": "634/1992 Sb.",
+      "popis": "§ 1854 odst. 2 tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/1992/634/2027-01-01#par_24-odst_11-pism_g"
     }
   ],
-  "zmizele": []
+  "zmizele": [
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|114/1992 Sb.|par_79-odst_3-pism_r|114/1992 Sb.|par_79a-odst_2-pism_b|§ 79a odst. 2 písm. b),",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "114/1992 Sb.",
+      "ustanoveni": "§ 79 odst. 3 písm. r)",
+      "cil": "114/1992 Sb.",
+      "popis": "§ 79a tohoto předpisu existuje, ale § 79a odst. 2 písm. b) v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/1992/114/2026-12-01#par_79-odst_3-pism_r"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|130/2002 Sb.|par_19-odst_1-pism_a|130/2002 Sb.|par_17-odst_2-pism_g|§ 17 odst. 2 písm. a) až e) a g) nebo skupině grantových pro",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "130/2002 Sb.",
+      "ustanoveni": "§ 19 odst. 1 písm. a)",
+      "cil": "130/2002 Sb.",
+      "popis": "§ 17 tohoto předpisu existuje, ale § 17 odst. 2 písm. g) v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#par_19-odst_1-pism_a"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|130/2002 Sb.|par_21-odst_2|130/2002 Sb.|par_17-odst_2-pism_f|§ 17 odst. 2 písm. b), d) a f) a podmínek veřejné soutěže ve",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "130/2002 Sb.",
+      "ustanoveni": "§ 21 odst. 2",
+      "cil": "130/2002 Sb.",
+      "popis": "§ 17 tohoto předpisu existuje, ale § 17 odst. 2 písm. f) v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#par_21-odst_2"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|130/2002 Sb.|par_7-odst_9|130/2002 Sb.|par_14g|§ 14g až 14q rozpočtových pravidel.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "130/2002 Sb.",
+      "ustanoveni": "§ 7 odst. 9",
+      "cil": "130/2002 Sb.",
+      "popis": "§ 14g tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#par_7-odst_9"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|130/2002 Sb.|par_7-odst_9|130/2002 Sb.|par_14q|§ 14g až 14q rozpočtových pravidel.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "130/2002 Sb.",
+      "ustanoveni": "§ 7 odst. 9",
+      "cil": "130/2002 Sb.",
+      "popis": "§ 14q tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#par_7-odst_9"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|283/2021 Sb.|par_301-odst_1-pism_h|283/2021 Sb.|par_244|§ 244,",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "283/2021 Sb.",
+      "ustanoveni": "§ 301 odst. 1 písm. h)",
+      "cil": "283/2021 Sb.",
+      "popis": "§ 244 tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2021/283/2026-12-01#par_301-odst_1-pism_h"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|283/2021 Sb.|par_159-odst_2-pism_b|283/2021 Sb.|par_159-odst_1-pism_m|odstavci 1 písm. m), r) a s) této přílohy,",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "283/2021 Sb.",
+      "ustanoveni": "§ 159 odst. 2 písm. b)",
+      "cil": "283/2021 Sb.",
+      "popis": "§ 159 tohoto předpisu existuje, ale § 159 odst. 1 písm. m) v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2021/283/2026-12-01#par_159-odst_2-pism_b"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|283/2021 Sb.|par_264-odst_8|283/2021 Sb.|par_111a|§ 111a.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "283/2021 Sb.",
+      "ustanoveni": "§ 264 odst. 8",
+      "cil": "283/2021 Sb.",
+      "popis": "§ 111a tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2021/283/2026-12-01#par_264-odst_8"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|320/2001 Sb.|par_13a-odst_1|320/2001 Sb.|par_21|§ 18 až 21 tohoto zákona.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "320/2001 Sb.",
+      "ustanoveni": "§ 13a odst. 1",
+      "cil": "320/2001 Sb.",
+      "popis": "§ 21 tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2001/320/2025-01-01#par_13a-odst_1"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|320/2001 Sb.|par_25-odst_5|320/2001 Sb.|par_21|§ 13 až 21.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "320/2001 Sb.",
+      "ustanoveni": "§ 25 odst. 5",
+      "cil": "320/2001 Sb.",
+      "popis": "§ 21 tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2001/320/2025-01-01#par_25-odst_5"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|458/2000 Sb.|par_91a-odst_2-pism_m|458/2000 Sb.|par_49a-odst_4|§ 49a odst. 1 nebo 4.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "458/2000 Sb.",
+      "ustanoveni": "§ 91a odst. 2 písm. m)",
+      "cil": "458/2000 Sb.",
+      "popis": "§ 49a tohoto předpisu existuje, ale § 49a odst. 4 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/2000/458/2026-11-01#par_91a-odst_2-pism_m"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|6/1993 Sb.|par_46-odst_2-pism_b|6/1993 Sb.|par_44a-odst_4|§ 44a odst. 4, nebo",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "6/1993 Sb.",
+      "ustanoveni": "§ 46 odst. 2 písm. b)",
+      "cil": "6/1993 Sb.",
+      "popis": "§ 44a tohoto předpisu existuje, ale § 44a odst. 4 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/1993/6/2026-07-10#par_46-odst_2-pism_b"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|6/1993 Sb.|par_46-odst_2-pism_c|6/1993 Sb.|par_44a-odst_5|§ 44a odst. 5.",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "6/1993 Sb.",
+      "ustanoveni": "§ 46 odst. 2 písm. c)",
+      "cil": "6/1993 Sb.",
+      "popis": "§ 44a tohoto předpisu existuje, ale § 44a odst. 5 v něm v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/1993/6/2026-07-10#par_46-odst_2-pism_c"
+    },
+    {
+      "klic": "odkaz_na_neexistujici_ustanoveni|634/1992 Sb.|par_24-odst_10-pism_g|634/1992 Sb.|par_1854-odst_2|§ 1854 odst. 2 nebo písemně neupozorní na jejich změny,",
+      "kategorie": "odkaz_na_neexistujici_ustanoveni",
+      "zdroj": "634/1992 Sb.",
+      "ustanoveni": "§ 24 odst. 10 písm. g)",
+      "cil": "634/1992 Sb.",
+      "popis": "§ 1854 odst. 2 tohoto předpisu v účinném znění není.",
+      "url": "https://e-sbirka.gov.cz/sb/1992/634/2025-08-20#par_24-odst_10-pism_g"
+    },
+    {
+      "klic": "rozbije_se_brzy|100/2001 Sb.|par_1-odst_4|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "100/2001 Sb.",
+      "ustanoveni": "§ 1 odst. 4",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2001/100/2026-12-01#par_1-odst_4"
+    },
+    {
+      "klic": "rozbije_se_brzy|100/2001 Sb.|par_8-odst_3|148/2023 Sb.|par_4|§ 4",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "100/2001 Sb.",
+      "ustanoveni": "§ 8 odst. 3",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2001/100/2026-12-01#par_8-odst_3"
+    },
+    {
+      "klic": "rozbije_se_brzy|100/2001 Sb.|par_8-odst_3|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "100/2001 Sb.",
+      "ustanoveni": "§ 8 odst. 3",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2001/100/2026-12-01#par_8-odst_3"
+    },
+    {
+      "klic": "rozbije_se_brzy|100/2001 Sb.|par_9a-odst_1|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "100/2001 Sb.",
+      "ustanoveni": "§ 9a odst. 1",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2001/100/2026-12-01#par_9a-odst_1"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_20-odst_6|6",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_37-odst_3|§ 37 odst. 3",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_38-odst_1|§ 38 odst. 1",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_47|§ 47",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|pril_3-bod_1|bodu 1 přílohy č. 3",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.||vyhlášce č. 146/2024 Sb.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_19-odst_1|§ 19 odst. 1",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_19-odst_2|2",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_19-odst_4|4",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_20-odst_1|§ 20 odst. 1",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_20-odst_6|6",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_38-odst_1|§ 38 odst. 1",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|par_47|§ 47",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.|pril_3-bod_1|bodu 1 přílohy č. 3",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_3-pism_c|146/2024 Sb.||vyhlášce č. 146/2024 Sb.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 3 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_3-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_19-odst_1|§ 19 odst. 1",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_52-odst_5|346/2017 Sb.||vyhláškou č. 346/2017 Sb.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 52 odst. 5",
+      "cil": "346/2017 Sb.",
+      "popis": "Předpis 346/2017 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_52-odst_5"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_19-odst_2|2",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_19-odst_4|4",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|151/2025 Sb.|par_22-odst_4-pism_c|146/2024 Sb.|par_20-odst_1|§ 20 odst. 1",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "151/2025 Sb.",
+      "ustanoveni": "§ 22 odst. 4 písm. c)",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/151/2026-10-01#par_22-odst_4-pism_c"
+    },
+    {
+      "klic": "rozbije_se_brzy|238/2011 Sb.||146/2024 Sb.||vyhlášky č. 146/2024 Sb.|… orem dezinfikovaná pitná voda a přepadem odtékat nadbytečná voda v minimálním množství 1 litr/min na jednoho koupajícího se tak, aby bylo zajištěno dostatečné směšování vody podle vyhlášky č. 146/2024 Sb., o požadavcích na výstavbu.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "238/2011 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "146/2024 Sb.",
+      "popis": "Předpis 146/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2011/238/2024-09-11"
+    },
+    {
+      "klic": "rozbije_se_brzy|249/2025 Sb.|par_30-odst_3|148/2023 Sb.|par_6-odst_2-pism_c|§ 6 odst. 2 písm. c)",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "249/2025 Sb.",
+      "ustanoveni": "§ 30 odst. 3",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/249/2025-08-01#par_30-odst_3"
+    },
+    {
+      "klic": "rozbije_se_brzy|249/2025 Sb.|par_30-odst_3|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "249/2025 Sb.",
+      "ustanoveni": "§ 30 odst. 3",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/249/2025-08-01#par_30-odst_3"
+    },
+    {
+      "klic": "rozbije_se_brzy|249/2025 Sb.|par_32-odst_3|148/2023 Sb.|par_6-odst_2-pism_c|§ 6 odst. 2 písm. c)",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "249/2025 Sb.",
+      "ustanoveni": "§ 32 odst. 3",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/249/2025-08-01#par_32-odst_3"
+    },
+    {
+      "klic": "rozbije_se_brzy|249/2025 Sb.|par_32-odst_3|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "249/2025 Sb.",
+      "ustanoveni": "§ 32 odst. 3",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/249/2025-08-01#par_32-odst_3"
+    },
+    {
+      "klic": "rozbije_se_brzy|249/2025 Sb.|par_36-odst_1|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "249/2025 Sb.",
+      "ustanoveni": "§ 36 odst. 1",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/249/2025-08-01#par_36-odst_1"
+    },
+    {
+      "klic": "rozbije_se_brzy|249/2025 Sb.|par_26-odst_1|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "249/2025 Sb.",
+      "ustanoveni": "§ 26 odst. 1",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2025/249/2025-08-01#par_26-odst_1"
+    },
+    {
+      "klic": "rozbije_se_brzy|283/2021 Sb.|par_176-odst_5|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "283/2021 Sb.",
+      "ustanoveni": "§ 176 odst. 5",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2021/283/2026-12-01#par_176-odst_5"
+    },
+    {
+      "klic": "rozbije_se_brzy|283/2021 Sb.|par_178-odst_2|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "283/2021 Sb.",
+      "ustanoveni": "§ 178 odst. 2",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2021/283/2026-12-01#par_178-odst_2"
+    },
+    {
+      "klic": "rozbije_se_brzy|37/2021 Sb.|par_16-odst_2-pism_p|320/2001 Sb.||zákona upravujícího finanční kontrolu",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "37/2021 Sb.",
+      "ustanoveni": "§ 16 odst. 2 písm. p)",
+      "cil": "320/2001 Sb.",
+      "popis": "Předpis 320/2001 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2021/37/2025-01-01#par_16-odst_2-pism_p"
+    },
+    {
+      "klic": "rozbije_se_brzy|415/2012 Sb.||157/2024 Sb.|par_15|§ 15|1. Plochy bydlení podle § 15 vyhlášky č. 157/2024 Sb., o územně analytických podkladech, územně plánovací dokumentaci a jednotném standardu.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2026-07-01"
+    },
+    {
+      "klic": "rozbije_se_brzy|415/2012 Sb.||157/2024 Sb.||vyhlášky č. 157/2024 Sb.|1. Plochy bydlení podle § 15 vyhlášky č. 157/2024 Sb., o územně analytických podkladech, územně plánovací dokumentaci a jednotném standardu.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2026-07-01"
+    },
+    {
+      "klic": "rozbije_se_brzy|415/2012 Sb.||157/2024 Sb.|par_17-odst_4-pism_b|§ 17 odst. 4 písm. b)|2. Plochy občanského vybavení veřejného a lázeňského podle § 17 odst. 4 písm. b) a e) vyhlášky č. 157/2024 Sb.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2026-07-01"
+    },
+    {
+      "klic": "rozbije_se_brzy|415/2012 Sb.||157/2024 Sb.|par_17-odst_4-pism_e|e)|2. Plochy občanského vybavení veřejného a lázeňského podle § 17 odst. 4 písm. b) a e) vyhlášky č. 157/2024 Sb.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2026-07-01"
+    },
+    {
+      "klic": "rozbije_se_brzy|415/2012 Sb.||157/2024 Sb.|par_20|§ 20|3. Plochy smíšené obytné podle § 20 vyhlášky č. 157/2024 Sb.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2026-07-01"
+    },
+    {
+      "klic": "rozbije_se_brzy|415/2012 Sb.||157/2024 Sb.|par_32-odst_2-pism_a|§ 32 odst. 2 písm. a)|4. Plochy městské obytné podle § 32 odst. 2 písm. a) vyhlášky č. 157/2024 Sb.",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "415/2012 Sb.",
+      "ustanoveni": "celý předpis",
+      "cil": "157/2024 Sb.",
+      "popis": "Předpis 157/2024 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2012/415/2026-07-01"
+    },
+    {
+      "klic": "rozbije_se_brzy|416/2009 Sb.|par_2d-odst_14|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "416/2009 Sb.",
+      "ustanoveni": "§ 2d odst. 14",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/2009/416/2026-12-01#par_2d-odst_14"
+    },
+    {
+      "klic": "rozbije_se_brzy|433/2024 Sb.|par_2-pism_j|130/2002 Sb.||upravujícího podporu výzkumu, experimentálního vývoje a inovací z veřejných prostředků",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "433/2024 Sb.",
+      "ustanoveni": "§ 2 písm. j)",
+      "cil": "130/2002 Sb.",
+      "popis": "Předpis 130/2002 Sb. má zrušení naplánované k 1. 1. 2027.",
+      "url": "https://e-sbirka.gov.cz/sb/2024/433/2025-01-01#par_2-pism_j"
+    },
+    {
+      "klic": "rozbije_se_brzy|44/1988 Sb.|par_28b-odst_5|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "44/1988 Sb.",
+      "ustanoveni": "§ 28b odst. 5",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/1988/44/2025-07-01#par_28b-odst_5"
+    },
+    {
+      "klic": "rozbije_se_brzy|44/1988 Sb.|par_28a-odst_5|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "44/1988 Sb.",
+      "ustanoveni": "§ 28a odst. 5",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/1988/44/2025-07-01#par_28a-odst_5"
+    },
+    {
+      "klic": "rozbije_se_brzy|61/1988 Sb.|par_18b-odst_4|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "61/1988 Sb.",
+      "ustanoveni": "§ 18b odst. 4",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#par_18b-odst_4"
+    },
+    {
+      "klic": "rozbije_se_brzy|61/1988 Sb.|par_18c-odst_5|148/2023 Sb.||o jednotném environmentálním stanovisku",
+      "kategorie": "rozbije_se_brzy",
+      "zdroj": "61/1988 Sb.",
+      "ustanoveni": "§ 18c odst. 5",
+      "cil": "148/2023 Sb.",
+      "popis": "Předpis 148/2023 Sb. má zrušení naplánované k 1. 1. 2028.",
+      "url": "https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#par_18c-odst_5"
+    }
+  ]
 }
