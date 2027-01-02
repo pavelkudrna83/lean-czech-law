@@ -1,16 +1,16 @@
 {
-  "vygenerovano": "2027-01-01T07:38:36",
-  "datum_stavu": "2027-01-01",
+  "vygenerovano": "2027-01-02T07:38:57",
+  "datum_stavu": "2027-01-02",
   "zdroj_dat": "https://opendata.eselpoint.gov.cz/datove-sady-esbirka/",
   "vzorek": "Všechny předpisy Sbírky zákonů v účinnosti, bez čistých novel",
   "pokryti": {
-    "predpisu_v_ucinnosti": 20123,
-    "zkontrolovano_predpisu": 15153,
+    "predpisu_v_ucinnosti": 20124,
+    "zkontrolovano_predpisu": 15154,
     "podle_druhu": {
       "OZNAMENI": 5634,
       "VYHLASKA": 2730,
       "SDELENI": 2564,
-      "ZAKON": 801,
+      "ZAKON": 802,
       "NARIZVLA": 731,
       "USNESENI": 679,
       "NALEZ": 619,
@@ -56,10 +56,10 @@
   },
   "vylouceno": {
     "záměrný odkaz na dřívější právo (text nebo nadřazený bod)": 22122,
-    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19396,
+    "odkaz na ustanovení, které v datech chybí (při ručním ověření 1 skutečná chyba z 30, nezveřejňuje se)": 19397,
     "novelizační, přechodné nebo zrušovací místo (typ fragmentu)": 19208,
     "odkaz jen názvem, propojení je dílem e-Sbírky a může mířit na starý předpis": 16026,
-    "citace z textu: cílový předpis nemá v datech osnovu": 9919,
+    "citace z textu: cílový předpis nemá v datech osnovu": 9920,
     "citace z textu: relativní odkaz nejde vztáhnout k místu": 7656,
     "předpis z doby před rokem 1990, odkaz pochází z doby jeho vzniku": 6373,
     "citace z textu: záměrný odkaz na dřívější znění": 4376,
@@ -339,11 +339,11 @@
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/0000-00-00",
+        "eli": "/eli/cz/sb/1991/174/1991-05-24",
         "kotva": null,
         "ustanoveni": "celý předpis",
         "text": "Vláda České a Slovenské Federativní Republiky nařizuje podle § 24 odst. 6 zákona č. 87/1991 Sb., o mimosoudních rehabilitacích (dále jen „zákon“), a podle čl. 79 ústavního zákona č. 143/1968 Sb., o československé federaci:",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24"
       },
       "cil": {
         "citace": "143/1968 Sb.",
@@ -473,7 +473,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -579,7 +579,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -676,7 +676,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -789,7 +789,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -903,7 +903,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1017,7 +1017,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1131,7 +1131,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1242,7 +1242,7 @@
         "pouziti_duvod": "Z úryvku nejde poznat, zda dnes ještě může nabýt právní moci nové rozhodnutí, od kterého by běžela tříletá lhůta."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1352,7 +1352,7 @@
         "pouziti_duvod": "Z úryvku nejde poznat, zda dnes ještě může vzniknout nové rozhodnutí, které by tuto lhůtu spustilo."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1462,7 +1462,7 @@
         "pouziti_duvod": "Z úryvku nejde poznat, zda dnes ještě může vzniknout nový nárok s během této lhůty."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1598,7 +1598,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1734,7 +1734,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1830,7 +1830,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -1926,7 +1926,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2022,7 +2022,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2118,7 +2118,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2214,7 +2214,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2310,7 +2310,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2410,7 +2410,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2506,7 +2506,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2602,7 +2602,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2698,7 +2698,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2794,7 +2794,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2894,7 +2894,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -2990,7 +2990,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -3122,7 +3122,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3250,7 +3250,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3380,7 +3380,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3468,7 +3468,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3549,7 +3549,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3630,7 +3630,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3711,7 +3711,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3792,7 +3792,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3873,7 +3873,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -3954,7 +3954,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4035,7 +4035,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4116,7 +4116,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4197,7 +4197,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4278,7 +4278,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4359,7 +4359,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4440,7 +4440,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4521,7 +4521,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4602,7 +4602,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4683,7 +4683,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4764,7 +4764,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4845,7 +4845,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -4926,7 +4926,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -5007,7 +5007,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -5202,7 +5202,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -5334,7 +5334,7 @@
         "pouziti_duvod": "Zákon se podle svého názvu týká jen sčítání lidu, domů a bytů v roce 2001."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -5430,7 +5430,7 @@
         "datum": "2026-12-15"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -5558,7 +5558,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -5698,7 +5698,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -5834,7 +5834,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -5974,7 +5974,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -5996,11 +5996,11 @@
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/0000-00-00",
+        "eli": "/eli/cz/sb/1991/174/1991-05-24",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -6110,16 +6110,16 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "",
-        "text": "",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
-        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
-        "podle": "zmena"
+        "ustanoveni": "§ 2",
+        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
+        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
+        "podle": "text"
       },
       "citace_chyby": [],
       "cil_v_textu": true
@@ -6127,16 +6127,16 @@
     {
       "id": "N132D3788",
       "kategorie": "odkaz_na_zruseny_predpis",
-      "stupen": "overeny",
+      "stupen": "pravdepodobny",
       "zdroj": {
         "citace": "174/1991 Sb.",
         "nazev": "Nařízení vlády České a Slovenské Federativní Republiky, kterým se provádí zákon o mimosoudních rehabilitacích",
         "druh": "NARIZVLA",
-        "eli": "/eli/cz/sb/1991/174/0000-00-00",
+        "eli": "/eli/cz/sb/1991/174/1991-05-24",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Pokud se pro výpočet důchodu nebo úpravu jeho výše podle § 24 zákona hodnotí některé doby jako doby zaměstnání, postupuje se při tomto hodnocení podle § 10 zákona č. 100/1988 Sb., o sociálním zabezpečení.",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_5"
       },
       "cil": {
         "citace": "100/1988 Sb.",
@@ -6163,10 +6163,6 @@
       "lean": {
         "veta": "Pravo.Gen.n132d3788",
         "tvrzeni": "Předpis 100/1988 Sb. je mezi zrušenými předpisy."
-      },
-      "overeni": {
-        "verdikt": "spravne",
-        "duvod": "Nařízení odkazuje na zákon o sociálním zabezpečení zrušený v roce 2012, celé nařízení je přežité."
       },
       "reseni": "nikdo",
       "faze": "nikdo",
@@ -6250,16 +6246,16 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
         "skupina": "nejiste",
-        "ustanoveni": "",
-        "text": "",
-        "url": "https://e-sbirka.gov.cz/sb/1991/174/0000-00-00",
-        "vysvetleni": "Předpis se od posledního posouzení změnil. Jestli se dá použít na nový případ, je potřeba ověřit znovu.",
-        "podle": "zmena"
+        "ustanoveni": "§ 2",
+        "text": "kterému vznikl nebo vznikne nárok na důchod po 31. prosinci 1990",
+        "url": "https://e-sbirka.gov.cz/sb/1991/174/1991-05-24#par_2",
+        "vysvetleni": "Nařízení upravuje důchody lidí, kteří o práci přišli před rokem 1990. Konečné datum v něm není, takže z textu nejde poznat, jestli se ještě použije na nový důchod.",
+        "podle": "text"
       },
       "citace_chyby": [],
       "cil_v_textu": true
@@ -6347,7 +6343,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -6444,7 +6440,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -6551,7 +6547,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -6658,7 +6654,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -6765,7 +6761,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -6876,7 +6872,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -7006,7 +7002,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -7151,7 +7147,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -7285,7 +7281,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -7419,7 +7415,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -7553,7 +7549,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -7698,7 +7694,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -7843,7 +7839,7 @@
         "pouziti_duvod": "V úryvku chybí úvodní věta § 5 a nejde z něj poznat, zda se ustanovení na nové stavby ještě uplatní."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -7988,7 +7984,7 @@
         "pouziti_duvod": "Úryvek obsahuje jen výčet ustanovení, takže z něj nejde poznat, zda je použití zákona časově omezené."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -8122,7 +8118,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -8267,7 +8263,7 @@
         "pouziti_duvod": "Z úryvku není vidět úvodní věta ustanovení ani případné časové omezení."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -8412,7 +8408,7 @@
         "pouziti_duvod": "Úryvek je jen částí výčtu a neukazuje, na jaké období se zvláštní postup vztahuje."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -8557,7 +8553,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se ustanovení ještě vztahuje na nově zahajované záměry."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -8702,7 +8698,7 @@
         "pouziti_duvod": "Úryvek neobsahuje úvodní větu ani údaj o době, po kterou se ustanovení má používat."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -8847,7 +8843,7 @@
         "pouziti_duvod": "Úryvek ukazuje jen výčet technických ustanovení, ne časový rozsah použití."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -8992,7 +8988,7 @@
         "pouziti_duvod": "Z úryvku nejde určit, zda se zvláštní postup dnes ještě dá na nový záměr použít."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -9137,7 +9133,7 @@
         "pouziti_duvod": "Úryvek neuvádí, pro jaké období nebo jaké případy se výčet použije."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -9282,7 +9278,7 @@
         "pouziti_duvod": "Úryvek ani název neukazují, zda je ustanovení omezené jen na uzavřené období."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -9416,7 +9412,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -9561,7 +9557,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, jestli se ustanovení vztahuje i na případ vzniklý dnes."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -9706,7 +9702,7 @@
         "pouziti_duvod": "Úryvek neuvádí, na jaké období se ustanovení vztahuje."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -9851,7 +9847,7 @@
         "pouziti_duvod": "Z dostupného textu není zřejmé, zda lze ustanovení použít na nový případ."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -9996,7 +9992,7 @@
         "datum": "2026-12-30"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -10141,7 +10137,7 @@
         "pouziti_duvod": "Z úryvku nelze určit, na jaké případy v čase ustanovení dopadá."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -10286,7 +10282,7 @@
         "pouziti_duvod": "Úryvek neobsahuje údaj o tom, zda se ustanovení ještě vztahuje na nové případy."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -10431,7 +10427,7 @@
         "pouziti_duvod": "Z úryvku ani z názvu nevyplývá, zda jde jen o uzavřené období."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -10565,7 +10561,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -10710,7 +10706,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -10855,7 +10851,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11000,7 +10996,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11134,7 +11130,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11268,7 +11264,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11402,7 +11398,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11536,7 +11532,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11670,7 +11666,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11804,7 +11800,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -11949,7 +11945,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda se tento zvláštní postup dá dnes ještě použít na novou stavbu."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -12083,7 +12079,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -12217,7 +12213,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -12362,7 +12358,7 @@
         "pouziti_duvod": "Z úryvku nejde poznat, zda lze nezbytnou stavbu podle tohoto zákona dnes ještě nově povolit."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -12507,7 +12503,7 @@
         "pouziti_duvod": "Z úryvku nejde poznat, zda se podle tohoto ustanovení dnes ještě mohou nezbytné stavby nově umisťovat."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -12641,7 +12637,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -12751,7 +12747,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -12851,7 +12847,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -12949,7 +12945,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13079,7 +13075,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13176,7 +13172,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13276,7 +13272,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13376,7 +13372,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13478,7 +13474,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13575,7 +13571,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13679,7 +13675,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13781,7 +13777,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13883,7 +13879,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -13980,7 +13976,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -14086,7 +14082,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -14244,7 +14240,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -14393,7 +14389,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -14542,7 +14538,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -14670,7 +14666,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -14802,7 +14798,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -14930,7 +14926,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15040,7 +15036,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15150,7 +15146,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15252,7 +15248,7 @@
         "pouziti_duvod": "Z úryvku nelze poznat, zda lze žádost podle tohoto zákona ještě dnes nově podat nebo projednávat."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -15367,7 +15363,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15474,7 +15470,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15553,7 +15549,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15641,7 +15637,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15778,7 +15774,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -15915,7 +15911,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16024,7 +16020,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16137,7 +16133,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16246,7 +16242,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16355,7 +16351,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16464,7 +16460,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16571,7 +16567,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16680,7 +16676,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -16846,7 +16842,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17012,7 +17008,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17121,7 +17117,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17230,7 +17226,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17339,7 +17335,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17446,7 +17442,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17565,7 +17561,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17662,7 +17658,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17759,7 +17755,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -17907,7 +17903,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18035,7 +18031,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18163,7 +18159,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18291,7 +18287,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18428,7 +18424,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18563,7 +18559,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18700,7 +18696,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18836,7 +18832,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -18971,7 +18967,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19106,7 +19102,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19243,7 +19239,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19380,7 +19376,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19517,7 +19513,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19606,7 +19602,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19694,7 +19690,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19822,7 +19818,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19910,7 +19906,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -19998,7 +19994,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20100,7 +20096,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20256,7 +20252,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20356,7 +20352,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20437,7 +20433,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20518,7 +20514,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20599,7 +20595,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20680,7 +20676,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20761,7 +20757,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -20842,7 +20838,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21019,7 +21015,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21111,7 +21107,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21279,7 +21275,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21398,7 +21394,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21546,7 +21542,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21665,7 +21661,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21755,7 +21751,7 @@
         "datum": "2026-12-18"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21845,7 +21841,7 @@
         "datum": "2026-12-18"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -21956,7 +21952,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -22063,7 +22059,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -22170,7 +22166,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -22258,7 +22254,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -22346,7 +22342,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -22434,7 +22430,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -22532,7 +22528,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -22630,7 +22626,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -22737,7 +22733,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -22834,7 +22830,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -22931,7 +22927,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23028,7 +23024,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23125,7 +23121,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23222,7 +23218,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23323,7 +23319,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23460,7 +23456,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23588,7 +23584,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23685,7 +23681,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23786,7 +23782,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -23923,7 +23919,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -24060,7 +24056,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -24201,7 +24197,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -24287,7 +24283,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -24372,7 +24368,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -24457,7 +24453,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -24542,7 +24538,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -24787,7 +24783,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -24901,7 +24897,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -25015,7 +25011,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -25131,7 +25127,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -25263,7 +25259,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [
@@ -25395,7 +25391,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -25601,7 +25597,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -25807,7 +25803,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -25895,7 +25891,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -25983,7 +25979,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -26096,7 +26092,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -26218,7 +26214,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -26359,7 +26355,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -26491,7 +26487,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -26609,7 +26605,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -26730,7 +26726,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -26860,7 +26856,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -26994,7 +26990,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27124,7 +27120,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27221,7 +27217,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27326,7 +27322,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27432,7 +27428,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27541,7 +27537,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27646,7 +27642,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27751,7 +27747,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27856,7 +27852,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -27961,7 +27957,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28066,7 +28062,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28171,7 +28167,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28276,7 +28272,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28381,7 +28377,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28486,7 +28482,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28591,7 +28587,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28696,7 +28692,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28801,7 +28797,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -28906,7 +28902,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29011,7 +29007,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29116,7 +29112,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29221,7 +29217,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29326,7 +29322,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29431,7 +29427,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29536,7 +29532,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29641,7 +29637,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29746,7 +29742,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29851,7 +29847,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -29957,7 +29953,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30062,7 +30058,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30167,7 +30163,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30272,7 +30268,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30377,7 +30373,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30482,7 +30478,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30587,7 +30583,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30692,7 +30688,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30797,7 +30793,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -30902,7 +30898,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -31007,7 +31003,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -31112,7 +31108,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -31217,7 +31213,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -31334,7 +31330,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -31432,7 +31428,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -31518,7 +31514,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -31606,7 +31602,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -31703,7 +31699,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -42228,21 +42224,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_5",
         "ustanoveni": "§ 5",
         "text": "Cvičný poplach „OPUŠTĚNÍ LODĚ“ podle § 4 odst. 1 písm. a) zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_5"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_5"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1-pism_a",
         "ustanoveni": "§ 4 odst. 1 písm. a)",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1-pism_a"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1-pism_a"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -42269,21 +42265,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_6",
         "ustanoveni": "§ 6",
         "text": "Cvičný poplach „MUŽ PŘES PALUBU“ podle § 4 odst. 1 zahrnuje",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_6"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_6"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -42310,21 +42306,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_9-odst_2",
         "ustanoveni": "§ 9 odst. 2",
         "text": "(2) Dojde-li během postoje lodě v přístavu k výměně více než 25 % členů posádky lodě, zajistí velitel lodě do 24 hodin po vyplutí lodě z přístavu vyhlášení cvičných poplachů podle § 4 odst. 1.",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_9-odst_2"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_9-odst_2"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -42351,21 +42347,21 @@
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_10",
         "ustanoveni": "§ 10",
         "text": "Před vyhlášením cvičného poplachu podle § 4 odst. 1 během postoje lodě v přístavu nebo na rejdě zajistí velitel lodě vyvěšení signálních vlajek U a Y podle Mezinárodního signálního kódu a oznámí záměr vyhlásit cvičný poplach radiotelefonem kapitánovi přístavu a v okolí se nacházejícím lodím. K vyhlášení cvičného poplachu během postoje lodě v přístavu nebo na rejdě se použije pouze elektrické zvonk …",
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_10"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_10"
       },
       "cil": {
         "citace": "378/2000 Sb.",
         "nazev": "Vyhláška Ministerstva dopravy a spojů o poplachové činnosti na namořní obchodní lodi",
         "druh": "VYHLASKA",
-        "eli": "/eli/cz/sb/2000/378/2000-10-30",
+        "eli": "/eli/cz/sb/2000/378/0000-00-00",
         "kotva": "par_4-odst_1",
         "ustanoveni": "§ 4 odst. 1",
         "text": null,
-        "url": "https://e-sbirka.gov.cz/sb/2000/378/2000-10-30#par_4-odst_1"
+        "url": "https://e-sbirka.gov.cz/sb/2000/378/0000-00-00#par_4-odst_1"
       },
       "zruseno": null,
       "roky_rozbito": null,
@@ -53213,7 +53209,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -53318,7 +53314,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -53421,7 +53417,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -53526,7 +53522,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -53654,7 +53650,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -53782,7 +53778,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -53926,7 +53922,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -54066,7 +54062,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -54158,7 +54154,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -54255,7 +54251,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -54352,7 +54348,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -54507,7 +54503,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -54635,7 +54631,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -54770,7 +54766,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -54905,7 +54901,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -55040,7 +55036,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -55185,7 +55181,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -55313,7 +55309,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -55448,7 +55444,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -55600,7 +55596,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -55723,7 +55719,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -55853,7 +55849,7 @@
         "pouziti_duvod": "Z úryvku je vidět jen zmocnění a z názvu závaznost doplňku lékopisu, ne to, zda se doplněk ještě na nové případy uplatní."
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -55993,7 +55989,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -56132,7 +56128,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -56271,7 +56267,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -56401,7 +56397,7 @@
         "datum": "2026-12-30"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -56539,7 +56535,7 @@
         "datum": "2026-12-30"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -56675,7 +56671,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "pouziti": {
@@ -56811,7 +56807,7 @@
         }
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -56944,7 +56940,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -57079,7 +57075,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -57214,7 +57210,7 @@
         "pouziti_duvod": ""
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -57355,7 +57351,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -57492,7 +57488,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [],
@@ -57532,7 +57528,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57570,7 +57566,7 @@
         "datum": "2026-12-15"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57608,7 +57604,7 @@
         "datum": "2026-12-15"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57646,7 +57642,7 @@
         "datum": "2026-12-15"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57728,7 +57724,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57766,7 +57762,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57804,7 +57800,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57842,7 +57838,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [
@@ -57882,7 +57878,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57920,7 +57916,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57958,7 +57954,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -57996,7 +57992,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58034,7 +58030,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58072,7 +58068,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58110,7 +58106,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58148,7 +58144,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [
@@ -58188,7 +58184,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58226,7 +58222,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58264,7 +58260,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58302,7 +58298,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58340,7 +58336,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [
@@ -58380,7 +58376,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58418,7 +58414,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58456,7 +58452,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": [
@@ -58487,7 +58483,7 @@
       "reseni": "nikdo",
       "faze": "nikdo",
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58525,7 +58521,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58563,7 +58559,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58601,7 +58597,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58639,7 +58635,7 @@
         "datum": "2026-12-13"
       },
       "zdroj_overen": {
-        "datum": "2027-01-01",
+        "datum": "2027-01-02",
         "vady": []
       },
       "citace_chyby": []
@@ -58648,12 +58644,12 @@
   "lean": {
     "vet": 694,
     "predpisu": 159,
-    "datum_stavu": "2027-01-01"
+    "datum_stavu": "2027-01-02"
   },
   "presnost": {
     "odkaz_na_zruseny_predpis": {
-      "zkontrolovano": 23,
-      "spravne": 13,
+      "zkontrolovano": 22,
+      "spravne": 12,
       "zamerne": 9,
       "chyba_dat": 0,
       "nejiste": 1
@@ -58698,7 +58694,7 @@
   },
   "presnost_metoda": "Náhodný vzorek nálezů staršího běhu (seed 42) posouzený ručně podle úryvku textu. U nálezů, které po úpravě pravidel zůstaly, se počítá podíl skutečných chyb.",
   "snemovna_stav": {
-    "datum_dat": "2027-01-01",
+    "datum_dat": "2027-01-02",
     "projednavanych_navrhu": 146,
     "menenych_predpisu": 110,
     "nalezu_s_navrhem": 93,
@@ -62784,18 +62780,18 @@
       },
       "78/2004 Sb.": {
         "obory": [
-          "priroda-voda-ovzdusi",
-          "zdravi-a-leky"
+          "zdravi-a-leky",
+          "priroda-voda-ovzdusi"
         ],
         "oboryOrientacni": false,
         "ministerstva": [
-          "zivotni-prostredi",
-          "zdravotnictvi"
+          "zdravotnictvi",
+          "zivotni-prostredi"
         ],
         "ministerstvaOrientacni": true,
         "vybory": [
-          "zivotni-prostredi",
-          "zdravotnictvi"
+          "zdravotnictvi",
+          "zivotni-prostredi"
         ],
         "vyboryOrientacni": true
       },
@@ -63017,7 +63013,7 @@
     }
   },
   "doklady_stav": {
-    "datum": "2027-01-01",
+    "datum": "2027-01-02",
     "pocty": {
       "nastupce_nalezen": 60,
       "nastupce_nenalezen": 689,
@@ -63040,15 +63036,13 @@
     "bez_rozboru": 62
   },
   "zdroj_stav": {
-    "datum": "2027-01-01",
+    "datum": "2027-01-02",
     "zkontrolovano": 336,
     "nesedi": 0
   },
   "pouziti_stav": {
     "minulost": 115,
     "nejiste": 36,
-    "znovu_posoudit": [
-      "174/1991 Sb."
-    ]
+    "znovu_posoudit": []
   }
 }
